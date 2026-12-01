@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Docs: amendment v12.1.3 (`docs/amendments/v12.1.3-p2-polyrepo.md`) approved: each PHP SDK package
+  lives in its own repository (amends v12.1.1 P2). No contract change.
+
 ## 0.2.0 — 2026-12-01 (draft)
 
 BDFL decisions on v12.1.2 and the v12 compatibility review. See `docs/amendments/v12.1.2-decisions.md`.
