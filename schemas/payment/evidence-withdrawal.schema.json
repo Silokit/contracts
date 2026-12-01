@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Withdrawal evidence",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "operation": {
+      "const": "withdraw"
+    },
+    "evidence_id": {
+      "$ref": "../common/id-evidence.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "collected_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "provider_api",
+        "provider_settlement_record",
+        "internal_ledger",
+        "manual_with_independent_approval"
+      ]
+    },
+    "submitted_by": {
+      "type": "string"
+    },
+    "independent_approver": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "policy_decision_id": {
+      "$ref": "../common/id-decision.schema.json"
+    },
+    "audit_id": {
+      "$ref": "../common/id-audit.schema.json"
+    },
+    "idempotency_key_hash": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "wallet_id": {
+      "$ref": "../common/id-wallet.schema.json"
+    },
+    "funds_settled": {
+      "const": true
+    },
+    "funds_reconciled": {
+      "const": true
+    },
+    "sufficient_withdrawable_balance": {
+      "const": true
+    },
+    "destination_verified": {
+      "const": true
+    },
+    "destination_ref": {
+      "type": "string"
+    },
+    "hold_or_freeze": {
+      "const": false
+    },
+    "kyc_aml": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "not_applicable"
+      ]
+    },
+    "kyc_aml_basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unresolved_provider_outcome": {
+      "const": false
+    }
+  },
+  "required": [
+    "operation",
+    "evidence_id",
+    "silo_id",
+    "amount",
+    "collected_at",
+    "source",
+    "submitted_by",
+    "independent_approver",
+    "policy_decision_id",
+    "audit_id",
+    "idempotency_key_hash",
+    "wallet_id",
+    "funds_settled",
+    "funds_reconciled",
+    "sufficient_withdrawable_balance",
+    "destination_verified",
+    "destination_ref",
+    "hold_or_freeze",
+    "kyc_aml",
+    "kyc_aml_basis",
+    "unresolved_provider_outcome"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "manual_with_independent_approval"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "independent_approver": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

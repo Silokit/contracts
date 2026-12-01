@@ -1,0 +1,26 @@
+{
+  "evidence_id": "evd_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "amount": {
+    "amount": "10000",
+    "currency": "ZAR"
+  },
+  "collected_at": "2026-11-30T12:00:00Z",
+  "source": "provider_api",
+  "submitted_by": "spn_01J00000000000000000000001",
+  "independent_approver": null,
+  "policy_decision_id": "dec_01J00000000000000000000001",
+  "audit_id": "aud_01J00000000000000000000001",
+  "idempotency_key_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "operation": "withdraw",
+  "wallet_id": "wal_01J00000000000000000000001",
+  "funds_settled": true,
+  "funds_reconciled": true,
+  "sufficient_withdrawable_balance": true,
+  "destination_verified": true,
+  "destination_ref": "dest-1",
+  "hold_or_freeze": false,
+  "kyc_aml": "passed",
+  "kyc_aml_basis": "test basis",
+  "unresolved_provider_outcome": false
+}

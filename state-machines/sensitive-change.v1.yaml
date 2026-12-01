@@ -1,0 +1,72 @@
+machine: sensitive-change
+title: Sensitive change
+version: 0.1.0
+origin: contract-author design; the spec does not define this lifecycle
+initial: detected
+terminal:
+- audited
+- rejected
+states:
+- detected
+- explained
+- proposed
+- authorized
+- rejected
+- executing
+- verifying
+- audited
+- failed
+- rolled_back
+transitions:
+- from: detected
+  to: explained
+  trigger: explain
+  source: approved
+- from: explained
+  to: proposed
+  trigger: propose
+  source: approved
+- from: proposed
+  to: authorized
+  trigger: authorize
+  source: approved
+  guards:
+  - validation_passed
+  - approver_authorized
+  - digest_bound
+- from: proposed
+  to: rejected
+  trigger: reject
+  source: contract-author
+- from: authorized
+  to: executing
+  trigger: execute
+  source: approved
+  guards:
+  - digest_unchanged
+- from: executing
+  to: verifying
+  trigger: executed
+  source: approved
+- from: verifying
+  to: audited
+  trigger: verified
+  source: approved
+- from: executing
+  to: failed
+  trigger: failure
+  source: contract-author
+- from: verifying
+  to: failed
+  trigger: failure
+  source: contract-author
+- from: failed
+  to: rolled_back
+  trigger: rollback
+  source: contract-author
+- from: rolled_back
+  to: audited
+  trigger: audit
+  source: contract-author
+rules:
+- The main path is spec 11.4.

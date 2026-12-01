@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sensitive change (approval workflow)",
+  "description": "An approval is bound to proposal_digest. Changing the proposal voids it.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "change_id": {
+      "$ref": "../common/id-change.schema.json"
+    },
+    "silo_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-silo.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "production_deployment",
+        "dns",
+        "database_migration",
+        "payment_configuration",
+        "security_policy"
+      ]
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "detected",
+        "explained",
+        "proposed",
+        "authorized",
+        "executing",
+        "verifying",
+        "audited",
+        "rejected",
+        "failed",
+        "rolled_back"
+      ]
+    },
+    "proposed_by": {
+      "type": "string"
+    },
+    "before_state": {
+      "type": "object"
+    },
+    "proposed_after_state": {
+      "type": "object"
+    },
+    "validation": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            },
+            "report_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "passed",
+            "report_ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "approval": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "approver": {
+              "type": "string"
+            },
+            "policy_decision_id": {
+              "$ref": "../common/id-decision.schema.json"
+            },
+            "approved_at": {
+              "$ref": "../common/timestamp.schema.json"
+            },
+            "proposal_digest": {
+              "$ref": "../common/sha256.schema.json"
+            }
+          },
+          "required": [
+            "approver",
+            "policy_decision_id",
+            "approved_at",
+            "proposal_digest"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "proposal_digest": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "execution_result": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rollback_strategy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audit_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/id-audit.schema.json"
+      }
+    }
+  },
+  "required": [
+    "change_id",
+    "silo_id",
+    "type",
+    "stage",
+    "proposed_by",
+    "before_state",
+    "proposed_after_state",
+    "validation",
+    "approval",
+    "proposal_digest",
+    "execution_result",
+    "rollback_strategy",
+    "audit_ids"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "enum": [
+              "authorized",
+              "executing",
+              "verifying",
+              "audited",
+              "rolled_back"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "type": "object"
+          },
+          "validation": {
+            "type": "object",
+            "properties": {
+              "passed": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

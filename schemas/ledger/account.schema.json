@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ledger account",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-proposals": [
+    "F3"
+  ],
+  "type": "object",
+  "properties": {
+    "account_id": {
+      "$ref": "../common/id-account.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.:-]+$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "asset",
+        "liability",
+        "equity",
+        "revenue",
+        "expense"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "custody",
+        "clearing",
+        "escrow_liability",
+        "payable",
+        "fee_payable",
+        "unallocated_funds",
+        "reversal_receivable",
+        "loss",
+        "fx_clearing",
+        "other"
+      ]
+    },
+    "currency": {
+      "$ref": "../common/currency.schema.json"
+    },
+    "owner_persona_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-persona.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "closed"
+      ]
+    }
+  },
+  "required": [
+    "account_id",
+    "silo_id",
+    "code",
+    "type",
+    "purpose",
+    "currency",
+    "owner_persona_id",
+    "status"
+  ],
+  "additionalProperties": false
+}

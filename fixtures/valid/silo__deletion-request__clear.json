@@ -1,0 +1,11 @@
+{
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "reason": "Owner request",
+  "authorization_decision_id": "dec_01J00000000000000000000001",
+  "preconditions": {
+    "unsettled_funds": false,
+    "open_disputes": false,
+    "legal_holds": false
+  },
+  "retention_plan_ref": "plan-1"
+}

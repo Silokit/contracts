@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wallet projection",
+  "description": "Read model derived from the Ledger. Never authorizes spending.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "wallet_id": {
+      "$ref": "../common/id-wallet.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "owner_persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "currency": {
+      "$ref": "../common/currency.schema.json"
+    },
+    "balances": {
+      "type": "object",
+      "properties": {
+        "available": {
+          "$ref": "../common/amount.schema.json"
+        },
+        "pending": {
+          "$ref": "../common/amount.schema.json"
+        },
+        "reserved": {
+          "$ref": "../common/amount.schema.json"
+        },
+        "frozen": {
+          "$ref": "../common/amount.schema.json"
+        },
+        "withdrawable": {
+          "$ref": "../common/amount.schema.json"
+        }
+      },
+      "required": [
+        "available"
+      ],
+      "additionalProperties": false
+    },
+    "ledger_position": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "projected_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "reconciliation_status": {
+      "type": "string",
+      "enum": [
+        "reconciled",
+        "unverified",
+        "discrepancy"
+      ]
+    }
+  },
+  "required": [
+    "wallet_id",
+    "silo_id",
+    "owner_persona_id",
+    "currency",
+    "balances",
+    "ledger_position",
+    "projected_at",
+    "reconciliation_status"
+  ],
+  "additionalProperties": false
+}

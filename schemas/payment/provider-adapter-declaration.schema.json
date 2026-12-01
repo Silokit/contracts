@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Provider adapter declaration",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-proposals": [
+    "F1"
+  ],
+  "type": "object",
+  "properties": {
+    "provider": {
+      "type": "string"
+    },
+    "adapter_version": {
+      "$ref": "../common/semver.schema.json"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "test",
+        "live"
+      ]
+    },
+    "countries": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+      }
+    },
+    "currencies": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/currency.schema.json"
+      },
+      "minItems": 1
+    },
+    "payment_methods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "authenticated_confirmation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "final_settlement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "remaining_reversal_risks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "release_evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "withdrawal_evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "refund_evidence": {
+            "type": "string",
+            "minLength": 1,
+            "x-silokit-proposal": "F1"
+          },
+          "timing_and_reconciliation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "method",
+          "authenticated_confirmation",
+          "final_settlement",
+          "remaining_reversal_risks",
+          "release_evidence",
+          "withdrawal_evidence",
+          "refund_evidence",
+          "timing_and_reconciliation"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "signature_verification": {
+      "type": "string"
+    },
+    "replay_protection": {
+      "type": "string",
+      "enum": [
+        "timestamp_window",
+        "nonce",
+        "provider_event_id_only"
+      ]
+    },
+    "supports_idempotency": {
+      "type": "boolean"
+    },
+    "unknown_outcome_recovery": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "provider",
+    "adapter_version",
+    "mode",
+    "countries",
+    "currencies",
+    "payment_methods",
+    "signature_verification",
+    "replay_protection",
+    "supports_idempotency",
+    "unknown_outcome_recovery"
+  ],
+  "additionalProperties": false
+}

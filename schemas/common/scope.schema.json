@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hub or Silo scope",
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-amendments": [
+    "F8"
+  ],
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "hub"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "silo"
+        },
+        "silo_id": {
+          "$ref": "id-silo.schema.json"
+        }
+      },
+      "required": [
+        "type",
+        "silo_id"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

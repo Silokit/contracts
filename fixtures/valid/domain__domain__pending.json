@@ -1,0 +1,13 @@
+{
+  "domain_id": "dom_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "hostname": "shop.example.com",
+  "registrar_adapter": null,
+  "status": "pending_verification",
+  "verification": {
+    "method": "dns_txt",
+    "record_name": "_silokit.shop.example.com",
+    "record_value": "verify-123"
+  },
+  "tls_status": "none"
+}

@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Module manifest",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "version": {
+      "$ref": "../common/semver.schema.json"
+    },
+    "class": {
+      "type": "string",
+      "enum": [
+        "mandatory_foundation",
+        "mandatory_when_money_enabled",
+        "optional",
+        "domain_template"
+      ]
+    },
+    "contracts_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Version constraint on silokit/contracts."
+    },
+    "core_constraint": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,63}$"
+          },
+          "constraint": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name",
+          "constraint"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "extension_contract": {
+            "type": "string"
+          },
+          "extension_contract_version": {
+            "$ref": "../common/semver.schema.json"
+          }
+        },
+        "required": [
+          "id",
+          "extension_contract",
+          "extension_contract_version"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "permissions": {
+      "type": "object",
+      "properties": {
+        "database": {
+          "type": "string",
+          "enum": [
+            "none",
+            "via_core_repositories"
+          ]
+        },
+        "network_hosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "secrets": {
+          "type": "array",
+          "items": {
+            "$ref": "../common/secret-ref.schema.json"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "../policy/action.schema.json"
+          }
+        }
+      },
+      "required": [
+        "database",
+        "network_hosts",
+        "secrets",
+        "actions"
+      ],
+      "additionalProperties": false
+    },
+    "events": {
+      "type": "object",
+      "properties": {
+        "publishes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subscribes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "publishes",
+        "subscribes"
+      ],
+      "additionalProperties": false
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "isolation": {
+      "type": "string",
+      "enum": [
+        "in_process_trusted",
+        "separate_process"
+      ]
+    }
+  },
+  "required": [
+    "name",
+    "version",
+    "class",
+    "contracts_version",
+    "core_constraint",
+    "dependencies",
+    "capabilities",
+    "permissions",
+    "events",
+    "owner",
+    "isolation"
+  ],
+  "additionalProperties": false
+}

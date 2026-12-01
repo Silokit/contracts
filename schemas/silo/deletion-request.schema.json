@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Silo deletion request",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-amendments": [
+    "F5"
+  ],
+  "type": "object",
+  "properties": {
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorization_decision_id": {
+      "$ref": "../common/id-decision.schema.json"
+    },
+    "preconditions": {
+      "type": "object",
+      "properties": {
+        "unsettled_funds": {
+          "const": false
+        },
+        "open_disputes": {
+          "const": false
+        },
+        "legal_holds": {
+          "const": false
+        }
+      },
+      "required": [
+        "unsettled_funds",
+        "open_disputes",
+        "legal_holds"
+      ],
+      "additionalProperties": false
+    },
+    "retention_plan_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "silo_id",
+    "reason",
+    "authorization_decision_id",
+    "preconditions",
+    "retention_plan_ref"
+  ],
+  "additionalProperties": false
+}

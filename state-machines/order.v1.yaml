@@ -1,0 +1,73 @@
+machine: order
+title: Order
+version: 1.0.0-rc.2
+origin: v12 section 4 order statuses, resolved by D17 (fulfilment only; disputed and refunded are derived from escrow, dispute and refund records); transitions are contract-author design
+initial: created
+terminal:
+- completed
+- cancelled
+states:
+- created
+- awaiting_payment
+- cancelled
+- paid
+- shipped
+- delivered
+- confirmed
+- completed
+transitions:
+- from: created
+  to: awaiting_payment
+  trigger: checkout
+  source: contract-author
+- from: created
+  to: cancelled
+  trigger: cancel
+  source: contract-author
+  guards: &id001
+  - no_collected_funds
+- from: awaiting_payment
+  to: cancelled
+  trigger: cancel
+  source: contract-author
+  guards: *id001
+- from: awaiting_payment
+  to: paid
+  trigger: payment_verified
+  source: contract-author
+- from: paid
+  to: delivered
+  trigger: delivered
+  source: contract-author
+- from: paid
+  to: shipped
+  trigger: shipped
+  source: contract-author
+- from: shipped
+  to: delivered
+  trigger: delivered
+  source: contract-author
+- from: shipped
+  to: cancelled
+  trigger: fully_refunded_or_reversed
+  source: contract-author
+- from: delivered
+  to: confirmed
+  trigger: confirmed
+  source: contract-author
+- from: confirmed
+  to: completed
+  trigger: settlement_finished
+  source: contract-author
+- from: paid
+  to: cancelled
+  trigger: fully_refunded_or_reversed
+  source: contract-author
+- from: delivered
+  to: cancelled
+  trigger: fully_refunded_or_reversed
+  source: contract-author
+- from: confirmed
+  to: cancelled
+  trigger: fully_refunded_or_reversed
+  source: contract-author

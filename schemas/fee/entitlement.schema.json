@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Platform fee entitlement",
+  "description": "A recorded payable in the transaction-owning Silo. It is not settled platform money. Foundation v1 has no collection path, so the only status is \"outstanding\".",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-proposals": [
+    "F2"
+  ],
+  "type": "object",
+  "properties": {
+    "fee_entitlement_id": {
+      "$ref": "../common/id-fee-entitlement.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "escrow_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-escrow.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "escrow_leg_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-escrow-leg.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "journal_id": {
+      "$ref": "../common/id-journal.schema.json"
+    },
+    "collection_status": {
+      "const": "outstanding"
+    }
+  },
+  "required": [
+    "fee_entitlement_id",
+    "silo_id",
+    "escrow_id",
+    "escrow_leg_id",
+    "amount",
+    "journal_id",
+    "collection_status"
+  ],
+  "additionalProperties": false
+}

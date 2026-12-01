@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reconciliation run",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "reconciliation_id": {
+      "$ref": "../common/id-reconciliation.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "ledger_integrity",
+        "wallet_projection",
+        "provider",
+        "escrow",
+        "idempotency",
+        "outbox"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "passed",
+        "failed"
+      ]
+    },
+    "started_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "completed_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "discrepancies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "$ref": "../common/money.schema.json"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actual": {
+            "anyOf": [
+              {
+                "$ref": "../common/money.schema.json"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "reference",
+          "description",
+          "expected",
+          "actual"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "reconciliation_id",
+    "silo_id",
+    "type",
+    "status",
+    "started_at",
+    "completed_at",
+    "discrepancies"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "passed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "discrepancies": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

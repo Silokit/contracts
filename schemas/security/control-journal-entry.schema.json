@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Independently durable control journal entry",
+  "description": "Durably stored outside the primary database failure domain before the change is acknowledged, and replayed after restore before access reopens.",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-proposals": [
+    "F4"
+  ],
+  "type": "object",
+  "properties": {
+    "control_entry_id": {
+      "$ref": "../common/id-control-entry.schema.json"
+    },
+    "scope": {
+      "$ref": "../common/scope.schema.json"
+    },
+    "sequence": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "freeze_applied",
+        "freeze_lifted",
+        "membership_revoked",
+        "silo_suspended",
+        "silo_reactivated",
+        "service_principal_revoked",
+        "policy_changed",
+        "deletion_ordered",
+        "credential_revoked"
+      ]
+    },
+    "subject_ref": {
+      "type": "string"
+    },
+    "effective_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "payload_digest": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "payload_ref": {
+      "type": "string"
+    },
+    "previous_hash": {
+      "anyOf": [
+        {
+          "$ref": "../common/sha256.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hash": {
+      "$ref": "../common/sha256.schema.json"
+    }
+  },
+  "required": [
+    "control_entry_id",
+    "scope",
+    "sequence",
+    "type",
+    "subject_ref",
+    "effective_at",
+    "payload_digest",
+    "payload_ref",
+    "previous_hash",
+    "hash"
+  ],
+  "additionalProperties": false
+}

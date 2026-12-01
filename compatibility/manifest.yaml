@@ -1,0 +1,131 @@
+contracts_version: 0.2.0
+spec: Silo Kit v12.1.1
+amendment: v12.1.2 (partly approved 2026-12-01; see docs/amendments/v12.1.2-decisions.md)
+v12_compatibility: reviewed 2026-12-01 (docs/amendments/v12.1.2-decisions.md; product spec in docs/spec/silokit-v12.md)
+common:
+  version: 1.0.0-rc.1
+domains:
+  identity:
+    version: 1.0.0-rc.1
+    foundation_v1_required: true
+    implementing_gate: 1
+    status: release_candidate
+    open_proposals: []
+  persona:
+    version: 1.0.0-rc.1
+    foundation_v1_required: true
+    implementing_gate: 1
+    status: release_candidate
+    open_proposals: []
+  module:
+    version: 1.0.0-rc.1
+    foundation_v1_required: true
+    implementing_gate: 1
+    status: release_candidate
+    open_proposals: []
+  audit:
+    version: 1.0.0-rc.1
+    foundation_v1_required: true
+    implementing_gate: 1
+    status: release_candidate
+    open_proposals: []
+  event:
+    version: 1.0.0-rc.1
+    foundation_v1_required: true
+    implementing_gate: 1
+    status: release_candidate
+    open_proposals: []
+  order:
+    version: 1.0.0-rc.2
+    foundation_v1_required: true
+    implementing_gate: 2
+    status: release_candidate
+    open_proposals: []
+  silo:
+    version: 0.2.0
+    foundation_v1_required: true
+    implementing_gate: 1
+    status: awaiting_amendment
+    open_proposals:
+    - F4
+  policy:
+    version: 1.0.0-rc.1
+    foundation_v1_required: true
+    implementing_gate: 1
+    status: release_candidate
+    open_proposals: []
+  idempotency:
+    version: 1.0.0-rc.1
+    foundation_v1_required: true
+    implementing_gate: 1
+    status: release_candidate
+    open_proposals: []
+  payment:
+    version: 0.1.0
+    foundation_v1_required: true
+    implementing_gate: 2
+    status: awaiting_amendment
+    open_proposals:
+    - F1
+  fee:
+    version: 0.1.0
+    foundation_v1_required: true
+    implementing_gate: 2
+    status: awaiting_amendment
+    open_proposals:
+    - F2
+  ledger:
+    version: 0.1.0
+    foundation_v1_required: true
+    implementing_gate: 2
+    status: awaiting_amendment
+    open_proposals:
+    - F3
+  wallet:
+    version: 0.1.0
+    foundation_v1_required: true
+    implementing_gate: 2
+    status: awaiting_amendment
+    open_proposals:
+    - F3
+  escrow:
+    version: 0.2.0
+    foundation_v1_required: true
+    implementing_gate: 2
+    status: awaiting_amendment
+    open_proposals:
+    - F2
+    - F3
+  security:
+    version: 0.2.0
+    foundation_v1_required: true
+    implementing_gate: 2
+    status: awaiting_amendment
+    open_proposals:
+    - F1
+    - F4
+    - F6
+  domain:
+    version: 0.1.0
+    foundation_v1_required: false
+    implementing_gate: 3
+    status: preliminary
+    open_proposals: []
+  deployment:
+    version: 0.1.0
+    foundation_v1_required: false
+    implementing_gate: 4
+    status: preliminary
+    open_proposals: []
+  gigs:
+    version: 0.1.0
+    foundation_v1_required: false
+    implementing_gate: 3
+    status: preliminary
+    open_proposals: []
+  frontend-connection:
+    version: 0.1.0
+    foundation_v1_required: false
+    implementing_gate: 4
+    status: preliminary
+    open_proposals: []

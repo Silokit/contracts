@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Immutable request Silo context",
+  "description": "Server-side only. Never accepted from a caller and never changed during a request. While policy_authorized is false only Policy loading, evaluation and decision recording are allowed.",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "subject": {
+      "$ref": "../policy/subject.schema.json"
+    },
+    "membership_version": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "request_id": {
+      "$ref": "../common/id-request.schema.json"
+    },
+    "correlation_id": {
+      "$ref": "../common/id-correlation.schema.json"
+    },
+    "established_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "policy_authorized": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "silo_id",
+    "subject",
+    "membership_version",
+    "request_id",
+    "correlation_id",
+    "established_at",
+    "policy_authorized"
+  ],
+  "additionalProperties": false
+}

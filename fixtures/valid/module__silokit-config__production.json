@@ -1,0 +1,11 @@
+{
+  "contracts_version": "0.1.0",
+  "application": {
+    "name": "demo",
+    "source_directory": "src/MyApp"
+  },
+  "real_money": false,
+  "security_mode": "guard_dog",
+  "environment": "production",
+  "modules": []
+}

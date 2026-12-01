@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DNS change",
+  "description": "A sensitive change: requires an approved change record.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "domain_id": {
+      "$ref": "../common/id-domain.schema.json"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "A",
+              "AAAA",
+              "CNAME",
+              "TXT",
+              "MX"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "ttl": {
+            "type": "integer",
+            "minimum": 60
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "value",
+          "ttl"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "change_id": {
+      "$ref": "../common/id-change.schema.json"
+    }
+  },
+  "required": [
+    "domain_id",
+    "records",
+    "change_id"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signed module release",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "version": {
+      "$ref": "../common/semver.schema.json"
+    },
+    "source_repository": {
+      "type": "string"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "artifact_digest": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 40
+    },
+    "signing_key_id": {
+      "type": "string"
+    },
+    "reviewed_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "security_scan": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        },
+        "scanned_at": {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        "report_ref": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "result",
+        "scanned_at",
+        "report_ref"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "name",
+    "version",
+    "source_repository",
+    "source_commit",
+    "artifact_digest",
+    "signature",
+    "signing_key_id",
+    "reviewed_by",
+    "security_scan"
+  ],
+  "additionalProperties": false
+}

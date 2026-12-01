@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Error response (problem details)",
+  "description": "RFC 9457 style. Must not contain secrets or reveal other Silos.",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "pattern": "^urn:silokit:error:[A-Z_]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "status": {
+      "type": "integer",
+      "minimum": 400
+    },
+    "code": {
+      "$ref": "error-code.schema.json"
+    },
+    "detail": {
+      "type": "string"
+    },
+    "request_id": {
+      "$ref": "id-request.schema.json"
+    },
+    "correlation_id": {
+      "$ref": "id-correlation.schema.json"
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "violations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "title",
+    "status",
+    "code",
+    "request_id",
+    "correlation_id",
+    "retryable"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gig submission",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "gig_id": {
+      "$ref": "../common/id-gig.schema.json"
+    },
+    "worker_persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "artifact_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "submitted_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "gig_id",
+    "worker_persona_id",
+    "summary",
+    "artifact_refs",
+    "submitted_at"
+  ],
+  "additionalProperties": false
+}

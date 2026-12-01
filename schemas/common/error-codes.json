@@ -1,0 +1,179 @@
+{
+  "version": "1.0.0-rc.1",
+  "errors": [
+    {
+      "code": "VALIDATION_FAILED",
+      "http_status": 400,
+      "retryable": false,
+      "description": "Request does not match its contract."
+    },
+    {
+      "code": "UNAUTHENTICATED",
+      "http_status": 401,
+      "retryable": false,
+      "description": "No valid authentication."
+    },
+    {
+      "code": "POLICY_DENIED",
+      "http_status": 403,
+      "retryable": false,
+      "description": "Denied by Policy. Also used when Policy is missing."
+    },
+    {
+      "code": "PERSONA_INVALID",
+      "http_status": 403,
+      "retryable": false,
+      "description": "PERSONA is unknown, inactive or not a member of the Silo."
+    },
+    {
+      "code": "SILO_ACCESS_DENIED",
+      "http_status": 403,
+      "retryable": false,
+      "description": "Requested Silo is not available to this subject. Does not reveal whether it exists."
+    },
+    {
+      "code": "SILO_SUSPENDED",
+      "http_status": 403,
+      "retryable": false,
+      "description": "Silo is suspended."
+    },
+    {
+      "code": "RESOURCE_NOT_FOUND",
+      "http_status": 404,
+      "retryable": false,
+      "description": "Resource does not exist in this Silo."
+    },
+    {
+      "code": "IDEMPOTENCY_KEY_REQUIRED",
+      "http_status": 400,
+      "retryable": false,
+      "description": "Mutation sent without Idempotency-Key."
+    },
+    {
+      "code": "IDEMPOTENCY_CONFLICT",
+      "http_status": 409,
+      "retryable": false,
+      "description": "Key reused with a different request."
+    },
+    {
+      "code": "IDEMPOTENCY_IN_PROGRESS",
+      "http_status": 409,
+      "retryable": true,
+      "description": "Original request is still in progress."
+    },
+    {
+      "code": "INVALID_TRANSITION",
+      "http_status": 409,
+      "retryable": false,
+      "description": "State machine does not allow this transition."
+    },
+    {
+      "code": "CONCURRENCY_CONFLICT",
+      "http_status": 409,
+      "retryable": true,
+      "description": "Retry with the same idempotency key."
+    },
+    {
+      "code": "INSUFFICIENT_FUNDS",
+      "http_status": 422,
+      "retryable": false,
+      "description": "Authoritative balance is insufficient."
+    },
+    {
+      "code": "CURRENCY_MISMATCH",
+      "http_status": 422,
+      "retryable": false,
+      "description": "Currencies differ."
+    },
+    {
+      "code": "LEDGER_UNBALANCED",
+      "http_status": 422,
+      "retryable": false,
+      "description": "Debits and credits differ for a currency."
+    },
+    {
+      "code": "EVIDENCE_INSUFFICIENT",
+      "http_status": 422,
+      "retryable": false,
+      "description": "Required money-movement evidence is missing or invalid."
+    },
+    {
+      "code": "PROVIDER_OUTCOME_UNKNOWN",
+      "http_status": 409,
+      "retryable": false,
+      "description": "Outcome must be verified before any further money movement."
+    },
+    {
+      "code": "FROZEN",
+      "http_status": 423,
+      "retryable": false,
+      "description": "An active freeze applies."
+    },
+    {
+      "code": "REAL_MONEY_BLOCKED",
+      "http_status": 403,
+      "retryable": false,
+      "description": "Live-money operations are not enabled."
+    },
+    {
+      "code": "RECOVERY_MODE",
+      "http_status": 503,
+      "retryable": true,
+      "description": "Operation is paused until post-recovery checks pass."
+    },
+    {
+      "code": "FINANCIAL_ENFORCEMENT_UNAVAILABLE",
+      "http_status": 503,
+      "retryable": true,
+      "description": "Required financial enforcement is not loaded or healthy."
+    },
+    {
+      "code": "AUDIT_UNAVAILABLE",
+      "http_status": 503,
+      "retryable": true,
+      "description": "Sensitive operation fails closed because Audit cannot be recorded."
+    },
+    {
+      "code": "MEMBERSHIP_UNVERIFIABLE",
+      "http_status": 503,
+      "retryable": true,
+      "description": "Hub membership cannot be verified."
+    },
+    {
+      "code": "SILO_CONTEXT_UNVERIFIED",
+      "http_status": 500,
+      "retryable": false,
+      "description": "Connection or request context cannot be verified."
+    },
+    {
+      "code": "MODULE_INCOMPATIBLE",
+      "http_status": 422,
+      "retryable": false,
+      "description": "Module version or dependency requirements are not met."
+    },
+    {
+      "code": "MODULE_UNTRUSTED",
+      "http_status": 403,
+      "retryable": false,
+      "description": "Module signature, source or scan failed."
+    },
+    {
+      "code": "WEBHOOK_REJECTED",
+      "http_status": 400,
+      "retryable": false,
+      "description": "Webhook could not be accepted. Deliberately gives no detail."
+    },
+    {
+      "code": "RATE_LIMITED",
+      "http_status": 429,
+      "retryable": true,
+      "description": "Too many requests."
+    },
+    {
+      "code": "INTERNAL_ERROR",
+      "http_status": 500,
+      "retryable": false,
+      "description": "Unexpected error. Money operations must verify state before retrying."
+    }
+  ]
+}

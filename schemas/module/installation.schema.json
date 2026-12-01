@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Module installation",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "installation_id": {
+      "$ref": "../common/id-module-installation.schema.json"
+    },
+    "scope": {
+      "$ref": "../common/scope.schema.json"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "pinned_version": {
+      "$ref": "../common/semver.schema.json"
+    },
+    "artifact_digest": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "requested",
+        "validating",
+        "rejected",
+        "installed",
+        "enabled",
+        "disabled"
+      ]
+    },
+    "authorization_decision_id": {
+      "$ref": "../common/id-decision.schema.json"
+    },
+    "rejection_code": {
+      "anyOf": [
+        {
+          "$ref": "../common/error-code.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "installation_id",
+    "scope",
+    "name",
+    "pinned_version",
+    "artifact_digest",
+    "status",
+    "authorization_decision_id",
+    "rejection_code"
+  ],
+  "additionalProperties": false
+}

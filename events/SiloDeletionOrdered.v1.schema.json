@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SiloDeletionOrdered v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "x-silokit-amendments": [
+    "F5"
+  ],
+  "type": "object",
+  "properties": {
+    "silo_id": {
+      "$ref": "../schemas/common/id-silo.schema.json"
+    },
+    "tombstone_id": {
+      "$ref": "../schemas/common/id-tombstone.schema.json"
+    }
+  },
+  "required": [
+    "silo_id",
+    "tombstone_id"
+  ],
+  "additionalProperties": false
+}

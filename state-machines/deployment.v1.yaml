@@ -1,0 +1,54 @@
+machine: deployment
+title: Deployment (Gate 4, preliminary)
+version: 0.1.0
+origin: contract-author design; the spec does not define this lifecycle
+initial: queued
+terminal:
+- rolled_back
+states:
+- queued
+- running
+- verifying
+- failed
+- succeeded
+- rolling_back
+- rolled_back
+transitions:
+- from: queued
+  to: running
+  trigger: start
+  source: contract-author
+  guards:
+  - approved_change
+- from: running
+  to: verifying
+  trigger: finished
+  source: contract-author
+- from: running
+  to: failed
+  trigger: failure
+  source: contract-author
+- from: verifying
+  to: failed
+  trigger: failure
+  source: contract-author
+- from: verifying
+  to: succeeded
+  trigger: verified
+  source: contract-author
+- from: failed
+  to: rolling_back
+  trigger: rollback
+  source: contract-author
+- from: succeeded
+  to: rolling_back
+  trigger: rollback
+  source: contract-author
+- from: rolling_back
+  to: rolled_back
+  trigger: done
+  source: contract-author
+- from: rolling_back
+  to: failed
+  trigger: rollback_failed
+  source: contract-author

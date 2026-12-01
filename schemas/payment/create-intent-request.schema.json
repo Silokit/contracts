@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Create payment intent",
+  "description": "The amount is derived server-side from the order and is never accepted from the caller.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "$ref": "../common/id-order.schema.json"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "provider_account_id": {
+      "$ref": "../common/id-provider-account.schema.json"
+    }
+  },
+  "required": [
+    "order_id",
+    "provider",
+    "provider_account_id"
+  ],
+  "additionalProperties": false
+}

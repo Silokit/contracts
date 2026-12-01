@@ -1,0 +1,124 @@
+{
+  "fees": [
+    {
+      "name": "10 percent single leg",
+      "rule": {
+        "basis_points": 1000
+      },
+      "release_grosses": [
+        10000
+      ],
+      "fees": [
+        1000
+      ]
+    },
+    {
+      "name": "half up",
+      "rule": {
+        "basis_points": 500
+      },
+      "release_grosses": [
+        1010
+      ],
+      "fees": [
+        51
+      ]
+    },
+    {
+      "name": "split legs do not drift",
+      "rule": {
+        "basis_points": 333
+      },
+      "release_grosses": [
+        3333,
+        3333,
+        3334
+      ],
+      "fees": [
+        111,
+        111,
+        111
+      ]
+    },
+    {
+      "name": "fixed part charged once",
+      "rule": {
+        "basis_points": 100,
+        "fixed": "200"
+      },
+      "release_grosses": [
+        5000,
+        5000
+      ],
+      "fees": [
+        250,
+        50
+      ]
+    },
+    {
+      "name": "maximum applies cumulatively",
+      "rule": {
+        "basis_points": 1000,
+        "maximum": "600"
+      },
+      "release_grosses": [
+        5000,
+        5000
+      ],
+      "fees": [
+        500,
+        100
+      ]
+    },
+    {
+      "name": "fee must be below leg gross",
+      "rule": {
+        "fixed": "500"
+      },
+      "release_grosses": [
+        500
+      ],
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "allocations": [
+    {
+      "name": "three equal",
+      "total": 100,
+      "weights": {
+        "a": 1,
+        "b": 1,
+        "c": 1
+      },
+      "shares": {
+        "a": 34,
+        "b": 33,
+        "c": 33
+      }
+    },
+    {
+      "name": "largest remainder first",
+      "total": 10,
+      "weights": {
+        "a": 1,
+        "b": 2
+      },
+      "shares": {
+        "a": 3,
+        "b": 7
+      }
+    },
+    {
+      "name": "tie breaks by key",
+      "total": 1,
+      "weights": {
+        "b": 1,
+        "a": 1
+      },
+      "shares": {
+        "a": 1,
+        "b": 0
+      }
+    }
+  ]
+}

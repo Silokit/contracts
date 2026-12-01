@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MembershipRevoked v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "x-silokit-proposals": [
+    "F4"
+  ],
+  "type": "object",
+  "properties": {
+    "persona_id": {
+      "$ref": "../schemas/common/id-persona.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../schemas/common/id-silo.schema.json"
+    },
+    "membership_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "control_entry_id": {
+      "$ref": "../schemas/common/id-control-entry.schema.json"
+    }
+  },
+  "required": [
+    "persona_id",
+    "silo_id",
+    "membership_version",
+    "control_entry_id"
+  ],
+  "additionalProperties": false
+}

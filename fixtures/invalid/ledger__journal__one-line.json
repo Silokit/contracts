@@ -1,0 +1,25 @@
+{
+  "journal_id": "jnl_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "transaction_ref": {
+    "type": "escrow_leg",
+    "id": "leg_01J00000000000000000000001"
+  },
+  "description": "Release with fee",
+  "lines": [
+    {
+      "account_id": "acc_01J00000000000000000000001",
+      "direction": "debit",
+      "amount": {
+        "amount": "1",
+        "currency": "ZAR"
+      }
+    }
+  ],
+  "reverses_journal_id": null,
+  "fx": null,
+  "status": "posted",
+  "posted_at": "2026-11-30T12:00:00Z",
+  "correlation_id": "cor_01J00000000000000000000001",
+  "audit_id": "aud_01J00000000000000000000001"
+}

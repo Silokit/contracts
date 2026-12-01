@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Authoritative authorization balance",
+  "description": "Internal row used for locking. Must be reconcilable to the Ledger.",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-proposals": [
+    "F3"
+  ],
+  "type": "object",
+  "properties": {
+    "account_id": {
+      "$ref": "../common/id-account.schema.json"
+    },
+    "currency": {
+      "$ref": "../common/currency.schema.json"
+    },
+    "spendable": {
+      "$ref": "../common/amount.schema.json"
+    },
+    "blocked": {
+      "$ref": "../common/amount.schema.json",
+      "x-silokit-proposal": "F3"
+    },
+    "shortfall": {
+      "$ref": "../common/amount.schema.json",
+      "x-silokit-proposal": "F3"
+    },
+    "ledger_position": {
+      "type": "string"
+    },
+    "updated_in_ledger_transaction": {
+      "const": true
+    }
+  },
+  "required": [
+    "account_id",
+    "currency",
+    "spendable",
+    "blocked",
+    "shortfall",
+    "ledger_position",
+    "updated_in_ledger_transaction"
+  ],
+  "additionalProperties": false
+}

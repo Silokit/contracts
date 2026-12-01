@@ -1,0 +1,10 @@
+{
+  "api_base_url": "https://api.example.com/v1",
+  "client_id": "cli_01J00000000000000000000001",
+  "silo_hint": "SILO-MY-FAKA-ZA",
+  "contracts_version": "0.1.0",
+  "authorization": {
+    "flow": "authorization_code_pkce",
+    "issuer": "https://auth.example.com"
+  }
+}

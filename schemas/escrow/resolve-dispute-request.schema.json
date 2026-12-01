@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Record an approved resolution",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "release_gross": {
+      "$ref": "../common/money.schema.json"
+    },
+    "refund": {
+      "$ref": "../common/money.schema.json"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    }
+  },
+  "required": [
+    "release_gross",
+    "refund",
+    "reason"
+  ],
+  "additionalProperties": false
+}

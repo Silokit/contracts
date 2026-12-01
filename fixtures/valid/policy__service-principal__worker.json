@@ -1,0 +1,19 @@
+{
+  "service_principal_id": "spn_01J00000000000000000000001",
+  "name": "outbox-worker",
+  "owner": "platform",
+  "purpose": "Publish outbox events",
+  "permitted_actions": [
+    "PUBLISH_EVENT"
+  ],
+  "silo_scope": {
+    "type": "silos",
+    "silo_ids": [
+      "SILO-MY-FAKA-ZA"
+    ]
+  },
+  "credential_ref": "vault://sp/outbox",
+  "expires_at": null,
+  "rotation_days": 30,
+  "status": "active"
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Policy action",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "string",
+  "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+  "description": "Upper snake case, e.g. CREATE, READ, UPDATE, DELETE, APPROVE, RELEASE, REFUND, DEPLOY, INSTALL_MODULE, ACCESS_SUPPORT."
+}

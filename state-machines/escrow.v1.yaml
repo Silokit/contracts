@@ -1,0 +1,299 @@
+machine: escrow
+title: Escrow
+version: 0.2.0
+origin: spec (6.5.1) plus v12.1.2 transitions (F9 approved; F3 proposed)
+initial: CREATED
+terminal:
+- RELEASED
+- REFUNDED
+- SETTLED_SPLIT
+- CANCELLED
+- EXPIRED
+- REVERSED
+states:
+- CREATED
+- FUNDING_PENDING
+- CANCELLED
+- FUNDING_FAILED
+- EXPIRED
+- FUNDED
+- HELD
+- RELEASE_PENDING
+- REFUND_PENDING
+- DISPUTED
+- RESOLUTION_PENDING
+- RELEASED
+- REFUNDED
+- SETTLED_SPLIT
+- REVERSED
+transitions:
+- from: CREATED
+  to: FUNDING_PENDING
+  trigger: funding_initiated
+  source: approved
+- from: CREATED
+  to: CANCELLED
+  trigger: cancel
+  source: approved
+  guards: &id001
+  - no_collected_funds
+  - no_unknown_funding_outcome
+- from: FUNDING_PENDING
+  to: CANCELLED
+  trigger: cancel
+  source: approved
+  guards: *id001
+- from: FUNDING_FAILED
+  to: CANCELLED
+  trigger: cancel
+  source: approved
+  guards: *id001
+- from: CREATED
+  to: EXPIRED
+  trigger: expire
+  source: approved
+  guards: &id002
+  - no_collected_funds
+  - no_unknown_funding_outcome
+- from: FUNDING_PENDING
+  to: EXPIRED
+  trigger: expire
+  source: approved
+  guards: *id002
+- from: FUNDING_FAILED
+  to: EXPIRED
+  trigger: expire
+  source: approved
+  guards: *id002
+- from: FUNDING_PENDING
+  to: FUNDING_FAILED
+  trigger: funding_failed
+  source: approved
+  guards:
+  - provider_failure_confirmed
+- from: FUNDING_FAILED
+  to: FUNDING_PENDING
+  trigger: funding_retried
+  source: approved
+  guards:
+  - same_escrow
+- from: FUNDING_PENDING
+  to: FUNDED
+  trigger: funding_verified
+  source: approved
+  guards:
+  - funding_evidence
+- from: FUNDED
+  to: HELD
+  trigger: hold_posted
+  source: approved
+  guards:
+  - ledger_hold_journal
+- from: HELD
+  to: RELEASE_PENDING
+  trigger: release_started
+  source: approved
+  guards:
+  - release_evidence
+  - no_active_freeze
+  - sufficient_unblocked_held
+- from: HELD
+  to: REFUND_PENDING
+  trigger: refund_started
+  source: approved
+  guards:
+  - refund_authorized
+  - sufficient_unblocked_held
+- from: HELD
+  to: DISPUTED
+  trigger: dispute_opened
+  source: approved
+- from: RELEASE_PENDING
+  to: DISPUTED
+  trigger: dispute_opened
+  source: approved
+  guards: &id003
+  - leg_cancellation_or_non_submission_confirmed
+- from: REFUND_PENDING
+  to: DISPUTED
+  trigger: dispute_opened
+  source: approved
+  guards: *id003
+- from: DISPUTED
+  to: RESOLUTION_PENDING
+  trigger: resolution_started
+  source: approved
+- from: RESOLUTION_PENDING
+  to: RELEASE_PENDING
+  trigger: resolution_approved
+  source: approved
+  guards:
+  - approved_resolution
+- from: RESOLUTION_PENDING
+  to: REFUND_PENDING
+  trigger: resolution_approved
+  source: approved
+  guards:
+  - approved_resolution
+- from: RELEASE_PENDING
+  to: HELD
+  trigger: leg_settled_or_failed
+  source: approved
+  guards: &id004
+  - outcome_confirmed
+  - held_greater_than_zero
+- from: REFUND_PENDING
+  to: HELD
+  trigger: leg_settled_or_failed
+  source: approved
+  guards: *id004
+- from: RELEASE_PENDING
+  to: RELEASED
+  trigger: leg_succeeded
+  source: approved
+  guards:
+  - outcome_confirmed
+  - terminal_rule
+- from: REFUND_PENDING
+  to: REFUNDED
+  trigger: leg_succeeded
+  source: approved
+  guards:
+  - outcome_confirmed
+  - terminal_rule
+- from: RELEASE_PENDING
+  to: SETTLED_SPLIT
+  trigger: leg_succeeded
+  source: approved
+  guards: &id005
+  - outcome_confirmed
+  - terminal_rule
+- from: REFUND_PENDING
+  to: SETTLED_SPLIT
+  trigger: leg_succeeded
+  source: approved
+  guards: *id005
+- from: DISPUTED
+  to: HELD
+  trigger: dispute_withdrawn
+  source: amended:F9
+  guards: &id006
+  - withdrawal_authorized
+  - suspended_legs_need_new_authorization
+- from: RESOLUTION_PENDING
+  to: HELD
+  trigger: dispute_withdrawn
+  source: amended:F9
+  guards: *id006
+- from: FUNDED
+  to: REVERSED
+  trigger: reversal_confirmed
+  source: proposed:F3
+  guards: &id007
+  - held_equals_zero
+  - nothing_released_or_refunded
+  - compensating_journal
+- from: HELD
+  to: REVERSED
+  trigger: reversal_confirmed
+  source: proposed:F3
+  guards: *id007
+- from: DISPUTED
+  to: REVERSED
+  trigger: reversal_confirmed
+  source: proposed:F3
+  guards: *id007
+- from: RESOLUTION_PENDING
+  to: REVERSED
+  trigger: reversal_confirmed
+  source: proposed:F3
+  guards: *id007
+- from: HELD
+  to: RELEASED
+  trigger: reversal_confirmed
+  source: proposed:F3
+  guards: &id008
+  - held_equals_zero
+  - terminal_rule
+  - compensating_journal
+- from: DISPUTED
+  to: RELEASED
+  trigger: reversal_confirmed
+  source: proposed:F3
+  guards: *id008
+- from: RESOLUTION_PENDING
+  to: RELEASED
+  trigger: reversal_confirmed
+  source: proposed:F3
+  guards: *id008
+- from: HELD
+  to: REFUNDED
+  trigger: reversal_confirmed
+  source: proposed:F3
+  guards: &id009
+  - held_equals_zero
+  - terminal_rule
+  - compensating_journal
+- from: DISPUTED
+  to: REFUNDED
+  trigger: reversal_confirmed
+  source: proposed:F3
+  guards: *id009
+- from: RESOLUTION_PENDING
+  to: REFUNDED
+  trigger: reversal_confirmed
+  source: proposed:F3
+  guards: *id009
+- from: HELD
+  to: SETTLED_SPLIT
+  trigger: reversal_confirmed
+  source: proposed:F3
+  guards: &id010
+  - held_equals_zero
+  - terminal_rule
+  - compensating_journal
+- from: DISPUTED
+  to: SETTLED_SPLIT
+  trigger: reversal_confirmed
+  source: proposed:F3
+  guards: *id010
+- from: RESOLUTION_PENDING
+  to: SETTLED_SPLIT
+  trigger: reversal_confirmed
+  source: proposed:F3
+  guards: *id010
+- from: RELEASE_PENDING
+  to: REVERSED
+  trigger: failed_leg_funds_cover_shortfall
+  source: proposed:F3
+  guards: &id011
+  - held_equals_zero
+  - nothing_released_or_refunded
+- from: REFUND_PENDING
+  to: REVERSED
+  trigger: failed_leg_funds_cover_shortfall
+  source: proposed:F3
+  guards: *id011
+- from: RELEASE_PENDING
+  to: REFUNDED
+  trigger: failed_leg_funds_cover_shortfall
+  source: proposed:F3
+  guards:
+  - held_equals_zero
+  - terminal_rule
+- from: REFUND_PENDING
+  to: RELEASED
+  trigger: failed_leg_funds_cover_shortfall
+  source: proposed:F3
+  guards:
+  - held_equals_zero
+  - terminal_rule
+rules:
+- 'Every transition validates: current_state_matches, authorized_actor, policy_allow, required_evidence,
+  idempotency_key, audit_record, financial_effects_balanced'
+- 'Unknown provider outcome: stay pending; no second movement for the same leg.'
+- 'Terminal rule (when held = 0): released>0 and refunded>0 gives SETTLED_SPLIT; else released>0 gives
+  RELEASED; else refunded>0 gives REFUNDED; else REVERSED (F3).'
+- Funds arriving after CANCELLED or EXPIRED go to unallocated funds; the Escrow does not reopen.
+- Disputes after irrevocable submission or release open a linked post_release case without a state change.
+- Reversals after a terminal state add linked case records and journals without a state change.

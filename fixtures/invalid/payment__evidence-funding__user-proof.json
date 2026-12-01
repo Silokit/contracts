@@ -1,0 +1,24 @@
+{
+  "evidence_id": "evd_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "amount": {
+    "amount": "10000",
+    "currency": "ZAR"
+  },
+  "collected_at": "2026-11-30T12:00:00Z",
+  "source": "user_upload",
+  "submitted_by": "spn_01J00000000000000000000001",
+  "independent_approver": null,
+  "policy_decision_id": "dec_01J00000000000000000000001",
+  "audit_id": "aud_01J00000000000000000000001",
+  "idempotency_key_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "operation": "fund",
+  "payment_intent_id": "pin_01J00000000000000000000001",
+  "provider_account_id": "pac_01J00000000000000000000001",
+  "provider_reference": "TEST-1",
+  "confirmed_into_approved_custody": true,
+  "intent_matches": true,
+  "account_matches": true,
+  "amount_currency_match": true,
+  "unresolved_provider_outcome": false
+}

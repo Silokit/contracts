@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EscrowRefunded v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "type": "object",
+  "properties": {
+    "escrow_id": {
+      "$ref": "../schemas/common/id-escrow.schema.json"
+    },
+    "escrow_leg_id": {
+      "$ref": "../schemas/common/id-escrow-leg.schema.json"
+    },
+    "amount": {
+      "$ref": "../schemas/common/positive-money.schema.json"
+    },
+    "journal_id": {
+      "$ref": "../schemas/common/id-journal.schema.json"
+    },
+    "resulting_state": {
+      "$ref": "../schemas/escrow/state.schema.json"
+    }
+  },
+  "required": [
+    "escrow_id",
+    "escrow_leg_id",
+    "amount",
+    "journal_id",
+    "resulting_state"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fee rule",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "fee_rule_id": {
+      "$ref": "../common/id-fee-rule.schema.json"
+    },
+    "version": {
+      "$ref": "../common/semver.schema.json"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "basis_points",
+        "fixed",
+        "basis_points_plus_fixed"
+      ]
+    },
+    "basis_points": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "fixed": {
+      "$ref": "../common/money.schema.json"
+    },
+    "rounding": {
+      "const": "half_up"
+    },
+    "minimum": {
+      "$ref": "../common/money.schema.json"
+    },
+    "maximum": {
+      "$ref": "../common/money.schema.json"
+    },
+    "payer": {
+      "type": "string",
+      "enum": [
+        "buyer",
+        "seller"
+      ]
+    },
+    "effective_from": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "fee_rule_id",
+    "version",
+    "type",
+    "rounding",
+    "payer",
+    "effective_from"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "basis_points",
+              "basis_points_plus_fixed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "basis_points"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "fixed",
+              "basis_points_plus_fixed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "fixed"
+        ]
+      }
+    }
+  ]
+}

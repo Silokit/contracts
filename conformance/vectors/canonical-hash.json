@@ -1,0 +1,44 @@
+{
+  "algorithm": "SHA-256 over RFC 8785 (JCS) UTF-8 bytes of {operation, path_params, body}. Floating-point numbers are rejected.",
+  "cases": [
+    {
+      "name": "simple request",
+      "operation": "requestRefund",
+      "path_params": {},
+      "body": {
+        "order_id": "ord_01J00000000000000000000000",
+        "amount": "100"
+      },
+      "canonical": "{\"body\":{\"amount\":\"100\",\"order_id\":\"ord_01J00000000000000000000000\"},\"operation\":\"requestRefund\",\"path_params\":{}}",
+      "hash": "sha256:a79bba09d264a299a73adf2e9390016c7cdc24d60ef499cd077ed7854cc50b92"
+    },
+    {
+      "name": "key order is irrelevant",
+      "operation": "requestRefund",
+      "path_params": {},
+      "body": {
+        "amount": "100",
+        "order_id": "ord_01J00000000000000000000000"
+      },
+      "canonical": "{\"body\":{\"amount\":\"100\",\"order_id\":\"ord_01J00000000000000000000000\"},\"operation\":\"requestRefund\",\"path_params\":{}}",
+      "hash": "sha256:a79bba09d264a299a73adf2e9390016c7cdc24d60ef499cd077ed7854cc50b92"
+    },
+    {
+      "name": "unicode",
+      "operation": "openDispute",
+      "path_params": {
+        "escrow_id": "esc_01J00000000000000000000000"
+      },
+      "body": {
+        "reason": "Okungafikanga — não entregue ✓\n"
+      },
+      "canonical": "{\"body\":{\"reason\":\"Okungafikanga — não entregue ✓\\n\"},\"operation\":\"openDispute\",\"path_params\":{\"escrow_id\":\"esc_01J00000000000000000000000\"}}",
+      "hash": "sha256:d341e91c47a265b1ace8a8220b45a9089208ddcb7e4f5c35ed2c26b7daef94b8"
+    }
+  ],
+  "rejected_bodies": [
+    {
+      "amount": 1.5
+    }
+  ]
+}

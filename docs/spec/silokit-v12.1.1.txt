@@ -1,0 +1,2196 @@
+SILO KIT — ARCHITECTURE & SDK ENGINEERING SPECIFICATION v12.1.1
+
+Version: 12.1.1
+Date: 28 November 2026
+Status: APPROVED — Engineering Single Source of Truth
+Parent: Silo Kit v12.1, extending Silo Kit v12
+Product identity: Silo Kit
+Tagline: Vibe it. Silo keeps it safe.
+BDFL: Founder
+License model: AGPLv3 + Commercial License + App Exception
+
+---
+
+0. Approval and document authority
+
+Silo Kit v12 remains the locked product vision.
+
+Silo Kit v12.1 remains the original locked engineering refinement. This v12.1.1 specification formally approves and incorporates the proposed engineering amendments, together with the corrections identified during architecture review.
+
+This document is the authoritative engineering reference for implementation decisions covered by its scope.
+
+Where this specification amends v12.1, v12.1.1 takes precedence. All v12 product requirements and v12.1 engineering decisions not explicitly amended remain in force.
+
+No implementation agent, contributor or maintainer may silently change an approved architectural decision.
+
+Any future change to an approved invariant, financial rule, security boundary, repository build order or public contract requires a documented amendment and BDFL approval.
+
+0.1 Approved decisions
+
+ID| Approved decision
+P1| Implementation gates follow the locked repository build order. Automated Points Bot moves to Gate 5.
+P2| PHP SDK uses one monorepo with separately versioned Composer packages, including a handwritten contracts package.
+P3| Silo routing uses Hub membership verification followed by Silo Policy authorization.
+P4| Non-human operations use scoped service principals. Webhooks use trusted Hub-to-Silo routing references.
+P5| Platform financial records belong to a platform-owned Silo. Foundation v1 does not support inter-Silo transfers.
+P6| Hub and Silo maintain separate audit streams, with explicit deletion and restoration rules.
+P7| A limited founder bootstrap review exception is permitted. Real-money operations remain blocked until independent reviews are completed.
+P8| Escrow supports expanded funding, release, refund, partial settlement, disputes and chargebacks.
+P9| Funding, release and withdrawal require defined and verifiable evidence.
+P10| Money representation, concurrency and idempotency follow explicit technical rules. Idempotency records have a minimum 90-day retention period after completion.
+P11| Production disaster recovery targets an RTO of one hour or less and RPO of five minutes or less.
+P12| Optional modules use extension contracts. Ecommerce is classified according to financial capability requirements. Production module trust controls are mandatory.
+P13| PostgreSQL is the only supported production database for Foundation v1. MySQL remains a later supported target.
+P14| Security freeze authority, reversal, false-positive review and emergency recovery are explicitly controlled.
+P15| Readiness is determined by evidence-based checklists, not estimated completion percentages.
+
+0.2 Open legal and operational dependencies
+
+The following are implementation and operational dependencies, not unresolved architectural decisions:
+
+- Obtain qualified legal review of AGPLv3, the Commercial License, App Exception and CLA.
+- Obtain country-specific legal advice on payments, custody, safeguarding, KYC/AML, privacy and financial-record retention.
+- Appoint independent financial and security reviewers before real-money enablement.
+- Establish provider agreements and approved custody arrangements before handling customer funds.
+- Validate production disaster recovery targets through actual tests.
+
+---
+
+1. Purpose
+
+This specification establishes the engineering architecture for Silo Kit.
+
+It defines:
+
+1. Technical boundaries between Hub and Silo.
+2. A framework-neutral contracts architecture.
+3. A scalable PHP SDK module architecture.
+4. Authorization and service-principal boundaries.
+5. Financial correctness and payment orchestration.
+6. Escrow lifecycle and evidence requirements.
+7. Domain events and asynchronous processing.
+8. Policy and tamper-evident Audit.
+9. Sniffer Dog security and operational containment.
+10. Separation between Coding Agent, Live Agent and Deployment Controller.
+11. Infrastructure, observability and disaster recovery.
+12. Contributor governance and maintainer qualification.
+13. Minimum SDK groundwork before inviting contributors.
+14. Implementation gates and acceptance criteria.
+15. The first independently verifiable developer release.
+
+Core principle: Build the foundation, prove the architecture, establish the standards, then invite contributors to extend it.
+
+Contributors inherit a functioning, documented and testable architecture. Every future feature does not need to be completed before external contributions begin.
+
+1.1 Relationship to the product vision
+
+Silo Kit's long-term Day Test remains:
+
+«A vibe coder arrives with an idea in the morning and leaves with an operational platform by evening.»
+
+This is a product target, not a guarantee that every arbitrary application can be safely completed in one day.
+
+The founder establishes the infrastructure, reusable capabilities and safety boundaries. AI-assisted application generation and the Silo Kit platform reduce the need for application creators to independently engineer infrastructure, security, payments, deployment and operations.
+
+The product vision remains unchanged.
+
+---
+
+2. Locked architectural invariants
+
+All v12 product invariants remain mandatory.
+
+2.1 PERSON
+
+A PERSON represents a real human identity.
+
+A PERSON may have multiple PERSONAs across different Silos.
+
+A PERSON is not automatically authorized to access every Silo associated with that identity.
+
+2.2 PERSONA
+
+A PERSONA represents a PERSON operating within a particular SILO and ROLE.
+
+Authorization of human actors evaluates the active PERSONA, not merely the PERSON.
+
+A PERSONA has an explicit Silo relationship, role and relevant attributes.
+
+Non-human operations use scoped service principals as defined in section 3.4.
+
+2.3 SILO
+
+A SILO is an isolated tenant environment.
+
+Every business operation executes within an authenticated and verified Silo context.
+
+Silo isolation is a critical security requirement. A Silo leak is a critical security incident and must be blocked, audited and escalated.
+
+A Silo supports:
+
+- Provisioning.
+- Suspension and reactivation.
+- Isolation.
+- Backup and restore.
+- Migration and sharding.
+- Deletion.
+- Financial reconciliation.
+- Audited administrative operations.
+
+A Silo may use a dedicated database, a shared database cluster or a managed shard.
+
+The architecture must never assume that all Silos share one database server.
+
+2.4 HUB
+
+The Hub is the global identity and control plane.
+
+It manages:
+
+- PERSON records.
+- PERSONA records.
+- Silo registry and membership references.
+- Authentication and identity references.
+- Module registry.
+- Contributor registry.
+- Domain registry.
+- Platform configuration.
+- Points and bounties.
+- Community and marketplace references.
+- Service-principal registry.
+- Webhook routing references.
+- Hub-level Audit.
+
+The Hub is never the authoritative financial database.
+
+Orders, Wallets, Ledger entries and Escrow records belong to the relevant Silo.
+
+Points are non-financial records. Any resulting bounty or pool payment is a financial record handled through the appropriate financial Silo.
+
+2.5 POLICY
+
+Policy is deny-by-default.
+
+Every sensitive operation evaluates:
+
+- Subject.
+- PERSON or service principal.
+- PERSONA where applicable.
+- SILO.
+- ROLE and attributes.
+- Resource.
+- Action.
+- Request and execution context.
+- Relevant business state.
+
+Role alone is never sufficient authorization.
+
+All sensitive decisions and denials are auditable.
+
+2.6 AUDIT
+
+Audit is append-only and tamper-evident.
+
+It records, where applicable:
+
+- Actor.
+- PERSON.
+- PERSONA.
+- Service principal.
+- SILO.
+- Timestamp.
+- Action.
+- Resource.
+- Request ID.
+- Correlation ID.
+- Before and after state.
+- Reason.
+- Decision and result.
+- Relevant security context.
+
+Fields that do not exist for a particular event are explicitly marked absent.
+
+Secrets, passwords, access tokens, authentication credentials and payment credentials must never be recorded.
+
+2.7 LEDGER
+
+The Ledger is the authoritative financial journal.
+
+It is:
+
+- Double-entry.
+- Append-only.
+- Balanced per currency.
+- Transactionally consistent.
+- Reconciled.
+- Auditable.
+
+A committed journal must have equal total debits and credits for each currency.
+
+Posted entries are never edited or deleted.
+
+Corrections use compensating journal entries.
+
+2.8 WALLET
+
+Wallet is a projection derived from the Ledger.
+
+A Wallet balance is never an independent source of financial truth.
+
+Cached projections are permitted only when they are reconcilable to the Ledger.
+
+2.9 ESCROW
+
+Escrow is controlled by a verified state machine.
+
+Funds cannot be released without:
+
+- A valid state transition.
+- Authorized actor.
+- Policy approval.
+- Required evidence.
+- Idempotency protection.
+- Audit.
+- Applicable delivery, dispute and financial conditions.
+
+2.10 NEVER RAW
+
+Application code must not bypass Core abstractions for:
+
+- Tenant and Silo resolution.
+- Policy.
+- Audit.
+- Authentication and authorization.
+- Ledger.
+- Wallet.
+- Escrow.
+- Secret access.
+- Security controls.
+
+Raw database and HTTP access is permitted only through approved infrastructure adapters and defined module boundaries.
+
+CI, static analysis, security checks and Sniffer Dog detect and block forbidden access patterns.
+
+---
+
+3. Hub and Silo architecture
+
+3.1 Hub database
+
+The Hub stores global identity, control-plane and registry information.
+
+It includes:
+
+- Persons.
+- Personas.
+- Silo registry.
+- Silo membership references.
+- Module and domain registries.
+- Contributor information.
+- Platform configuration.
+- Points and bounties.
+- Global service references.
+- Webhook routing references.
+- Hub Audit.
+
+It does not store authoritative financial records.
+
+A bounty approval or points award in the Hub does not constitute a financial payment.
+
+3.2 Silo database
+
+Each Silo owns its business and financial data.
+
+Silo records include:
+
+- Catalogues.
+- Orders.
+- Payment intents and transactions.
+- Wallets.
+- Ledger.
+- Escrow.
+- Fees.
+- Disputes.
+- Policies.
+- Silo Audit.
+- Business-specific records.
+- Relevant idempotency and Outbox records.
+
+Where appropriate, tables include "silo_id" for ownership, integrity and defense in depth.
+
+The physical database arrangement does not change the logical isolation boundary.
+
+3.3 Silo routing and authorization
+
+All Silo database access passes through a trusted server-side resolver.
+
+The standard flow is:
+
+1. Authenticate the request.
+2. Resolve the active PERSONA from the Hub, or resolve the authorized service principal.
+3. Check Silo membership, status and authorization to request access in the Hub.
+4. Resolve the assigned database connection.
+5. Establish an immutable Silo context for the request.
+6. Evaluate Silo Policy before business operations.
+7. Enforce query and transaction isolation within the established context.
+
+"X-Silo-Id", and any Silo ID supplied by a caller, is a routing hint only. It is never proof of authorization.
+
+The requested Silo must be independently verified by the trusted resolver.
+
+3.3.1 Hub membership verification
+
+Hub membership checks must fail closed.
+
+The system must define and enforce a consistency window for membership revocation, Silo suspension and authorization changes.
+
+Sensitive operations must not rely on stale membership information beyond the approved consistency window.
+
+If Hub verification is unavailable, sensitive operations are denied.
+
+3.3.2 Silo Policy verification
+
+Before Silo Policy authorization succeeds, the database connection is restricted to the minimum operations required to:
+
+- Retrieve the applicable Policy configuration.
+- Load the minimum authorization data.
+- Evaluate Policy.
+- Record the relevant decision.
+
+General business-data access is not permitted before authorization.
+
+If required Policy evaluation or Audit recording is unavailable, sensitive operations fail closed.
+
+3.3.3 Immutable request context
+
+Once established, the Silo context cannot be changed during the request.
+
+Switching Silos requires a new authorized context.
+
+The Silo resolver must prevent:
+
+- Caller-controlled Silo impersonation.
+- Cross-Silo query execution.
+- Unscoped repository access.
+- Reuse of an authorization context for another Silo.
+
+3.3.4 Connection pooling
+
+Database connection pooling must not leak tenant context.
+
+Requirements:
+
+- Establish the required Silo context for each transaction.
+- Reset or discard connection context before returning a connection to the pool.
+- Use database-level safeguards where supported.
+- Prevent connection reuse from carrying previous request authorization.
+- Test deliberate connection reuse between different Silos.
+- Fail closed when the connection context cannot be verified.
+
+3.4 Non-human work and service principals
+
+Workers, webhooks, migrations, scheduled jobs and recovery operations run as named service principals.
+
+Every service principal has:
+
+- Unique identity.
+- Owner or responsible system.
+- Explicit purpose.
+- Permitted actions.
+- Silo scope.
+- Credential reference.
+- Expiry or rotation policy.
+- Revocation mechanism.
+- Audit identity.
+
+Service principals are deny-by-default.
+
+They use short-lived or rotatable credentials and cannot act outside their assigned scope.
+
+A job processing several Silos opens a separate verified context for each Silo.
+
+Service-principal credentials and provider secrets are stored in a secrets vault. The Hub stores references and routing metadata, not the secret values.
+
+3.4.1 Webhook routing
+
+Provider webhooks arrive through opaque endpoint references.
+
+The Hub maps the endpoint reference to:
+
+- The expected Silo.
+- The provider account.
+- The provider integration configuration.
+- The relevant secret reference.
+
+The endpoint reference is a routing identifier, not an authentication credential.
+
+Before any financial effect, the system must:
+
+1. Resolve the expected Silo and provider account.
+2. Retrieve the correct provider secret from the vault.
+3. Verify the provider signature using the provider's documented method.
+4. Apply replay protection where supported.
+5. Match the payment intent in the resolved Silo.
+6. Verify provider account.
+7. Verify amount and currency.
+8. Verify payment status and settlement evidence as required.
+9. Apply idempotency and financial business constraints.
+10. Record the decision and resulting financial effect.
+
+A valid signature alone is not proof that the event belongs to the expected transaction.
+
+Unmatched, invalid, replayed or inconsistent events are quarantined for review.
+
+Quarantined events cannot create Ledger, Wallet, Order or Escrow financial effects.
+
+3.5 Platform-owned Silo and inter-Silo payments
+
+A platform-owned Silo holds financial records for platform operations, including:
+
+- Platform bounties.
+- Cloud subscriptions.
+- Platform-collected Gig fees.
+- Other platform financial obligations and receipts.
+
+The platform-owned Silo follows the same isolation, Policy, Audit and financial rules as every other Silo.
+
+Platform administrators do not gain access to customer Silos through the platform-owned Silo.
+
+3.5.1 Foundation v1 restriction
+
+Foundation v1 does not support inter-Silo transfers.
+
+Gig funds remain in the Silo that owns the transaction.
+
+A platform fee entitlement may be recorded in the transaction-owning Silo without the funds being settled into the platform-owned Silo.
+
+For example, a R100 transaction may be allocated as:
+
+Allocation| Transaction-owning Silo
+Buyer payment| R100
+Worker payable| R90
+Platform fee payable| R10
+Total allocation| R100
+
+This is an illustrative allocation, not a complete chart of accounts.
+
+The platform fee payable is a recorded obligation. It is not proof that the platform has received settled funds.
+
+The platform-owned Silo must not recognize those funds as settled merely because a fee entitlement exists in another Silo.
+
+A future inter-Silo settlement capability requires:
+
+- Linked and balanced journals in each Silo.
+- Clearing accounts.
+- Idempotent events.
+- Explicit authorization.
+- Failure compensation.
+- Independent reconciliation.
+- Provider and custody arrangements where applicable.
+
+It must not assume a cross-database transaction.
+
+3.6 Silo lifecycle and migration
+
+Silo lifecycle capabilities are implemented in stages.
+
+Foundation requirements
+
+- Provision Silo.
+- Suspend and reactivate Silo.
+- Resolve and isolate Silo.
+- Establish database ownership.
+- Perform basic backup and restore.
+- Audit administrative changes.
+
+Advanced migration requirements
+
+A Silo must be movable between database servers or clusters.
+
+Migration supports:
+
+- Consistent snapshots.
+- Transaction or change-data capture where required.
+- Integrity verification.
+- Controlled cutover.
+- Rollback.
+- Audit.
+- Post-migration reconciliation.
+
+Cutover prevents two writable primaries.
+
+Rollback after new writes must preserve and reconcile those writes. No migration procedure may silently discard committed business or financial activity.
+
+Cross-database workflows
+
+No distributed database transaction is assumed between Hub and Silo.
+
+Operations spanning Hub and Silo use recoverable workflows, idempotency, transactional Outbox events and compensating actions where necessary.
+
+This applies to:
+
+- Provisioning.
+- Suspension.
+- Migration.
+- Deletion.
+- Restoration.
+- Registry changes.
+
+A partially completed operation must be detectable, recoverable and auditable.
+
+---
+
+4. Contracts-first architecture
+
+"silokit/contracts" is the authoritative source of truth for SDKs, modules and integrations.
+
+No SDK independently invents business contracts.
+
+4.1 PHP contracts package
+
+"module-core-contracts" is a framework-neutral Composer package inside the "silokit/php-sdk" monorepo.
+
+Its PHP code is handwritten and must pass conformance tests against a pinned version of "silokit/contracts".
+
+Where the PHP implementation and the authoritative contracts differ, "silokit/contracts" wins.
+
+The package contains:
+
+- Interfaces.
+- DTOs.
+- Value objects.
+- Domain events.
+- Exceptions.
+- Service contracts.
+- Extension interfaces.
+- Shared enumerations.
+- Shared abstractions.
+
+It contains no:
+
+- Database operations.
+- Policy engine implementation.
+- Audit storage implementation.
+- Silo resolver implementation.
+- Provider-specific financial implementation.
+
+4.2 Contract domains
+
+The 19 initial contract domains are:
+
+1. Identity.
+2. PERSONA.
+3. SILO.
+4. Module.
+5. Policy.
+6. Audit.
+7. Idempotency.
+8. Event.
+9. Payment.
+10. Fee.
+11. Ledger.
+12. Wallet.
+13. Escrow.
+14. Order.
+15. Domain.
+16. Deployment.
+17. Gigs.
+18. Security.
+19. Frontend connection.
+
+Foundation v1 requires versioned contracts for all domains except Domain, Deployment, Gigs and Frontend connection.
+
+Those four must be versioned before their implementing gate.
+
+Identity includes PERSON.
+
+4.3 Contract standards
+
+Every contract follows common standards for:
+
+- Versioning.
+- Error codes.
+- Currency.
+- Monetary precision.
+- Timestamps.
+- Timezones.
+- Pagination.
+- Request IDs.
+- Correlation IDs.
+- Idempotency.
+- Validation.
+- Compatibility.
+- Deprecation.
+- Security context.
+
+Money and idempotency follow sections 6.8 and 6.10.
+
+4.4 Repository structure
+
+silokit/contracts/
+├── openapi/v1/
+├── schemas/
+│   ├── common/
+│   ├── identity/
+│   ├── persona/
+│   ├── silo/
+│   ├── module/
+│   ├── policy/
+│   ├── audit/
+│   ├── idempotency/
+│   ├── event/
+│   ├── payment/
+│   ├── fee/
+│   ├── ledger/
+│   ├── wallet/
+│   ├── escrow/
+│   ├── order/
+│   ├── domain/
+│   ├── deployment/
+│   ├── gigs/
+│   ├── security/
+│   └── frontend-connection/
+├── events/
+├── state-machines/
+├── conformance/
+├── fixtures/
+├── compatibility/
+├── security/
+└── README.md
+
+"schemas/event/" defines the shared event envelope.
+
+"events/" defines individual domain events.
+
+4.5 Cross-SDK compatibility
+
+PHP, Flutter, React, Java, Python, Node and Go SDKs consume the same contracts and golden fixtures.
+
+They must not develop conflicting interpretations of a business operation.
+
+Contract changes require versioning, compatibility validation and documented migration guidance.
+
+---
+
+5. PHP SDK module architecture
+
+The PHP SDK repository is:
+
+"silokit/php-sdk"
+
+Paths such as "php-sdk/module-core" represent directories in the monorepo, with separately versioned Composer packages.
+
+5.1 One-import principle
+
+Applications import the Core facade:
+
+use SiloKit\Core\SiloKit;
+
+$kit = new SiloKit(siloId: 'SILO-MY-FAKA-ZA');
+
+$kit->catalog;
+$kit->orders;
+$kit->security;
+
+$kit->extension('domain');
+$kit->extension('gigs');
+
+Applications do not need to import every internal module.
+
+Core exposes approved capabilities through its facade and Module Registry.
+
+The constructor's "siloId" is a requested Silo only. It must pass the trusted resolver in section 3.3 using server-established authentication before any business operation.
+
+The public facade established by v12 remains compatible. When Ecommerce is installed, "$kit->catalog" and "$kit->orders" remain available as defined by the public contracts.
+
+5.2 Module Registry
+
+The registry handles:
+
+- Discovery.
+- Registration.
+- Version compatibility.
+- Dependency resolution.
+- Lifecycle.
+- Capability registration.
+- Service discovery.
+- Installation validation.
+- Permitted enablement and disablement.
+
+Installing a module never requires editing vendor Core code.
+
+Optional modules register capabilities through extension contracts.
+
+Example:
+
+$kit->modules()->install('stokvel');
+
+$stokvel = $kit->extension('stokvel');
+
+$stokvel->members()->list();
+
+Installation is a privileged operation subject to Policy and Audit.
+
+Mandatory capabilities may retain direct facade access.
+
+5.3 Dependencies
+
+Arrows mean "depends on at build time".
+
+module-core        ──▶ module-core-contracts
+every other module ──▶ module-core-contracts
+
+Core orchestrates modules at runtime through the registry.
+
+Modules do not import the entire Core implementation.
+
+Module-to-module dependencies are explicit, version-constrained, tested, documented and checked for cycles.
+
+5.4 Module classes
+
+Class| Members
+Mandatory foundations| Core, security enforcement, Policy, Audit, Silo context, idempotency
+Mandatory when money is enabled| Ecommerce and financial integrity enforcement
+Optional| Domain, Launch, Gigs, Platform, Frontend, Deploy
+Domain templates| Market, Stokvel, Clinic, Taxi, Church, Tutor, Bus, custom
+
+Core holds the enforcement hooks.
+
+"module-security" supplies Sniffer Dog.
+
+"module-ecommerce" supplies financial services and invariants.
+
+Production boot fails without required security enforcement.
+
+Financial operations fail without required financial enforcement.
+
+Catalogue and Orders retain their direct facade access when Ecommerce is installed.
+
+The final installation policy is encoded in the Module Registry.
+
+5.5 Module trust
+
+In-process PHP modules generally share the application's privileges. Interfaces alone cannot enforce Never Raw.
+
+Production therefore requires:
+
+- Reviewed and signed modules from approved sources.
+- Pinned module versions.
+- Dependency compatibility checks.
+- CI checks for forbidden database, network, secret and Core-internal access.
+- Least-privilege database and service credentials.
+- Security scanning before installation.
+- Documented module ownership and release provenance.
+
+Untrusted code runs only in a separately isolated process with restricted credentials and network access, or is not installed.
+
+Signing and static checks are not treated as a sandbox.
+
+---
+
+6. Financial engine
+
+The financial engine is a critical subsystem.
+
+It is developed and tested before real-money operations are enabled.
+
+6.1 Payment orchestration
+
+Responsibilities are separated into:
+
+- Payment intent.
+- Provider adapter.
+- Payment verification.
+- Webhook verification.
+- Payment status.
+- Settlement.
+- Reconciliation.
+- Refund.
+- Idempotency.
+
+Providers may include PayFast, EcoCash, M-Pesa and other approved providers.
+
+A valid webhook signature is not proof of final settlement.
+
+The system handles:
+
+- Duplicate webhooks.
+- Delayed webhooks.
+- Out-of-order webhooks.
+- Failed payment attempts.
+- Provider timeouts.
+- Settlement discrepancies.
+- Manual reconciliation.
+
+A timeout means the outcome is unknown. The system must verify the outcome before retrying a money movement.
+
+6.2 Ledger
+
+The Ledger supports:
+
+- Accounts.
+- Journal entries.
+- Debit and credit lines.
+- Transaction references.
+- Currency.
+- Posting status.
+- Reconciliation.
+- Reversals.
+
+Posted entries are never edited or deleted.
+
+Corrections use compensating entries.
+
+6.3 Atomic posting
+
+A partial debit or credit is never committed as a completed financial operation.
+
+One Silo database transaction coordinates:
+
+- Journal entries.
+- Financial state changes.
+- Required Audit records.
+- Outbox events.
+
+Financial state, Ledger, required Audit and Outbox records must commit consistently.
+
+No financial transaction is considered complete if only part of the required financial record has committed.
+
+6.4 Wallet
+
+Wallet projections may include:
+
+- Available.
+- Pending.
+- Reserved.
+- Frozen.
+- Withdrawable.
+
+The Ledger remains authoritative.
+
+Projections are reconciled automatically.
+
+A lagging projection never authorizes spending.
+
+6.5 Escrow state machine
+
+Escrow supports funding attempts, partial release, partial refunds, disputes and chargebacks.
+
+6.5.1 States and transitions
+
+From| To| Condition
+CREATED| FUNDING_PENDING| Funding initiated
+CREATED, FUNDING_PENDING, FUNDING_FAILED| CANCELLED or EXPIRED| No collected funds; unknown outcomes resolved first
+FUNDING_PENDING| FUNDING_FAILED| Provider failure confirmed
+FUNDING_FAILED| FUNDING_PENDING| New attempt linked to the same Escrow
+FUNDING_PENDING| FUNDED| Funding evidence verified
+FUNDED| HELD| Ledger hold posted
+HELD| RELEASE_PENDING| Release conditions met
+HELD| REFUND_PENDING| Refund authorized
+HELD, RELEASE_PENDING| DISPUTED| For pending release, cancellation or non-submission must be confirmed
+REFUND_PENDING| DISPUTED| Refund cancellation or non-submission must be confirmed
+DISPUTED| RESOLUTION_PENDING| Resolution under way
+RESOLUTION_PENDING| RELEASE_PENDING or REFUND_PENDING| Approved resolution, including partial allocation
+RELEASE_PENDING| RELEASED, HELD or SETTLED_SPLIT| Result determined by confirmed amounts
+REFUND_PENDING| REFUNDED, HELD or SETTLED_SPLIT| Result determined by confirmed amounts
+
+6.5.2 Amount accounting
+
+The system tracks confirmed funding separately from pending external operations.
+
+Definitions:
+
+- Funded: money confirmed as collected into the approved custody arrangement.
+- Held: confirmed funded money not yet successfully released or refunded.
+- Released: money successfully released.
+- Refunded: money successfully refunded.
+- Pending: an external operation whose outcome has not yet been confirmed.
+
+The core confirmed-funds invariant is:
+
+"Confirmed Funded = Held + Released + Refunded"
+
+Pending provider operations are tracked separately and are not counted as completed financial movements.
+
+Each currency is accounted for independently.
+
+Fees, provider charges and split allocations have explicitly defined accounting treatment.
+
+6.5.3 Partial settlement
+
+A split decision executes as separate idempotent legs.
+
+Each leg has:
+
+- Unique operation reference.
+- Amount.
+- Currency.
+- Beneficiary or destination.
+- Authorization evidence.
+- Provider or internal processing status.
+- Result.
+- Audit reference.
+
+Amounts already released or refunded remain recorded.
+
+Remaining approved legs stay recorded while the Escrow returns to HELD between legs.
+
+A new dispute can suspend unsubmitted legs.
+
+A partially completed release does not become a fully RELEASED Escrow.
+
+A partially completed refund does not become a fully REFUNDED Escrow.
+
+"SETTLED_SPLIT" means no funds remain held and both release and refund have occurred.
+
+6.5.4 Unknown outcomes
+
+An unknown provider outcome remains pending until reconciled.
+
+A timeout does not establish failure.
+
+No second payout or refund may be initiated until the original operation's outcome is verified or a safe provider-specific recovery procedure is followed.
+
+6.5.5 Cancellation and late funding
+
+Money arriving after cancellation or expiry does not reopen the Escrow.
+
+It is posted as unallocated funds and then refunded or reconciled through a separately authorized process.
+
+6.5.6 Disputes after submission
+
+A dispute after irrevocable provider submission or release opens a linked post-release case.
+
+The original financial history is preserved.
+
+6.5.7 Chargebacks and provider reversals
+
+Chargebacks and provider reversals create linked records and compensating journal entries.
+
+They do not rewrite original financial events, released states or posted journals.
+
+Every transition validates:
+
+- Current and target state.
+- Authorized actor.
+- Policy.
+- Required evidence.
+- Idempotency.
+- Audit.
+- Financial consequences.
+
+Invalid transitions and duplicate financial effects are prevented.
+
+6.6 Regulatory boundary
+
+Implementing Escrow software does not by itself grant a right to hold or control customer funds.
+
+Each operating country requires an assessment of:
+
+- Payment service rules.
+- Custody and safeguarding.
+- Settlement.
+- Licensing.
+- KYC and AML obligations where applicable.
+- Consumer protection.
+- Tax.
+
+Live operations use legally appropriate provider and custody arrangements.
+
+Test adapters operate without real customer funds.
+
+6.7 Money-movement evidence
+
+Every money movement requires Policy authorization, idempotency and Audit, in addition to the operation-specific evidence below.
+
+Operation| Required evidence
+Fund Escrow| Authenticated provider status or settlement record confirming collection into the approved custody arrangement; matching intent, account, amount and currency
+Release| Verified funding, sufficient held amount, delivery or dispute conditions met, no active freeze
+Withdraw| Settled and reconciled funds, sufficient withdrawable balance, verified destination, no hold or freeze, applicable KYC and AML checks
+
+A webhook signature or user-uploaded proof alone is insufficient evidence of final collection.
+
+Each provider adapter declares:
+
+- What constitutes authenticated confirmation.
+- What constitutes final settlement.
+- What reversal risks remain.
+- What evidence permits release.
+- What evidence permits withdrawal.
+- Applicable timing and reconciliation requirements.
+
+Release is not automatically withdrawal eligibility.
+
+Manual evidence requires independent approval and cannot override an unresolved provider outcome.
+
+6.8 Money representation
+
+- Amounts are integers in minor units with a currency code.
+- Floating-point monetary calculations are prohibited.
+- A versioned currency registry defines each currency's scale.
+- APIs serialize monetary amounts as integer strings.
+- Contracts define rounding rules.
+- Contracts define deterministic remainder allocation for fees and splits.
+- Each journal balances separately per currency.
+- Currency conversions use clearing accounts and record the exchange rate and its source.
+
+6.9 Concurrency
+
+Reservations and spending check balances and post effects in one database transaction.
+
+The implementation uses row locks or serializable isolation with bounded retries.
+
+A lagging projection never authorizes spending.
+
+A balance row used for authorization must be updated in the same transaction as the Ledger and remain reconcilable.
+
+External provider calls are not held inside an open database transaction.
+
+The system commits a reservation or intent before calling the provider and reconciles the external result afterward.
+
+Concurrent requests must not overdraw, double-reserve or create duplicate financial effects.
+
+6.10 Idempotency
+
+Idempotency keys are unique per Silo, principal and operation.
+
+The server stores a hash of the canonical request.
+
+Reusing a key with a different payload returns a conflict.
+
+A uniqueness constraint arbitrates concurrent requests.
+
+Later callers receive the stored result or an in-progress response.
+
+Interrupted operations are recovered or reconciled before re-execution.
+
+6.10.1 Retention
+
+Completed idempotency records are retained for at least 90 days.
+
+Records associated with unresolved operations are retained until the outcome is resolved.
+
+Provider-event references remain available for the retention period required to prevent duplicate financial effects and meet applicable legal obligations.
+
+Financial business uniqueness constraints continue preventing duplicate effects after an individual idempotency record expires.
+
+6.10.2 Idempotency record fields
+
+Records include:
+
+- Silo ID.
+- Principal ID.
+- Operation and endpoint.
+- Idempotency key or secure representation.
+- Canonical request hash.
+- Processing status.
+- Result or result reference.
+- Created timestamp.
+- Completed timestamp.
+- Correlation and request IDs.
+
+An idempotency key is not an authentication API key.
+
+Authentication credentials and idempotency records are separate systems with separate security and retention rules.
+
+6.10.3 Provider-event deduplication
+
+Provider events are deduplicated by provider, account, event or transaction ID and event type.
+
+Separate business constraints prevent two different events from applying the same financial movement.
+
+---
+
+7. Domain events and asynchronous processing
+
+Modules communicate through defined contracts and domain events where appropriate.
+
+Events include:
+
+- OrderCreated.
+- PaymentVerified.
+- EscrowFunded.
+- OrderDelivered.
+- OrderConfirmed.
+- EscrowReleased.
+- LedgerPosted.
+- PayoutRequested.
+- PayoutCompleted.
+- RefundIssued.
+- DisputeOpened.
+
+7.1 Transactional Outbox
+
+The Outbox guarantees reliable publication of committed business events.
+
+1. The business transaction executes.
+2. Business changes and the Outbox event commit atomically.
+3. A worker publishes the event.
+4. A consumer processes it.
+5. The consumer records idempotency atomically with its local effect.
+6. External effects use provider idempotency or reconciliation.
+7. Failed deliveries retry.
+8. Poison messages enter a dead-letter queue.
+
+Consumers tolerate duplicate delivery.
+
+A message broker is never the sole source of financial truth.
+
+The Outbox and consumer state are recovered as part of disaster recovery.
+
+---
+
+8. Policy
+
+Authorization explicitly evaluates:
+
+Subject
+
+- PERSON.
+- PERSONA.
+- SILO.
+- ROLE and attributes.
+- Scoped service principal.
+
+Resource
+
+- Type.
+- ID.
+- Silo.
+- Ownership.
+
+Action
+
+Examples:
+
+- CREATE.
+- READ.
+- UPDATE.
+- DELETE.
+- APPROVE.
+- RELEASE.
+- REFUND.
+- DEPLOY.
+- INSTALL_MODULE.
+- ACCESS_SUPPORT.
+
+Context
+
+- Request ID.
+- Device.
+- IP.
+- Time.
+- Risk level.
+- Authentication assurance.
+- Business state.
+
+Every decision returns:
+
+- ALLOW or DENY.
+- Reason.
+- Policy version.
+- Relevant context.
+
+Sensitive actions require stricter authorization.
+
+Support Agents do not automatically gain Escrow release authority.
+
+Sellers do not automatically gain refund authority.
+
+Platform administrators do not automatically gain access to customer Silos.
+
+Policy decisions and denials are audited.
+
+---
+
+9. Audit and tamper evidence
+
+Audit is append-only and technically enforced.
+
+It uses:
+
+- Restricted update and delete permissions.
+- Dedicated writing permissions.
+- Hash chaining or equivalent verification.
+- Periodic signed checkpoints.
+- Independent backup or immutable storage.
+- Retention policies.
+- Privacy controls.
+- Integrity verification.
+
+Financial durability never depends solely on asynchronous Audit processing.
+
+Financial state, Ledger entries, required Audit records and Outbox records commit consistently within the Silo transaction.
+
+9.1 Hub and Silo Audit
+
+The Hub maintains its own tamper-evident Audit stream.
+
+Hub Audit covers:
+
+- Provisioning.
+- Identity changes.
+- Membership changes.
+- Registry changes.
+- Platform administration.
+- Migration.
+- Deletion.
+- Authentication denials.
+- Access denials before Silo Policy runs.
+
+Silo Audit covers business decisions and financial operations within the Silo.
+
+Request and correlation IDs link Hub and Silo records.
+
+No distributed database transaction is assumed between the two Audit streams.
+
+9.2 Silo deletion
+
+Deletion requires:
+
+- Authorization.
+- A check for unsettled funds.
+- A check for open disputes.
+- A check for legal holds.
+- A documented retention plan.
+- A durable deletion record or tombstone.
+- Audit.
+
+A minimal deletion record remains in Hub Audit.
+
+Required financial and audit records move to restricted immutable retention where applicable.
+
+Other personal data is erased or de-identified as applicable law requires.
+
+Retention periods are set after legal review for each operating country.
+
+Audit design avoids unnecessary personal information in immutable records.
+
+9.3 Restore-time deletion enforcement
+
+A restored backup must not silently reintroduce data that was already required to be erased.
+
+The restoration process checks durable deletion records and reapplies applicable deletion or de-identification instructions before making the restored Silo available.
+
+Deletion tombstones are protected against unauthorized removal.
+
+---
+
+10. Sniffer Dog security
+
+Sniffer Dog is a mandatory Core security capability.
+
+It cannot be disabled in production.
+
+Inspection uses multiple layers:
+
+- Static analysis.
+- Dependency vulnerability analysis.
+- Secret scanning.
+- SAST.
+- DAST.
+- Silo isolation tests.
+- Financial invariant tests.
+- Runtime threat detection.
+- Supply-chain verification.
+
+Static pattern scanning alone is never presented as proof of security.
+
+10.1 Modes
+
+Mode| Environment| Behaviour
+Puppy| Development and staging| Warnings and reports
+Guard Dog| Production| Blocking, alerting, freezing and containment
+Attack Dog| Emergency| May freeze an account, wallet, order, Silo or platform-wide operations
+
+Emergency response supports granular controls.
+
+Platform-wide shutdown is never the only containment option.
+
+10.2 Freeze authority
+
+Scope| Who may trigger| Reversal
+Account, wallet, order| Approved detection rule or authorized security operator| Authorized human reviewer
+Silo| Authorized operator; a rule only for predefined critical threats, with immediate escalation| Authorized security lead
+Platform-wide| BDFL or delegated security lead| BDFL or delegated security lead after recovery checks
+
+The subject of a freeze cannot reverse it.
+
+An automated rule or operator may freeze only within delegated authority.
+
+No actor may independently remove a freeze outside their authority.
+
+Every freeze records:
+
+- Scope.
+- Evidence.
+- Reason.
+- Initiating actor or rule.
+- Timestamp.
+- Review deadline.
+- Relevant Audit reference.
+
+A missed review deadline escalates. It does not silently unfreeze the subject.
+
+Affected parties have a review route.
+
+Suspected false positives are reviewed, recorded and used to test and tune detection rules.
+
+Lifting a freeze does not bypass Policy, reconciliation or financial checks.
+
+10.3 Emergency access
+
+Break-glass access requires:
+
+- Independent recovery credentials.
+- Strong MFA.
+- Documented authorization.
+- Recorded reason.
+- Audit.
+- Alerting.
+- Recovery testing.
+
+Critical production security controls cannot be overridden without authorized administration, strong MFA, a recorded reason and Audit.
+
+Sniffer Dog must not become a single point of failure that prevents legitimate recovery.
+
+---
+
+11. Agents and deployment
+
+Silo Kit separates three operational components.
+
+11.1 Coding Agent
+
+The Coding Agent builds application code in approved application directories.
+
+It reads:
+
+- Contracts.
+- SKILL.md.
+- AGENTS.md.
+- silokit.yaml.
+- Relevant module documentation.
+
+It builds in "src/MyApp/" or the approved application directory.
+
+It does not independently modify Core or vendor code.
+
+11.2 Live Agent
+
+The Live Agent provides:
+
+- Configuration assistance.
+- Readiness checks.
+- Diagnostics.
+- Proposed corrections.
+- Admin support.
+- CLI and MCP integration.
+
+It does not expose secrets or bypass Policy.
+
+It may modify only the approved application and configuration locations defined by v12 rules.
+
+It proposes sensitive changes for authorization rather than silently executing them.
+
+11.3 Deployment Controller
+
+The Deployment Controller executes approved deployments.
+
+Sensitive changes include:
+
+- Production deployments.
+- DNS changes.
+- Database migrations.
+- Payment configuration.
+- Security Policy changes.
+
+These require authorization and recorded approval.
+
+11.4 Approval workflow
+
+DETECT
+   ↓
+EXPLAIN
+   ↓
+PROPOSE
+   ↓
+AUTHORIZE
+   ↓
+EXECUTE
+   ↓
+VERIFY
+   ↓
+AUDIT
+
+Every sensitive change has:
+
+- Before-state.
+- Proposed after-state.
+- Validation.
+- Approval.
+- Execution result.
+- Rollback strategy.
+- Audit record.
+
+---
+
+12. Infrastructure and observability
+
+The platform architecture supports:
+
+- PostgreSQL.
+- MySQL.
+- Redis.
+- Message brokers.
+- Object storage.
+- Secrets vault.
+- Nginx.
+- Cloudflare or another WAF.
+- Load balancing.
+- Database replicas.
+- Immutable backups.
+- Infrastructure as Code.
+
+Foundation v1 implements and tests PostgreSQL only.
+
+MySQL support follows with its own conformance, isolation, migration, concurrency and financial tests.
+
+Database-specific implementation details must not leak into framework-neutral contracts.
+
+12.1 Observability
+
+Observability uses:
+
+- OpenTelemetry.
+- Prometheus.
+- Grafana.
+- Centralized structured logs.
+- Request IDs.
+- Correlation IDs.
+- Silo IDs.
+
+Secrets never appear in logs, metrics or traces.
+
+Financial and security events must be observable without exposing sensitive credentials or unnecessary personal information.
+
+12.2 Disaster recovery
+
+The v12 requirements remain:
+
+- Daily backups.
+- Restore within one hour.
+- Quarterly disaster recovery testing.
+
+Approved production targets are:
+
+Target| Requirement
+RTO| 1 hour or less
+RPO| 5 minutes or less
+
+RTO measures the time required to restore the applicable service to an approved operational state.
+
+RPO measures the maximum amount of committed data that may be lost, based on the last successfully recoverable committed transaction.
+
+RPO is not measured merely by the last backup timestamp.
+
+12.2.1 Recovery implementation
+
+Production recovery requires:
+
+- Continuous WAL archiving.
+- Point-in-time recovery.
+- Immutable backup retention.
+- Backup integrity checks.
+- Silo-specific restoration.
+- Full-platform restoration.
+- Hub and Silo consistency checks.
+- Recovery of Outbox state.
+- Recovery of idempotency records.
+- Relevant object storage and configuration recovery.
+- Provider-event reconciliation.
+
+The five-minute RPO applies to the critical data classes:
+
+- Hub database.
+- Every production Silo database.
+- Financial journals and transaction records.
+- Idempotency records.
+- Outbox and event-processing state.
+- Relevant object storage and configuration.
+
+Each data class must have a documented recovery method and verified recovery target.
+
+12.2.2 Post-recovery controls
+
+Payouts and releases remain disabled after recovery until:
+
+- Ledger reconciliation passes.
+- Provider reconciliation passes.
+- Idempotency state is verified.
+- Relevant Outbox events are reconciled.
+- Financial integrity is confirmed.
+
+Other safe services may resume earlier.
+
+The recovery report records when each service resumed and when financial operations were re-enabled.
+
+Replicas are not substitutes for backups.
+
+RTO and RPO targets must be validated at realistic production data volumes.
+
+Advanced automated Cloud disaster recovery may be delivered in Gate 5, but basic backup, restore and financial recovery foundations must exist earlier.
+
+---
+
+13. Contributor and maintainer governance
+
+The v12 contributor model remains in force, with stricter operational governance.
+
+13.1 Contribution independence
+
+Nobody approves their own work.
+
+Financial and security-critical changes require two independent reviewers.
+
+Maintainer conflicts escalate to an independent reviewer or the BDFL.
+
+13.1.1 Founder bootstrap rule
+
+Before maintainers are appointed, external reviewers may be used.
+
+If two independent reviewers are not yet available, founder-authored foundation work may merge after all automated checks pass, with a recorded "pending-independent-review" label.
+
+This is not independent approval.
+
+The exception:
+
+- Applies only to founder-authored foundation work.
+- Never applies to contributor-authored work.
+- Must be explicitly recorded.
+- Must not be represented as two-person approval.
+- Must be resolved through independent review.
+
+Real-money operations remain technically blocked until two independent qualified reviews cover the code in use.
+
+The independent reviews must cover the actual release and relevant subsequent changes, not merely a general review of the repository.
+
+Outstanding reviews are tracked and must be completed before the real-money restriction is lifted.
+
+Foundation v1 may ship with pending independent reviews only if the release clearly states this and real-money operations remain blocked.
+
+The exception ends once two qualified independent reviewers are available.
+
+13.2 Auto Points Bot
+
+The bot calculates points from approved evidence and never invents technical merit.
+
+It uses:
+
+- PR labels.
+- Linked issues.
+- Test results.
+- Review decisions.
+- Maintainer approval.
+- points.yaml.
+- Contribution history.
+
+The points ledger is append-only and auditable.
+
+Bounty and pool payments remain subject to BDFL approval under v12.
+
+Until the automated bot ships, points are recorded manually under the same rules.
+
+The automated Points Bot is Gate 5.
+
+13.3 Maintainer qualification
+
+A maintainer demonstrates:
+
+- Architecture understanding.
+- PERSON/PERSONA/SILO knowledge.
+- Testing capability.
+- Module knowledge.
+- Code review ability.
+- Security awareness.
+- Versioning and compatibility understanding.
+- Governance and CLA compliance.
+
+Appointment is earned through demonstrated contribution and responsibility.
+
+Maintainers are not appointed merely to fill vacancies.
+
+---
+
+14. SDK groundwork before open contributions
+
+The first public contribution milestone is a verified PHP SDK foundation, not completion of all SDKs.
+
+14.1 Readiness measure
+
+Readiness is determined by the evidence-based checklists in section 19.
+
+Estimated completion percentages are not accepted as proof of readiness.
+
+14.2 Mandatory founder groundwork
+
+Contracts
+
+- Foundation v1 contract domains.
+- Hub and Silo boundaries.
+- API conventions.
+- Error codes.
+- Golden fixtures.
+- Versioning.
+- Compatibility rules.
+- Security requirements.
+
+PHP SDK
+
+- module-core-contracts.
+- module-core.
+- Core facade.
+- Module Registry.
+- Silo resolver.
+- Policy.
+- Audit.
+- Idempotency.
+- Security foundation.
+- Financial foundations.
+- Database migrations.
+- Event infrastructure.
+- Composer autoloading.
+- Service provider.
+- Configuration.
+- Example application.
+
+14.3 Proof of architecture
+
+A complete marketplace example demonstrates:
+
+1. Application creation.
+2. PERSON/PERSONA/SILO resolution.
+3. Product catalogue.
+4. Policy enforcement.
+5. Order creation.
+6. Fee calculation.
+7. Test payment verification.
+8. Escrow funding.
+9. Balanced Ledger posting.
+10. Delivery confirmation.
+11. Escrow release.
+12. Wallet projection.
+13. Audit.
+14. Event processing.
+15. Cross-Silo isolation.
+
+14.4 Required proof tests
+
+Both unit and database integration tests are required.
+
+The tests must demonstrate:
+
+- Cross-Silo access is blocked.
+- Invalid PERSONA is denied.
+- Missing Policy is denied.
+- Duplicate Order requests create no duplicates.
+- Duplicate webhooks create no duplicate postings.
+- Unbalanced Ledger entries are rejected, including per-currency imbalance.
+- Invalid Escrow transitions are rejected.
+- Unauthorized refunds are denied and audited.
+- Audit tampering is prevented or detected.
+- Failed event deliveries retry safely.
+- Incompatible modules are rejected.
+- Secret exposure is detected.
+- Forged or mismatched webhook routing has no financial effect.
+- Service principals cannot act outside their scope.
+- Concurrent spending cannot overdraw or double-reserve.
+- Key reuse with a changed payload conflicts.
+- Concurrent duplicate requests produce one financial effect.
+- Partial settlement preserves Escrow amount totals.
+- Chargebacks preserve history.
+- Unknown provider outcomes do not trigger a second payout.
+- Withdrawal without required evidence is denied.
+- Point-in-time restore and reconciliation succeed before payouts resume.
+- Connection pooling cannot leak Silo context.
+- Membership revocation is enforced within the documented consistency window.
+- Silo deletion is reapplied after restoration.
+- Cross-database workflows recover from partial completion.
+
+---
+
+15. What contributors can build
+
+The founder establishes the foundation. Contributors extend it.
+
+Component| Founder groundwork| Contributor opportunity
+Contracts| Foundational contracts| New contracts under review
+Core| Facade, registry, lifecycle| Approved Core improvements
+Security| Enforcement foundation| Detection rules and integrations
+Ecommerce| Financial foundations| Payment adapters and extensions
+Domain| Integration contract| Registrar adapters
+Launch| Module framework| Country-specific modules
+Gigs| Lifecycle contracts| Frontends and extensions
+Platform| Core contracts| Marketplace and community features
+Flutter, React, Java, Python, Node, Go| Shared contracts| SDK implementations
+Templates| Blank and marketplace examples| Clinic, Stokvel, Taxi, Church, Bus
+Documentation| Architecture and contribution guides| Tutorials and examples
+MCP| Tool and permission contracts| Tool implementations
+Cloud| Deployment contracts| Hosting integrations
+Points Bot| Scoring and governance rules| Bot implementation
+
+Contributor opportunities follow the locked build order.
+
+Contracts and documentation for later components may be prepared early, but implementation does not skip the approved sequence.
+
+---
+
+16. GitHub contributor readiness
+
+Before public invitations, active repositories have appropriate:
+
+- README.md.
+- AGENTS.md.
+- SKILL.md.
+- CONTRIBUTING.md.
+- LICENSE.
+- CHANGELOG.md.
+- SECURITY.md.
+- CODE_OF_CONDUCT.md.
+- Tests.
+- CI workflows.
+- Issue templates.
+- Pull request templates.
+
+PHP repositories also have:
+
+- composer.json.
+- Autoload configuration.
+- Static analysis.
+- Coding standards.
+- Automated test configuration.
+
+The organization configures:
+
+- Protected main branches.
+- Required status checks.
+- Review requirements.
+- Signed releases.
+- Dependency scanning.
+- Security reporting.
+- Repository permissions.
+- Release versioning.
+- Module compatibility matrix.
+
+New contributors do not automatically receive write access.
+
+Sensitive repositories and financial components have stricter permissions and review requirements.
+
+---
+
+17. Community access levels
+
+Level| Can| Access
+1. Community Member| Join discussions, submit ideas, report issues, suggest features, propose documentation changes| Open participation
+2. Contributor| Fork, submit PRs, build approved features, create templates, develop integrations, join technical discussions| Earned through contribution
+3. Maintainer| Review, approve within delegated authority, manage releases and roadmaps, enforce quality| Demonstrated capability within repository-specific limits
+
+Financial, Policy, Audit and Security changes remain subject to stricter review and BDFL governance.
+
+A community member does not automatically receive repository write access.
+
+A contributor does not automatically become a maintainer.
+
+Maintainer authority is delegated, limited and revocable under governance rules.
+
+---
+
+18. Implementation gates
+
+Implementation gates follow the locked repository build order.
+
+A later gate may have contracts and documentation prepared early, but implementation must not skip or reorder the approved sequence.
+
+Gate 1 — Foundation
+
+Build-order steps: 1–2.
+
+Repositories and packages:
+
+- silokit/contracts.
+- php-sdk/module-core-contracts.
+- php-sdk/module-core.
+
+Deliver:
+
+- Identity contracts.
+- PERSON/PERSONA/SILO.
+- Hub and Silo routing.
+- Service principals.
+- Module contracts.
+- Module Registry.
+- Policy.
+- Audit.
+- Idempotency.
+- Event contracts.
+- API conventions.
+- Silo provisioning and lifecycle foundations.
+- Basic backup and restore.
+- PostgreSQL integration.
+
+Acceptance:
+
+A basic application resolves isolated Silos, establishes authorized contexts and enforces Policy.
+
+Connection-pool isolation and service-principal scope tests pass.
+
+Gate 2 — Security and financial engine
+
+Build-order steps: 3–4.
+
+Packages:
+
+- module-security.
+- module-ecommerce.
+
+Deliver:
+
+- Sniffer Dog.
+- Ledger.
+- Wallet.
+- Fee.
+- Escrow.
+- Order.
+- Payment abstraction.
+- Reconciliation.
+- Financial tests.
+- Simulated provider adapters.
+- Financially safe recovery procedures.
+
+Acceptance:
+
+A complete simulated transaction passes financial invariants, including concurrency, duplicate webhook, partial settlement and recovery tests.
+
+Real-money operations remain blocked.
+
+Gate 3 — Domain, launch and ecosystem
+
+Build-order steps: 5–8.
+
+Packages:
+
+- module-domain.
+- module-launch.
+- module-gigs.
+- module-platform.
+
+Deliver:
+
+- Domain integration.
+- Onboarding.
+- Readiness checks.
+- Gigs.
+- Marketplace.
+- Experts.
+- Contributor system.
+- Platform dashboard.
+- Advanced Silo migration and controlled cutover.
+
+Acceptance:
+
+Using a test application, a user installs a reference test module, hires a tester, approves work and processes a simulated payment.
+
+Gate 4 — Frontend and deployment
+
+Build-order steps: 9–10.
+
+Packages:
+
+- module-frontend.
+- module-deploy.
+
+Deliver:
+
+- Hosting adapters.
+- Web frontend.
+- Flutter connection contract and reference client.
+- Deployment.
+- Rollback.
+
+The full Flutter SDK remains step 11.
+
+Acceptance:
+
+A test application is deployed, connected to a domain and rolled back successfully.
+
+Gate 5 — Multi-SDK, ecosystem tooling and Cloud
+
+Build-order steps: 11–18.
+
+Deliver:
+
+- Flutter SDK.
+- React SDK.
+- Java SDK.
+- Python SDK.
+- Node SDK.
+- Go SDK.
+- Consolidated documentation.
+- MCP.
+- Module catalogue.
+- Cloud.
+- Automated Points Bot.
+
+Cloud includes:
+
+- Provisioning.
+- Subscription billing.
+- Automated scaling.
+- Multi-Silo deployment.
+- Advanced disaster recovery.
+
+Acceptance:
+
+Multiple independent clients use the same contracts and financial invariants.
+
+Each Gate 5 deliverable passes its own acceptance tests.
+
+Basic repository documentation remains required at every gate. Step 13 delivers the consolidated documentation repository.
+
+---
+
+19. Founder readiness checklists
+
+19.1 Before inviting founding contributors
+
+Architecture and contracts
+
+- [ ] v12 product vision is documented and locked.
+- [ ] v12.1 engineering reference is preserved.
+- [ ] v12.1.1 approval status is recorded.
+- [ ] Hub and Silo database and routing model is documented.
+- [ ] Core contracts and schemas are versioned.
+- [ ] Module interfaces and dependency rules are defined.
+- [ ] Event, error and idempotency standards are defined.
+- [ ] API conventions and golden fixtures exist.
+
+PHP SDK foundation
+
+- [ ] Composer installation works.
+- [ ] Core facade works.
+- [ ] Module Registry works.
+- [ ] PERSON/PERSONA/SILO lifecycle is implemented.
+- [ ] Service principals work within scope.
+- [ ] Webhook routing is verified.
+- [ ] Silo resolver works.
+- [ ] Policy is enforced.
+- [ ] Audit is enforced, including Hub Audit.
+- [ ] Idempotency works.
+- [ ] Connection pooling cannot leak Silo context.
+
+Security and financial foundations
+
+- [ ] Ledger works.
+- [ ] Wallet projections work.
+- [ ] Escrow foundations work.
+- [ ] Money and concurrency rules are tested.
+- [ ] Simulated payment integration works.
+- [ ] Reconciliation works.
+- [ ] Required proof tests in section 14.4 pass.
+
+Example and delivery
+
+- [ ] Example marketplace runs end to end.
+- [ ] CI runs tests on pull requests.
+- [ ] Static analysis runs.
+- [ ] Dependency scanning runs.
+- [ ] Security disclosure process exists.
+- [ ] CONTRIBUTING and CLA are published after legal review.
+- [ ] AGENTS and SKILL instructions exist.
+- [ ] Issue and PR templates exist.
+- [ ] Branch protection is configured.
+- [ ] Pending independent reviews are listed.
+- [ ] Real-money operations remain technically blocked.
+- [ ] Initial contributor tasks are documented.
+
+19.2 Before appointing founding maintainers
+
+- [ ] Contributor model has been tested with real contributions.
+- [ ] Core ownership boundaries are proven.
+- [ ] CI, releases and reviews work.
+- [ ] Demonstrated contribution history exists.
+- [ ] Technical review capability is demonstrated.
+- [ ] Module ownership boundaries are clear.
+- [ ] Independent review procedures exist.
+- [ ] Release responsibilities are documented.
+- [ ] Conflict-of-interest procedures exist.
+- [ ] Security and financial review responsibilities are understood.
+
+---
+
+20. Locked build order
+
+The original v12 build order is unchanged.
+
+Step| Repository or package
+1| silokit/contracts
+2| php-sdk/module-core, including prerequisite module-core-contracts, built first
+3| php-sdk/module-security
+4| php-sdk/module-ecommerce
+5| php-sdk/module-domain
+6| php-sdk/module-launch
+7| php-sdk/module-gigs
+8| php-sdk/module-platform
+9| php-sdk/module-frontend
+10| php-sdk/module-deploy
+11| silokit/flutter-sdk
+12| silokit/react-sdk
+13| silokit/docs
+14| silokit/mcp
+15| silokit/modules
+16| Java, Python, Node and Go SDKs
+17| silokit/cloud
+18| silokit/points-bot
+
+The PHP SDK packages share one monorepo but retain separate package identities and versioning.
+
+"module-core-contracts" is built before "module-core" as its prerequisite.
+
+No implementation agent may silently reorder or redesign this sequence.
+
+Dependencies may be prepared and documented where necessary.
+
+---
+
+21. First official milestone — Developer Foundation v1
+
+Developer Foundation v1 is the first independently verifiable, contributor-ready release.
+
+It covers Gates 1 and 2.
+
+It includes:
+
+1. Contracts repository.
+2. PHP Core.
+3. Module Registry.
+4. Security foundation.
+5. Ecommerce financial foundation.
+6. Working marketplace example.
+7. Automated CI.
+8. Security and isolation tests.
+9. Contribution documentation.
+10. Licensing and governance documentation.
+
+21.1 Release limitations
+
+Developer Foundation v1 does not claim the full Silo Kit vision is complete.
+
+It does not automatically authorize production financial operations.
+
+It permits:
+
+- Simulated payments.
+- Test provider adapters.
+- Financial invariant testing.
+- Non-financial application workflows.
+- Contributor development and extension.
+
+It prohibits real customer funds and live payout operations until the separate real-money approval requirements are satisfied.
+
+21.2 Production deployment distinction
+
+A software release being ready for contributors does not mean it is ready to operate a live financial service.
+
+Production deployment of non-financial or simulated financial workflows may be permitted only after applicable security, authorization, operational and recovery requirements pass.
+
+Real-money enablement requires a separate approval gate covering:
+
+- Two independent qualified reviews of the code in use.
+- Financial invariant tests.
+- Provider readiness.
+- Approved custody and settlement arrangements.
+- Applicable country-specific legal and regulatory assessment.
+- KYC/AML controls where required.
+- Verified reconciliation.
+- Tested disaster recovery.
+- Explicit BDFL approval.
+
+The real-money restriction is enforced technically, not merely documented.
+
+Developer Foundation v1 demonstrates an architecture that is real, testable, extensible and safe enough for external developers to begin contributing.
+
+---
+
+22. Governing principles
+
+1. Silo Kit v12 remains the locked product vision.
+2. v12.1 remains the original engineering refinement.
+3. v12.1.1 is the approved engineering reference where it amends v12.1.
+4. Contracts are the source of truth.
+5. Core orchestrates and does not contain all business logic.
+6. Modules remain independently testable and versioned.
+7. PERSON, PERSONA and SILO remain fundamental.
+8. Policy remains deny-by-default.
+9. Audit remains append-only and tamper-evident.
+10. The Ledger remains authoritative.
+11. Wallet remains derived from the Ledger.
+12. Escrow remains state-machine controlled.
+13. Financial operations are idempotent and reconcilable.
+14. Events are reliably delivered.
+15. Sniffer Dog protects production.
+16. The Live Agent does not bypass authorization.
+17. Deployment is controlled and auditable.
+18. Contributors extend proven contracts.
+19. Maintainers earn authority through demonstrated responsibility.
+20. Silo Kit remains self-hostable.
+21. Silo Kit Cloud creates no platform lock-in.
+22. The Day Test remains the long-term product vision.
+23. No implementation agent may claim an unimplemented or untested capability is operational.
+24. No implementation agent may silently change the approved repository build order.
+25. Financial safety, Silo isolation and auditability take precedence over implementation convenience.
+
+---
+
+23. Final implementation directive
+
+Begin with:
+
+"silokit/contracts"
+
+Establish the contracts and validate the architecture.
+
+Then build:
+
+"silokit/php-sdk/module-core-contracts"
+
+Followed by:
+
+"silokit/php-sdk/module-core"
+
+Continue through the locked build order.
+
+Routing, identity, audit, security and financial contracts must be versioned and tested before dependent implementations rely on them.
+
+Do not start by generating every repository with empty scaffolding.
+
+Do not build the whole ecosystem before proving the foundation.
+
+Build, test, document and verify each stage.
+
+The first objective is not to create the appearance of a large platform. It is to create a small, working, verifiable foundation that other developers can safely extend.
+
+Silo Kit: Vibe it. Silo keeps it safe.
+
+---
+
+Document status
+
+Reference| Status
+Silo Kit v12 — Product vision| LOCKED
+Silo Kit v12.1 — Engineering refinement| LOCKED
+Silo Kit v12.1.1 — Architecture and SDK engineering| APPROVED
+Developer Foundation v1| NEXT IMPLEMENTATION MILESTONE
+
+Approval authority: BDFL — Founder
+Effective date: 28 November 2026
+Change control: Future amendments require documented justification, compatibility assessment and BDFL approval.

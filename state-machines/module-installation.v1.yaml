@@ -1,0 +1,50 @@
+machine: module-installation
+title: Module installation
+version: 1.0.0-rc.1
+origin: contract-author design; the spec does not define this lifecycle
+initial: requested
+terminal:
+- rejected
+states:
+- requested
+- validating
+- rejected
+- installed
+- enabled
+- disabled
+transitions:
+- from: requested
+  to: validating
+  trigger: validate
+  source: contract-author
+  guards:
+  - policy_allow
+- from: validating
+  to: rejected
+  trigger: validation_failed
+  source: contract-author
+- from: validating
+  to: installed
+  trigger: validated
+  source: contract-author
+  guards:
+  - signature
+  - approved_source
+  - pinned_version
+  - compatible
+  - no_cycles
+  - security_scan_passed
+- from: installed
+  to: enabled
+  trigger: enable
+  source: contract-author
+- from: disabled
+  to: enabled
+  trigger: enable
+  source: contract-author
+- from: enabled
+  to: disabled
+  trigger: disable
+  source: contract-author
+  guards:
+  - module_is_not_mandatory

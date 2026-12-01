@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Service principal (Hub registry)",
+  "description": "Deny by default. No wildcard Silo scope exists. Each job opens one verified context per Silo.",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "service_principal_id": {
+      "$ref": "../common/id-service-principal.schema.json"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,63}$"
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "permitted_actions": {
+      "type": "array",
+      "items": {
+        "$ref": "action.schema.json"
+      },
+      "minItems": 1
+    },
+    "silo_scope": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "hub"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "silos"
+            },
+            "silo_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "../common/id-silo.schema.json"
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          },
+          "required": [
+            "type",
+            "silo_ids"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "assigned_per_job"
+            },
+            "allocator": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "allocator"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "credential_ref": {
+      "$ref": "../common/secret-ref.schema.json"
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rotation_days": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 365
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "revoked",
+        "expired"
+      ]
+    }
+  },
+  "required": [
+    "service_principal_id",
+    "name",
+    "owner",
+    "purpose",
+    "permitted_actions",
+    "silo_scope",
+    "credential_ref",
+    "expires_at",
+    "rotation_days",
+    "status"
+  ],
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "properties": {
+        "expires_at": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "properties": {
+        "rotation_days": {
+          "type": "integer"
+        }
+      }
+    }
+  ]
+}

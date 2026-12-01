@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ModuleInstalled v1 data",
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-origin": "contract-author",
+  "type": "object",
+  "properties": {
+    "installation_id": {
+      "$ref": "../schemas/common/id-module-installation.schema.json"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "$ref": "../schemas/common/semver.schema.json"
+    }
+  },
+  "required": [
+    "installation_id",
+    "name",
+    "version"
+  ],
+  "additionalProperties": false
+}

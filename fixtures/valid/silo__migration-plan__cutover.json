@@ -1,0 +1,10 @@
+{
+  "operation_id": "opr_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "source_placement_ref": "a",
+  "target_placement_ref": "b",
+  "method": "snapshot",
+  "phase": "cutover",
+  "source_writable": false,
+  "target_writable": true
+}

@@ -1,0 +1,1655 @@
+openapi: 3.1.0
+info:
+  title: Silo Kit API contracts
+  version: 0.1.0
+  description: Public API conventions and operations. Internal operations (Silo resolution, Policy evaluation,
+    journal posting) are service contracts, not HTTP endpoints.
+servers:
+- url: /v1
+security:
+- bearerAuth: []
+tags:
+- name: Audit
+- name: Deployment
+- name: Domain
+- name: Escrow
+- name: Event
+- name: Fee
+- name: Frontend connection
+- name: Gigs
+- name: Idempotency
+- name: Identity
+- name: Ledger
+- name: Module
+- name: Order
+- name: PERSONA
+- name: Payment
+- name: Policy
+- name: Security
+- name: Silo
+- name: Wallet
+paths:
+  /persons:
+    post:
+      tags:
+      - Identity
+      operationId: createPerson
+      summary: Create a PERSON
+      x-silokit-action: CREATE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/identity/create-person-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/identity/person.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /persons/{person_id}:
+    get:
+      tags:
+      - Identity
+      operationId: getPerson
+      summary: Read a PERSON
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: person_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/identity/person.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /silos:
+    post:
+      tags:
+      - Silo
+      operationId: provisionSilo
+      summary: Provision a Silo
+      x-silokit-action: CREATE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/silo/provision-silo-request.schema.json
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/silo/cross-database-workflow.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /silos/{silo_id}:
+    get:
+      tags:
+      - Silo
+      operationId: getSilo
+      summary: Read a registry entry
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: silo_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/silo/silo.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /silos/{silo_id}/suspend:
+    post:
+      tags:
+      - Silo
+      operationId: suspendSilo
+      summary: Suspend a Silo
+      x-silokit-action: SUSPEND
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: silo_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/silo/cross-database-workflow.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /silos/{silo_id}/reactivate:
+    post:
+      tags:
+      - Silo
+      operationId: reactivateSilo
+      summary: Reactivate a Silo
+      x-silokit-action: REACTIVATE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: silo_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/silo/cross-database-workflow.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /silos/{silo_id}/deletion:
+    post:
+      tags:
+      - Silo
+      operationId: requestSiloDeletion
+      summary: Request deletion (minimal Gate 1 version, amendment F5)
+      x-silokit-action: DELETE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: silo_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/silo/delete-silo-request.schema.json
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/silo/cross-database-workflow.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /personas:
+    post:
+      tags:
+      - PERSONA
+      operationId: createPersona
+      summary: Create a PERSONA in the context Silo
+      x-silokit-action: CREATE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/persona/create-persona-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/persona/persona.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /personas/{persona_id}/revoke:
+    post:
+      tags:
+      - PERSONA
+      operationId: revokePersona
+      summary: Revoke membership
+      x-silokit-action: REVOKE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: persona_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/persona/persona.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /modules/installations:
+    post:
+      tags:
+      - Module
+      operationId: requestModuleInstallation
+      summary: Install a pinned module version
+      x-silokit-action: INSTALL_MODULE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/module/install-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/module/installation.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /policy/documents/{policy_id}:
+    get:
+      tags:
+      - Policy
+      operationId: getPolicy
+      summary: Read a Policy document
+      x-silokit-action: READ
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: policy_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/policy/document.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /audit/records:
+    get:
+      tags:
+      - Audit
+      operationId: listAuditRecords
+      summary: List Silo Audit records
+      x-silokit-action: READ
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - items
+                - page
+                additionalProperties: false
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: ../../schemas/audit/record.schema.json
+                  page:
+                    $ref: ../../schemas/common/page-info.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /idempotency/operations/{operation}/{idempotency_key}:
+    get:
+      tags:
+      - Idempotency
+      operationId: getIdempotencyRecord
+      summary: Look up your own request outcome
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: operation
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: idempotency_key
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/idempotency/record.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /events:
+    get:
+      tags:
+      - Event
+      operationId: listEvents
+      summary: Replay published events
+      x-silokit-action: READ
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - items
+                - page
+                additionalProperties: false
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: ../../schemas/event/envelope.schema.json
+                  page:
+                    $ref: ../../schemas/common/page-info.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /products:
+    post:
+      tags:
+      - Order
+      operationId: createProduct
+      summary: Create a catalogue product
+      x-silokit-action: CREATE
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/order/create-product-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/order/product.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+    get:
+      tags:
+      - Order
+      operationId: listProducts
+      summary: List products
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - items
+                - page
+                additionalProperties: false
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: ../../schemas/order/product.schema.json
+                  page:
+                    $ref: ../../schemas/common/page-info.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /orders:
+    post:
+      tags:
+      - Order
+      operationId: createOrder
+      summary: Create an order
+      x-silokit-action: CREATE
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/order/create-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/order/order.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /orders/{order_id}:
+    get:
+      tags:
+      - Order
+      operationId: getOrder
+      summary: Read an order
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/order/order.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /orders/{order_id}/ship:
+    post:
+      tags:
+      - Order
+      operationId: shipOrder
+      summary: Mark an order shipped (optional step before delivery)
+      x-silokit-action: SHIP
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/order/order.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /orders/{order_id}/deliver:
+    post:
+      tags:
+      - Order
+      operationId: deliverOrder
+      summary: Deliver an order
+      x-silokit-action: DELIVER
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/order/order.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /orders/{order_id}/confirm:
+    post:
+      tags:
+      - Order
+      operationId: confirmOrder
+      summary: Confirm an order
+      x-silokit-action: CONFIRM
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/order/order.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /orders/{order_id}/cancel:
+    post:
+      tags:
+      - Order
+      operationId: cancelOrder
+      summary: Cancel an order
+      x-silokit-action: CANCEL
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/order/order.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /orders/{order_id}/fee-quote:
+    get:
+      tags:
+      - Fee
+      operationId: getOrderFeeQuote
+      summary: Fee calculation for an order
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/fee/quote.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /fee-entitlements:
+    get:
+      tags:
+      - Fee
+      operationId: listFeeEntitlements
+      summary: Outstanding platform fee payables
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - items
+                - page
+                additionalProperties: false
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: ../../schemas/fee/entitlement.schema.json
+                  page:
+                    $ref: ../../schemas/common/page-info.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /payment-intents:
+    post:
+      tags:
+      - Payment
+      operationId: createPaymentIntent
+      summary: Create a payment intent
+      x-silokit-action: CREATE
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/payment/create-intent-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/intent.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /payment-intents/{payment_intent_id}:
+    get:
+      tags:
+      - Payment
+      operationId: getPaymentIntent
+      summary: Read a payment intent
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: payment_intent_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/intent.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /refunds:
+    post:
+      tags:
+      - Payment
+      operationId: requestRefund
+      summary: Request a refund
+      x-silokit-action: REFUND
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/payment/create-refund-request.schema.json
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/refund.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /payouts:
+    post:
+      tags:
+      - Payment
+      operationId: requestPayout
+      summary: Request a withdrawal
+      x-silokit-action: WITHDRAW
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/payment/create-payout-request.schema.json
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/payout.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /ledger/journals/{journal_id}:
+    get:
+      tags:
+      - Ledger
+      operationId: getJournal
+      summary: Read a posted journal
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: journal_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/ledger/journal.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /ledger/journals:
+    get:
+      tags:
+      - Ledger
+      operationId: listJournals
+      summary: List posted journals
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - items
+                - page
+                additionalProperties: false
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: ../../schemas/ledger/journal.schema.json
+                  page:
+                    $ref: ../../schemas/common/page-info.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /wallets/{wallet_id}:
+    get:
+      tags:
+      - Wallet
+      operationId: getWallet
+      summary: Read a Wallet projection
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: wallet_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/wallet/projection.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /escrows:
+    post:
+      tags:
+      - Escrow
+      operationId: createEscrow
+      summary: Create an Escrow
+      x-silokit-action: CREATE
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/escrow/create-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/escrow/escrow.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /escrows/{escrow_id}:
+    get:
+      tags:
+      - Escrow
+      operationId: getEscrow
+      summary: Read an Escrow
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: escrow_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/escrow/escrow.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /escrows/{escrow_id}/release-legs:
+    post:
+      tags:
+      - Escrow
+      operationId: requestReleaseLeg
+      summary: Request a release leg
+      x-silokit-action: RELEASE
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: escrow_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/escrow/command-request.schema.json
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/escrow/leg.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /escrows/{escrow_id}/refund-legs:
+    post:
+      tags:
+      - Escrow
+      operationId: requestRefundLeg
+      summary: Request a refund leg
+      x-silokit-action: REFUND
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: escrow_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/escrow/command-request.schema.json
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/escrow/leg.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /escrows/{escrow_id}/disputes:
+    post:
+      tags:
+      - Escrow
+      operationId: openDispute
+      summary: Open a dispute or post-release case
+      x-silokit-action: DISPUTE
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: escrow_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/escrow/open-dispute-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/escrow/dispute.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /disputes/{dispute_id}/resolution:
+    post:
+      tags:
+      - Escrow
+      operationId: resolveDispute
+      summary: Record an approved resolution
+      x-silokit-action: APPROVE
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: dispute_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/escrow/resolve-dispute-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/escrow/dispute.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /disputes/{dispute_id}/withdrawal:
+    post:
+      tags:
+      - Escrow
+      operationId: withdrawDispute
+      summary: Withdraw a dispute (amendment F9)
+      x-silokit-action: WITHDRAW_DISPUTE
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: dispute_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/escrow/dispute.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /security/freezes:
+    post:
+      tags:
+      - Security
+      operationId: applyFreeze
+      summary: Apply a freeze
+      x-silokit-action: FREEZE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/security/create-freeze-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/security/freeze.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /security/freezes/{freeze_id}/lift:
+    post:
+      tags:
+      - Security
+      operationId: liftFreeze
+      summary: Lift a freeze
+      x-silokit-action: UNFREEZE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: freeze_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/security/lift-freeze-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/security/freeze.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /gigs:
+    post:
+      tags:
+      - Gigs
+      operationId: createGig
+      summary: Create a gig
+      x-silokit-action: CREATE
+      x-silokit-action-class: other
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/gigs/create-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/gigs/gig.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /gigs/{gig_id}/submissions:
+    post:
+      tags:
+      - Gigs
+      operationId: createGigSubmission
+      summary: Submit work
+      x-silokit-action: SUBMIT
+      x-silokit-action-class: other
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: gig_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/gigs/submit-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/gigs/submission.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /gigs/{gig_id}/approval:
+    post:
+      tags:
+      - Gigs
+      operationId: approveGig
+      summary: Approve work
+      x-silokit-action: APPROVE
+      x-silokit-action-class: money
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: gig_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/gigs/gig.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /domains:
+    post:
+      tags:
+      - Domain
+      operationId: addDomain
+      summary: Add a domain
+      x-silokit-action: CREATE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/domain/create-domain-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/domain/domain.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /domains/{domain_id}:
+    get:
+      tags:
+      - Domain
+      operationId: getDomain
+      summary: Read a domain
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: domain_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/domain/domain.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /changes:
+    post:
+      tags:
+      - Deployment
+      operationId: proposeChange
+      summary: Propose a sensitive change
+      x-silokit-action: PROPOSE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/deployment/propose-change-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/deployment/change.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /changes/{change_id}/approval:
+    post:
+      tags:
+      - Deployment
+      operationId: approveChange
+      summary: Approve a change
+      x-silokit-action: APPROVE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: change_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/deployment/approve-change-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/deployment/change.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /deployments/{deployment_id}:
+    get:
+      tags:
+      - Deployment
+      operationId: getDeployment
+      summary: Read a deployment
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: deployment_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/deployment/deployment.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /frontend/clients:
+    post:
+      tags:
+      - Frontend connection
+      operationId: registerFrontendClient
+      summary: Register a public client
+      x-silokit-action: CREATE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/frontend-connection/register-client-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/frontend-connection/client-registration.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /frontend/clients/{client_id}/config:
+    get:
+      tags:
+      - Frontend connection
+      operationId: getConnectionConfig
+      summary: Public connection configuration
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: client_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/frontend-connection/connection-config.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /webhooks/{endpoint_ref}:
+    post:
+      tags:
+      - Payment
+      operationId: receiveProviderWebhook
+      summary: Provider webhook (opaque routing reference)
+      description: No bearer token, no X-Silo-Id. The Hub resolves the Silo from endpoint_ref and the
+        provider signature is verified over the raw bytes (spec 3.4.1). Body and signature headers are
+        provider-defined. Responses reveal nothing about Silos or intents. Adapters may map response codes
+        to provider retry rules; a 200 means durably received, not applied.
+      security: []
+      x-silokit-action: RECEIVE_WEBHOOK
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - name: endpoint_ref
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/common/id-webhook-endpoint.schema.json
+      requestBody:
+        required: true
+        content:
+          '*/*':
+            schema: {}
+      responses:
+        '200':
+          description: Durably received
+        default:
+          $ref: '#/components/responses/Error'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Server-verified person session or service credential.
+  parameters:
+    RequestId:
+      name: X-Request-Id
+      in: header
+      required: false
+      schema:
+        $ref: ../../schemas/common/id-request.schema.json
+      description: Server generates one when absent.
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: false
+      schema:
+        $ref: ../../schemas/common/id-correlation.schema.json
+      description: Propagated across Hub, Silo and events.
+    SiloHint:
+      name: X-Silo-Id
+      in: header
+      required: true
+      schema:
+        $ref: ../../schemas/common/id-silo.schema.json
+      description: Routing hint only. Never proof of authorization.
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        $ref: ../../schemas/idempotency/key.schema.json
+      description: Required on every mutation.
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+        default: 50
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema:
+        type: string
+        maxLength: 512
+  responses:
+    Error:
+      description: Error
+      content:
+        application/problem+json:
+          schema:
+            $ref: ../../schemas/common/error.schema.json

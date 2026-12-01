@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Request a withdrawal",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "wallet_id": {
+      "$ref": "../common/id-wallet.schema.json"
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "destination_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "wallet_id",
+    "amount",
+    "destination_ref"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sniffer Dog finding",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "layer": {
+      "type": "string",
+      "enum": [
+        "static",
+        "dependency",
+        "secret",
+        "sast",
+        "dast",
+        "isolation_test",
+        "financial_invariant_test",
+        "runtime",
+        "supply_chain"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "puppy",
+        "guard_dog",
+        "attack_dog"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "rule_id": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "location": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "report",
+        "warn",
+        "block",
+        "freeze"
+      ]
+    },
+    "detected_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "secret_value_included": {
+      "const": false
+    }
+  },
+  "required": [
+    "layer",
+    "mode",
+    "severity",
+    "rule_id",
+    "summary",
+    "location",
+    "action",
+    "detected_at",
+    "secret_value_included"
+  ],
+  "additionalProperties": false
+}

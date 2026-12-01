@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Break-glass access",
+  "description": "Phishing-resistant MFA is the contract-author reading of \"strong MFA\".",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "actor": {
+      "type": "string"
+    },
+    "recovery_credential_ref": {
+      "$ref": "../common/secret-ref.schema.json"
+    },
+    "authentication_assurance": {
+      "const": "phishing_resistant"
+    },
+    "authorization_ref": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "started_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "expires_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "alert_ref": {
+      "type": "string"
+    },
+    "audit_id": {
+      "$ref": "../common/id-audit.schema.json"
+    }
+  },
+  "required": [
+    "actor",
+    "recovery_credential_ref",
+    "authentication_assurance",
+    "authorization_ref",
+    "reason",
+    "started_at",
+    "expires_at",
+    "alert_ref",
+    "audit_id"
+  ],
+  "additionalProperties": false
+}

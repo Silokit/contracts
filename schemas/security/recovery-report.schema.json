@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recovery report",
+  "description": "Proposed F1/F4: every money operation stays disabled until all financial checks pass; access stays closed until the control journal is replayed and deletions are reapplied.",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-proposals": [
+    "F1",
+    "F4"
+  ],
+  "x-silokit-amendments": [
+    "F5"
+  ],
+  "type": "object",
+  "properties": {
+    "recovery_id": {
+      "$ref": "../common/id-recovery.schema.json"
+    },
+    "scope": {
+      "$ref": "../common/scope.schema.json"
+    },
+    "incident_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "recovered_to": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "service_restored_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "rto_seconds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rpo_seconds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "live_money": {
+      "type": "boolean"
+    },
+    "acknowledged_financial_commits_lost": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "x-silokit-proposal": "F4"
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "ledger_reconciliation": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "provider_reconciliation": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "idempotency_verified": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "outbox_reconciled": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "financial_integrity": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "control_journal_replayed": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "deletions_reapplied": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "hub_silo_consistency": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        }
+      },
+      "required": [
+        "ledger_reconciliation",
+        "provider_reconciliation",
+        "idempotency_verified",
+        "outbox_reconciled",
+        "financial_integrity",
+        "control_journal_replayed",
+        "deletions_reapplied",
+        "hub_silo_consistency"
+      ],
+      "additionalProperties": false
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "payout",
+              "withdrawal",
+              "escrow_release",
+              "refund",
+              "internal_spend",
+              "reservation",
+              "access"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "enabled_at": {
+            "anyOf": [
+              {
+                "$ref": "../common/timestamp.schema.json"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "enabled",
+          "enabled_at"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 7
+    }
+  },
+  "required": [
+    "recovery_id",
+    "scope",
+    "incident_at",
+    "recovered_to",
+    "service_restored_at",
+    "rto_seconds",
+    "rpo_seconds",
+    "live_money",
+    "acknowledged_financial_commits_lost",
+    "checks",
+    "operations"
+  ],
+  "additionalProperties": false
+}

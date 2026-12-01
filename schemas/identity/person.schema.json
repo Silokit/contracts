@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PERSON (Hub)",
+  "description": "A real human identity. Holds no credentials and grants no Silo access by itself.",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "suspended",
+        "deactivated",
+        "erased"
+      ]
+    },
+    "display_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "auth_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "subject"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "updated_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "person_id",
+    "status",
+    "display_name",
+    "auth_refs",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

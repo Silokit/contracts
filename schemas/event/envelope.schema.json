@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Domain event envelope",
+  "description": "Validate \"data\" against events/<event_type>.v<event_version>.schema.json. Ordering is guaranteed only per aggregate via sequence; consumers tolerate duplicates and reordering.",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "$ref": "../common/id-event.schema.json"
+    },
+    "event_type": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]+$"
+    },
+    "event_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "scope": {
+      "$ref": "../common/scope.schema.json"
+    },
+    "aggregate": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "sequence"
+      ],
+      "additionalProperties": false
+    },
+    "occurred_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "producer": {
+      "type": "string"
+    },
+    "correlation_id": {
+      "$ref": "../common/id-correlation.schema.json"
+    },
+    "causation_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "request_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-request.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "scope",
+    "aggregate",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "causation_id",
+    "request_id",
+    "data"
+  ],
+  "additionalProperties": false
+}

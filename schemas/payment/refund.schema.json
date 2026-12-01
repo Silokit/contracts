@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Refund",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-proposals": [
+    "F1"
+  ],
+  "type": "object",
+  "properties": {
+    "refund_id": {
+      "$ref": "../common/id-refund.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "payment_intent_id": {
+      "$ref": "../common/id-payment-intent.schema.json"
+    },
+    "escrow_leg_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-escrow-leg.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "escrow_held",
+        "unallocated_funds",
+        "direct_payment"
+      ],
+      "x-silokit-proposal": "F1"
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "requested",
+        "authorized",
+        "submitted",
+        "unknown",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "provider_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "refund_id",
+    "silo_id",
+    "payment_intent_id",
+    "escrow_leg_id",
+    "source",
+    "amount",
+    "status",
+    "provider_reference"
+  ],
+  "additionalProperties": false
+}

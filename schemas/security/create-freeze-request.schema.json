@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Apply a freeze",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "enum": [
+        "account",
+        "wallet",
+        "order",
+        "silo",
+        "platform"
+      ]
+    },
+    "target_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "review_deadline": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "scope",
+    "target_ref",
+    "reason",
+    "evidence_refs",
+    "review_deadline"
+  ],
+  "additionalProperties": false
+}

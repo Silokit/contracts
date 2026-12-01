@@ -1,0 +1,63 @@
+machine: escrow-leg
+title: Settlement leg
+version: 0.2.0
+origin: contract-author design; the spec does not define this lifecycle
+initial: approved
+terminal:
+- succeeded
+- cancelled
+states:
+- approved
+- suspended
+- cancelled
+- submitted
+- succeeded
+- failed
+- unknown
+transitions:
+- from: approved
+  to: suspended
+  trigger: dispute_opened
+  source: contract-author
+- from: suspended
+  to: approved
+  trigger: reauthorized
+  source: contract-author
+- from: approved
+  to: cancelled
+  trigger: cancel
+  source: contract-author
+- from: suspended
+  to: cancelled
+  trigger: cancel
+  source: contract-author
+- from: approved
+  to: submitted
+  trigger: submit
+  source: contract-author
+- from: submitted
+  to: succeeded
+  trigger: confirmed
+  source: contract-author
+- from: submitted
+  to: failed
+  trigger: failure_confirmed
+  source: contract-author
+- from: submitted
+  to: unknown
+  trigger: timeout
+  source: contract-author
+- from: unknown
+  to: succeeded
+  trigger: reconciled
+  source: contract-author
+- from: unknown
+  to: failed
+  trigger: reconciled
+  source: contract-author
+- from: failed
+  to: cancelled
+  trigger: abandon
+  source: contract-author
+rules:
+- A retry after failed is a new leg. Only unsubmitted legs can be suspended.

@@ -1,0 +1,4 @@
+{
+  "action_class": "money",
+  "max_staleness_seconds": 30
+}

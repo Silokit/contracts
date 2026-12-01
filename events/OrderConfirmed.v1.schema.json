@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrderConfirmed v1 data",
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-origin": "spec",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "$ref": "../schemas/common/id-order.schema.json"
+    },
+    "confirmed_by_persona_id": {
+      "$ref": "../schemas/common/id-persona.schema.json"
+    }
+  },
+  "required": [
+    "order_id",
+    "confirmed_by_persona_id"
+  ],
+  "additionalProperties": false
+}

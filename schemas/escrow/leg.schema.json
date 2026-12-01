@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Settlement leg",
+  "description": "gross leaves \"held\". For a release, gross minus fee is paid to the beneficiary and fee moves to fee_allocated, atomically on confirmed success. fee must be less than gross.",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-proposals": [
+    "F2"
+  ],
+  "type": "object",
+  "properties": {
+    "escrow_leg_id": {
+      "$ref": "../common/id-escrow-leg.schema.json"
+    },
+    "escrow_id": {
+      "$ref": "../common/id-escrow.schema.json"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "release",
+        "refund"
+      ]
+    },
+    "gross": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "fee": {
+      "$ref": "../common/money.schema.json",
+      "x-silokit-proposal": "F2"
+    },
+    "beneficiary_ref": {
+      "type": "string"
+    },
+    "authorization": {
+      "type": "object",
+      "properties": {
+        "policy_decision_id": {
+          "$ref": "../common/id-decision.schema.json"
+        },
+        "evidence_id": {
+          "$ref": "../common/id-evidence.schema.json"
+        }
+      },
+      "required": [
+        "policy_decision_id",
+        "evidence_id"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "suspended",
+        "submitted",
+        "unknown",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "internal",
+        "provider"
+      ]
+    },
+    "provider_reference": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "result": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "audit_id": {
+      "$ref": "../common/id-audit.schema.json"
+    },
+    "idempotency_key_hash": {
+      "$ref": "../common/sha256.schema.json"
+    }
+  },
+  "required": [
+    "escrow_leg_id",
+    "escrow_id",
+    "kind",
+    "gross",
+    "fee",
+    "beneficiary_ref",
+    "authorization",
+    "status",
+    "channel",
+    "provider_reference",
+    "result",
+    "audit_id",
+    "idempotency_key_hash"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "refund"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "fee": {
+            "properties": {
+              "amount": {
+                "const": "0"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

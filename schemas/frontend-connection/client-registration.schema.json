@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frontend client",
+  "description": "Frontends are public clients and hold no secrets.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "client_id": {
+      "$ref": "../common/id-client.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "web",
+        "flutter",
+        "react"
+      ]
+    },
+    "client_type": {
+      "const": "public"
+    },
+    "redirect_uris": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "minItems": 1
+    },
+    "allowed_origins": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "contracts_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "client_id",
+    "silo_id",
+    "platform",
+    "client_type",
+    "redirect_uris",
+    "allowed_origins",
+    "contracts_version"
+  ],
+  "additionalProperties": false
+}

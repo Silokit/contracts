@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Payment intent",
+  "description": "verified means collection was confirmed. It does not by itself mean settled.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "payment_intent_id": {
+      "$ref": "../common/id-payment-intent.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "order_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-order.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "escrow_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-escrow.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]+$"
+    },
+    "provider_account_id": {
+      "$ref": "../common/id-provider-account.schema.json"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "test",
+        "live"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "created",
+        "pending",
+        "verified",
+        "failed",
+        "cancelled",
+        "expired",
+        "unknown"
+      ]
+    },
+    "settlement_status": {
+      "type": "string",
+      "enum": [
+        "not_collected",
+        "collected",
+        "settled",
+        "discrepancy"
+      ]
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "payment_intent_id",
+    "silo_id",
+    "order_id",
+    "escrow_id",
+    "amount",
+    "provider",
+    "provider_account_id",
+    "mode",
+    "status",
+    "settlement_status",
+    "created_at",
+    "expires_at"
+  ],
+  "additionalProperties": false
+}

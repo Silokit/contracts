@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Request a refund",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "payment_intent_id": {
+      "$ref": "../common/id-payment-intent.schema.json"
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    }
+  },
+  "required": [
+    "payment_intent_id",
+    "amount",
+    "reason"
+  ],
+  "additionalProperties": false
+}

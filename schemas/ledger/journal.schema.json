@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Journal entry",
+  "description": "Immutable once posted. Corrections are new journals that reference the original. Unposted entries never appear here.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "journal_id": {
+      "$ref": "../common/id-journal.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "transaction_ref": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "description": {
+      "type": "string"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "$ref": "../common/id-account.schema.json"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "debit",
+              "credit"
+            ]
+          },
+          "amount": {
+            "$ref": "../common/positive-money.schema.json"
+          }
+        },
+        "required": [
+          "account_id",
+          "direction",
+          "amount"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    },
+    "reverses_journal_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-journal.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fx": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "from": {
+              "$ref": "../common/currency.schema.json"
+            },
+            "to": {
+              "$ref": "../common/currency.schema.json"
+            },
+            "rate": {
+              "type": "string",
+              "pattern": "^(0|[1-9]\\d*)(\\.\\d{1,18})?$",
+              "description": "Decimal string: units of \"to\" per one unit of \"from\"."
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quoted_at": {
+              "$ref": "../common/timestamp.schema.json"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "rate",
+            "source",
+            "quoted_at"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "const": "posted"
+    },
+    "posted_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "correlation_id": {
+      "$ref": "../common/id-correlation.schema.json"
+    },
+    "audit_id": {
+      "$ref": "../common/id-audit.schema.json"
+    }
+  },
+  "required": [
+    "journal_id",
+    "silo_id",
+    "transaction_ref",
+    "description",
+    "lines",
+    "reverses_journal_id",
+    "fx",
+    "status",
+    "posted_at",
+    "correlation_id",
+    "audit_id"
+  ],
+  "additionalProperties": false
+}

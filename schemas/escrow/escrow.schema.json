@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Escrow",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-proposals": [
+    "F2",
+    "F3"
+  ],
+  "type": "object",
+  "properties": {
+    "escrow_id": {
+      "$ref": "../common/id-escrow.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "order_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-order.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expected": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "state": {
+      "$ref": "state.schema.json"
+    },
+    "amounts": {
+      "$ref": "amounts.schema.json"
+    },
+    "fee_rule_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-fee-rule.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "open_case_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/id-case.schema.json"
+      }
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "updated_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "escrow_id",
+    "silo_id",
+    "order_id",
+    "expected",
+    "state",
+    "amounts",
+    "fee_rule_id",
+    "version",
+    "open_case_ids",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

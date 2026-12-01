@@ -1,0 +1,103 @@
+{
+  "note": "Abbreviated records exercise chaining only; full records follow schemas/audit/record. Tail removal is detectable only against a signed checkpoint.",
+  "checkpoint": {
+    "sequence": "3",
+    "head_hash": "sha256:e86cf295089ac869fbecce3af73e316255c19e1be976adab773279e5cca5d3b3"
+  },
+  "cases": [
+    {
+      "name": "intact",
+      "records": [
+        {
+          "sequence": "1",
+          "action": "ORDER_CREATE",
+          "result": "success",
+          "previous_hash": null,
+          "hash": "sha256:1df14db91fe8333f9539255cbdcc58661562c08857e2e29dd96f2e6ec2dc1501"
+        },
+        {
+          "sequence": "2",
+          "action": "ESCROW_RELEASE",
+          "result": "success",
+          "previous_hash": "sha256:1df14db91fe8333f9539255cbdcc58661562c08857e2e29dd96f2e6ec2dc1501",
+          "hash": "sha256:e9564eeddfdf1eb0b8ffc60684d8a20fec6cd9689224ea2ac1aaea3a1aa3edb8"
+        },
+        {
+          "sequence": "3",
+          "action": "REFUND",
+          "result": "denied",
+          "previous_hash": "sha256:e9564eeddfdf1eb0b8ffc60684d8a20fec6cd9689224ea2ac1aaea3a1aa3edb8",
+          "hash": "sha256:e86cf295089ac869fbecce3af73e316255c19e1be976adab773279e5cca5d3b3"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "name": "edited record",
+      "records": [
+        {
+          "sequence": "1",
+          "action": "ORDER_CREATE",
+          "result": "success",
+          "previous_hash": null,
+          "hash": "sha256:1df14db91fe8333f9539255cbdcc58661562c08857e2e29dd96f2e6ec2dc1501"
+        },
+        {
+          "sequence": "2",
+          "action": "ESCROW_RELEASE",
+          "result": "denied",
+          "previous_hash": "sha256:1df14db91fe8333f9539255cbdcc58661562c08857e2e29dd96f2e6ec2dc1501",
+          "hash": "sha256:e9564eeddfdf1eb0b8ffc60684d8a20fec6cd9689224ea2ac1aaea3a1aa3edb8"
+        },
+        {
+          "sequence": "3",
+          "action": "REFUND",
+          "result": "denied",
+          "previous_hash": "sha256:e9564eeddfdf1eb0b8ffc60684d8a20fec6cd9689224ea2ac1aaea3a1aa3edb8",
+          "hash": "sha256:e86cf295089ac869fbecce3af73e316255c19e1be976adab773279e5cca5d3b3"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "removed middle record",
+      "records": [
+        {
+          "sequence": "1",
+          "action": "ORDER_CREATE",
+          "result": "success",
+          "previous_hash": null,
+          "hash": "sha256:1df14db91fe8333f9539255cbdcc58661562c08857e2e29dd96f2e6ec2dc1501"
+        },
+        {
+          "sequence": "3",
+          "action": "REFUND",
+          "result": "denied",
+          "previous_hash": "sha256:e9564eeddfdf1eb0b8ffc60684d8a20fec6cd9689224ea2ac1aaea3a1aa3edb8",
+          "hash": "sha256:e86cf295089ac869fbecce3af73e316255c19e1be976adab773279e5cca5d3b3"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "removed tail",
+      "records": [
+        {
+          "sequence": "1",
+          "action": "ORDER_CREATE",
+          "result": "success",
+          "previous_hash": null,
+          "hash": "sha256:1df14db91fe8333f9539255cbdcc58661562c08857e2e29dd96f2e6ec2dc1501"
+        },
+        {
+          "sequence": "2",
+          "action": "ESCROW_RELEASE",
+          "result": "success",
+          "previous_hash": "sha256:1df14db91fe8333f9539255cbdcc58661562c08857e2e29dd96f2e6ec2dc1501",
+          "hash": "sha256:e9564eeddfdf1eb0b8ffc60684d8a20fec6cd9689224ea2ac1aaea3a1aa3edb8"
+        }
+      ],
+      "valid": false
+    }
+  ]
+}

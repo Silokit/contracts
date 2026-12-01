@@ -1,0 +1,61 @@
+{
+  "recovery_id": "rcv_01J00000000000000000000001",
+  "scope": {
+    "type": "silo",
+    "silo_id": "SILO-MY-FAKA-ZA"
+  },
+  "incident_at": "2026-11-30T12:00:00Z",
+  "recovered_to": "2026-11-30T12:00:00Z",
+  "service_restored_at": "2026-11-30T13:00:00Z",
+  "rto_seconds": 3600,
+  "rpo_seconds": 0,
+  "live_money": false,
+  "acknowledged_financial_commits_lost": null,
+  "checks": {
+    "ledger_reconciliation": "pending",
+    "provider_reconciliation": "pending",
+    "idempotency_verified": "pending",
+    "outbox_reconciled": "pending",
+    "financial_integrity": "pending",
+    "control_journal_replayed": "pending",
+    "deletions_reapplied": "pending",
+    "hub_silo_consistency": "pending"
+  },
+  "operations": [
+    {
+      "operation": "payout",
+      "enabled": false,
+      "enabled_at": null
+    },
+    {
+      "operation": "withdrawal",
+      "enabled": false,
+      "enabled_at": null
+    },
+    {
+      "operation": "escrow_release",
+      "enabled": false,
+      "enabled_at": null
+    },
+    {
+      "operation": "refund",
+      "enabled": false,
+      "enabled_at": null
+    },
+    {
+      "operation": "internal_spend",
+      "enabled": false,
+      "enabled_at": null
+    },
+    {
+      "operation": "reservation",
+      "enabled": false,
+      "enabled_at": null
+    },
+    {
+      "operation": "access",
+      "enabled": false,
+      "enabled_at": null
+    }
+  ]
+}

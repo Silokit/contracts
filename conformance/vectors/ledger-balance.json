@@ -1,0 +1,172 @@
+{
+  "accounts": {
+    "cash_zar": "ZAR",
+    "owe_zar": "ZAR",
+    "cash_usd": "USD",
+    "owe_usd": "USD"
+  },
+  "cases": [
+    {
+      "name": "balanced two lines",
+      "lines": [
+        {
+          "account_id": "cash_zar",
+          "direction": "debit",
+          "amount": {
+            "amount": "10000",
+            "currency": "ZAR"
+          }
+        },
+        {
+          "account_id": "owe_zar",
+          "direction": "credit",
+          "amount": {
+            "amount": "10000",
+            "currency": "ZAR"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "balanced per currency",
+      "lines": [
+        {
+          "account_id": "cash_zar",
+          "direction": "debit",
+          "amount": {
+            "amount": "500",
+            "currency": "ZAR"
+          }
+        },
+        {
+          "account_id": "owe_zar",
+          "direction": "credit",
+          "amount": {
+            "amount": "500",
+            "currency": "ZAR"
+          }
+        },
+        {
+          "account_id": "cash_usd",
+          "direction": "debit",
+          "amount": {
+            "amount": "30",
+            "currency": "USD"
+          }
+        },
+        {
+          "account_id": "owe_usd",
+          "direction": "credit",
+          "amount": {
+            "amount": "30",
+            "currency": "USD"
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "unbalanced",
+      "lines": [
+        {
+          "account_id": "cash_zar",
+          "direction": "debit",
+          "amount": {
+            "amount": "10000",
+            "currency": "ZAR"
+          }
+        },
+        {
+          "account_id": "owe_zar",
+          "direction": "credit",
+          "amount": {
+            "amount": "9999",
+            "currency": "ZAR"
+          }
+        }
+      ],
+      "error": "LEDGER_UNBALANCED"
+    },
+    {
+      "name": "totals match but currencies do not",
+      "lines": [
+        {
+          "account_id": "cash_zar",
+          "direction": "debit",
+          "amount": {
+            "amount": "100",
+            "currency": "ZAR"
+          }
+        },
+        {
+          "account_id": "owe_usd",
+          "direction": "credit",
+          "amount": {
+            "amount": "100",
+            "currency": "USD"
+          }
+        }
+      ],
+      "error": "LEDGER_UNBALANCED"
+    },
+    {
+      "name": "line currency differs from account",
+      "lines": [
+        {
+          "account_id": "cash_zar",
+          "direction": "debit",
+          "amount": {
+            "amount": "1",
+            "currency": "USD"
+          }
+        },
+        {
+          "account_id": "owe_zar",
+          "direction": "credit",
+          "amount": {
+            "amount": "1",
+            "currency": "USD"
+          }
+        }
+      ],
+      "error": "CURRENCY_MISMATCH"
+    },
+    {
+      "name": "single line",
+      "lines": [
+        {
+          "account_id": "cash_zar",
+          "direction": "debit",
+          "amount": {
+            "amount": "1",
+            "currency": "ZAR"
+          }
+        }
+      ],
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "zero amount",
+      "lines": [
+        {
+          "account_id": "cash_zar",
+          "direction": "debit",
+          "amount": {
+            "amount": "0",
+            "currency": "ZAR"
+          }
+        },
+        {
+          "account_id": "owe_zar",
+          "direction": "credit",
+          "amount": {
+            "amount": "0",
+            "currency": "ZAR"
+          }
+        }
+      ],
+      "error": "VALIDATION_FAILED"
+    }
+  ]
+}

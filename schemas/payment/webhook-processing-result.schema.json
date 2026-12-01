@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Webhook processing result",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "endpoint_ref": {
+      "$ref": "../common/id-webhook-endpoint.schema.json"
+    },
+    "received_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "payload_digest": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "route_resolved": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "not_supported",
+            "not_run"
+          ]
+        },
+        "signature": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "not_supported",
+            "not_run"
+          ]
+        },
+        "replay_protection": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "not_supported",
+            "not_run"
+          ]
+        },
+        "intent_matched": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "not_supported",
+            "not_run"
+          ]
+        },
+        "provider_account": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "not_supported",
+            "not_run"
+          ]
+        },
+        "amount_currency": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "not_supported",
+            "not_run"
+          ]
+        },
+        "status_evidence": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "not_supported",
+            "not_run"
+          ]
+        },
+        "deduplication": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "not_supported",
+            "not_run"
+          ]
+        }
+      },
+      "required": [
+        "route_resolved",
+        "signature",
+        "replay_protection",
+        "intent_matched",
+        "provider_account",
+        "amount_currency",
+        "status_evidence",
+        "deduplication"
+      ],
+      "additionalProperties": false
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "applied",
+        "duplicate_ignored",
+        "recorded_no_effect",
+        "quarantined"
+      ]
+    },
+    "quarantine_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "financial_effect_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "endpoint_ref",
+    "received_at",
+    "payload_digest",
+    "checks",
+    "outcome",
+    "quarantine_reason",
+    "financial_effect_ref"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "enum": [
+              "quarantined",
+              "duplicate_ignored",
+              "recorded_no_effect"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "financial_effect_ref": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "applied"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "properties": {
+              "route_resolved": {
+                "const": "passed"
+              },
+              "signature": {
+                "const": "passed"
+              },
+              "intent_matched": {
+                "const": "passed"
+              },
+              "provider_account": {
+                "const": "passed"
+              },
+              "amount_currency": {
+                "const": "passed"
+              },
+              "status_evidence": {
+                "const": "passed"
+              },
+              "deduplication": {
+                "const": "passed"
+              },
+              "replay_protection": {
+                "enum": [
+                  "passed",
+                  "not_supported"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

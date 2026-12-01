@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Transactional Outbox message",
+  "description": "Committed in the same transaction as the business change.",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "event": {
+      "$ref": "envelope.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "publishing",
+        "published",
+        "dead_lettered"
+      ]
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "next_attempt_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "published_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "last_error_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "event",
+    "status",
+    "attempts",
+    "next_attempt_at",
+    "published_at",
+    "last_error_code"
+  ],
+  "additionalProperties": false
+}

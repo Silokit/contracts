@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PayoutCompleted v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "spec",
+  "type": "object",
+  "properties": {
+    "payout_id": {
+      "$ref": "../schemas/common/id-payout.schema.json"
+    },
+    "amount": {
+      "$ref": "../schemas/common/positive-money.schema.json"
+    },
+    "journal_id": {
+      "$ref": "../schemas/common/id-journal.schema.json"
+    }
+  },
+  "required": [
+    "payout_id",
+    "amount",
+    "journal_id"
+  ],
+  "additionalProperties": false
+}

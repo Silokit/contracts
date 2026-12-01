@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Freeze",
+  "description": "\"platform\" means one installation. On a self-hosted installation the installation owner holds platform security authority; on official releases and SiloKit-operated platforms, the BDFL or delegated security lead (F6, decided; legal review pending). An overdue review never unfreezes.",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-proposals": [
+    "F6"
+  ],
+  "type": "object",
+  "properties": {
+    "freeze_id": {
+      "$ref": "../common/id-freeze.schema.json"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "account",
+        "wallet",
+        "order",
+        "silo",
+        "platform"
+      ]
+    },
+    "target_ref": {
+      "type": "string"
+    },
+    "silo_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-silo.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "guard_dog",
+        "attack_dog"
+      ]
+    },
+    "initiated_by": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "detection_rule",
+            "operator"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "authority": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "authority"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "initiated_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "review_deadline": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "review_overdue",
+        "lifted"
+      ]
+    },
+    "subject_principal_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "predefined_critical_threat": {
+      "type": "boolean"
+    },
+    "escalation_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "lifted": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "by": {
+              "type": "string"
+            },
+            "authority": {
+              "type": "string",
+              "enum": [
+                "authorized_human_reviewer",
+                "authorized_security_lead",
+                "platform_security_authority"
+              ]
+            },
+            "at": {
+              "$ref": "../common/timestamp.schema.json"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "by",
+            "authority",
+            "at",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "false_positive": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "audit_id": {
+      "$ref": "../common/id-audit.schema.json"
+    }
+  },
+  "required": [
+    "freeze_id",
+    "scope",
+    "target_ref",
+    "silo_id",
+    "mode",
+    "initiated_by",
+    "evidence_refs",
+    "reason",
+    "initiated_at",
+    "review_deadline",
+    "status",
+    "subject_principal_ids",
+    "predefined_critical_threat",
+    "escalation_ref",
+    "lifted",
+    "false_positive",
+    "audit_id"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "silo"
+          },
+          "initiated_by": {
+            "properties": {
+              "type": {
+                "const": "detection_rule"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "predefined_critical_threat": {
+            "const": true
+          },
+          "escalation_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "platform"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "initiated_by": {
+            "properties": {
+              "type": {
+                "const": "operator"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "lifted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lifted": {
+            "type": "object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "lifted": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

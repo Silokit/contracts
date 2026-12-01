@@ -1,0 +1,27 @@
+{
+  "freeze_id": "frz_01J00000000000000000000001",
+  "scope": "wallet",
+  "target_ref": "wal_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "mode": "guard_dog",
+  "initiated_by": {
+    "type": "detection_rule",
+    "id": "rule-1",
+    "authority": "approved"
+  },
+  "evidence_refs": [
+    "ev-1"
+  ],
+  "reason": "Anomaly",
+  "initiated_at": "2026-11-30T12:00:00Z",
+  "review_deadline": "2026-11-30T13:00:00Z",
+  "status": "lifted",
+  "subject_principal_ids": [
+    "per_01J00000000000000000000001"
+  ],
+  "predefined_critical_threat": false,
+  "escalation_ref": null,
+  "lifted": null,
+  "false_positive": null,
+  "audit_id": "aud_01J00000000000000000000001"
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Refund evidence",
+  "description": "Applies to all refunds, including late and unallocated funds. A destination other than the original payer needs a recorded separate approval.",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-proposals": [
+    "F1"
+  ],
+  "type": "object",
+  "properties": {
+    "operation": {
+      "const": "refund"
+    },
+    "evidence_id": {
+      "$ref": "../common/id-evidence.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "collected_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "provider_api",
+        "provider_settlement_record",
+        "internal_ledger",
+        "manual_with_independent_approval"
+      ]
+    },
+    "submitted_by": {
+      "type": "string"
+    },
+    "independent_approver": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "policy_decision_id": {
+      "$ref": "../common/id-decision.schema.json"
+    },
+    "audit_id": {
+      "$ref": "../common/id-audit.schema.json"
+    },
+    "idempotency_key_hash": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "payment_intent_id": {
+      "$ref": "../common/id-payment-intent.schema.json"
+    },
+    "source_funds": {
+      "type": "string",
+      "enum": [
+        "escrow_held",
+        "unallocated_funds",
+        "direct_payment"
+      ]
+    },
+    "original_collection_verified": {
+      "const": true
+    },
+    "sufficient_refundable_amount": {
+      "const": true
+    },
+    "destination_is_original_payer": {
+      "type": "boolean"
+    },
+    "alternative_destination_approval": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "blocked_by_reversal": {
+      "const": false
+    },
+    "active_freeze": {
+      "const": false
+    },
+    "unresolved_provider_outcome": {
+      "const": false
+    }
+  },
+  "required": [
+    "operation",
+    "evidence_id",
+    "silo_id",
+    "amount",
+    "collected_at",
+    "source",
+    "submitted_by",
+    "independent_approver",
+    "policy_decision_id",
+    "audit_id",
+    "idempotency_key_hash",
+    "payment_intent_id",
+    "source_funds",
+    "original_collection_verified",
+    "sufficient_refundable_amount",
+    "destination_is_original_payer",
+    "alternative_destination_approval",
+    "blocked_by_reversal",
+    "active_freeze",
+    "unresolved_provider_outcome"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "manual_with_independent_approval"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "independent_approver": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

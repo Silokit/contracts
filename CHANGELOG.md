@@ -1,0 +1,39 @@
+# Changelog
+
+## 0.2.0 — 2026-12-01 (draft)
+
+BDFL decisions on v12.1.2 and the v12 compatibility review. See `docs/amendments/v12.1.2-decisions.md`.
+
+**Approved amendments (F5, F7, F8, F9, F10).** Proposal tags become `x-silokit-amendment(s)`,
+`amendment:` (event catalogue) or `amended:F#` (transition sources); vector key `proposals` becomes
+`amendments`. No shape change.
+- `policy` and `idempotency`: no open proposals left. 0.1.0 → **1.0.0-rc.1**, `release_candidate`.
+- `silo` (F4 open), `escrow` (F2, F3 open), `security` (F1, F4, F6 open): 0.1.0 → **0.2.0**.
+
+**Order (D17), 1.0.0-rc.1 → 1.0.0-rc.2. Breaking for strict consumers.**
+- New status `shipped` (`paid → shipped → delivered`; `shipped → cancelled` when fully refunded or
+  reversed). `paid → delivered` stays valid.
+- New `POST /orders/{order_id}/ship` (`shipOrder`, action `SHIP`).
+- *Migration:* clients that validate the order `status` enum must accept `shipped`. Order status is
+  fulfilment only; disputed and refunded are derived from Escrow, Dispute and Refund records.
+
+**F6 decided, not yet applied to shapes.** On self-hosted installations the installation owner holds
+platform security authority and approves live money in place of the BDFL. Wording is updated in
+`security/freeze`, `security/real-money-enablement` and `security/README.md`. The enablement schema
+still requires both approvals until legal review.
+
+**Docs.** Added `docs/spec/silokit-v12.md` (product spec), `docs/api-mapping.md` (D18: v12 verbs →
+contract paths) and `docs/sdk-facade.md` (D6: `extension()` canonical, property alias). Proposal
+statuses are added to `v12.1.2-proposed.md`, and the facade compatibility check is closed.
+
+**Fixtures and tests.** Added a valid `shipped` order and an invalid stored-`disputed` order. New
+tests: amendment tags must be approved and no longer open; amended F9 transitions; order shipping;
+state-machine version equals domain version. Aligned `outbox-message` to its domain (1.0.0-rc.1);
+it was inconsistent in 0.1.0. Escrow, dispute, escrow-leg, provider-reversal, silo, freeze and
+idempotency-record machines follow their domains.
+
+## 0.1.0 — 2026-11-30 (draft)
+
+- First contract set: common types, all 19 domains, events, state machines, OpenAPI 3.1,
+  conformance vectors, golden fixtures and CI.
+- Includes unapproved v12.1.2 proposals F1–F10, tagged.

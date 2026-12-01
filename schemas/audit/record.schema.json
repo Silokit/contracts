@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audit record",
+  "description": "Every field is required. null means explicitly absent. Secrets and credentials are never recorded (security/never-log.json). hash = SHA-256 of the RFC 8785 form of the record without \"hash\".",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "audit_id": {
+      "$ref": "../common/id-audit.schema.json"
+    },
+    "stream": {
+      "$ref": "../common/scope.schema.json"
+    },
+    "sequence": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$"
+    },
+    "occurred_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "actor": {
+      "$ref": "../policy/subject.schema.json"
+    },
+    "person_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-person.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "persona_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-persona.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "service_principal_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-service-principal.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "silo_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-silo.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "action": {
+      "type": "string"
+    },
+    "resource": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "request_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-request.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "correlation_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-correlation.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "before": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "after": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "ALLOW",
+            "DENY"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "policy_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "success",
+        "denied",
+        "failed",
+        "unknown"
+      ]
+    },
+    "security_context": {
+      "anyOf": [
+        {
+          "$ref": "../common/security-context.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "previous_hash": {
+      "anyOf": [
+        {
+          "$ref": "../common/sha256.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hash": {
+      "$ref": "../common/sha256.schema.json"
+    }
+  },
+  "required": [
+    "audit_id",
+    "stream",
+    "sequence",
+    "occurred_at",
+    "actor",
+    "person_id",
+    "persona_id",
+    "service_principal_id",
+    "silo_id",
+    "action",
+    "resource",
+    "request_id",
+    "correlation_id",
+    "before",
+    "after",
+    "reason",
+    "decision",
+    "policy_version",
+    "result",
+    "security_context",
+    "previous_hash",
+    "hash"
+  ],
+  "additionalProperties": false
+}

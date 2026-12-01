@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Add a domain",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "hostname": {
+      "type": "string",
+      "maxLength": 253,
+      "minLength": 4
+    }
+  },
+  "required": [
+    "hostname"
+  ],
+  "additionalProperties": false
+}

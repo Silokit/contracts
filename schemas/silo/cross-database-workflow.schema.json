@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recoverable Hub/Silo workflow",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "operation_id": {
+      "$ref": "../common/id-operation.schema.json"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "provision",
+        "suspend",
+        "reactivate",
+        "migrate",
+        "delete",
+        "restore",
+        "registry_change"
+      ]
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "running",
+        "completed",
+        "compensating",
+        "compensated",
+        "needs_attention"
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "enum": [
+              "hub",
+              "silo",
+              "external"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "done",
+              "failed",
+              "compensated"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "target",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "correlation_id": {
+      "$ref": "../common/id-correlation.schema.json"
+    },
+    "updated_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "operation_id",
+    "type",
+    "silo_id",
+    "status",
+    "steps",
+    "correlation_id",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

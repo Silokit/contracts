@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tombstone identifier",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "string",
+  "pattern": "^tmb_[0-9A-HJKMNP-TV-Z]{26}$",
+  "description": "Opaque identifier: prefix \"tmb_\" followed by a ULID."
+}

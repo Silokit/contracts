@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Independent review record",
+  "description": "reviewer must differ from author.",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "review_id": {
+      "$ref": "../common/id-review.schema.json"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "qualification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "financial",
+          "security"
+        ]
+      },
+      "minItems": 1
+    },
+    "covers_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "covers_artifact_digest": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "changes_required"
+      ]
+    },
+    "completed_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "review_id",
+    "reviewer",
+    "author",
+    "qualification",
+    "areas",
+    "covers_commit",
+    "covers_artifact_digest",
+    "verdict",
+    "completed_at"
+  ],
+  "additionalProperties": false
+}

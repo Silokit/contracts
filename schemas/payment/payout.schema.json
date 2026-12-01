@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Payout (withdrawal)",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "payout_id": {
+      "$ref": "../common/id-payout.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "wallet_id": {
+      "$ref": "../common/id-wallet.schema.json"
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "destination_ref": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "requested",
+        "reserved",
+        "submitted",
+        "unknown",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "test",
+        "live"
+      ]
+    }
+  },
+  "required": [
+    "payout_id",
+    "silo_id",
+    "wallet_id",
+    "amount",
+    "destination_ref",
+    "status",
+    "mode"
+  ],
+  "additionalProperties": false
+}

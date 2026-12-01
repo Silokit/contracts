@@ -1,0 +1,19 @@
+{
+  "scope": {
+    "type": "silo",
+    "silo_id": "SILO-MY-FAKA-ZA"
+  },
+  "principal_id": "per_01J00000000000000000000001",
+  "operation": "createOrder",
+  "endpoint": "/orders",
+  "key_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "request_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "status": "completed",
+  "result_ref": "ord_01J00000000000000000000001",
+  "response_status": 201,
+  "created_at": "2026-11-30T12:00:00Z",
+  "completed_at": "2026-11-30T12:00:00Z",
+  "retain_until": "2027-03-01T12:00:00Z",
+  "request_id": "req_01J00000000000000000000001",
+  "correlation_id": "cor_01J00000000000000000000001"
+}

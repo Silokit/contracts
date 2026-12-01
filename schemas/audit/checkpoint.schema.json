@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signed audit checkpoint",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "stream": {
+      "$ref": "../common/scope.schema.json"
+    },
+    "sequence": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*$"
+    },
+    "head_hash": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "signing_key_ref": {
+      "$ref": "../common/secret-ref.schema.json"
+    },
+    "algorithm": {
+      "type": "string",
+      "enum": [
+        "ed25519",
+        "ecdsa-p256-sha256"
+      ]
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 40
+    },
+    "immutable_copy_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "stream",
+    "sequence",
+    "head_hash",
+    "created_at",
+    "signing_key_ref",
+    "algorithm",
+    "signature",
+    "immutable_copy_ref"
+  ],
+  "additionalProperties": false
+}

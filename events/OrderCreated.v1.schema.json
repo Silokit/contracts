@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OrderCreated v1 data",
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-origin": "spec",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "$ref": "../schemas/common/id-order.schema.json"
+    },
+    "buyer_persona_id": {
+      "$ref": "../schemas/common/id-persona.schema.json"
+    },
+    "seller_persona_id": {
+      "$ref": "../schemas/common/id-persona.schema.json"
+    },
+    "total": {
+      "$ref": "../schemas/common/positive-money.schema.json"
+    }
+  },
+  "required": [
+    "order_id",
+    "buyer_persona_id",
+    "seller_persona_id",
+    "total"
+  ],
+  "additionalProperties": false
+}

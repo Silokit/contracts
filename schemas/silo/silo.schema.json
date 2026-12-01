@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Silo registry entry (Hub)",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-amendments": [
+    "F10"
+  ],
+  "type": "object",
+  "properties": {
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "tenant",
+        "platform"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "provisioning",
+        "active",
+        "suspended",
+        "migrating",
+        "deleting",
+        "deleted",
+        "provisioning_failed"
+      ]
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "timezone": {
+      "$ref": "../common/timezone.schema.json"
+    },
+    "placement_ref": {
+      "type": "string",
+      "description": "Opaque reference resolved server-side. Never a connection string."
+    },
+    "database_engine": {
+      "const": "postgresql"
+    },
+    "registry_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "updated_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "silo_id",
+    "kind",
+    "status",
+    "country",
+    "timezone",
+    "placement_ref",
+    "database_engine",
+    "registry_version",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

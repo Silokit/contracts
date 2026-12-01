@@ -1,0 +1,27 @@
+machine: provider-reversal
+title: Provider reversal
+version: 0.2.0
+origin: contract-author design; the spec does not define this lifecycle
+initial: notified
+terminal:
+- confirmed
+- rejected
+states:
+- notified
+- confirmed
+- rejected
+transitions:
+- from: notified
+  to: confirmed
+  trigger: provider_confirmed
+  source: proposed:F3
+  guards:
+  - compensating_journal
+- from: notified
+  to: rejected
+  trigger: provider_rejected
+  source: proposed:F3
+  guards:
+  - unblock
+rules:
+- A reversal first learned of as confirmed is recorded as notified then confirmed in one transaction.

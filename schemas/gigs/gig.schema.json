@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gig",
+  "description": "Funds stay in the Silo that owns the transaction. No inter-Silo transfers.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "gig_id": {
+      "$ref": "../common/id-gig.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "client_persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "worker_persona_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-persona.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "testing",
+        "expert_help",
+        "development",
+        "other"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "price": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "order_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-order.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "escrow_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-escrow.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "open",
+        "assigned",
+        "in_progress",
+        "submitted",
+        "approved",
+        "rejected",
+        "cancelled"
+      ]
+    }
+  },
+  "required": [
+    "gig_id",
+    "silo_id",
+    "client_persona_id",
+    "worker_persona_id",
+    "type",
+    "title",
+    "price",
+    "order_id",
+    "escrow_id",
+    "status"
+  ],
+  "additionalProperties": false
+}

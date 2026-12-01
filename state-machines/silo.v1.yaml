@@ -1,0 +1,70 @@
+machine: silo
+title: Silo lifecycle
+version: 0.2.0
+origin: contract-author design; the spec does not define this lifecycle
+initial: provisioning
+terminal:
+- deleted
+states:
+- provisioning
+- active
+- provisioning_failed
+- deleting
+- suspended
+- migrating
+- deleted
+transitions:
+- from: provisioning
+  to: active
+  trigger: provisioned
+  source: contract-author
+- from: provisioning
+  to: provisioning_failed
+  trigger: failed
+  source: contract-author
+- from: provisioning_failed
+  to: provisioning
+  trigger: retry
+  source: contract-author
+- from: provisioning_failed
+  to: deleting
+  trigger: abandon
+  source: contract-author
+- from: active
+  to: suspended
+  trigger: suspend
+  source: approved
+- from: suspended
+  to: active
+  trigger: reactivate
+  source: approved
+- from: active
+  to: migrating
+  trigger: migration_cutover_started
+  source: contract-author
+- from: migrating
+  to: active
+  trigger: migration_finished_or_rolled_back
+  source: contract-author
+  guards:
+  - single_writable_primary
+  - reconciled
+- from: active
+  to: deleting
+  trigger: deletion_authorized
+  source: amended:F5
+  guards: &id001
+  - no_unsettled_funds
+  - no_open_disputes
+  - no_legal_holds
+  - retention_plan
+  - tombstone_durable
+- from: suspended
+  to: deleting
+  trigger: deletion_authorized
+  source: amended:F5
+  guards: *id001
+- from: deleting
+  to: deleted
+  trigger: deletion_applied
+  source: amended:F5

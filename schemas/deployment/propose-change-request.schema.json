@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Propose a sensitive change",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "production_deployment",
+        "dns",
+        "database_migration",
+        "payment_configuration",
+        "security_policy"
+      ]
+    },
+    "proposed_after_state": {
+      "type": "object"
+    },
+    "rollback_strategy": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    }
+  },
+  "required": [
+    "type",
+    "proposed_after_state",
+    "rollback_strategy"
+  ],
+  "additionalProperties": false
+}

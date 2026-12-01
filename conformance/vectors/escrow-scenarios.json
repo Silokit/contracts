@@ -1,0 +1,863 @@
+{
+  "amount_unit": "minor units",
+  "note": "Scenarios exercise amount and state rules only. Evidence, Policy and Audit guards are separate. Case-level shortfall after a terminal state is not an Escrow amount.",
+  "scenarios": [
+    {
+      "name": "R100 release with R10 fee",
+      "proposals": [
+        "F2"
+      ],
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "10000",
+          "fee": "1000"
+        },
+        {
+          "op": "leg_succeeded",
+          "leg": "l1"
+        }
+      ],
+      "expect": {
+        "state": "RELEASED",
+        "amounts": {
+          "funded": 10000,
+          "held": 0,
+          "released": 9000,
+          "refunded": 0,
+          "fee_allocated": 1000,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      }
+    },
+    {
+      "name": "full refund",
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "refund",
+          "gross": "10000"
+        },
+        {
+          "op": "leg_succeeded",
+          "leg": "l1"
+        }
+      ],
+      "expect": {
+        "state": "REFUNDED",
+        "amounts": {
+          "funded": 10000,
+          "held": 0,
+          "released": 0,
+          "refunded": 10000,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      }
+    },
+    {
+      "name": "split resolution",
+      "proposals": [
+        "F2"
+      ],
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "dispute"
+        },
+        {
+          "op": "start_resolution"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "6000",
+          "fee": "600"
+        },
+        {
+          "op": "leg_succeeded",
+          "leg": "l1"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l2",
+          "kind": "refund",
+          "gross": "4000"
+        },
+        {
+          "op": "leg_succeeded",
+          "leg": "l2"
+        }
+      ],
+      "expect": {
+        "state": "SETTLED_SPLIT",
+        "amounts": {
+          "funded": 10000,
+          "held": 0,
+          "released": 5400,
+          "refunded": 4000,
+          "fee_allocated": 600,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      }
+    },
+    {
+      "name": "partial release returns to HELD",
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "4000",
+          "fee": "0"
+        },
+        {
+          "op": "leg_succeeded",
+          "leg": "l1"
+        }
+      ],
+      "expect": {
+        "state": "HELD",
+        "amounts": {
+          "funded": 10000,
+          "held": 6000,
+          "released": 4000,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      }
+    },
+    {
+      "name": "failed leg returns to HELD",
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "10000",
+          "fee": "0"
+        },
+        {
+          "op": "leg_failed",
+          "leg": "l1"
+        }
+      ],
+      "expect": {
+        "state": "HELD",
+        "amounts": {
+          "funded": 10000,
+          "held": 10000,
+          "released": 0,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      }
+    },
+    {
+      "name": "unknown outcome blocks a second payout",
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "10000",
+          "fee": "0"
+        },
+        {
+          "op": "leg_unknown",
+          "leg": "l1"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l2",
+          "kind": "release",
+          "gross": "10000",
+          "fee": "0"
+        }
+      ],
+      "expect": {
+        "state": "RELEASE_PENDING",
+        "amounts": {
+          "funded": 10000,
+          "held": 10000,
+          "released": 0,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      },
+      "final_step_error": "PROVIDER_OUTCOME_UNKNOWN"
+    },
+    {
+      "name": "duplicate release after completion",
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "10000",
+          "fee": "0"
+        },
+        {
+          "op": "leg_succeeded",
+          "leg": "l1"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l2",
+          "kind": "release",
+          "gross": "10000",
+          "fee": "0"
+        }
+      ],
+      "expect": {
+        "state": "RELEASED",
+        "amounts": {
+          "funded": 10000,
+          "held": 0,
+          "released": 10000,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      },
+      "final_step_error": "INVALID_TRANSITION"
+    },
+    {
+      "name": "duplicate success callback",
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "4000",
+          "fee": "0"
+        },
+        {
+          "op": "leg_succeeded",
+          "leg": "l1"
+        },
+        {
+          "op": "leg_succeeded",
+          "leg": "l1"
+        }
+      ],
+      "expect": {
+        "state": "HELD",
+        "amounts": {
+          "funded": 10000,
+          "held": 6000,
+          "released": 4000,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      },
+      "final_step_error": "INVALID_TRANSITION"
+    },
+    {
+      "name": "cannot release more than held",
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "10001",
+          "fee": "0"
+        }
+      ],
+      "expect": {
+        "state": "HELD",
+        "amounts": {
+          "funded": 10000,
+          "held": 10000,
+          "released": 0,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      },
+      "final_step_error": "INSUFFICIENT_FUNDS"
+    },
+    {
+      "name": "cannot release before hold",
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "10000",
+          "fee": "0"
+        }
+      ],
+      "expect": {
+        "state": "FUNDED",
+        "amounts": {
+          "funded": 10000,
+          "held": 10000,
+          "released": 0,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      },
+      "final_step_error": "INVALID_TRANSITION"
+    },
+    {
+      "name": "dispute needs non-submission confirmation",
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "10000",
+          "fee": "0"
+        },
+        {
+          "op": "dispute"
+        }
+      ],
+      "expect": {
+        "state": "RELEASE_PENDING",
+        "amounts": {
+          "funded": 10000,
+          "held": 10000,
+          "released": 0,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      },
+      "final_step_error": "PROVIDER_OUTCOME_UNKNOWN"
+    },
+    {
+      "name": "cannot cancel while funding unknown",
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "cancel",
+          "funding_outcome_unknown": true
+        }
+      ],
+      "expect": {
+        "state": "FUNDING_PENDING",
+        "amounts": {
+          "funded": 0,
+          "held": 0,
+          "released": 0,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      },
+      "final_step_error": "PROVIDER_OUTCOME_UNKNOWN"
+    },
+    {
+      "name": "late funding after expiry is unallocated",
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "expire"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        }
+      ],
+      "expect": {
+        "state": "EXPIRED",
+        "amounts": {
+          "funded": 0,
+          "held": 0,
+          "released": 0,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        },
+        "unallocated": 10000
+      }
+    },
+    {
+      "name": "withdrawn dispute returns to HELD",
+      "amendments": [
+        "F9"
+      ],
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "dispute"
+        },
+        {
+          "op": "withdraw_dispute"
+        }
+      ],
+      "expect": {
+        "state": "HELD",
+        "amounts": {
+          "funded": 10000,
+          "held": 10000,
+          "released": 0,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      }
+    },
+    {
+      "name": "notified chargeback blocks funds",
+      "proposals": [
+        "F3"
+      ],
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "reversal_notified",
+          "case": "c1",
+          "amount": "10000"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "1",
+          "fee": "0"
+        }
+      ],
+      "expect": {
+        "state": "HELD",
+        "amounts": {
+          "funded": 10000,
+          "held": 10000,
+          "released": 0,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      },
+      "final_step_error": "INSUFFICIENT_FUNDS"
+    },
+    {
+      "name": "rejected chargeback unblocks",
+      "proposals": [
+        "F3"
+      ],
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "reversal_notified",
+          "case": "c1",
+          "amount": "10000"
+        },
+        {
+          "op": "reversal_rejected",
+          "case": "c1"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "10000",
+          "fee": "0"
+        },
+        {
+          "op": "leg_succeeded",
+          "leg": "l1"
+        }
+      ],
+      "expect": {
+        "state": "RELEASED",
+        "amounts": {
+          "funded": 10000,
+          "held": 0,
+          "released": 10000,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      }
+    },
+    {
+      "name": "full chargeback before release",
+      "proposals": [
+        "F3"
+      ],
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "reversal_notified",
+          "case": "c1",
+          "amount": "10000"
+        },
+        {
+          "op": "reversal_confirmed",
+          "case": "c1",
+          "amount": "10000"
+        }
+      ],
+      "expect": {
+        "state": "REVERSED",
+        "amounts": {
+          "funded": 10000,
+          "held": 0,
+          "released": 0,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 10000,
+          "shortfall": 0
+        }
+      }
+    },
+    {
+      "name": "partial chargeback then release",
+      "proposals": [
+        "F3"
+      ],
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "reversal_confirmed",
+          "case": "c1",
+          "amount": "2500"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "7500",
+          "fee": "0"
+        },
+        {
+          "op": "leg_succeeded",
+          "leg": "l1"
+        }
+      ],
+      "expect": {
+        "state": "RELEASED",
+        "amounts": {
+          "funded": 10000,
+          "held": 0,
+          "released": 7500,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 2500,
+          "shortfall": 0
+        }
+      }
+    },
+    {
+      "name": "chargeback exceeds remaining held",
+      "proposals": [
+        "F3"
+      ],
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "8000",
+          "fee": "0"
+        },
+        {
+          "op": "leg_succeeded",
+          "leg": "l1"
+        },
+        {
+          "op": "reversal_confirmed",
+          "case": "c1",
+          "amount": "10000"
+        }
+      ],
+      "expect": {
+        "state": "RELEASED",
+        "amounts": {
+          "funded": 10000,
+          "held": 0,
+          "released": 8000,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 2000,
+          "shortfall": 8000
+        }
+      }
+    },
+    {
+      "name": "chargeback during in-flight leg then leg fails",
+      "proposals": [
+        "F3"
+      ],
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "8000",
+          "fee": "0"
+        },
+        {
+          "op": "reversal_confirmed",
+          "case": "c1",
+          "amount": "10000"
+        },
+        {
+          "op": "leg_failed",
+          "leg": "l1"
+        }
+      ],
+      "expect": {
+        "state": "REVERSED",
+        "amounts": {
+          "funded": 10000,
+          "held": 0,
+          "released": 0,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 10000,
+          "shortfall": 0
+        }
+      }
+    },
+    {
+      "name": "chargeback after terminal keeps history",
+      "proposals": [
+        "F3"
+      ],
+      "steps": [
+        {
+          "op": "initiate_funding"
+        },
+        {
+          "op": "funding_verified",
+          "amount": "10000"
+        },
+        {
+          "op": "hold"
+        },
+        {
+          "op": "submit_leg",
+          "leg": "l1",
+          "kind": "release",
+          "gross": "10000",
+          "fee": "0"
+        },
+        {
+          "op": "leg_succeeded",
+          "leg": "l1"
+        },
+        {
+          "op": "reversal_confirmed",
+          "case": "c1",
+          "amount": "10000"
+        }
+      ],
+      "expect": {
+        "state": "RELEASED",
+        "amounts": {
+          "funded": 10000,
+          "held": 0,
+          "released": 10000,
+          "refunded": 0,
+          "fee_allocated": 0,
+          "reversed": 0,
+          "shortfall": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Server-established authentication",
+  "x-silokit-version": "1.0.0-rc.1",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "person"
+        },
+        "person_id": {
+          "$ref": "../common/id-person.schema.json"
+        },
+        "authentication_assurance": {
+          "type": "string",
+          "enum": [
+            "single_factor",
+            "multi_factor",
+            "phishing_resistant"
+          ]
+        },
+        "authenticated_at": {
+          "$ref": "../common/timestamp.schema.json"
+        }
+      },
+      "required": [
+        "kind",
+        "person_id",
+        "authentication_assurance",
+        "authenticated_at"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "service"
+        },
+        "service_principal_id": {
+          "$ref": "../common/id-service-principal.schema.json"
+        },
+        "authenticated_at": {
+          "$ref": "../common/timestamp.schema.json"
+        }
+      },
+      "required": [
+        "kind",
+        "service_principal_id",
+        "authenticated_at"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

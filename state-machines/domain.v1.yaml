@@ -1,0 +1,44 @@
+machine: domain
+title: Domain (Gate 3, preliminary)
+version: 0.1.0
+origin: contract-author design; the spec does not define this lifecycle
+initial: pending_verification
+terminal:
+- released
+states:
+- pending_verification
+- verified
+- failed
+- active
+- released
+transitions:
+- from: pending_verification
+  to: verified
+  trigger: verify
+  source: contract-author
+- from: pending_verification
+  to: failed
+  trigger: verification_failed
+  source: contract-author
+- from: failed
+  to: pending_verification
+  trigger: retry
+  source: contract-author
+- from: verified
+  to: active
+  trigger: activate
+  source: contract-author
+  guards:
+  - approved_dns_change
+- from: verified
+  to: released
+  trigger: release
+  source: contract-author
+- from: active
+  to: released
+  trigger: release
+  source: contract-author
+- from: failed
+  to: released
+  trigger: release
+  source: contract-author

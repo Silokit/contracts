@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PERSONA (Hub)",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "role": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,63}$"
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "boolean",
+          "integer"
+        ]
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "invited",
+        "active",
+        "suspended",
+        "revoked"
+      ]
+    },
+    "membership_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "updated_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "persona_id",
+    "person_id",
+    "silo_id",
+    "role",
+    "attributes",
+    "status",
+    "membership_version",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

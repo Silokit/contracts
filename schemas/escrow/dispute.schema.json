@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dispute",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-amendments": [
+    "F9"
+  ],
+  "type": "object",
+  "properties": {
+    "dispute_id": {
+      "$ref": "../common/id-dispute.schema.json"
+    },
+    "escrow_id": {
+      "$ref": "../common/id-escrow.schema.json"
+    },
+    "case_type": {
+      "type": "string",
+      "enum": [
+        "in_escrow",
+        "post_release"
+      ]
+    },
+    "raised_by_persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "under_resolution",
+        "resolved",
+        "withdrawn"
+      ]
+    },
+    "resolution": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "release_gross": {
+              "$ref": "../common/money.schema.json"
+            },
+            "refund": {
+              "$ref": "../common/money.schema.json"
+            },
+            "decided_by": {
+              "type": "string"
+            },
+            "policy_decision_id": {
+              "$ref": "../common/id-decision.schema.json"
+            }
+          },
+          "required": [
+            "release_gross",
+            "refund",
+            "decided_by",
+            "policy_decision_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "withdrawal": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "withdrawn_by": {
+              "type": "string"
+            },
+            "policy_decision_id": {
+              "$ref": "../common/id-decision.schema.json"
+            }
+          },
+          "required": [
+            "withdrawn_by",
+            "policy_decision_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "x-silokit-amendment": "F9"
+    }
+  },
+  "required": [
+    "dispute_id",
+    "escrow_id",
+    "case_type",
+    "raised_by_persona_id",
+    "reason",
+    "status",
+    "resolution",
+    "withdrawal"
+  ],
+  "additionalProperties": false
+}

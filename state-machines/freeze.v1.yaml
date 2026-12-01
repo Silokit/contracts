@@ -1,0 +1,32 @@
+machine: freeze
+title: Freeze
+version: 0.2.0
+origin: contract-author design; the spec does not define this lifecycle
+initial: active
+terminal:
+- lifted
+states:
+- active
+- review_overdue
+- lifted
+transitions:
+- from: active
+  to: review_overdue
+  trigger: deadline_missed
+  source: approved
+  guards:
+  - escalate
+- from: active
+  to: lifted
+  trigger: lift
+  source: approved
+  guards: &id001
+  - reverser_has_authority
+  - reverser_not_subject
+- from: review_overdue
+  to: lifted
+  trigger: lift
+  source: approved
+  guards: *id001
+rules:
+- No transition lifts a freeze automatically.

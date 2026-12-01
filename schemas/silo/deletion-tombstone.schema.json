@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Durable deletion tombstone",
+  "description": "Kept outside the data it deletes and reapplied before any restored Silo becomes available.",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-proposals": [
+    "F4"
+  ],
+  "x-silokit-amendments": [
+    "F5"
+  ],
+  "type": "object",
+  "properties": {
+    "tombstone_id": {
+      "$ref": "../common/id-tombstone.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "subject_type": {
+      "type": "string",
+      "enum": [
+        "silo",
+        "person_data",
+        "record_set"
+      ]
+    },
+    "subject_ref": {
+      "type": "string"
+    },
+    "instruction": {
+      "type": "string",
+      "enum": [
+        "erase",
+        "de_identify",
+        "retain_restricted"
+      ]
+    },
+    "retention_plan_ref": {
+      "type": "string"
+    },
+    "recorded_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "applied_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "audit_id": {
+      "$ref": "../common/id-audit.schema.json"
+    }
+  },
+  "required": [
+    "tombstone_id",
+    "silo_id",
+    "subject_type",
+    "subject_ref",
+    "instruction",
+    "retention_plan_ref",
+    "recorded_at",
+    "applied_at",
+    "audit_id"
+  ],
+  "additionalProperties": false
+}

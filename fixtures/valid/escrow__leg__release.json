@@ -1,0 +1,24 @@
+{
+  "escrow_leg_id": "leg_01J00000000000000000000001",
+  "escrow_id": "esc_01J00000000000000000000001",
+  "kind": "release",
+  "gross": {
+    "amount": "10000",
+    "currency": "ZAR"
+  },
+  "fee": {
+    "amount": "1000",
+    "currency": "ZAR"
+  },
+  "beneficiary_ref": "psn_01J00000000000000000000002",
+  "authorization": {
+    "policy_decision_id": "dec_01J00000000000000000000001",
+    "evidence_id": "evd_01J00000000000000000000001"
+  },
+  "status": "approved",
+  "channel": "internal",
+  "provider_reference": null,
+  "result": null,
+  "audit_id": "aud_01J00000000000000000000001",
+  "idempotency_key_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

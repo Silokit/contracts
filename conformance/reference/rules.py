@@ -1,0 +1,292 @@
+"""Reference evaluation of contract rules that JSON Schema cannot express.
+
+This exists to keep the test vectors self-consistent. It is NOT an
+implementation of Silo Kit: no storage, concurrency, authorization or I/O.
+"""
+import hashlib
+import json
+from collections import defaultdict
+
+
+class RuleViolation(Exception):
+    def __init__(self, code):
+        super().__init__(code)
+        self.code = code
+
+
+# ---- canonical JSON (RFC 8785 subset: no floating point) ----
+def canonical(value):
+    if value is None:
+        return "null"
+    if value is True:
+        return "true"
+    if value is False:
+        return "false"
+    if isinstance(value, int):
+        if abs(value) > 2**53 - 1:
+            raise RuleViolation("VALIDATION_FAILED")
+        return str(value)
+    if isinstance(value, str):
+        return json.dumps(value, ensure_ascii=False)
+    if isinstance(value, list):
+        return "[" + ",".join(canonical(v) for v in value) + "]"
+    if isinstance(value, dict):
+        keys = sorted(value, key=lambda k: k.encode("utf-16-be"))
+        return "{" + ",".join(canonical(k) + ":" + canonical(value[k]) for k in keys) + "}"
+    raise RuleViolation("VALIDATION_FAILED")  # floats and other types
+
+
+def digest(value):
+    return "sha256:" + hashlib.sha256(canonical(value).encode("utf-8")).hexdigest()
+
+
+def request_hash(operation, path_params, body):
+    return digest({"operation": operation, "path_params": path_params, "body": body})
+
+
+# ---- audit chain ----
+def verify_chain(records, checkpoint=None):
+    """A chain alone cannot reveal removal of its tail; a trusted checkpoint can."""
+    previous, sequence = None, None
+    for record in records:
+        body = {k: v for k, v in record.items() if k != "hash"}
+        if record["hash"] != digest(body) or record["previous_hash"] != previous:
+            return False
+        if sequence is not None and int(record["sequence"]) != sequence + 1:
+            return False
+        previous, sequence = record["hash"], int(record["sequence"])
+    if checkpoint:
+        found = [r for r in records if r["sequence"] == checkpoint["sequence"]]
+        return bool(found) and found[0]["hash"] == checkpoint["head_hash"]
+    return True
+
+
+# ---- ledger ----
+def check_journal(lines, accounts):
+    if len(lines) < 2:
+        raise RuleViolation("VALIDATION_FAILED")
+    totals = defaultdict(int)
+    for line in lines:
+        amount = int(line["amount"]["amount"])
+        if amount <= 0 or line["direction"] not in ("debit", "credit"):
+            raise RuleViolation("VALIDATION_FAILED")
+        currency = line["amount"]["currency"]
+        if currency != accounts[line["account_id"]]:
+            raise RuleViolation("CURRENCY_MISMATCH")
+        totals[currency] += amount if line["direction"] == "debit" else -amount
+    if any(totals.values()):
+        raise RuleViolation("LEDGER_UNBALANCED")
+
+
+# ---- money ----
+def bps_half_up(amount, bps):
+    return (amount * bps + 5000) // 10000
+
+
+def total_fee(cumulative_gross, rule):
+    if cumulative_gross == 0:
+        return 0
+    fee = bps_half_up(cumulative_gross, rule.get("basis_points", 0)) + int(rule.get("fixed", 0))
+    if "minimum" in rule:
+        fee = max(fee, int(rule["minimum"]))
+    if "maximum" in rule:
+        fee = min(fee, int(rule["maximum"]))
+    return fee
+
+
+def leg_fees(release_grosses, rule):
+    """Fee per successful release leg, computed cumulatively to avoid drift."""
+    cumulative, charged, out = 0, 0, []
+    for gross in release_grosses:
+        cumulative += gross
+        fee = total_fee(cumulative, rule) - charged
+        if fee >= gross:
+            raise RuleViolation("VALIDATION_FAILED")
+        charged += fee
+        out.append(fee)
+    return out
+
+
+def allocate(total, weights):
+    """Largest remainder. Ties go to the bytewise-lowest allocation key."""
+    weight_sum = sum(weights.values())
+    if total < 0 or weight_sum <= 0 or any(w < 0 for w in weights.values()):
+        raise RuleViolation("VALIDATION_FAILED")
+    shares = {k: total * w // weight_sum for k, w in weights.items()}
+    order = sorted(weights, key=lambda k: (-(total * weights[k] % weight_sum), k.encode()))
+    for key in order[: total - sum(shares.values())]:
+        shares[key] += 1
+    return shares
+
+
+# ---- escrow ----
+TERMINAL = {"RELEASED", "REFUNDED", "SETTLED_SPLIT", "CANCELLED", "EXPIRED", "REVERSED"}
+BUCKETS = ("held", "released", "refunded", "fee_allocated", "reversed")
+
+
+class Escrow:
+    def __init__(self):
+        self.state = "CREATED"
+        self.a = dict.fromkeys(("funded", "shortfall") + BUCKETS, 0)
+        self.legs, self.blocks = {}, {}
+        self.unallocated = 0
+        self.disputed = False
+
+    def need(self, *states):
+        if self.state not in states:
+            raise RuleViolation("INVALID_TRANSITION")
+
+    def in_flight(self, kind=None):
+        return sum(l["gross"] for l in self.legs.values()
+                   if l["status"] in ("submitted", "unknown") and kind in (None, l["kind"]))
+
+    def blocked(self):
+        return sum(self.blocks.values())
+
+    def spendable(self):
+        return self.a["held"] - self.blocked() - self.in_flight()
+
+    def terminal_state(self):
+        if self.a["released"] and self.a["refunded"]:
+            return "SETTLED_SPLIT"
+        if self.a["released"]:
+            return "RELEASED"
+        return "REFUNDED" if self.a["refunded"] else "REVERSED"
+
+    def settle_state(self):
+        if self.a["held"] == 0:
+            self.state = self.terminal_state()
+        elif self.state in ("RELEASE_PENDING", "REFUND_PENDING"):
+            self.state = "HELD"
+
+    def apply(self, e):
+        op = e["op"]
+        amount = int(e.get("amount", e.get("gross", 0)))
+        if op == "initiate_funding":
+            self.need("CREATED", "FUNDING_FAILED")
+            self.state = "FUNDING_PENDING"
+        elif op == "funding_failed":
+            self.need("FUNDING_PENDING")
+            self.state = "FUNDING_FAILED"
+        elif op in ("cancel", "expire"):
+            self.need("CREATED", "FUNDING_PENDING", "FUNDING_FAILED")
+            if e.get("funding_outcome_unknown"):
+                raise RuleViolation("PROVIDER_OUTCOME_UNKNOWN")
+            self.state = "CANCELLED" if op == "cancel" else "EXPIRED"
+        elif op == "funding_verified":
+            if self.state in ("CANCELLED", "EXPIRED"):
+                self.unallocated += amount
+                return
+            self.need("FUNDING_PENDING")
+            self.a["funded"] += amount
+            self.a["held"] += amount
+            self.state = "FUNDED"
+        elif op == "hold":
+            self.need("FUNDED")
+            self.state = "HELD"
+        elif op == "submit_leg":
+            if any(l["status"] == "unknown" for l in self.legs.values()):
+                raise RuleViolation("PROVIDER_OUTCOME_UNKNOWN")
+            self.need("HELD", "RESOLUTION_PENDING")
+            fee = int(e.get("fee", 0))
+            if amount <= 0 or fee < 0 or fee >= amount or (e["kind"] == "refund" and fee):
+                raise RuleViolation("VALIDATION_FAILED")
+            if amount > self.spendable():
+                raise RuleViolation("INSUFFICIENT_FUNDS")
+            if e["leg"] in self.legs:
+                raise RuleViolation("IDEMPOTENCY_CONFLICT")
+            self.legs[e["leg"]] = {"kind": e["kind"], "gross": amount, "fee": fee, "status": "submitted"}
+            self.state = "RELEASE_PENDING" if e["kind"] == "release" else "REFUND_PENDING"
+        elif op in ("leg_succeeded", "leg_failed", "leg_unknown"):
+            leg = self.legs[e["leg"]]
+            if leg["status"] not in ("submitted", "unknown"):
+                raise RuleViolation("INVALID_TRANSITION")
+            self.need("RELEASE_PENDING", "REFUND_PENDING")
+            if op == "leg_unknown":
+                leg["status"] = "unknown"
+                return
+            if op == "leg_succeeded":
+                leg["status"] = "succeeded"
+                self.a["held"] -= leg["gross"]
+                if leg["kind"] == "release":
+                    self.a["released"] += leg["gross"] - leg["fee"]
+                    self.a["fee_allocated"] += leg["fee"]
+                else:
+                    self.a["refunded"] += leg["gross"]
+            else:
+                leg["status"] = "failed"
+                # Returned funds first cover any shortfall already recorded.
+                recover = min(self.a["shortfall"], self.spendable())
+                self.a["shortfall"] -= recover
+                self.a["held"] -= recover
+                self.a["reversed"] += recover
+            self.settle_state()
+        elif op == "dispute":
+            self.need("HELD", "RELEASE_PENDING", "REFUND_PENDING")
+            if self.in_flight():
+                if not e.get("non_submission_confirmed"):
+                    raise RuleViolation("PROVIDER_OUTCOME_UNKNOWN")
+                for leg in self.legs.values():
+                    if leg["status"] in ("submitted", "unknown"):
+                        leg["status"] = "cancelled"
+            self.state = "DISPUTED"
+        elif op == "start_resolution":
+            self.need("DISPUTED")
+            self.state = "RESOLUTION_PENDING"
+        elif op == "withdraw_dispute":
+            self.need("DISPUTED", "RESOLUTION_PENDING")
+            self.state = "HELD"
+        elif op == "reversal_notified":
+            if self.state not in TERMINAL:
+                self.blocks[e["case"]] = max(0, min(amount, self.spendable()))
+        elif op == "reversal_rejected":
+            self.blocks.pop(e["case"], None)
+        elif op == "reversal_confirmed":
+            self.blocks.pop(e["case"], None)
+            if self.state in TERMINAL:
+                return  # recorded on the linked case; terminal history is not rewritten
+            self.need("FUNDED", "HELD", "RELEASE_PENDING", "REFUND_PENDING", "DISPUTED", "RESOLUTION_PENDING")
+            applied = max(0, min(amount, self.spendable()))
+            self.a["held"] -= applied
+            self.a["reversed"] += applied
+            self.a["shortfall"] += amount - applied
+            if self.a["held"] == 0:
+                self.state = self.terminal_state()
+        else:
+            raise RuleViolation("VALIDATION_FAILED")
+
+    def check_invariant(self):
+        assert self.a["funded"] == sum(self.a[b] for b in BUCKETS), self.a
+        assert all(v >= 0 for v in self.a.values()), self.a
+        assert self.blocked() + self.in_flight() <= self.a["held"], self.a
+
+
+# ---- idempotency ----
+def idempotency_outcome(existing, incoming_hash):
+    if existing is None:
+        return "execute"
+    if existing["request_hash"] != incoming_hash:
+        return "IDEMPOTENCY_CONFLICT"
+    return {"in_progress": "IDEMPOTENCY_IN_PROGRESS",
+            "needs_reconciliation": "IDEMPOTENCY_IN_PROGRESS"}.get(existing["status"], "return_stored_result")
+
+
+# ---- policy ----
+def evaluate_policy(rules, request):
+    def holds(c):
+        actual = request.get("attributes", {}).get(c["attribute"])
+        if actual is None:
+            return False
+        op, v = c["operator"], c.get("value")
+        return {"eq": lambda: actual == v, "neq": lambda: actual != v, "in": lambda: actual in v,
+                "lte": lambda: actual <= v, "gte": lambda: actual >= v,
+                "is_true": lambda: actual is True, "is_false": lambda: actual is False}[op]()
+
+    def matches(r):
+        who = (request.get("role") in r.get("roles", [])
+               or request.get("service_principal_id") in r.get("service_principal_ids", []) and request.get("service_principal_id") is not None)
+        return (who and request["action"] in r["actions"] and request["resource_type"] in r["resource_types"]
+                and all(holds(c) for c in r.get("conditions", [])))
+
+    effects = {r["effect"] for r in rules if matches(r)}
+    return "ALLOW" if effects == {"ALLOW"} else "DENY"

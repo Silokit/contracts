@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RefundIssued v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "spec",
+  "type": "object",
+  "properties": {
+    "refund_id": {
+      "$ref": "../schemas/common/id-refund.schema.json"
+    },
+    "payment_intent_id": {
+      "$ref": "../schemas/common/id-payment-intent.schema.json"
+    },
+    "escrow_leg_id": {
+      "anyOf": [
+        {
+          "$ref": "../schemas/common/id-escrow-leg.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "amount": {
+      "$ref": "../schemas/common/positive-money.schema.json"
+    },
+    "journal_id": {
+      "$ref": "../schemas/common/id-journal.schema.json"
+    }
+  },
+  "required": [
+    "refund_id",
+    "payment_intent_id",
+    "escrow_leg_id",
+    "amount",
+    "journal_id"
+  ],
+  "additionalProperties": false
+}

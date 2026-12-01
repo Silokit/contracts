@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PaymentVerified v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "spec",
+  "type": "object",
+  "properties": {
+    "payment_intent_id": {
+      "$ref": "../schemas/common/id-payment-intent.schema.json"
+    },
+    "order_id": {
+      "anyOf": [
+        {
+          "$ref": "../schemas/common/id-order.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "amount": {
+      "$ref": "../schemas/common/positive-money.schema.json"
+    },
+    "evidence_id": {
+      "$ref": "../schemas/common/id-evidence.schema.json"
+    },
+    "settlement_status": {
+      "enum": [
+        "collected",
+        "settled"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "test",
+        "live"
+      ]
+    }
+  },
+  "required": [
+    "payment_intent_id",
+    "order_id",
+    "amount",
+    "evidence_id",
+    "settlement_status",
+    "mode"
+  ],
+  "additionalProperties": false
+}

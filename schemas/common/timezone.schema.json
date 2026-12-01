@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IANA time zone",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "string",
+  "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+)*$",
+  "description": "IANA zone name, used for display and business calendars only. Stored times are UTC."
+}

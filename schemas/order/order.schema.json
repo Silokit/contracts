@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order",
+  "description": "Dispute, refund and chargeback status lives on Escrow and payment records.",
+  "x-silokit-version": "1.0.0-rc.2",
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "$ref": "../common/id-order.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "buyer_persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "seller_persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "$ref": "line.schema.json"
+      },
+      "minItems": 1
+    },
+    "total": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "created",
+        "awaiting_payment",
+        "paid",
+        "shipped",
+        "delivered",
+        "confirmed",
+        "completed",
+        "cancelled"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "updated_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "order_id",
+    "silo_id",
+    "buyer_persona_id",
+    "seller_persona_id",
+    "lines",
+    "total",
+    "status",
+    "version",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,13 @@
+{
+  "seller_persona_id": "psn_01J00000000000000000000001",
+  "lines": [
+    {
+      "product_id": "prd_01J00000000000000000000001",
+      "quantity": 1,
+      "unit_price": {
+        "amount": "1",
+        "currency": "ZAR"
+      }
+    }
+  ]
+}

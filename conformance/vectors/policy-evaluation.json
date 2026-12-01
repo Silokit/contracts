@@ -1,0 +1,121 @@
+{
+  "rules": [
+    {
+      "rule_id": "r1",
+      "effect": "ALLOW",
+      "roles": [
+        "buyer"
+      ],
+      "actions": [
+        "CONFIRM"
+      ],
+      "resource_types": [
+        "order"
+      ],
+      "conditions": [
+        {
+          "attribute": "is_owner",
+          "operator": "is_true"
+        }
+      ]
+    },
+    {
+      "rule_id": "r2",
+      "effect": "DENY",
+      "roles": [
+        "buyer"
+      ],
+      "actions": [
+        "CONFIRM"
+      ],
+      "resource_types": [
+        "order"
+      ],
+      "conditions": [
+        {
+          "attribute": "frozen",
+          "operator": "is_true"
+        }
+      ]
+    },
+    {
+      "rule_id": "r3",
+      "effect": "ALLOW",
+      "actions": [
+        "REFUND"
+      ],
+      "resource_types": [
+        "escrow"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "owner allowed",
+      "request": {
+        "role": "buyer",
+        "action": "CONFIRM",
+        "resource_type": "order",
+        "attributes": {
+          "is_owner": true
+        }
+      },
+      "effect": "ALLOW"
+    },
+    {
+      "name": "role alone is insufficient",
+      "request": {
+        "role": "buyer",
+        "action": "CONFIRM",
+        "resource_type": "order",
+        "attributes": {
+          "is_owner": false
+        }
+      },
+      "effect": "DENY"
+    },
+    {
+      "name": "deny wins",
+      "request": {
+        "role": "buyer",
+        "action": "CONFIRM",
+        "resource_type": "order",
+        "attributes": {
+          "is_owner": true,
+          "frozen": true
+        }
+      },
+      "effect": "DENY"
+    },
+    {
+      "name": "seller cannot refund",
+      "request": {
+        "role": "seller",
+        "action": "REFUND",
+        "resource_type": "escrow",
+        "attributes": {}
+      },
+      "effect": "DENY"
+    },
+    {
+      "name": "rule naming nobody matches nobody",
+      "request": {
+        "role": "support",
+        "action": "REFUND",
+        "resource_type": "escrow",
+        "attributes": {}
+      },
+      "effect": "DENY"
+    },
+    {
+      "name": "missing policy",
+      "request": {
+        "role": "buyer",
+        "action": "DELETE",
+        "resource_type": "order",
+        "attributes": {}
+      },
+      "effect": "DENY"
+    }
+  ]
+}

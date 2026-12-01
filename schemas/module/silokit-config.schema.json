@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "silokit.yaml application configuration",
+  "description": "real_money cannot be switched on by application configuration. Enablement is a separate signed record (security/real-money-enablement).",
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-proposals": [
+    "F6"
+  ],
+  "type": "object",
+  "properties": {
+    "contracts_version": {
+      "type": "string"
+    },
+    "application": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "source_directory": {
+          "type": "string",
+          "pattern": "^src/"
+        }
+      },
+      "required": [
+        "name",
+        "source_directory"
+      ],
+      "additionalProperties": false
+    },
+    "real_money": {
+      "const": false
+    },
+    "security_mode": {
+      "type": "string",
+      "enum": [
+        "puppy",
+        "guard_dog"
+      ]
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "development",
+        "staging",
+        "production"
+      ]
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,63}$"
+          },
+          "version": {
+            "$ref": "../common/semver.schema.json"
+          }
+        },
+        "required": [
+          "name",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "contracts_version",
+    "application",
+    "real_money",
+    "security_mode",
+    "environment",
+    "modules"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "environment": {
+            "const": "production"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "security_mode": {
+            "const": "guard_dog"
+          }
+        }
+      }
+    }
+  ]
+}

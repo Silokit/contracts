@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Webhook routing reference (Hub)",
+  "description": "endpoint_ref routes only. It is not a credential.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "endpoint_ref": {
+      "$ref": "../common/id-webhook-endpoint.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "provider_account_id": {
+      "$ref": "../common/id-provider-account.schema.json"
+    },
+    "integration_config_ref": {
+      "type": "string"
+    },
+    "secret_ref": {
+      "$ref": "../common/secret-ref.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "revoked"
+      ]
+    }
+  },
+  "required": [
+    "endpoint_ref",
+    "silo_id",
+    "provider",
+    "provider_account_id",
+    "integration_config_ref",
+    "secret_ref",
+    "status"
+  ],
+  "additionalProperties": false
+}

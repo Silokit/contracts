@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chargeback or provider reversal",
+  "description": "notified: block up to the amount of unsubmitted held funds. confirmed: applied_to_held + shortfall = amount, with compensating journals. rejected: unblock.",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-proposals": [
+    "F3"
+  ],
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "$ref": "../common/id-case.schema.json"
+    },
+    "escrow_id": {
+      "$ref": "../common/id-escrow.schema.json"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "chargeback",
+        "provider_reversal"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "notified",
+        "confirmed",
+        "rejected"
+      ]
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "applied_to_held": {
+      "$ref": "../common/money.schema.json"
+    },
+    "shortfall": {
+      "$ref": "../common/money.schema.json"
+    },
+    "provider_reference": {
+      "type": "string"
+    },
+    "original_event_ref": {
+      "type": "string"
+    },
+    "journal_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/id-journal.schema.json"
+      }
+    },
+    "recorded_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "case_id",
+    "escrow_id",
+    "type",
+    "status",
+    "amount",
+    "applied_to_held",
+    "shortfall",
+    "provider_reference",
+    "original_event_ref",
+    "journal_ids",
+    "recorded_at"
+  ],
+  "additionalProperties": false
+}

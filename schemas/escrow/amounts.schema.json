@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Escrow confirmed amounts",
+  "description": "Proposed invariant: funded = held + released + refunded + fee_allocated + reversed. The approved v12.1.1 invariant has no fee_allocated or reversed term. blocked and pending_* are subsets of held; shortfall is outside the sum.",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-proposals": [
+    "F2",
+    "F3"
+  ],
+  "type": "object",
+  "properties": {
+    "currency": {
+      "$ref": "../common/currency.schema.json"
+    },
+    "funded": {
+      "$ref": "../common/amount.schema.json"
+    },
+    "held": {
+      "$ref": "../common/amount.schema.json"
+    },
+    "released": {
+      "$ref": "../common/amount.schema.json"
+    },
+    "refunded": {
+      "$ref": "../common/amount.schema.json"
+    },
+    "fee_allocated": {
+      "$ref": "../common/amount.schema.json",
+      "x-silokit-proposal": "F2"
+    },
+    "reversed": {
+      "$ref": "../common/amount.schema.json",
+      "x-silokit-proposal": "F3"
+    },
+    "blocked": {
+      "$ref": "../common/amount.schema.json",
+      "x-silokit-proposal": "F3"
+    },
+    "pending_release": {
+      "$ref": "../common/amount.schema.json"
+    },
+    "pending_refund": {
+      "$ref": "../common/amount.schema.json"
+    },
+    "shortfall": {
+      "$ref": "../common/amount.schema.json",
+      "x-silokit-proposal": "F3"
+    }
+  },
+  "required": [
+    "currency",
+    "funded",
+    "held",
+    "released",
+    "refunded",
+    "fee_allocated",
+    "reversed",
+    "blocked",
+    "pending_release",
+    "pending_refund",
+    "shortfall"
+  ],
+  "additionalProperties": false
+}

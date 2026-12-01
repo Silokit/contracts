@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fee calculation",
+  "description": "net + fee = gross, one currency.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "fee_rule_id": {
+      "$ref": "../common/id-fee-rule.schema.json"
+    },
+    "fee_rule_version": {
+      "$ref": "../common/semver.schema.json"
+    },
+    "gross": {
+      "$ref": "../common/money.schema.json"
+    },
+    "fee": {
+      "$ref": "../common/money.schema.json"
+    },
+    "net": {
+      "$ref": "../common/money.schema.json"
+    }
+  },
+  "required": [
+    "fee_rule_id",
+    "fee_rule_version",
+    "gross",
+    "fee",
+    "net"
+  ],
+  "additionalProperties": false
+}

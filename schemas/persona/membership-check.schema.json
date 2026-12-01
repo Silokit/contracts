@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hub membership check",
+  "description": "Only \"member\" permits continuing. Money and administrative actions require a live check (max_age_seconds = 0).",
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-amendments": [
+    "F7"
+  ],
+  "type": "object",
+  "properties": {
+    "persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "member",
+        "not_member",
+        "suspended",
+        "unverifiable"
+      ]
+    },
+    "membership_version": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "verified_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "max_age_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60,
+      "x-silokit-amendment": "F7"
+    }
+  },
+  "required": [
+    "persona_id",
+    "person_id",
+    "silo_id",
+    "result",
+    "membership_version",
+    "verified_at",
+    "max_age_seconds"
+  ],
+  "additionalProperties": false
+}

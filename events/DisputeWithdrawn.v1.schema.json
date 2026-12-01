@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DisputeWithdrawn v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "x-silokit-amendments": [
+    "F9"
+  ],
+  "type": "object",
+  "properties": {
+    "dispute_id": {
+      "$ref": "../schemas/common/id-dispute.schema.json"
+    },
+    "escrow_id": {
+      "$ref": "../schemas/common/id-escrow.schema.json"
+    }
+  },
+  "required": [
+    "dispute_id",
+    "escrow_id"
+  ],
+  "additionalProperties": false
+}

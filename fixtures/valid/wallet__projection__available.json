@@ -1,0 +1,12 @@
+{
+  "wallet_id": "wal_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "owner_persona_id": "psn_01J00000000000000000000001",
+  "currency": "ZAR",
+  "balances": {
+    "available": "9000"
+  },
+  "ledger_position": "3",
+  "projected_at": "2026-11-30T12:00:00Z",
+  "reconciliation_status": "reconciled"
+}

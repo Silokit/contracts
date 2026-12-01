@@ -1,0 +1,12 @@
+{
+  "fee_entitlement_id": "fee_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "escrow_id": "esc_01J00000000000000000000001",
+  "escrow_leg_id": "leg_01J00000000000000000000001",
+  "amount": {
+    "amount": "1000",
+    "currency": "ZAR"
+  },
+  "journal_id": "jnl_01J00000000000000000000001",
+  "collection_status": "outstanding"
+}

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Idempotency record",
+  "description": "Unique on (scope, principal_id, operation, key_hash). retain_until is at least 90 days after completed_at. Unresolved records never expire.",
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-amendments": [
+    "F8"
+  ],
+  "type": "object",
+  "properties": {
+    "scope": {
+      "$ref": "../common/scope.schema.json",
+      "x-silokit-amendment": "F8"
+    },
+    "principal_id": {
+      "type": "string",
+      "pattern": "^(per|spn)_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "endpoint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "key_hash": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "request_hash": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_progress",
+        "completed",
+        "failed_final",
+        "needs_reconciliation"
+      ]
+    },
+    "result_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "response_status": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 599
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "completed_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "retain_until": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "request_id": {
+      "$ref": "../common/id-request.schema.json"
+    },
+    "correlation_id": {
+      "$ref": "../common/id-correlation.schema.json"
+    }
+  },
+  "required": [
+    "scope",
+    "principal_id",
+    "operation",
+    "endpoint",
+    "key_hash",
+    "request_hash",
+    "status",
+    "result_ref",
+    "response_status",
+    "created_at",
+    "completed_at",
+    "retain_until",
+    "request_id",
+    "correlation_id"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "completed",
+              "failed_final"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "completed_at": {
+            "type": "string"
+          },
+          "retain_until": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "in_progress",
+              "needs_reconciliation"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "completed_at": {
+            "type": "null"
+          },
+          "retain_until": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

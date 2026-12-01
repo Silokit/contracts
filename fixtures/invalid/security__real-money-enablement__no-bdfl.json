@@ -1,0 +1,56 @@
+{
+  "release_version": "1.0.0",
+  "release_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "installation_id": "example-install",
+  "countries": [
+    "ZA"
+  ],
+  "reviews": [
+    {
+      "review_id": "rvw_01J00000000000000000000001",
+      "reviewer": "reviewer-a",
+      "author": "founder",
+      "qualification": "example qualification",
+      "areas": [
+        "financial",
+        "security"
+      ],
+      "covers_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "covers_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "verdict": "approved",
+      "completed_at": "2026-11-30T12:00:00Z"
+    },
+    {
+      "review_id": "rvw_01J00000000000000000000002",
+      "reviewer": "reviewer-b",
+      "author": "founder",
+      "qualification": "example qualification",
+      "areas": [
+        "financial",
+        "security"
+      ],
+      "covers_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "covers_artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "verdict": "approved",
+      "completed_at": "2026-11-30T12:00:00Z"
+    }
+  ],
+  "checks": {
+    "financial_invariant_tests": true,
+    "provider_readiness": true,
+    "custody_and_settlement_approved": true,
+    "country_legal_assessment": true,
+    "kyc_aml_satisfied_or_not_required": true,
+    "reconciliation_verified": true,
+    "disaster_recovery_tested": true
+  },
+  "evidence_refs": [
+    "evidence-pack"
+  ],
+  "operator_approval": {
+    "approver": "operator",
+    "approved_at": "2026-11-30T12:00:00Z",
+    "signature": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  }
+}

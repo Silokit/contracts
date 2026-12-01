@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Security context",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "ip": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "device_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "authentication_assurance": {
+      "type": "string",
+      "enum": [
+        "none",
+        "single_factor",
+        "multi_factor",
+        "phishing_resistant",
+        "service_credential",
+        "provider_signature"
+      ]
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical",
+        "unknown"
+      ]
+    }
+  },
+  "required": [
+    "ip",
+    "device_id",
+    "authentication_assurance",
+    "risk_level"
+  ],
+  "additionalProperties": false
+}

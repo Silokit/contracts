@@ -1,0 +1,9 @@
+{
+  "fee_rule_id": "fer_01J00000000000000000000001",
+  "version": "1.0.0",
+  "type": "basis_points",
+  "basis_points": 1000,
+  "rounding": "half_up",
+  "payer": "seller",
+  "effective_from": "2026-11-30T12:00:00Z"
+}

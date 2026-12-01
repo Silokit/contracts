@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FreezeApplied v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "type": "object",
+  "properties": {
+    "freeze_id": {
+      "$ref": "../schemas/common/id-freeze.schema.json"
+    },
+    "freeze_scope": {
+      "enum": [
+        "account",
+        "wallet",
+        "order",
+        "silo",
+        "platform"
+      ]
+    },
+    "target_ref": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "freeze_id",
+    "freeze_scope",
+    "target_ref"
+  ],
+  "additionalProperties": false
+}

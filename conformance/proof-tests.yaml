@@ -1,0 +1,164 @@
+# Spec 14.4. These contracts do NOT satisfy any proof test. Each one must pass against a real
+# implementation with unit and database integration tests. gate = proposed gate by which it must pass.
+proof_tests:
+- id: PT01
+  requirement: Cross-Silo access is blocked
+  gate: 1
+  contract_artifacts:
+  - schemas/silo/silo-context.schema.json
+  status: implementation_required
+- id: PT02
+  requirement: Invalid PERSONA is denied
+  gate: 1
+  contract_artifacts:
+  - schemas/persona/membership-check.schema.json
+  status: implementation_required
+- id: PT03
+  requirement: Missing Policy is denied
+  gate: 1
+  contract_artifacts:
+  - conformance/vectors/policy-evaluation.json
+  status: implementation_required
+- id: PT04
+  requirement: Duplicate Order requests create no duplicates
+  gate: 2
+  contract_artifacts:
+  - conformance/vectors/idempotency.json
+  status: implementation_required
+- id: PT05
+  requirement: Duplicate webhooks create no duplicate postings
+  gate: 2
+  contract_artifacts:
+  - schemas/idempotency/provider-event-reference.schema.json
+  - state-machines/webhook-event.v1.yaml
+  status: implementation_required
+- id: PT06
+  requirement: Unbalanced Ledger entries are rejected, including per-currency imbalance
+  gate: 2
+  contract_artifacts:
+  - conformance/vectors/ledger-balance.json
+  status: implementation_required
+- id: PT07
+  requirement: Invalid Escrow transitions are rejected
+  gate: 2
+  contract_artifacts:
+  - state-machines/escrow.v1.yaml
+  - conformance/vectors/escrow-scenarios.json
+  status: implementation_required
+- id: PT08
+  requirement: Unauthorized refunds are denied and audited
+  gate: 2
+  contract_artifacts:
+  - conformance/vectors/policy-evaluation.json
+  - fixtures/valid/audit__record__denied-refund.json
+  status: implementation_required
+- id: PT09
+  requirement: Audit tampering is prevented or detected
+  gate: 1
+  contract_artifacts:
+  - conformance/vectors/audit-chain.json
+  status: implementation_required
+- id: PT10
+  requirement: Failed event deliveries retry safely
+  gate: 1
+  contract_artifacts:
+  - state-machines/outbox-message.v1.yaml
+  status: implementation_required
+- id: PT11
+  requirement: Incompatible modules are rejected
+  gate: 1
+  contract_artifacts:
+  - state-machines/module-installation.v1.yaml
+  status: implementation_required
+- id: PT12
+  requirement: Secret exposure is detected
+  gate: 2
+  contract_artifacts:
+  - security/never-log.json
+  status: implementation_required
+- id: PT13
+  requirement: Forged or mismatched webhook routing has no financial effect
+  gate: 2
+  contract_artifacts:
+  - schemas/payment/webhook-processing-result.schema.json
+  status: implementation_required
+- id: PT14
+  requirement: Service principals cannot act outside their scope
+  gate: 1
+  contract_artifacts:
+  - schemas/policy/service-principal.schema.json
+  status: implementation_required
+- id: PT15
+  requirement: Concurrent spending cannot overdraw or double-reserve
+  gate: 2
+  contract_artifacts:
+  - schemas/wallet/authorization-balance.schema.json
+  status: implementation_required
+- id: PT16
+  requirement: Key reuse with a changed payload conflicts
+  gate: 1
+  contract_artifacts:
+  - conformance/vectors/idempotency.json
+  - conformance/vectors/canonical-hash.json
+  status: implementation_required
+- id: PT17
+  requirement: Concurrent duplicate requests produce one financial effect
+  gate: 2
+  contract_artifacts:
+  - conformance/vectors/idempotency.json
+  status: implementation_required
+- id: PT18
+  requirement: Partial settlement preserves Escrow amount totals
+  gate: 2
+  contract_artifacts:
+  - conformance/vectors/escrow-scenarios.json
+  status: implementation_required
+- id: PT19
+  requirement: Chargebacks preserve history
+  gate: 2
+  contract_artifacts:
+  - conformance/vectors/escrow-scenarios.json
+  status: implementation_required
+- id: PT20
+  requirement: Unknown provider outcomes do not trigger a second payout
+  gate: 2
+  contract_artifacts:
+  - state-machines/payout.v1.yaml
+  - conformance/vectors/escrow-scenarios.json
+  status: implementation_required
+- id: PT21
+  requirement: Withdrawal without required evidence is denied
+  gate: 2
+  contract_artifacts:
+  - schemas/payment/evidence-withdrawal.schema.json
+  status: implementation_required
+- id: PT22
+  requirement: Point-in-time restore and reconciliation succeed before payouts resume
+  gate: 2
+  contract_artifacts:
+  - schemas/security/recovery-report.schema.json
+  status: implementation_required
+- id: PT23
+  requirement: Connection pooling cannot leak Silo context
+  gate: 1
+  contract_artifacts:
+  - schemas/silo/silo-context.schema.json
+  status: implementation_required
+- id: PT24
+  requirement: Membership revocation is enforced within the documented consistency window
+  gate: 1
+  contract_artifacts:
+  - schemas/policy/freshness-requirement.schema.json
+  status: implementation_required
+- id: PT25
+  requirement: Silo deletion is reapplied after restoration
+  gate: 1
+  contract_artifacts:
+  - schemas/silo/deletion-tombstone.schema.json
+  status: implementation_required
+- id: PT26
+  requirement: Cross-database workflows recover from partial completion
+  gate: 1
+  contract_artifacts:
+  - schemas/silo/cross-database-workflow.schema.json
+  status: implementation_required

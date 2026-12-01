@@ -1,0 +1,36 @@
+machine: outbox-message
+title: Outbox message
+version: 1.0.0-rc.1
+origin: contract-author design; the spec does not define this lifecycle
+initial: pending
+terminal:
+- published
+states:
+- pending
+- publishing
+- published
+- dead_lettered
+transitions:
+- from: pending
+  to: publishing
+  trigger: claimed
+  source: contract-author
+- from: publishing
+  to: published
+  trigger: broker_ack
+  source: contract-author
+- from: publishing
+  to: pending
+  trigger: retry_or_lease_expired
+  source: contract-author
+- from: publishing
+  to: dead_lettered
+  trigger: attempts_exhausted
+  source: contract-author
+- from: dead_lettered
+  to: pending
+  trigger: operator_replay
+  source: contract-author
+  guards:
+  - policy_allow
+  - audit_record

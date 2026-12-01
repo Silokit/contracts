@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lift a freeze",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "false_positive": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "reason",
+    "false_positive"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,29 @@
+{
+  "name": "stokvel",
+  "version": "1.0.0",
+  "class": "domain_template",
+  "contracts_version": "^0.1",
+  "core_constraint": "^1.0",
+  "dependencies": [],
+  "capabilities": [
+    {
+      "id": "stokvel.members",
+      "extension_contract": "MembersExtension",
+      "extension_contract_version": "1.0.0"
+    }
+  ],
+  "permissions": {
+    "database": "via_core_repositories",
+    "network_hosts": [],
+    "secrets": [],
+    "actions": [
+      "READ"
+    ]
+  },
+  "events": {
+    "publishes": [],
+    "subscribes": []
+  },
+  "owner": "example",
+  "isolation": "in_process_trusted"
+}

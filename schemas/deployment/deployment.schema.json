@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Deployment",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "deployment_id": {
+      "$ref": "../common/id-deployment.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "change_id": {
+      "$ref": "../common/id-change.schema.json"
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "development",
+        "staging",
+        "production"
+      ]
+    },
+    "artifact_digest": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "hosting_adapter": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "running",
+        "verifying",
+        "succeeded",
+        "failed",
+        "rolling_back",
+        "rolled_back"
+      ]
+    },
+    "previous_deployment_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-deployment.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "deployment_id",
+    "silo_id",
+    "change_id",
+    "environment",
+    "artifact_digest",
+    "hosting_adapter",
+    "status",
+    "previous_deployment_id"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,62 @@
+machine: gig
+title: Gig (Gate 3, preliminary)
+version: 0.1.0
+origin: contract-author design; the spec does not define this lifecycle
+initial: draft
+terminal:
+- approved
+- cancelled
+states:
+- draft
+- open
+- assigned
+- in_progress
+- submitted
+- approved
+- rejected
+- cancelled
+transitions:
+- from: draft
+  to: open
+  trigger: publish
+  source: contract-author
+- from: open
+  to: assigned
+  trigger: assign
+  source: contract-author
+- from: assigned
+  to: in_progress
+  trigger: start
+  source: contract-author
+- from: in_progress
+  to: submitted
+  trigger: submit
+  source: contract-author
+- from: submitted
+  to: approved
+  trigger: approve
+  source: contract-author
+- from: submitted
+  to: rejected
+  trigger: reject
+  source: contract-author
+- from: rejected
+  to: in_progress
+  trigger: rework
+  source: contract-author
+- from: draft
+  to: cancelled
+  trigger: cancel
+  source: contract-author
+  guards: &id001
+  - funds_resolved
+- from: open
+  to: cancelled
+  trigger: cancel
+  source: contract-author
+  guards: *id001
+- from: assigned
+  to: cancelled
+  trigger: cancel
+  source: contract-author
+  guards: *id001

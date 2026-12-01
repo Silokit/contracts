@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProviderReversalRecorded v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "x-silokit-proposals": [
+    "F3"
+  ],
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "$ref": "../schemas/common/id-case.schema.json"
+    },
+    "escrow_id": {
+      "$ref": "../schemas/common/id-escrow.schema.json"
+    },
+    "status": {
+      "enum": [
+        "notified",
+        "confirmed",
+        "rejected"
+      ]
+    },
+    "amount": {
+      "$ref": "../schemas/common/positive-money.schema.json"
+    },
+    "shortfall": {
+      "$ref": "../schemas/common/money.schema.json"
+    }
+  },
+  "required": [
+    "case_id",
+    "escrow_id",
+    "status",
+    "amount",
+    "shortfall"
+  ],
+  "additionalProperties": false
+}

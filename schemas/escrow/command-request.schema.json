@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Escrow command",
+  "description": "The server derives the beneficiary: the order's payee for a release, the original payer for a refund.",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "evidence_id": {
+      "$ref": "../common/id-evidence.schema.json"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "expected_version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "amount",
+    "evidence_id",
+    "reason",
+    "expected_version"
+  ],
+  "additionalProperties": false
+}

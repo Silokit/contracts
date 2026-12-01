@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Currency code",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "string",
+  "enum": [
+    "BWP",
+    "EUR",
+    "GBP",
+    "GHS",
+    "JPY",
+    "KES",
+    "MZN",
+    "NAD",
+    "NGN",
+    "RWF",
+    "TZS",
+    "UGX",
+    "USD",
+    "ZAR",
+    "ZMW",
+    "ZWG"
+  ],
+  "description": "Must match currency-registry.json."
+}

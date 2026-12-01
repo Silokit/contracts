@@ -1,0 +1,8 @@
+{
+  "type": "testing",
+  "title": "Test checkout",
+  "price": {
+    "amount": "5000",
+    "currency": "ZAR"
+  }
+}

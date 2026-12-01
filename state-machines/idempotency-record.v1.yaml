@@ -1,0 +1,40 @@
+machine: idempotency-record
+title: Idempotency record
+version: 1.0.0-rc.1
+origin: contract-author design; the spec does not define this lifecycle
+initial: in_progress
+terminal:
+- completed
+- failed_final
+states:
+- in_progress
+- completed
+- failed_final
+- needs_reconciliation
+transitions:
+- from: in_progress
+  to: completed
+  trigger: succeeded
+  source: contract-author
+- from: in_progress
+  to: failed_final
+  trigger: final_failure
+  source: contract-author
+  guards:
+  - proven_no_effect
+- from: in_progress
+  to: needs_reconciliation
+  trigger: interrupted
+  source: contract-author
+- from: needs_reconciliation
+  to: completed
+  trigger: reconciled
+  source: contract-author
+- from: needs_reconciliation
+  to: failed_final
+  trigger: reconciled
+  source: contract-author
+  guards:
+  - proven_no_effect
+rules:
+- Re-execution never happens without recovery or reconciliation first.

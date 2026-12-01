@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Approve a proposal",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "proposal_digest": {
+      "$ref": "../common/sha256.schema.json"
+    }
+  },
+  "required": [
+    "proposal_digest"
+  ],
+  "additionalProperties": false
+}

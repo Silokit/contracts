@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Funds reservation",
+  "description": "Created in the same transaction as the authoritative balance check and Ledger effect. A reservation with an unknown external outcome stays active.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "operation_id": {
+      "$ref": "../common/id-operation.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "wallet_id": {
+      "$ref": "../common/id-wallet.schema.json"
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "consumed",
+        "released"
+      ]
+    },
+    "journal_id": {
+      "$ref": "../common/id-journal.schema.json"
+    }
+  },
+  "required": [
+    "operation_id",
+    "silo_id",
+    "wallet_id",
+    "amount",
+    "status",
+    "journal_id"
+  ],
+  "additionalProperties": false
+}

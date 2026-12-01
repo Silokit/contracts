@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SiloProvisioned v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "type": "object",
+  "properties": {
+    "silo_id": {
+      "$ref": "../schemas/common/id-silo.schema.json"
+    }
+  },
+  "required": [
+    "silo_id"
+  ],
+  "additionalProperties": false
+}

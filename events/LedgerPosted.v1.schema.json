@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LedgerPosted v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "spec",
+  "type": "object",
+  "properties": {
+    "journal_id": {
+      "$ref": "../schemas/common/id-journal.schema.json"
+    },
+    "transaction_type": {
+      "type": "string"
+    },
+    "transaction_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "journal_id",
+    "transaction_type",
+    "transaction_id"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,28 @@
+{
+  "event_id": "evt_01J00000000000000000000001",
+  "event_type": "OrderCreated",
+  "event_version": 1,
+  "scope": {
+    "type": "silo",
+    "silo_id": "SILO-MY-FAKA-ZA"
+  },
+  "aggregate": {
+    "type": "order",
+    "id": "ord_01J00000000000000000000001",
+    "sequence": 1
+  },
+  "occurred_at": "2026-11-30T12:00:00Z",
+  "producer": "module-ecommerce",
+  "correlation_id": "cor_01J00000000000000000000001",
+  "causation_id": null,
+  "request_id": "req_01J00000000000000000000001",
+  "data": {
+    "order_id": "ord_01J00000000000000000000001",
+    "buyer_persona_id": "psn_01J00000000000000000000001",
+    "seller_persona_id": "psn_01J00000000000000000000002",
+    "total": {
+      "amount": "10000",
+      "currency": "ZAR"
+    }
+  }
+}

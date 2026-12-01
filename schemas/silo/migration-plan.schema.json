@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Silo migration",
+  "description": "Two writable primaries are invalid. Advanced migration is a Gate 3 deliverable.",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-amendments": [
+    "F10"
+  ],
+  "type": "object",
+  "properties": {
+    "operation_id": {
+      "$ref": "../common/id-operation.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "source_placement_ref": {
+      "type": "string"
+    },
+    "target_placement_ref": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "snapshot",
+        "snapshot_with_change_capture"
+      ]
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "copying",
+        "verifying",
+        "cutover",
+        "reconciling",
+        "completed",
+        "rolling_back",
+        "rolled_back",
+        "failed"
+      ]
+    },
+    "source_writable": {
+      "type": "boolean"
+    },
+    "target_writable": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "operation_id",
+    "silo_id",
+    "source_placement_ref",
+    "target_placement_ref",
+    "method",
+    "phase",
+    "source_writable",
+    "target_writable"
+  ],
+  "additionalProperties": false,
+  "not": {
+    "properties": {
+      "source_writable": {
+        "const": true
+      },
+      "target_writable": {
+        "const": true
+      }
+    },
+    "required": [
+      "source_writable",
+      "target_writable"
+    ]
+  }
+}

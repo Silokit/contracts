@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Public connection configuration",
+  "description": "Safe to publish. silo_hint is routing only.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "api_base_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "client_id": {
+      "$ref": "../common/id-client.schema.json"
+    },
+    "silo_hint": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "contracts_version": {
+      "type": "string"
+    },
+    "authorization": {
+      "type": "object",
+      "properties": {
+        "flow": {
+          "const": "authorization_code_pkce"
+        },
+        "issuer": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      },
+      "required": [
+        "flow",
+        "issuer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "api_base_url",
+    "client_id",
+    "silo_hint",
+    "contracts_version",
+    "authorization"
+  ],
+  "additionalProperties": false
+}

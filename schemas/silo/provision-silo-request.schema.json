@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Provision Silo",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "timezone": {
+      "$ref": "../common/timezone.schema.json"
+    },
+    "owner_person_id": {
+      "$ref": "../common/id-person.schema.json"
+    }
+  },
+  "required": [
+    "silo_id",
+    "country",
+    "timezone",
+    "owner_person_id"
+  ],
+  "additionalProperties": false
+}

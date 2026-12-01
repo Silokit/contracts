@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Real-money enablement record",
+  "description": "Absent, invalid or non-matching record means live money is blocked. This is a safety control in official releases; it cannot stop someone who modifies self-hosted code. F6 decision (2026-12-01): on a self-hosted installation the installation owner approves in place of the BDFL; all other checks still apply. The required-field change that implements this is pending F6 legal review, so both approvals are still required here.",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-proposals": [
+    "F6"
+  ],
+  "type": "object",
+  "properties": {
+    "release_version": {
+      "$ref": "../common/semver.schema.json"
+    },
+    "release_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "artifact_digest": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "installation_id": {
+      "type": "string",
+      "minLength": 1,
+      "x-silokit-proposal": "F6"
+    },
+    "countries": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+      },
+      "minItems": 1
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "$ref": "independent-review.schema.json"
+      },
+      "minItems": 2
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "financial_invariant_tests": {
+          "const": true
+        },
+        "provider_readiness": {
+          "const": true
+        },
+        "custody_and_settlement_approved": {
+          "const": true
+        },
+        "country_legal_assessment": {
+          "const": true
+        },
+        "kyc_aml_satisfied_or_not_required": {
+          "const": true
+        },
+        "reconciliation_verified": {
+          "const": true
+        },
+        "disaster_recovery_tested": {
+          "const": true
+        }
+      },
+      "required": [
+        "financial_invariant_tests",
+        "provider_readiness",
+        "custody_and_settlement_approved",
+        "country_legal_assessment",
+        "kyc_aml_satisfied_or_not_required",
+        "reconciliation_verified",
+        "disaster_recovery_tested"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "bdfl_approval": {
+      "type": "object",
+      "properties": {
+        "approver": {
+          "type": "string"
+        },
+        "approved_at": {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 40
+        }
+      },
+      "required": [
+        "approver",
+        "approved_at",
+        "signature"
+      ],
+      "additionalProperties": false
+    },
+    "operator_approval": {
+      "type": "object",
+      "properties": {
+        "approver": {
+          "type": "string"
+        },
+        "approved_at": {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        "signature": {
+          "type": "string",
+          "minLength": 40
+        }
+      },
+      "required": [
+        "approver",
+        "approved_at",
+        "signature"
+      ],
+      "additionalProperties": false,
+      "x-silokit-proposal": "F6"
+    }
+  },
+  "required": [
+    "release_version",
+    "release_commit",
+    "artifact_digest",
+    "installation_id",
+    "countries",
+    "reviews",
+    "checks",
+    "evidence_refs",
+    "bdfl_approval",
+    "operator_approval"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,30 @@
+machine: dispute
+title: Dispute case
+version: 0.2.0
+origin: contract-author design; the spec does not define this lifecycle
+initial: open
+terminal:
+- resolved
+- withdrawn
+states:
+- open
+- under_resolution
+- resolved
+- withdrawn
+transitions:
+- from: open
+  to: under_resolution
+  trigger: start
+  source: contract-author
+- from: under_resolution
+  to: resolved
+  trigger: decide
+  source: contract-author
+- from: open
+  to: withdrawn
+  trigger: withdraw
+  source: amended:F9
+- from: under_resolution
+  to: withdrawn
+  trigger: withdraw
+  source: amended:F9

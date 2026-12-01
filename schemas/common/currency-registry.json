@@ -1,0 +1,54 @@
+{
+  "registry_version": "1.0.0",
+  "note": "minor_unit_scale follows ISO 4217. Verify against the current ISO list and each provider before live use; providers may impose coarser precision.",
+  "currencies": {
+    "BWP": {
+      "minor_unit_scale": 2
+    },
+    "EUR": {
+      "minor_unit_scale": 2
+    },
+    "GBP": {
+      "minor_unit_scale": 2
+    },
+    "GHS": {
+      "minor_unit_scale": 2
+    },
+    "JPY": {
+      "minor_unit_scale": 0
+    },
+    "KES": {
+      "minor_unit_scale": 2
+    },
+    "MZN": {
+      "minor_unit_scale": 2
+    },
+    "NAD": {
+      "minor_unit_scale": 2
+    },
+    "NGN": {
+      "minor_unit_scale": 2
+    },
+    "RWF": {
+      "minor_unit_scale": 0
+    },
+    "TZS": {
+      "minor_unit_scale": 2
+    },
+    "UGX": {
+      "minor_unit_scale": 0
+    },
+    "USD": {
+      "minor_unit_scale": 2
+    },
+    "ZAR": {
+      "minor_unit_scale": 2
+    },
+    "ZMW": {
+      "minor_unit_scale": 2
+    },
+    "ZWG": {
+      "minor_unit_scale": 2
+    }
+  }
+}

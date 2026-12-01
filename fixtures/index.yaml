@@ -1,0 +1,311 @@
+# All values are synthetic test data. Nothing here records a real review, approval or payment.
+fixtures:
+- file: valid/common__money__zar.json
+  schema: schemas/common/money.schema.json
+  valid: true
+- file: invalid/common__money__float.json
+  schema: schemas/common/money.schema.json
+  valid: false
+  rule: no floating point
+- file: invalid/common__money__decimal-string.json
+  schema: schemas/common/money.schema.json
+  valid: false
+  rule: minor units only
+- file: invalid/common__money__negative.json
+  schema: schemas/common/money.schema.json
+  valid: false
+  rule: non-negative
+- file: invalid/common__money__unknown-currency.json
+  schema: schemas/common/money.schema.json
+  valid: false
+  rule: registry only
+- file: valid/common__timestamp__utc.json
+  schema: schemas/common/timestamp.schema.json
+  valid: true
+- file: invalid/common__timestamp__offset.json
+  schema: schemas/common/timestamp.schema.json
+  valid: false
+  rule: UTC only
+- file: valid/common__error__denied.json
+  schema: schemas/common/error.schema.json
+  valid: true
+- file: valid/identity__person__active.json
+  schema: schemas/identity/person.schema.json
+  valid: true
+- file: valid/persona__persona__buyer.json
+  schema: schemas/persona/persona.schema.json
+  valid: true
+- file: invalid/persona__persona__no-silo.json
+  schema: schemas/persona/persona.schema.json
+  valid: false
+  rule: PERSONA is bound to a Silo
+- file: valid/silo__silo__active.json
+  schema: schemas/silo/silo.schema.json
+  valid: true
+- file: invalid/common__id-silo__lowercase.json
+  schema: schemas/common/id-silo.schema.json
+  valid: false
+  rule: Silo ID format
+- file: valid/silo__deletion-request__clear.json
+  schema: schemas/silo/deletion-request.schema.json
+  valid: true
+- file: invalid/silo__deletion-request__unsettled-funds.json
+  schema: schemas/silo/deletion-request.schema.json
+  valid: false
+  rule: 9.2 precondition
+- file: valid/silo__migration-plan__cutover.json
+  schema: schemas/silo/migration-plan.schema.json
+  valid: true
+- file: invalid/silo__migration-plan__two-primaries.json
+  schema: schemas/silo/migration-plan.schema.json
+  valid: false
+  rule: single writable primary
+- file: valid/policy__decision__default-deny.json
+  schema: schemas/policy/decision.schema.json
+  valid: true
+- file: invalid/policy__decision__allow-without-policy.json
+  schema: schemas/policy/decision.schema.json
+  valid: false
+  rule: deny by default
+- file: valid/policy__service-principal__worker.json
+  schema: schemas/policy/service-principal.schema.json
+  valid: true
+- file: invalid/policy__service-principal__wildcard-scope.json
+  schema: schemas/policy/service-principal.schema.json
+  valid: false
+  rule: no wildcard scope
+- file: invalid/policy__service-principal__no-expiry-or-rotation.json
+  schema: schemas/policy/service-principal.schema.json
+  valid: false
+  rule: '3.4'
+- file: invalid/policy__service-principal__embedded-secret.json
+  schema: schemas/policy/service-principal.schema.json
+  valid: false
+  rule: vault reference only
+- file: valid/policy__freshness-requirement__money-live.json
+  schema: schemas/policy/freshness-requirement.schema.json
+  valid: true
+- file: invalid/policy__freshness-requirement__money-stale.json
+  schema: schemas/policy/freshness-requirement.schema.json
+  valid: false
+  rule: F7
+- file: valid/audit__record__denied-refund.json
+  schema: schemas/audit/record.schema.json
+  valid: true
+- file: invalid/audit__record__omitted-field.json
+  schema: schemas/audit/record.schema.json
+  valid: false
+  rule: absent must be explicit
+- file: invalid/audit__record__extra-secret.json
+  schema: schemas/audit/record.schema.json
+  valid: false
+  rule: closed record
+- file: valid/idempotency__record__completed.json
+  schema: schemas/idempotency/record.schema.json
+  valid: true
+- file: valid/idempotency__record__hub-scope.json
+  schema: schemas/idempotency/record.schema.json
+  valid: true
+- file: invalid/idempotency__record__unresolved-with-expiry.json
+  schema: schemas/idempotency/record.schema.json
+  valid: false
+  rule: unresolved never expires
+- file: invalid/idempotency__key__too-short.json
+  schema: schemas/idempotency/key.schema.json
+  valid: false
+  rule: minimum entropy length
+- file: valid/module__manifest__stokvel.json
+  schema: schemas/module/manifest.schema.json
+  valid: true
+- file: invalid/module__manifest__raw-database.json
+  schema: schemas/module/manifest.schema.json
+  valid: false
+  rule: never raw
+- file: valid/module__install-request__pinned.json
+  schema: schemas/module/install-request.schema.json
+  valid: true
+- file: invalid/module__install-request__range.json
+  schema: schemas/module/install-request.schema.json
+  valid: false
+  rule: pinned versions
+- file: valid/module__silokit-config__production.json
+  schema: schemas/module/silokit-config.schema.json
+  valid: true
+- file: invalid/module__silokit-config__puppy-in-production.json
+  schema: schemas/module/silokit-config.schema.json
+  valid: false
+  rule: Sniffer Dog mandatory
+- file: invalid/module__silokit-config__self-enabled-money.json
+  schema: schemas/module/silokit-config.schema.json
+  valid: false
+  rule: '21.2'
+- file: valid/event__envelope__order-created.json
+  schema: schemas/event/envelope.schema.json
+  valid: true
+- file: valid/payment__webhook-processing-result__applied.json
+  schema: schemas/payment/webhook-processing-result.schema.json
+  valid: true
+- file: valid/payment__webhook-processing-result__amount-mismatch-quarantined.json
+  schema: schemas/payment/webhook-processing-result.schema.json
+  valid: true
+- file: invalid/payment__webhook-processing-result__applied-with-wrong-account.json
+  schema: schemas/payment/webhook-processing-result.schema.json
+  valid: false
+  rule: 3.4.1
+- file: invalid/payment__webhook-processing-result__signature-only.json
+  schema: schemas/payment/webhook-processing-result.schema.json
+  valid: false
+  rule: signature is not enough
+- file: invalid/payment__webhook-processing-result__quarantined-with-effect.json
+  schema: schemas/payment/webhook-processing-result.schema.json
+  valid: false
+  rule: no effect
+- file: invalid/payment__create-intent-request__caller-amount.json
+  schema: schemas/payment/create-intent-request.schema.json
+  valid: false
+  rule: server derives amount
+- file: valid/payment__evidence-funding__provider.json
+  schema: schemas/payment/evidence-funding.schema.json
+  valid: true
+- file: invalid/payment__evidence-funding__user-proof.json
+  schema: schemas/payment/evidence-funding.schema.json
+  valid: false
+  rule: '6.7'
+- file: invalid/payment__evidence-funding__manual-no-approver.json
+  schema: schemas/payment/evidence-funding.schema.json
+  valid: false
+  rule: independent approval
+- file: valid/payment__evidence-release__delivered.json
+  schema: schemas/payment/evidence-release.schema.json
+  valid: true
+- file: invalid/payment__evidence-release__frozen.json
+  schema: schemas/payment/evidence-release.schema.json
+  valid: false
+  rule: '6.7'
+- file: valid/payment__evidence-withdrawal__complete.json
+  schema: schemas/payment/evidence-withdrawal.schema.json
+  valid: true
+- file: invalid/payment__evidence-withdrawal__unsettled.json
+  schema: schemas/payment/evidence-withdrawal.schema.json
+  valid: false
+  rule: '6.7'
+- file: invalid/payment__evidence-withdrawal__unverified-destination.json
+  schema: schemas/payment/evidence-withdrawal.schema.json
+  valid: false
+  rule: '6.7'
+- file: invalid/payment__evidence-withdrawal__missing-kyc.json
+  schema: schemas/payment/evidence-withdrawal.schema.json
+  valid: false
+  rule: '6.7'
+- file: valid/payment__evidence-refund__late-funds.json
+  schema: schemas/payment/evidence-refund.schema.json
+  valid: true
+- file: invalid/payment__evidence-refund__charged-back.json
+  schema: schemas/payment/evidence-refund.schema.json
+  valid: false
+  rule: F1/F3 no double return
+- file: valid/fee__rule__ten-percent.json
+  schema: schemas/fee/rule.schema.json
+  valid: true
+- file: valid/fee__entitlement__payable.json
+  schema: schemas/fee/entitlement.schema.json
+  valid: true
+- file: invalid/fee__entitlement__claimed-settled.json
+  schema: schemas/fee/entitlement.schema.json
+  valid: false
+  rule: 3.5.1
+- file: valid/ledger__journal__r100-release.json
+  schema: schemas/ledger/journal.schema.json
+  valid: true
+- file: invalid/ledger__journal__one-line.json
+  schema: schemas/ledger/journal.schema.json
+  valid: false
+  rule: double entry
+- file: invalid/ledger__journal__draft.json
+  schema: schemas/ledger/journal.schema.json
+  valid: false
+  rule: posted only
+- file: valid/wallet__projection__available.json
+  schema: schemas/wallet/projection.schema.json
+  valid: true
+- file: valid/escrow__escrow__released-with-fee.json
+  schema: schemas/escrow/escrow.schema.json
+  valid: true
+- file: invalid/escrow__escrow__unknown-state.json
+  schema: schemas/escrow/escrow.schema.json
+  valid: false
+  rule: state enum
+- file: valid/escrow__leg__release.json
+  schema: schemas/escrow/leg.schema.json
+  valid: true
+- file: invalid/escrow__leg__fee-on-refund.json
+  schema: schemas/escrow/leg.schema.json
+  valid: false
+  rule: F2
+- file: valid/order__order__created.json
+  schema: schemas/order/order.schema.json
+  valid: true
+- file: valid/order__order__shipped.json
+  schema: schemas/order/order.schema.json
+  valid: true
+- file: invalid/order__order__stored-disputed.json
+  schema: schemas/order/order.schema.json
+  valid: false
+  rule: D17 order status is fulfilment only; disputes live on Escrow and Dispute records
+- file: invalid/order__create-request__caller-price.json
+  schema: schemas/order/create-request.schema.json
+  valid: false
+  rule: server prices
+- file: valid/security__freeze__wallet-rule.json
+  schema: schemas/security/freeze.schema.json
+  valid: true
+- file: invalid/security__freeze__rule-freezes-silo.json
+  schema: schemas/security/freeze.schema.json
+  valid: false
+  rule: '10.2'
+- file: invalid/security__freeze__rule-freezes-platform.json
+  schema: schemas/security/freeze.schema.json
+  valid: false
+  rule: '10.2'
+- file: invalid/security__freeze__lifted-by-nobody.json
+  schema: schemas/security/freeze.schema.json
+  valid: false
+  rule: '10.2'
+- file: valid/security__real-money-enablement__shape-only-example.json
+  schema: schemas/security/real-money-enablement.schema.json
+  valid: true
+- file: invalid/security__real-money-enablement__one-review.json
+  schema: schemas/security/real-money-enablement.schema.json
+  valid: false
+  rule: two reviews
+- file: invalid/security__real-money-enablement__no-bdfl.json
+  schema: schemas/security/real-money-enablement.schema.json
+  valid: false
+  rule: '21.2'
+- file: invalid/security__real-money-enablement__dr-untested.json
+  schema: schemas/security/real-money-enablement.schema.json
+  valid: false
+  rule: '21.2'
+- file: valid/security__recovery-report__paused.json
+  schema: schemas/security/recovery-report.schema.json
+  valid: true
+- file: valid/domain__domain__pending.json
+  schema: schemas/domain/domain.schema.json
+  valid: true
+- file: valid/deployment__change__proposed.json
+  schema: schemas/deployment/change.schema.json
+  valid: true
+- file: invalid/deployment__change__executing-unapproved.json
+  schema: schemas/deployment/change.schema.json
+  valid: false
+  rule: '11.3'
+- file: valid/gigs__create-request__tester.json
+  schema: schemas/gigs/create-request.schema.json
+  valid: true
+- file: valid/frontend-connection__connection-config__web.json
+  schema: schemas/frontend-connection/connection-config.schema.json
+  valid: true
+- file: invalid/frontend-connection__client-registration__with-secret.json
+  schema: schemas/frontend-connection/client-registration.schema.json
+  valid: false
+  rule: public clients only

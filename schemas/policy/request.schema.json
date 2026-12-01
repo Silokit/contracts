@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Policy evaluation request",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "$ref": "subject.schema.json"
+    },
+    "resource": {
+      "$ref": "resource.schema.json"
+    },
+    "action": {
+      "$ref": "action.schema.json"
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "$ref": "../common/id-request.schema.json"
+        },
+        "correlation_id": {
+          "$ref": "../common/id-correlation.schema.json"
+        },
+        "time": {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        "security": {
+          "$ref": "../common/security-context.schema.json"
+        },
+        "business_state": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "request_id",
+        "correlation_id",
+        "time",
+        "security",
+        "business_state"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "subject",
+    "resource",
+    "action",
+    "context"
+  ],
+  "additionalProperties": false
+}

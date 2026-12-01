@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Policy subject",
+  "description": "\"unauthenticated\" exists only so denials can be recorded.",
+  "x-silokit-version": "1.0.0-rc.1",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "persona"
+        },
+        "person_id": {
+          "$ref": "../common/id-person.schema.json"
+        },
+        "persona_id": {
+          "$ref": "../common/id-persona.schema.json"
+        },
+        "silo_id": {
+          "$ref": "../common/id-silo.schema.json"
+        },
+        "role": {
+          "type": "string"
+        },
+        "attributes": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "person_id",
+        "persona_id",
+        "silo_id",
+        "role",
+        "attributes"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "service_principal"
+        },
+        "service_principal_id": {
+          "$ref": "../common/id-service-principal.schema.json"
+        },
+        "silo_id": {
+          "anyOf": [
+            {
+              "$ref": "../common/id-silo.schema.json"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "service_principal_id",
+        "silo_id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "unauthenticated"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

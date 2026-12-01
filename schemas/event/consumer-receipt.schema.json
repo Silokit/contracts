@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Consumer deduplication receipt",
+  "description": "Unique on (consumer, event_id); committed atomically with the local effect.",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "consumer": {
+      "type": "string"
+    },
+    "event_id": {
+      "$ref": "../common/id-event.schema.json"
+    },
+    "processed_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "consumer",
+    "event_id",
+    "processed_at"
+  ],
+  "additionalProperties": false
+}

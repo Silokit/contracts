@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Silo identifier",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "string",
+  "pattern": "^SILO-[A-Z0-9]+(-[A-Z0-9]+)*$",
+  "maxLength": 64,
+  "description": "Silo identifier. Never proof of authorization when supplied by a caller (spec 3.3)."
+}

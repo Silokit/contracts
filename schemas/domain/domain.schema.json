@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Domain registration reference (Hub)",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "domain_id": {
+      "$ref": "../common/id-domain.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "hostname": {
+      "type": "string",
+      "pattern": "^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}$",
+      "maxLength": 253
+    },
+    "registrar_adapter": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_verification",
+        "verified",
+        "active",
+        "failed",
+        "released"
+      ]
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "dns_txt",
+            "dns_cname"
+          ]
+        },
+        "record_name": {
+          "type": "string"
+        },
+        "record_value": {
+          "type": "string",
+          "description": "Public verification token, not a secret."
+        }
+      },
+      "required": [
+        "method",
+        "record_name",
+        "record_value"
+      ],
+      "additionalProperties": false
+    },
+    "tls_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "pending",
+        "issued",
+        "failed"
+      ]
+    }
+  },
+  "required": [
+    "domain_id",
+    "silo_id",
+    "hostname",
+    "registrar_adapter",
+    "status",
+    "verification",
+    "tls_status"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Authorization freshness",
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-amendments": [
+    "F7"
+  ],
+  "type": "object",
+  "properties": {
+    "action_class": {
+      "type": "string",
+      "enum": [
+        "money",
+        "administrative",
+        "other"
+      ]
+    },
+    "max_staleness_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60
+    }
+  },
+  "required": [
+    "action_class",
+    "max_staleness_seconds"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action_class": {
+            "enum": [
+              "money",
+              "administrative"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "max_staleness_seconds": {
+            "const": 0
+          }
+        }
+      }
+    }
+  ]
+}

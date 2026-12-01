@@ -1,0 +1,46 @@
+machine: webhook-event
+title: Inbound webhook
+version: 0.1.0
+origin: contract-author design; the spec does not define this lifecycle
+initial: received
+terminal:
+- applied
+- duplicate_ignored
+- recorded_no_effect
+states:
+- received
+- verified
+- quarantined
+- applied
+- duplicate_ignored
+- recorded_no_effect
+transitions:
+- from: received
+  to: verified
+  trigger: all_checks_passed
+  source: contract-author
+- from: received
+  to: quarantined
+  trigger: check_failed
+  source: contract-author
+- from: verified
+  to: applied
+  trigger: effect_committed
+  source: contract-author
+- from: verified
+  to: duplicate_ignored
+  trigger: duplicate
+  source: contract-author
+- from: verified
+  to: recorded_no_effect
+  trigger: stale_or_informational
+  source: contract-author
+- from: quarantined
+  to: received
+  trigger: operator_reprocess
+  source: contract-author
+  guards:
+  - policy_allow
+  - all_checks_rerun
+rules:
+- No financial effect before verified.

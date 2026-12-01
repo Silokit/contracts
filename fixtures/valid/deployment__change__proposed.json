@@ -1,0 +1,15 @@
+{
+  "change_id": "chg_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "type": "dns",
+  "stage": "proposed",
+  "proposed_by": "spn_01J00000000000000000000001",
+  "before_state": {},
+  "proposed_after_state": {},
+  "validation": null,
+  "approval": null,
+  "proposal_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "execution_result": null,
+  "rollback_strategy": "Restore previous records",
+  "audit_ids": []
+}

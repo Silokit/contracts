@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Provider event deduplication reference",
+  "description": "Unique on (provider, provider_account_id, provider_object_id, event_type).",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "object",
+  "properties": {
+    "provider": {
+      "type": "string"
+    },
+    "provider_account_id": {
+      "$ref": "../common/id-provider-account.schema.json"
+    },
+    "provider_object_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "first_seen_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "provider",
+    "provider_account_id",
+    "provider_object_id",
+    "event_type",
+    "silo_id",
+    "first_seen_at"
+  ],
+  "additionalProperties": false
+}

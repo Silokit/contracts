@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DisputeOpened v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "spec",
+  "type": "object",
+  "properties": {
+    "dispute_id": {
+      "$ref": "../schemas/common/id-dispute.schema.json"
+    },
+    "escrow_id": {
+      "$ref": "../schemas/common/id-escrow.schema.json"
+    },
+    "case_type": {
+      "enum": [
+        "in_escrow",
+        "post_release"
+      ]
+    }
+  },
+  "required": [
+    "dispute_id",
+    "escrow_id",
+    "case_type"
+  ],
+  "additionalProperties": false
+}

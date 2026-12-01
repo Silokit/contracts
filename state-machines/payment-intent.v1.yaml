@@ -1,0 +1,77 @@
+machine: payment-intent
+title: Payment intent
+version: 0.1.0
+origin: contract-author design; the spec does not define this lifecycle
+initial: created
+terminal:
+- verified
+- failed
+- cancelled
+- expired
+states:
+- created
+- pending
+- cancelled
+- expired
+- verified
+- failed
+- unknown
+transitions:
+- from: created
+  to: pending
+  trigger: submitted
+  source: contract-author
+- from: created
+  to: cancelled
+  trigger: cancel
+  source: contract-author
+  guards: &id001
+  - no_collected_funds
+- from: pending
+  to: cancelled
+  trigger: cancel
+  source: contract-author
+  guards: *id001
+- from: created
+  to: expired
+  trigger: expire
+  source: contract-author
+  guards: &id002
+  - no_collected_funds
+- from: pending
+  to: expired
+  trigger: expire
+  source: contract-author
+  guards: *id002
+- from: pending
+  to: verified
+  trigger: collection_confirmed
+  source: contract-author
+  guards:
+  - funding_evidence
+- from: pending
+  to: failed
+  trigger: failure_confirmed
+  source: contract-author
+- from: pending
+  to: unknown
+  trigger: timeout
+  source: contract-author
+- from: unknown
+  to: verified
+  trigger: reconciled
+  source: contract-author
+  guards:
+  - funding_evidence
+- from: unknown
+  to: failed
+  trigger: reconciled
+  source: contract-author
+- from: unknown
+  to: pending
+  trigger: reconciled_still_pending
+  source: contract-author
+rules:
+- A timeout is never a failure.
+- Settlement is tracked separately in settlement_status. Money arriving for a closed intent becomes unallocated
+  funds.
