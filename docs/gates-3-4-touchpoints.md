@@ -63,7 +63,31 @@ requested ──point──▶ pointing ──verified──▶ connected ──
   rollback's own approved change covers the repoint, so a rollback never waits for a second approval.
 - At most one live connection exists per hostname and environment.
 
-## 3. Open questions for the BDFL
+## 3. Gigs pay through escrow (Gate 3 → Gate 2)
+
+Gate 3's acceptance test: a user "hires a tester, approves work and processes a simulated payment".
+`module-gigs` depends only on `module-core-contracts`, but the escrow lives inside `module-ecommerce`
+(the financial engine, D31 C3). So gigs needs a port, `Escrow\ConditionalEscrows`, which the
+financial engine implements.
+
+The port is deliberately narrow. Inside the financial engine, order code builds release evidence and
+asserts facts such as `funding_verified: true`. A separate module must never be able to do that. Gigs
+names only the escrow, the gig and an idempotency key. The engine then:
+- builds the evidence from its own records;
+- refuses when the escrow belongs to a different gig (new field `escrow.gig_id`) or when the approver
+  isn't the escrow's payer.
+
+| Gig step | Money (financial engine) |
+| --- | --- |
+| `assign` | Opens the escrow: payer the client, payee the worker, expected the gig price, `gig_id` set. The worker can't be the client |
+| `start` | Allowed only when the escrow is `HELD` (funded through a payment intent) |
+| `approve` (client) | Releases the full held amount with `delivery_condition_met` evidence in the same transaction. If the release is refused (freeze, recovery pause, Policy), the approval rolls back |
+| Dispute | Opened on the escrow. The gig follows the outcome: `RELEASED` → `approved`, `SETTLED_SPLIT` → `settled` (new terminal state), `REFUNDED` → `cancelled` |
+| `cancel` | Needs no escrow, or one that is `CANCELLED`, `EXPIRED` or `REFUNDED`. Now possible from every non-terminal state, so a rejected gig can end |
+
+Fees on gigs wait on F2, the same as orders.
+
+## 4. Open questions for the BDFL
 
 1. **Who runs readiness checks?** v12 and v12.1.1 §11.2 put readiness in the Live Agent, which lives in
    Core. D29's wording puts it at `module-launch → module-deploy`.
@@ -79,7 +103,7 @@ requested ──point──▶ pointing ──verified──▶ connected ──
 4. **Which of the v12 32 items block?** Each check's `blocking` flag is set by the module that
    registers it. The list mapping the 32 items to checks comes with `module-launch`.
 
-## 4. Not covered here
+## 5. Not covered here
 
 - HTTP endpoints for running readiness or connecting domains. OpenAPI follows once question 1 is
   answered.

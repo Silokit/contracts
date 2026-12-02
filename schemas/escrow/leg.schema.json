@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Settlement leg",
   "description": "gross leaves \"held\". For a release, gross minus fee is paid to the beneficiary and fee moves to fee_allocated, atomically on confirmed success. fee must be less than gross.",
-  "x-silokit-version": "0.2.0",
+  "x-silokit-version": "0.3.0",
   "x-silokit-proposals": [
     "F2"
   ],

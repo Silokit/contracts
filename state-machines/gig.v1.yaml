@@ -1,11 +1,12 @@
 machine: gig
 title: Gig (Gate 3, preliminary)
-version: 0.1.0
-origin: contract-author design; the spec does not define this lifecycle
+version: 0.2.0
+origin: contract-author design; the spec does not define this lifecycle. Money states live on the gig's escrow (gig.money-follows-escrow).
 initial: draft
 terminal:
 - approved
 - cancelled
+- settled
 states:
 - draft
 - open
@@ -15,6 +16,7 @@ states:
 - approved
 - rejected
 - cancelled
+- settled
 transitions:
 - from: draft
   to: open
@@ -24,10 +26,15 @@ transitions:
   to: assigned
   trigger: assign
   source: contract-author
+  guards:
+  - worker_is_not_client
+  - escrow_opened_for_gig  # payer client, payee worker, expected = price, escrow.gig_id = gig_id
 - from: assigned
   to: in_progress
   trigger: start
   source: contract-author
+  guards:
+  - escrow_held  # nobody works on an unfunded gig
 - from: in_progress
   to: submitted
   trigger: submit
@@ -36,6 +43,9 @@ transitions:
   to: approved
   trigger: approve
   source: contract-author
+  guards:
+  - approver_is_client
+  - escrow_released_in_same_transaction  # rule gig.approval-releases
 - from: submitted
   to: rejected
   trigger: reject
@@ -44,19 +54,61 @@ transitions:
   to: in_progress
   trigger: rework
   source: contract-author
+- from: submitted
+  to: approved
+  trigger: dispute_released
+  source: contract-author
+  guards: &released
+  - escrow_released
+- from: rejected
+  to: approved
+  trigger: dispute_released
+  source: contract-author
+  guards: *released
+- from: in_progress
+  to: settled
+  trigger: dispute_split
+  source: contract-author
+  guards: &split
+  - escrow_settled_split
+- from: submitted
+  to: settled
+  trigger: dispute_split
+  source: contract-author
+  guards: *split
+- from: rejected
+  to: settled
+  trigger: dispute_split
+  source: contract-author
+  guards: *split
 - from: draft
   to: cancelled
   trigger: cancel
   source: contract-author
-  guards: &id001
-  - funds_resolved
+  guards: &resolved
+  - funds_resolved  # no escrow, or escrow CANCELLED, EXPIRED or REFUNDED
 - from: open
   to: cancelled
   trigger: cancel
   source: contract-author
-  guards: *id001
+  guards: *resolved
 - from: assigned
   to: cancelled
   trigger: cancel
   source: contract-author
-  guards: *id001
+  guards: *resolved
+- from: in_progress
+  to: cancelled
+  trigger: cancel
+  source: contract-author
+  guards: *resolved
+- from: submitted
+  to: cancelled
+  trigger: cancel
+  source: contract-author
+  guards: *resolved
+- from: rejected
+  to: cancelled
+  trigger: cancel
+  source: contract-author
+  guards: *resolved

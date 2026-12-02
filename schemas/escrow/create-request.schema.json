@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Create Escrow",
   "description": "Amount and fee rule are derived server-side.",
-  "x-silokit-version": "0.2.0",
+  "x-silokit-version": "0.3.0",
   "type": "object",
   "properties": {
     "order_id": {

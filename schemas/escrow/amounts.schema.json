@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Escrow confirmed amounts",
   "description": "Proposed invariant: funded = held + released + refunded + fee_allocated + reversed. The approved v12.1.1 invariant has no fee_allocated or reversed term. blocked and pending_* are subsets of held; shortfall is outside the sum.",
-  "x-silokit-version": "0.2.0",
+  "x-silokit-version": "0.3.0",
   "x-silokit-proposals": [
     "F2",
     "F3"

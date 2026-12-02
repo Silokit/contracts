@@ -1,0 +1,15 @@
+{
+  "gig_id": "gig_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "client_persona_id": "psn_01J00000000000000000000001",
+  "worker_persona_id": "psn_01J00000000000000000000002",
+  "type": "testing",
+  "title": "Test checkout",
+  "price": {
+    "amount": "5000",
+    "currency": "ZAR"
+  },
+  "order_id": null,
+  "escrow_id": "esc_01J00000000000000000000001",
+  "status": "in_progress"
+}

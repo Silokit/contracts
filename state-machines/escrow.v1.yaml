@@ -1,6 +1,6 @@
 machine: escrow
 title: Escrow
-version: 0.2.0
+version: 0.3.0
 origin: spec (6.5.1) plus v12.1.2 transitions (F9 approved; F3 proposed)
 initial: CREATED
 terminal:

@@ -89,7 +89,7 @@ domains:
     open_proposals:
     - F3
   escrow:
-    version: 0.2.0
+    version: 0.3.0
     foundation_v1_required: true
     implementing_gate: 2
     status: awaiting_amendment
@@ -118,7 +118,7 @@ domains:
     status: preliminary
     open_proposals: []
   gigs:
-    version: 0.1.0
+    version: 0.2.0
     foundation_v1_required: false
     implementing_gate: 3
     status: preliminary

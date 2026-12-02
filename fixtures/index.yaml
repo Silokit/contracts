@@ -351,3 +351,13 @@ fixtures:
 - file: valid/deployment__deployment__staging-unchecked.json
   schema: schemas/deployment/deployment.schema.json
   valid: true
+- file: valid/gigs__gig__in-progress-funded.json
+  schema: schemas/gigs/gig.schema.json
+  valid: true
+- file: valid/escrow__escrow__for-gig.json
+  schema: schemas/escrow/escrow.schema.json
+  valid: true
+- file: invalid/escrow__escrow__order-and-gig.json
+  schema: schemas/escrow/escrow.schema.json
+  valid: false
+  rule: an escrow serves one order or one gig

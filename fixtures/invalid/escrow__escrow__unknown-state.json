@@ -2,6 +2,7 @@
   "escrow_id": "esc_01J00000000000000000000001",
   "silo_id": "SILO-MY-FAKA-ZA",
   "order_id": "ord_01J00000000000000000000001",
+  "gig_id": null,
   "expected": {
     "amount": "10000",
     "currency": "ZAR"
