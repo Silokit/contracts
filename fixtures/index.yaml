@@ -309,3 +309,45 @@ fixtures:
   schema: schemas/frontend-connection/client-registration.schema.json
   valid: false
   rule: public clients only
+- file: valid/readiness__report__ready.json
+  schema: schemas/readiness/report.schema.json
+  valid: true
+- file: valid/readiness__report__not-ready-unknown.json
+  schema: schemas/readiness/report.schema.json
+  valid: true
+- file: invalid/readiness__report__ready-with-unknown-blocker.json
+  schema: schemas/readiness/report.schema.json
+  valid: false
+  rule: 'an unknown blocking check is not a pass (P15)'
+- file: invalid/readiness__report__ready-with-failed-blocker.json
+  schema: schemas/readiness/report.schema.json
+  valid: false
+  rule: 'ready needs every blocking check passed or not applicable'
+- file: invalid/readiness__report__not-ready-without-cause.json
+  schema: schemas/readiness/report.schema.json
+  valid: false
+  rule: 'not_ready names a blocking failure'
+- file: invalid/readiness__check-result__passed-without-evidence.json
+  schema: schemas/readiness/check-result.schema.json
+  valid: false
+  rule: 'passed needs evidence (P15)'
+- file: valid/readiness__check-definition__dns.json
+  schema: schemas/readiness/check-definition.schema.json
+  valid: true
+- file: valid/domain__connection__connected.json
+  schema: schemas/domain/connection.schema.json
+  valid: true
+- file: invalid/domain__connection__connected-without-tls.json
+  schema: schemas/domain/connection.schema.json
+  valid: false
+  rule: 'connected needs an issued certificate'
+- file: valid/deployment__deployment__production.json
+  schema: schemas/deployment/deployment.schema.json
+  valid: true
+- file: invalid/deployment__deployment__production-without-readiness.json
+  schema: schemas/deployment/deployment.schema.json
+  valid: false
+  rule: 'readiness.binding'
+- file: valid/deployment__deployment__staging-unchecked.json
+  schema: schemas/deployment/deployment.schema.json
+  valid: true

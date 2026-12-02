@@ -25,14 +25,14 @@ See [`compatibility/manifest.yaml`](compatibility/manifest.yaml).
 | --- | --- | --- |
 | release_candidate | No open proposal; awaiting review and first implementation | Identity, PERSONA, Module, Audit, Event, Order, Policy, Idempotency |
 | awaiting_amendment | Depends on an open v12.1.2 item | SILO (F4), Payment (F1), Fee (F2), Ledger (F3), Wallet (F3), Escrow (F2, F3), Security (F1, F4, F6) |
-| preliminary | Not required until a later gate | Domain, Gigs, Deployment, Frontend connection |
+| preliminary | Not required until a later gate | Domain, Gigs, Deployment, Frontend connection, Readiness |
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
 | `openapi/v1/` | HTTP API (OpenAPI 3.1) |
-| `schemas/` | JSON Schema 2020-12: `common` plus 19 domains |
+| `schemas/` | JSON Schema 2020-12: `common` plus 20 domains |
 | `events/` | Event payload schemas and catalogue |
 | `state-machines/` | Lifecycles; each transition names its source |
 | `conformance/` | Behaviour vectors, non-schema rules, proof-test matrix |

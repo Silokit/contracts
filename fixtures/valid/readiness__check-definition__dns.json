@@ -1,0 +1,11 @@
+{
+  "check_key": "domain.dns_ok",
+  "provider_module": "module-domain",
+  "title": "Domain resolves to the deployment",
+  "blocking": true,
+  "environments": [
+    "staging",
+    "production"
+  ],
+  "v12_item": "Domain OK?"
+}

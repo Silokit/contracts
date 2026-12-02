@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Readiness check result",
+  "description": "Evidence-based (v12.1.1 P15): passed needs evidence; a check that could not run is unknown, never passed.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "check_key": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$",
+      "maxLength": 80,
+      "description": "<area>.<check>, e.g. launch.legal_terms. Stable: renaming a check is a new check."
+    },
+    "provider_module": {
+      "type": "string",
+      "pattern": "^(module-[a-z][a-z0-9-]*|core)$"
+    },
+    "blocking": {
+      "type": "boolean"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "failed",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "evidence_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "detail": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Human explanation. Never a secret (security/never-log)."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fix_change_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-change.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "checked_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "check_key",
+    "provider_module",
+    "blocking",
+    "outcome",
+    "evidence_ref",
+    "detail",
+    "fix_change_id",
+    "checked_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "passed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "enum": [
+              "failed",
+              "unknown",
+              "not_applicable"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

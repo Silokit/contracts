@@ -1,0 +1,44 @@
+{
+  "report_id": "rdy_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "environment": "production",
+  "artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "verdict": "not_ready",
+  "results": [
+    {
+      "check_key": "launch.legal_terms",
+      "provider_module": "module-launch",
+      "blocking": true,
+      "outcome": "passed",
+      "evidence_ref": "launch:legal:terms-v3",
+      "detail": null,
+      "fix_change_id": null,
+      "checked_at": "2026-12-02T12:00:00Z"
+    },
+    {
+      "check_key": "domain.dns_ok",
+      "provider_module": "module-domain",
+      "blocking": true,
+      "outcome": "unknown",
+      "evidence_ref": null,
+      "detail": "Registrar adapter timed out; not checked.",
+      "fix_change_id": null,
+      "checked_at": "2026-12-02T12:00:00Z"
+    },
+    {
+      "check_key": "launch.app_store_listing",
+      "provider_module": "module-launch",
+      "blocking": false,
+      "outcome": "not_applicable",
+      "evidence_ref": null,
+      "detail": "No mobile app in this release.",
+      "fix_change_id": null,
+      "checked_at": "2026-12-02T12:00:00Z"
+    }
+  ],
+  "generated_by": "readiness-runner",
+  "generated_at": "2026-12-02T12:00:00Z",
+  "expires_at": "2026-12-02T13:00:00Z",
+  "report_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "audit_id": "aud_01J00000000000000000000002"
+}

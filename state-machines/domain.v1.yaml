@@ -1,6 +1,6 @@
 machine: domain
 title: Domain (Gate 3, preliminary)
-version: 0.1.0
+version: 0.2.0
 origin: contract-author design; the spec does not define this lifecycle
 initial: pending_verification
 terminal:

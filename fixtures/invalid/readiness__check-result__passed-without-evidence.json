@@ -1,0 +1,10 @@
+{
+  "check_key": "launch.legal_terms",
+  "provider_module": "module-launch",
+  "blocking": true,
+  "outcome": "passed",
+  "evidence_ref": null,
+  "detail": null,
+  "fix_change_id": null,
+  "checked_at": "2026-12-02T12:00:00Z"
+}

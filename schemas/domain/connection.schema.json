@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Domain connection",
+  "description": "D29 touchpoint: module-domain points a hostname at a deployment that module-deploy made. Rollback repoints, it never disconnects.",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "connection_id": {
+      "$ref": "../common/id-domain-connection.schema.json"
+    },
+    "domain_id": {
+      "$ref": "../common/id-domain.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "hostname": {
+      "type": "string",
+      "maxLength": 253
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "development",
+        "staging",
+        "production"
+      ]
+    },
+    "deployment_id": {
+      "$ref": "../common/id-deployment.schema.json"
+    },
+    "previous_deployment_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-deployment.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "change_id": {
+      "$ref": "../common/id-change.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "requested",
+        "pointing",
+        "connected",
+        "failed",
+        "disconnected"
+      ]
+    },
+    "tls_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "pending",
+        "issued",
+        "failed"
+      ]
+    },
+    "updated_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "connection_id",
+    "domain_id",
+    "silo_id",
+    "hostname",
+    "environment",
+    "deployment_id",
+    "previous_deployment_id",
+    "change_id",
+    "status",
+    "tls_status",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "connected"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tls_status": {
+            "const": "issued"
+          }
+        }
+      }
+    }
+  ]
+}

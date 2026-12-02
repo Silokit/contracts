@@ -1,6 +1,6 @@
 machine: deployment
 title: Deployment (Gate 4, preliminary)
-version: 0.1.0
+version: 0.2.0
 origin: contract-author design; the spec does not define this lifecycle
 initial: queued
 terminal:
@@ -20,6 +20,7 @@ transitions:
   source: contract-author
   guards:
   - approved_change
+  - ready_report_for_artifact  # production only: rule readiness.binding (D29 touchpoint)
 - from: running
   to: verifying
   trigger: finished
@@ -48,6 +49,8 @@ transitions:
   to: rolled_back
   trigger: done
   source: contract-author
+  guards:
+  - connected_domains_repointed  # rule domain.rollback (D29 touchpoint)
 - from: rolling_back
   to: failed
   trigger: rollback_failed

@@ -1,0 +1,13 @@
+{
+  "connection_id": "dcn_01J00000000000000000000001",
+  "domain_id": "dom_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "hostname": "shop.example.com",
+  "environment": "production",
+  "deployment_id": "dpl_01J00000000000000000000002",
+  "previous_deployment_id": "dpl_01J00000000000000000000001",
+  "change_id": "chg_01J00000000000000000000001",
+  "status": "connected",
+  "tls_status": "issued",
+  "updated_at": "2026-12-02T12:05:00Z"
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Readiness check definition",
+  "description": "What a module registers. The Readiness runner (D29 touchpoint) runs every registered check for the target environment.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "check_key": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$",
+      "maxLength": 80,
+      "description": "<area>.<check>, e.g. launch.legal_terms. Stable: renaming a check is a new check."
+    },
+    "provider_module": {
+      "type": "string",
+      "pattern": "^(module-[a-z][a-z0-9-]*|core)$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "blocking": {
+      "type": "boolean",
+      "description": "A blocking check that does not pass makes the report not_ready."
+    },
+    "environments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "development",
+          "staging",
+          "production"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "v12_item": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Which of the v12 32-item Readiness Check this implements, e.g. \"Domain OK?\""
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "check_key",
+    "provider_module",
+    "title",
+    "blocking",
+    "environments",
+    "v12_item"
+  ],
+  "additionalProperties": false
+}

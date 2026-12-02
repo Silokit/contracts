@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Connect a domain to a deployment",
+  "description": "A sensitive change (DNS): change_id must name an approved change.",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "domain_id": {
+      "$ref": "../common/id-domain.schema.json"
+    },
+    "deployment_id": {
+      "$ref": "../common/id-deployment.schema.json"
+    },
+    "change_id": {
+      "$ref": "../common/id-change.schema.json"
+    }
+  },
+  "required": [
+    "domain_id",
+    "deployment_id",
+    "change_id"
+  ],
+  "additionalProperties": false
+}

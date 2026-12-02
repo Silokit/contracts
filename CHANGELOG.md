@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+**Gate 3 / Gate 4 touchpoints (D29), draft.** Contract-author design for the two interfaces Gate 3 and
+Gate 4 share, defined before either side uses them. See `docs/gates-3-4-touchpoints.md`.
+- New domain `readiness` 0.1.0 (preliminary, Gate 3): check definition, check result, report, run
+  request. A `ready` verdict is impossible with a failed or unknown blocking check (schema-enforced).
+- `domain` 0.1.0 → 0.2.0: domain connection (`connection`, `connect-request`, `domain-connection`
+  state machine). A connection can't be `connected` without an issued certificate.
+- `deployment` 0.1.0 → 0.2.0: `readiness_report_id`, required non-null in production. New guards:
+  `ready_report_for_artifact` on start, `connected_domains_repointed` on rollback.
+  *Migration:* producers of deployment records add `readiness_report_id` (null outside production).
+- IDs `rdy_` (readiness report) and `dcn_` (domain connection). Events `DomainConnected`,
+  `ReadinessEvaluated`. Conformance rules `readiness.*`, `domain.connection`, `domain.rollback`.
+
 - Docs: amendment v12.1.3 (`docs/amendments/v12.1.3-p2-polyrepo.md`) approved: each PHP SDK package
   lives in its own repository (amends v12.1.1 P2). No contract change.
 

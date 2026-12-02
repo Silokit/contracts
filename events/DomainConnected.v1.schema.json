@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DomainConnected v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "type": "object",
+  "properties": {
+    "connection_id": {
+      "$ref": "../schemas/common/id-domain-connection.schema.json"
+    },
+    "domain_id": {
+      "$ref": "../schemas/common/id-domain.schema.json"
+    },
+    "hostname": {
+      "type": "string",
+      "maxLength": 253
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "development",
+        "staging",
+        "production"
+      ]
+    },
+    "deployment_id": {
+      "$ref": "../schemas/common/id-deployment.schema.json"
+    },
+    "previous_deployment_id": {
+      "anyOf": [
+        {
+          "$ref": "../schemas/common/id-deployment.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "connection_id",
+    "domain_id",
+    "hostname",
+    "environment",
+    "deployment_id",
+    "previous_deployment_id"
+  ],
+  "additionalProperties": false
+}

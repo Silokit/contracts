@@ -30,3 +30,10 @@ Implementations must enforce these.
 | change.digest | `approval.proposal_digest` equals the digest being executed; approver is not the proposer |
 | recovery.order | No operation is enabled while a required check is not `passed` |
 | audit.chain | RFC 8785 hash chain, contiguous sequence, verified against signed checkpoints |
+| readiness.binding | A production deployment starts only on a `ready` report for the same Silo, environment and `artifact_digest`, not expired at start, whose `report_digest` verifies. Any new artifact needs a new report. The deployment records `readiness_report_id` |
+| readiness.unknown | A check that cannot run reports `unknown`, which blocks like `failed`. No check passes by default, on timeout or on adapter error |
+| readiness.writer | Only the readiness runner writes reports; `module-deploy` reads them and cannot create, edit or override one. A blocked deploy is audited with the report's blocking failures |
+| readiness.coverage | A report includes a result for every registered check whose `environments` include the report's environment. A missing result is `unknown` |
+| domain.connection | `point` needs the domain `active`, the deployment `succeeded` and an approved DNS change; `connected` needs an issued certificate and the hostname serving that deployment. At most one non-terminal connection per hostname and environment |
+| domain.rollback | A rollback repoints every connected hostname to `previous_deployment_id` before the deployment reaches `rolled_back`; it never disconnects them |
+

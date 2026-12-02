@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Run readiness checks",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "environment": {
+      "type": "string",
+      "enum": [
+        "development",
+        "staging",
+        "production"
+      ]
+    },
+    "artifact_digest": {
+      "$ref": "../common/sha256.schema.json"
+    }
+  },
+  "required": [
+    "environment",
+    "artifact_digest"
+  ],
+  "additionalProperties": false
+}

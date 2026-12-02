@@ -1,0 +1,11 @@
+{
+  "deployment_id": "dpl_01J00000000000000000000002",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "change_id": "chg_01J00000000000000000000002",
+  "environment": "staging",
+  "artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "hosting_adapter": "test",
+  "status": "succeeded",
+  "previous_deployment_id": "dpl_01J00000000000000000000001",
+  "readiness_report_id": null
+}

@@ -1,0 +1,57 @@
+machine: domain-connection
+title: Domain connection (D29 touchpoint between module-domain and module-deploy, preliminary)
+version: 0.2.0
+origin: contract-author design; the spec requires "connected to a domain and rolled back" (Gate 4 acceptance) but no lifecycle
+initial: requested
+terminal:
+- disconnected
+states:
+- requested
+- pointing
+- connected
+- failed
+- disconnected
+transitions:
+- from: requested
+  to: pointing
+  trigger: point
+  source: contract-author
+  guards:
+  - approved_change
+  - domain_active
+  - deployment_succeeded
+- from: requested
+  to: failed
+  trigger: failure
+  source: contract-author
+- from: pointing
+  to: connected
+  trigger: verified
+  source: contract-author
+  guards:
+  - tls_issued
+  - hostname_serves_deployment
+- from: pointing
+  to: failed
+  trigger: failure
+  source: contract-author
+- from: connected
+  to: pointing
+  trigger: repoint
+  source: contract-author
+  guards:
+  - approved_change_or_rollback  # a rollback's own approved change covers repointing to previous_deployment_id
+- from: failed
+  to: requested
+  trigger: retry
+  source: contract-author
+- from: connected
+  to: disconnected
+  trigger: disconnect
+  source: contract-author
+  guards:
+  - approved_change
+- from: failed
+  to: disconnected
+  trigger: disconnect
+  source: contract-author

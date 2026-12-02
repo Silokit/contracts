@@ -144,3 +144,15 @@ events:
   scope: scope
   schema: ModuleInstalled.v1.schema.json
   name_origin: contract-author
+- type: DomainConnected
+  version: 1
+  domain: domain
+  scope: silo
+  schema: DomainConnected.v1.schema.json
+  name_origin: contract-author
+- type: ReadinessEvaluated
+  version: 1
+  domain: readiness
+  scope: silo
+  schema: ReadinessEvaluated.v1.schema.json
+  name_origin: contract-author
