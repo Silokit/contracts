@@ -1,6 +1,6 @@
 machine: provider-reversal
 title: Provider reversal
-version: 0.3.0
+version: 1.0.0-rc.1
 origin: contract-author design; the spec does not define this lifecycle
 initial: notified
 terminal:
@@ -14,13 +14,13 @@ transitions:
 - from: notified
   to: confirmed
   trigger: provider_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards:
   - compensating_journal
 - from: notified
   to: rejected
   trigger: provider_rejected
-  source: proposed:F3
+  source: amended:F3
   guards:
   - unblock
 rules:

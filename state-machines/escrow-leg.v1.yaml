@@ -1,6 +1,6 @@
 machine: escrow-leg
 title: Settlement leg
-version: 0.3.0
+version: 1.0.0-rc.1
 origin: contract-author design; the spec does not define this lifecycle
 initial: approved
 terminal:

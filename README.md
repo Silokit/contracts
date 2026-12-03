@@ -10,10 +10,10 @@ reviewed against the v12 product specification, with the BDFL's v12.1.2 decision
 - **The spec names the domains, folders and rules. Field-level design here is new**: fields, ID
   formats, error codes, endpoints, event payloads, fee rounding and most lifecycles. Review it as
   design work, not as approved specification.
-- **v12.1.2:** F5, F7, F8, F9 and F10 are **approved** and tagged as amendments. F1–F4 and F6 stay
+- **v12.1.2:** F5, F7, F8, F9 and F10 are **approved** and tagged as amendments. F1, F4 and F6 stay
   tagged as proposals ([decisions](docs/amendments/v12.1.2-decisions.md)). Domains with open
-  proposals are 0.x. The proposed Escrow fee and chargeback rules (F2, F3) differ from the approved
-  invariant.
+  proposals are 0.x. F2 (fees) and F3 (chargebacks) were approved on 3 Dec 2026 and change the Escrow
+  invariant to include `fee_allocated` and `reversed`.
 - **Contracts prove nothing about an implementation.** All 26 proof tests are `implementation_required`.
 - **No real money.** Nothing here enables or authorizes live financial operations.
 
@@ -23,8 +23,8 @@ See [`compatibility/manifest.yaml`](compatibility/manifest.yaml).
 
 | Status | Meaning | Domains |
 | --- | --- | --- |
-| release_candidate | No open proposal; awaiting review and first implementation | Identity, PERSONA, Module, Audit, Event, Order, Policy, Idempotency |
-| awaiting_amendment | Depends on an open v12.1.2 item | SILO (F4), Payment (F1), Fee (F2), Ledger (F3), Wallet (F3), Escrow (F2, F3), Security (F1, F4, F6) |
+| release_candidate | No open proposal; awaiting review and first implementation | Identity, PERSONA, Module, Audit, Event, Order, Policy, Idempotency, Escrow, Fee, Ledger, Wallet |
+| awaiting_amendment | Depends on an open v12.1.2 item | SILO (F4), Payment (F1), Security (F1, F4, F6) |
 | preliminary | Not required until a later gate | Domain, Gigs, Deployment, Frontend connection, Readiness |
 
 ## Layout

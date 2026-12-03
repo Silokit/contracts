@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Post journal (internal command)",
   "description": "Internal service contract. No public endpoint posts arbitrary journals. Debits equal credits per currency (checked by conformance rule ledger.balance).",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "1.0.0-rc.1",
   "type": "object",
   "properties": {
     "transaction_ref": {

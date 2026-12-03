@@ -36,7 +36,9 @@ def test_approved_escrow_table_is_exact():
     assert pairs("approved") == expected
 
 def test_unapproved_transitions_are_labelled():
-    assert ("HELD", "REVERSED") in pairs("proposed:F3")
+    # v12.1.2 F3, approved by the BDFL on 2026-12-03: chargebacks.
+    assert ("HELD", "REVERSED") in pairs("amended:F3")
+    assert not pairs("proposed:F3")
     assert not pairs("contract-author")
 
 def test_amended_transitions_are_labelled():

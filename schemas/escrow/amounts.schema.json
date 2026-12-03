@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Escrow confirmed amounts",
-  "description": "Proposed invariant: funded = held + released + refunded + fee_allocated + reversed. The approved v12.1.1 invariant has no fee_allocated or reversed term. blocked and pending_* are subsets of held; shortfall is outside the sum.",
-  "x-silokit-version": "0.3.0",
-  "x-silokit-proposals": [
+  "description": "Invariant (F2, F3 approved): funded = held + released + refunded + fee_allocated + reversed. blocked and pending_* are subsets of held. shortfall is outside the sum: it is owed by the escrow's payee as a reversal_receivable (rule chargeback.shortfall).",
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-amendments": [
     "F2",
     "F3"
   ],
@@ -26,15 +26,15 @@
     },
     "fee_allocated": {
       "$ref": "../common/amount.schema.json",
-      "x-silokit-proposal": "F2"
+      "x-silokit-amendment": "F2"
     },
     "reversed": {
       "$ref": "../common/amount.schema.json",
-      "x-silokit-proposal": "F3"
+      "x-silokit-amendment": "F3"
     },
     "blocked": {
       "$ref": "../common/amount.schema.json",
-      "x-silokit-proposal": "F3"
+      "x-silokit-amendment": "F3"
     },
     "pending_release": {
       "$ref": "../common/amount.schema.json"
@@ -44,7 +44,7 @@
     },
     "shortfall": {
       "$ref": "../common/amount.schema.json",
-      "x-silokit-proposal": "F3"
+      "x-silokit-amendment": "F3"
     }
   },
   "required": [

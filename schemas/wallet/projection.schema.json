@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Wallet projection",
   "description": "Read model derived from the Ledger. Never authorizes spending.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "1.0.0-rc.1",
   "type": "object",
   "properties": {
     "wallet_id": {

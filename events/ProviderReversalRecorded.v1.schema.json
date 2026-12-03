@@ -3,7 +3,7 @@
   "title": "ProviderReversalRecorded v1 data",
   "x-silokit-version": "0.1.0",
   "x-silokit-origin": "contract-author",
-  "x-silokit-proposals": [
+  "x-silokit-amendments": [
     "F3"
   ],
   "type": "object",

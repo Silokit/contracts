@@ -93,7 +93,7 @@ events:
   scope: silo
   schema: ProviderReversalRecorded.v1.schema.json
   name_origin: contract-author
-  proposal: F3
+  amendment: F3
 - type: SiloProvisioned
   version: 1
   domain: silo

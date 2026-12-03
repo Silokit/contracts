@@ -372,3 +372,10 @@ fixtures:
   schema: schemas/gigs/assign-request.schema.json
   valid: false
   rule: 'gig.consent: the worker comes from an application'
+- file: valid/fee__entitlement__collected.json
+  schema: schemas/fee/entitlement.schema.json
+  valid: true
+- file: invalid/fee__entitlement__collected-without-journal.json
+  schema: schemas/fee/entitlement.schema.json
+  valid: false
+  rule: fee.collection

@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Settlement leg",
-  "description": "gross leaves \"held\". For a release, gross minus fee is paid to the beneficiary and fee moves to fee_allocated, atomically on confirmed success. fee must be less than gross.",
-  "x-silokit-version": "0.3.0",
-  "x-silokit-proposals": [
+  "description": "gross leaves \"held\". For a release, gross minus fee is paid to the beneficiary and fee moves to fee_allocated, atomically on confirmed success. fee must be less than gross. An approved leg left unfundable by a reversal is cancelled with result \"unfundable\" and needs a new approval, evidence and leg (rule chargeback.unfundable).",
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-amendments": [
     "F2"
   ],
   "type": "object",
@@ -26,7 +26,7 @@
     },
     "fee": {
       "$ref": "../common/money.schema.json",
-      "x-silokit-proposal": "F2"
+      "x-silokit-amendment": "F2"
     },
     "beneficiary_ref": {
       "type": "string"

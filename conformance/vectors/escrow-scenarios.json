@@ -4,7 +4,7 @@
   "scenarios": [
     {
       "name": "R100 release with R10 fee",
-      "proposals": [
+      "amendments": [
         "F2"
       ],
       "steps": [
@@ -82,7 +82,7 @@
     },
     {
       "name": "split resolution",
-      "proposals": [
+      "amendments": [
         "F2"
       ],
       "steps": [
@@ -544,7 +544,7 @@
     },
     {
       "name": "notified chargeback blocks funds",
-      "proposals": [
+      "amendments": [
         "F3"
       ],
       "steps": [
@@ -587,7 +587,7 @@
     },
     {
       "name": "rejected chargeback unblocks",
-      "proposals": [
+      "amendments": [
         "F3"
       ],
       "steps": [
@@ -637,7 +637,7 @@
     },
     {
       "name": "full chargeback before release",
-      "proposals": [
+      "amendments": [
         "F3"
       ],
       "steps": [
@@ -677,7 +677,7 @@
     },
     {
       "name": "partial chargeback then release",
-      "proposals": [
+      "amendments": [
         "F3"
       ],
       "steps": [
@@ -723,7 +723,7 @@
     },
     {
       "name": "chargeback exceeds remaining held",
-      "proposals": [
+      "amendments": [
         "F3"
       ],
       "steps": [
@@ -769,7 +769,7 @@
     },
     {
       "name": "chargeback during in-flight leg then leg fails",
-      "proposals": [
+      "amendments": [
         "F3"
       ],
       "steps": [
@@ -815,7 +815,7 @@
     },
     {
       "name": "chargeback after terminal keeps history",
-      "proposals": [
+      "amendments": [
         "F3"
       ],
       "steps": [

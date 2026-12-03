@@ -1,6 +1,6 @@
 # Gate 3 / Gate 4 touchpoints (D29)
 
-**Status: DRAFT, contract-author design, for BDFL review.** Not approved specification. Domains
+**Status: DRAFT, contract-author design; readiness questions decided by the BDFL (§4, D35).** Not approved specification. Domains
 `readiness`, `domain` and `deployment` are `preliminary`.
 
 [v12.1.7](amendments/v12.1.7-d29-gates-3-4-parallel.md) (D29) lets Gate 3 and Gate 4 be built at the
@@ -87,25 +87,19 @@ names only the escrow, the gig and an idempotency key. The engine then:
 
 Fees on gigs wait on F2, the same as orders.
 
-## 4. Open questions for the BDFL
+## 4. Decisions (BDFL, 3 Dec 2026, D35)
 
-1. **Who runs readiness checks?** v12 and v12.1.1 §11.2 put readiness in the Live Agent, which lives in
-   Core. D29's wording puts it at `module-launch → module-deploy`.
-   - **Recommended:** Core's Live Agent runs the checks and issues the report, and modules register
-     checks, with `module-launch` providing most of them.
-   - The contract is the same either way. Only `generated_by` (now `readiness-runner`) would name the
-     owner.
-2. **How long is a report valid?**
-   - **Recommended:** 1 hour for production. The schema carries `expires_at`; the limit is policy.
-3. **Do non-production deploys need readiness?**
-   - **Recommended:** only production requires `ready`. Staging and development may deploy without a
-     report. The schema allows `readiness_report_id: null` outside production.
-4. **Which of the v12 32 items block?** Each check's `blocking` flag is set by the module that
-   registers it. The list mapping the 32 items to checks comes with `module-launch`.
+1. **Core's Live Agent runs readiness checks and issues the report** (v12; v12.1.1 §11.2). Modules
+   register checks; `module-launch` provides most of them. `generated_by` stays `readiness-runner`.
+2. **A production report is valid for 1 hour** (`expires_at`).
+3. **Only production deploys need a `ready` report.** Staging and development may deploy without one
+   (`readiness_report_id: null`).
+4. **Which of the v12 32 items block** is set by each check's `blocking` flag; the mapping of the 32
+   items to checks arrives with `module-launch`.
 
 ## 5. Not covered here
 
-- HTTP endpoints for running readiness or connecting domains. OpenAPI follows once question 1 is
-  answered.
+- Endpoints: `POST /readiness/runs`, `GET /readiness/reports/{report_id}`, `POST /domain-connections`,
+  `GET /domain-connections/{connection_id}` are in the OpenAPI. Repointing on rollback is internal to
+  `module-deploy` → `module-domain` (`DomainConnections::repoint`), not a public endpoint.
 - Hosting adapters, DNS provider adapters and certificate issuance: these are internal to each module.
-- PHP interfaces in `module-core-contracts`: next step, after this draft.

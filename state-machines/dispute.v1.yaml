@@ -1,6 +1,6 @@
 machine: dispute
 title: Dispute case
-version: 0.3.0
+version: 1.0.0-rc.1
 origin: contract-author design; the spec does not define this lifecycle
 initial: open
 terminal:

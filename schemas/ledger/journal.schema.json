@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Journal entry",
   "description": "Immutable once posted. Corrections are new journals that reference the original. Unposted entries never appear here.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "1.0.0-rc.1",
   "type": "object",
   "properties": {
     "journal_id": {

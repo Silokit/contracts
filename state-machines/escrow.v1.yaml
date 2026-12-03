@@ -1,7 +1,7 @@
 machine: escrow
 title: Escrow
-version: 0.3.0
-origin: spec (6.5.1) plus v12.1.2 transitions (F9 approved; F3 proposed)
+version: 1.0.0-rc.1
+origin: spec (6.5.1) plus v12.1.2 transitions (F9 approved; F3 approved)
 initial: CREATED
 terminal:
 - RELEASED
@@ -188,7 +188,7 @@ transitions:
 - from: FUNDED
   to: REVERSED
   trigger: reversal_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards: &id007
   - held_equals_zero
   - nothing_released_or_refunded
@@ -196,22 +196,22 @@ transitions:
 - from: HELD
   to: REVERSED
   trigger: reversal_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards: *id007
 - from: DISPUTED
   to: REVERSED
   trigger: reversal_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards: *id007
 - from: RESOLUTION_PENDING
   to: REVERSED
   trigger: reversal_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards: *id007
 - from: HELD
   to: RELEASED
   trigger: reversal_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards: &id008
   - held_equals_zero
   - terminal_rule
@@ -219,17 +219,17 @@ transitions:
 - from: DISPUTED
   to: RELEASED
   trigger: reversal_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards: *id008
 - from: RESOLUTION_PENDING
   to: RELEASED
   trigger: reversal_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards: *id008
 - from: HELD
   to: REFUNDED
   trigger: reversal_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards: &id009
   - held_equals_zero
   - terminal_rule
@@ -237,17 +237,17 @@ transitions:
 - from: DISPUTED
   to: REFUNDED
   trigger: reversal_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards: *id009
 - from: RESOLUTION_PENDING
   to: REFUNDED
   trigger: reversal_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards: *id009
 - from: HELD
   to: SETTLED_SPLIT
   trigger: reversal_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards: &id010
   - held_equals_zero
   - terminal_rule
@@ -255,36 +255,36 @@ transitions:
 - from: DISPUTED
   to: SETTLED_SPLIT
   trigger: reversal_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards: *id010
 - from: RESOLUTION_PENDING
   to: SETTLED_SPLIT
   trigger: reversal_confirmed
-  source: proposed:F3
+  source: amended:F3
   guards: *id010
 - from: RELEASE_PENDING
   to: REVERSED
   trigger: failed_leg_funds_cover_shortfall
-  source: proposed:F3
+  source: amended:F3
   guards: &id011
   - held_equals_zero
   - nothing_released_or_refunded
 - from: REFUND_PENDING
   to: REVERSED
   trigger: failed_leg_funds_cover_shortfall
-  source: proposed:F3
+  source: amended:F3
   guards: *id011
 - from: RELEASE_PENDING
   to: REFUNDED
   trigger: failed_leg_funds_cover_shortfall
-  source: proposed:F3
+  source: amended:F3
   guards:
   - held_equals_zero
   - terminal_rule
 - from: REFUND_PENDING
   to: RELEASED
   trigger: failed_leg_funds_cover_shortfall
-  source: proposed:F3
+  source: amended:F3
   guards:
   - held_equals_zero
   - terminal_rule
@@ -293,7 +293,7 @@ rules:
   idempotency_key, audit_record, financial_effects_balanced'
 - 'Unknown provider outcome: stay pending; no second movement for the same leg.'
 - 'Terminal rule (when held = 0): released>0 and refunded>0 gives SETTLED_SPLIT; else released>0 gives
-  RELEASED; else refunded>0 gives REFUNDED; else REVERSED (F3).'
+  RELEASED; else refunded>0 gives REFUNDED; else REVERSED (F3, approved).'
 - Funds arriving after CANCELLED or EXPIRED go to unallocated funds; the Escrow does not reopen.
 - Disputes after irrevocable submission or release open a linked post_release case without a state change.
 - Reversals after a terminal state add linked case records and journals without a state change.

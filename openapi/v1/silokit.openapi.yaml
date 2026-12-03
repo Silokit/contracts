@@ -1696,6 +1696,118 @@ paths:
                 $ref: ../../schemas/gigs/gig.schema.json
         default:
           $ref: '#/components/responses/Error'
+  /readiness/runs:
+    post:
+      tags:
+      - Readiness
+      operationId: runReadiness
+      summary: Run readiness checks for a build (Live Agent)
+      x-silokit-action: RUN
+      x-silokit-action-class: administrative
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/readiness/run-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/readiness/report.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /readiness/reports/{report_id}:
+    get:
+      tags:
+      - Readiness
+      operationId: getReadinessReport
+      summary: Read a readiness report
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/readiness/report.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /domain-connections:
+    post:
+      tags:
+      - Domain
+      operationId: connectDomain
+      summary: Point a domain at a deployment (approved DNS change)
+      x-silokit-action: CONNECT
+      x-silokit-action-class: administrative
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/domain/connect-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/domain/connection.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /domain-connections/{connection_id}:
+    get:
+      tags:
+      - Domain
+      operationId: getDomainConnection
+      summary: Read a domain connection
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: connection_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/domain/connection.schema.json
+        default:
+          $ref: '#/components/responses/Error'
   /domains:
     post:
       tags:

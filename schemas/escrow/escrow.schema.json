@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Escrow",
-  "x-silokit-version": "0.3.0",
-  "x-silokit-proposals": [
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-amendments": [
     "F2",
     "F3"
   ],

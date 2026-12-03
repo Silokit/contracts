@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Authoritative authorization balance",
   "description": "Internal row used for locking. Must be reconcilable to the Ledger.",
-  "x-silokit-version": "0.1.0",
-  "x-silokit-proposals": [
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-amendments": [
     "F3"
   ],
   "type": "object",
@@ -19,11 +19,11 @@
     },
     "blocked": {
       "$ref": "../common/amount.schema.json",
-      "x-silokit-proposal": "F3"
+      "x-silokit-amendment": "F3"
     },
     "shortfall": {
       "$ref": "../common/amount.schema.json",
-      "x-silokit-proposal": "F3"
+      "x-silokit-amendment": "F3"
     },
     "ledger_position": {
       "type": "string"

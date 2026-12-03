@@ -68,34 +68,29 @@ domains:
     open_proposals:
     - F1
   fee:
-    version: 0.1.0
+    version: 1.0.0-rc.1
     foundation_v1_required: true
     implementing_gate: 2
-    status: awaiting_amendment
-    open_proposals:
-    - F2
+    status: release_candidate
+    open_proposals: []
   ledger:
-    version: 0.1.0
+    version: 1.0.0-rc.1
     foundation_v1_required: true
     implementing_gate: 2
-    status: awaiting_amendment
-    open_proposals:
-    - F3
+    status: release_candidate
+    open_proposals: []
   wallet:
-    version: 0.1.0
+    version: 1.0.0-rc.1
     foundation_v1_required: true
     implementing_gate: 2
-    status: awaiting_amendment
-    open_proposals:
-    - F3
+    status: release_candidate
+    open_proposals: []
   escrow:
-    version: 0.3.0
+    version: 1.0.0-rc.1
     foundation_v1_required: true
     implementing_gate: 2
-    status: awaiting_amendment
-    open_proposals:
-    - F2
-    - F3
+    status: release_candidate
+    open_proposals: []
   security:
     version: 0.2.0
     foundation_v1_required: true

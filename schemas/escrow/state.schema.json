@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Escrow state",
-  "x-silokit-version": "0.3.0",
-  "x-silokit-proposals": [
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-amendments": [
     "F3"
   ],
   "type": "string",
@@ -23,5 +23,5 @@
     "EXPIRED",
     "REVERSED"
   ],
-  "description": "REVERSED is proposed (F3)."
+  "description": "REVERSED: held reached zero through a confirmed reversal with nothing released or refunded (F3, approved)."
 }

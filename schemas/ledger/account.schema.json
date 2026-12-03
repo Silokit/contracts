@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Ledger account",
-  "x-silokit-version": "0.1.0",
-  "x-silokit-proposals": [
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-amendments": [
     "F3"
   ],
   "type": "object",

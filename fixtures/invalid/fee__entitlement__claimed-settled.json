@@ -8,5 +8,7 @@
     "currency": "ZAR"
   },
   "journal_id": "jnl_01J00000000000000000000001",
-  "collection_status": "settled"
+  "collection_status": "settled",
+  "collection_journal_id": null,
+  "platform_wallet_id": null
 }

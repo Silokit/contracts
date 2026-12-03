@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Platform fee entitlement",
-  "description": "A recorded payable in the transaction-owning Silo. It is not settled platform money. Foundation v1 has no collection path, so the only status is \"outstanding\".",
-  "x-silokit-version": "0.1.0",
-  "x-silokit-proposals": [
+  "description": "A platform fee recorded as a payable (fee_payable) in the transaction-owning Silo when a release leg succeeds. Collection (F2, approved): the fee moves into the platform's wallet in that Silo by journal, then leaves only through the ordinary payout flow with withdrawal evidence (rule fee.collection). No real money until the real-money gate.",
+  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-amendments": [
     "F2"
   ],
   "type": "object",
@@ -41,7 +41,31 @@
       "$ref": "../common/id-journal.schema.json"
     },
     "collection_status": {
-      "const": "outstanding"
+      "type": "string",
+      "enum": [
+        "outstanding",
+        "collected"
+      ]
+    },
+    "collection_journal_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-journal.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "platform_wallet_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-wallet.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   },
   "required": [
@@ -51,7 +75,49 @@
     "escrow_leg_id",
     "amount",
     "journal_id",
-    "collection_status"
+    "collection_status",
+    "collection_journal_id",
+    "platform_wallet_id"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "collection_status": {
+            "const": "collected"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "collection_journal_id": {
+            "$ref": "../common/id-journal.schema.json"
+          },
+          "platform_wallet_id": {
+            "$ref": "../common/id-wallet.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "collection_status": {
+            "const": "outstanding"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "collection_journal_id": {
+            "type": "null"
+          },
+          "platform_wallet_id": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
 }

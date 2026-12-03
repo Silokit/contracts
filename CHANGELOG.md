@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+**F2 and F3 approved (BDFL, 3 Dec 2026).** Tags in amendment form; `escrow`, `fee`, `ledger`, `wallet`
+graduate to **1.0.0-rc.1** release candidates (escrow-leg, dispute and provider-reversal lifecycles
+too; no transition changes).
+- F2 collection: `fee/entitlement.collection_status` adds `collected`, with `collection_journal_id`
+  and `platform_wallet_id` (required non-null when collected). Rule `fee.collection`.
+  *Migration:* entitlement producers add both fields (null while outstanding).
+- F3: rules `chargeback.shortfall` (payee bears it as a receivable, platform loss as backstop) and
+  `chargeback.unfundable` (cancel, re-approve).
+- Amendment v12.1.8: SK-ARCH-13 modules placed at Gates 4 and 5, the Application Platform milestone,
+  and the SDKs (steps 11, 12, 16) out of Gate 5. No contract change.
+- Readiness decisions (D35): Live Agent runs checks; 1 h production reports; production only.
+  Endpoints `POST /readiness/runs`, `GET /readiness/reports/{report_id}`, `POST /domain-connections`,
+  `GET /domain-connections/{connection_id}`.
+
 **Gate 3 / Gate 4 touchpoints (D29), draft.** Contract-author design for the two interfaces Gate 3 and
 Gate 4 share, defined before either side uses them. See `docs/gates-3-4-touchpoints.md`.
 - New domain `readiness` 0.1.0 (preliminary, Gate 3): check definition, check result, report, run
