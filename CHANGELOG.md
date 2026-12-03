@@ -8,6 +8,10 @@ too; no transition changes).
 - F2 collection: `fee/entitlement.collection_status` adds `collected`, with `collection_journal_id`
   and `platform_wallet_id` (required non-null when collected). Rule `fee.collection`.
   *Migration:* entitlement producers add both fields (null while outstanding).
+- F3 transition table completed: a failed leg whose returned funds cover a shortfall and empty the
+  escrow can now end in any terminal state the terminal rule gives (`RELEASE_PENDING → RELEASED,
+  SETTLED_SPLIT`; `REFUND_PENDING → REFUNDED, SETTLED_SPLIT`). Without them, such a leg failure could
+  not be recorded.
 - F3: rules `chargeback.shortfall` (payee bears it as a receivable, platform loss as backstop) and
   `chargeback.unfundable` (cancel, re-approve).
 - Amendment v12.1.8: SK-ARCH-13 modules placed at Gates 4 and 5, the Application Platform milestone,

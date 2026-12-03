@@ -263,6 +263,34 @@ transitions:
   source: amended:F3
   guards: *id010
 - from: RELEASE_PENDING
+  to: RELEASED
+  trigger: failed_leg_funds_cover_shortfall
+  source: amended:F3  # completes F3's terminal rule (added 3 Dec 2026)
+  guards:
+  - held_equals_zero
+  - terminal_rule
+- from: RELEASE_PENDING
+  to: SETTLED_SPLIT
+  trigger: failed_leg_funds_cover_shortfall
+  source: amended:F3  # completes F3's terminal rule (added 3 Dec 2026)
+  guards:
+  - held_equals_zero
+  - terminal_rule
+- from: REFUND_PENDING
+  to: REFUNDED
+  trigger: failed_leg_funds_cover_shortfall
+  source: amended:F3  # completes F3's terminal rule (added 3 Dec 2026)
+  guards:
+  - held_equals_zero
+  - terminal_rule
+- from: REFUND_PENDING
+  to: SETTLED_SPLIT
+  trigger: failed_leg_funds_cover_shortfall
+  source: amended:F3  # completes F3's terminal rule (added 3 Dec 2026)
+  guards:
+  - held_equals_zero
+  - terminal_rule
+- from: RELEASE_PENDING
   to: REVERSED
   trigger: failed_leg_funds_cover_shortfall
   source: amended:F3
