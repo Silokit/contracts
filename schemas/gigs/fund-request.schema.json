@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fund a gig's escrow",
+  "description": "The amount is the gig price, derived server-side; only the client funds (rule gig.escrow).",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "provider": {
+      "type": "string"
+    },
+    "provider_account_id": {
+      "$ref": "../common/id-provider-account.schema.json"
+    }
+  },
+  "required": [
+    "provider",
+    "provider_account_id"
+  ],
+  "additionalProperties": false
+}

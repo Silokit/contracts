@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Assign a gig",
+  "description": "The client accepts one submitted application. The worker and the escrow's payee come from it, never from the caller.",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "application_id": {
+      "$ref": "../common/id-gig-application.schema.json"
+    }
+  },
+  "required": [
+    "application_id"
+  ],
+  "additionalProperties": false
+}

@@ -361,3 +361,14 @@ fixtures:
   schema: schemas/escrow/escrow.schema.json
   valid: false
   rule: an escrow serves one order or one gig
+- file: valid/gigs__application__submitted.json
+  schema: schemas/gigs/application.schema.json
+  valid: true
+- file: invalid/gigs__apply-request__names-worker.json
+  schema: schemas/gigs/apply-request.schema.json
+  valid: false
+  rule: 'the applicant is the caller, never a field'
+- file: invalid/gigs__assign-request__names-worker.json
+  schema: schemas/gigs/assign-request.schema.json
+  valid: false
+  rule: 'gig.consent: the worker comes from an application'

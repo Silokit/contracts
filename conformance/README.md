@@ -40,4 +40,4 @@ Implementations must enforce these.
 | gig.approval-releases | Approval by the client releases the full held amount with `delivery_condition_met` evidence, `condition_ref` the gig, in the same transaction; if the release is refused (freeze, recovery pause, Policy), the approval rolls back |
 | gig.release-binding | The financial engine builds release and refund evidence from its own records. `module-gigs` names only the escrow, the gig and the idempotency key; the engine refuses when `escrow.gig_id` differs or the approver is not the escrow's payer |
 | gig.money-follows-escrow | Disputes, refunds and splits live on the escrow. The gig follows: `RELEASED` → `approved`, `SETTLED_SPLIT` → `settled`, `REFUNDED` → `cancelled`. A gig never holds a balance |
-
+| gig.consent | A worker is assigned only by accepting their own `submitted` application; the applicant is the caller's persona and is never the client. Accepting one application declines the others; closing the gig declines all that are still submitted |

@@ -1363,6 +1363,339 @@ paths:
                 $ref: ../../schemas/gigs/gig.schema.json
         default:
           $ref: '#/components/responses/Error'
+  /gigs/{gig_id}/publication:
+    post:
+      tags:
+      - Gigs
+      operationId: publishGig
+      summary: Publish a draft gig
+      x-silokit-action: PUBLISH
+      x-silokit-action-class: other
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: gig_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/gigs/gig.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /gigs/{gig_id}/applications:
+    post:
+      tags:
+      - Gigs
+      operationId: applyForGig
+      summary: Apply to do a gig
+      x-silokit-action: APPLY
+      x-silokit-action-class: other
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: gig_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/gigs/apply-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/gigs/application.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /gigs/{gig_id}/applications/{application_id}/withdrawal:
+    post:
+      tags:
+      - Gigs
+      operationId: withdrawGigApplication
+      summary: Withdraw an application
+      x-silokit-action: WITHDRAW
+      x-silokit-action-class: other
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: gig_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: application_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/gigs/application.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /gigs/{gig_id}/assignment:
+    post:
+      tags:
+      - Gigs
+      operationId: assignGig
+      summary: Accept an application and open the gig's escrow
+      x-silokit-action: ASSIGN
+      x-silokit-action-class: money
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: gig_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/gigs/assign-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/gigs/gig.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /gigs/{gig_id}/funding:
+    post:
+      tags:
+      - Gigs
+      operationId: fundGig
+      summary: Fund the gig's escrow (client)
+      x-silokit-action: FUND
+      x-silokit-action-class: money
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: gig_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/gigs/fund-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/intent.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /gigs/{gig_id}/start:
+    post:
+      tags:
+      - Gigs
+      operationId: startGig
+      summary: Start work once the escrow is held
+      x-silokit-action: START
+      x-silokit-action-class: other
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: gig_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/gigs/gig.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /gigs/{gig_id}/rejection:
+    post:
+      tags:
+      - Gigs
+      operationId: rejectGig
+      summary: Reject submitted work
+      x-silokit-action: REJECT
+      x-silokit-action-class: other
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: gig_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/gigs/gig.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /gigs/{gig_id}/refund-agreement:
+    post:
+      tags:
+      - Gigs
+      operationId: agreeGigRefund
+      summary: Worker agrees to return the money
+      x-silokit-action: REFUND
+      x-silokit-action-class: money
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: gig_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/escrow/leg.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /gigs/{gig_id}/disputes:
+    post:
+      tags:
+      - Gigs
+      operationId: disputeGig
+      summary: Dispute the gig's escrow
+      x-silokit-action: DISPUTE
+      x-silokit-action-class: money
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: gig_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/escrow/dispute.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /gigs/{gig_id}/cancellation:
+    post:
+      tags:
+      - Gigs
+      operationId: cancelGig
+      summary: Cancel a gig whose funds are resolved
+      x-silokit-action: CANCEL
+      x-silokit-action-class: money
+      x-silokit-gate: 3
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: gig_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/gigs/gig.schema.json
+        default:
+          $ref: '#/components/responses/Error'
   /domains:
     post:
       tags:

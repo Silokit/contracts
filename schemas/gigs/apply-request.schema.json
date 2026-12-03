@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Apply for a gig",
+  "description": "The applicant is the caller's persona, never a field.",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "note": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  },
+  "required": [
+    "note"
+  ],
+  "additionalProperties": false
+}

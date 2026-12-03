@@ -1,0 +1,32 @@
+machine: gig-application
+title: Gig application (Gate 3, preliminary)
+version: 0.2.0
+origin: contract-author design (rule gig.consent)
+initial: submitted
+terminal:
+- accepted
+- declined
+- withdrawn
+states:
+- submitted
+- accepted
+- declined
+- withdrawn
+transitions:
+- from: submitted
+  to: accepted
+  trigger: assign
+  source: contract-author
+  guards:
+  - gig_open
+  - applicant_is_not_client
+- from: submitted
+  to: declined
+  trigger: another_accepted_or_gig_closed
+  source: contract-author
+- from: submitted
+  to: withdrawn
+  trigger: withdraw
+  source: contract-author
+  guards:
+  - by_applicant

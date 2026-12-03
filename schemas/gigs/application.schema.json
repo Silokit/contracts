@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gig application",
+  "description": "A worker offers to do a gig. Assignment accepts one application; nobody is made a payee without applying (rule gig.consent).",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "application_id": {
+      "$ref": "../common/id-gig-application.schema.json"
+    },
+    "gig_id": {
+      "$ref": "../common/id-gig.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "worker_persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "accepted",
+        "declined",
+        "withdrawn"
+      ]
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "updated_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "application_id",
+    "gig_id",
+    "silo_id",
+    "worker_persona_id",
+    "note",
+    "status",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

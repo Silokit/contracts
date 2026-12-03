@@ -19,6 +19,7 @@ v12 verbs survive as SDK method names. They are not separate endpoints.
 | `POST /domains/:id/dns` | `POST /changes` + `POST /changes/{change_id}/approval` | Sensitive change |
 | `POST /gigs` | `POST /gigs` | |
 | `POST /gigs/:id/complete`, `/approve` | `POST /gigs/{gig_id}/submissions`, `/approval` | |
+| (none in v12) | `POST /gigs/{gig_id}/publication`, `/applications`, `/applications/{application_id}/withdrawal`, `/assignment`, `/funding`, `/start`, `/rejection`, `/refund-agreement`, `/disputes`, `/cancellation` | Contract-author: hiring with consent and paying through escrow (rules `gig.*`) |
 | `POST /security/block-ip`, `/freeze-wallet` | `POST /security/freezes` | Scope selects the target |
 | unfreeze | `POST /security/freezes/{freeze_id}/lift` | Only someone with authority can lift |
 | deploy | `POST /changes` → approval → `GET /deployments/{deployment_id}` | Deployment Controller executes |

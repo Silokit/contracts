@@ -17,6 +17,11 @@ Gate 4 share, defined before either side uses them. See `docs/gates-3-4-touchpoi
   required `gig_id` (null for orders); an escrow serves at most one order or gig. Rules `gig.*`.
   *Migration:* escrow producers add `gig_id: null`; lifecycle versions for escrow, escrow-leg, dispute
   and provider-reversal become 0.3.0 (no transition changes).
+- **Hiring with consent (gigs 0.2.0).** Gig applications (`application`, `apply-request`,
+  `assign-request`, `gig-application` state machine, ID `gap_`): a worker is assigned only by
+  accepting their own application (rule `gig.consent`), so nobody becomes an escrow payee without
+  applying. `fund-request` and ten gig endpoints (publish, apply, withdraw, assign, fund, start,
+  reject, agreed refund, dispute, cancel).
 - IDs `rdy_` (readiness report) and `dcn_` (domain connection). Events `DomainConnected`,
   `ReadinessEvaluated`. Conformance rules `readiness.*`, `domain.connection`, `domain.rollback`.
 

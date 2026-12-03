@@ -1,0 +1,10 @@
+{
+  "application_id": "gap_01J00000000000000000000001",
+  "gig_id": "gig_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "worker_persona_id": "psn_01J00000000000000000000002",
+  "note": "I test checkouts on Android and iOS.",
+  "status": "submitted",
+  "created_at": "2026-12-03T09:00:00Z",
+  "updated_at": "2026-12-03T09:00:00Z"
+}

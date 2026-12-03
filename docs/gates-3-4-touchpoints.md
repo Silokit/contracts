@@ -79,7 +79,7 @@ names only the escrow, the gig and an idempotency key. The engine then:
 
 | Gig step | Money (financial engine) |
 | --- | --- |
-| `assign` | Opens the escrow: payer the client, payee the worker, expected the gig price, `gig_id` set. The worker can't be the client |
+| `assign` | The client accepts one worker's own application (rule `gig.consent`: nobody becomes a payee without applying). Opens the escrow: payer the client, payee that worker, expected the gig price, `gig_id` set. The worker can't be the client |
 | `start` | Allowed only when the escrow is `HELD` (funded through a payment intent) |
 | `approve` (client) | Releases the full held amount with `delivery_condition_met` evidence in the same transaction. If the release is refused (freeze, recovery pause, Policy), the approval rolls back |
 | Dispute | Opened on the escrow. The gig follows the outcome: `RELEASED` → `approved`, `SETTLED_SPLIT` → `settled` (new terminal state), `REFUNDED` → `cancelled` |
