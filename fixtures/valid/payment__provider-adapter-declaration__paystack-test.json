@@ -1,0 +1,30 @@
+{
+  "provider": "paystack",
+  "adapter_version": "0.1.0",
+  "mode": "test",
+  "countries": [
+    "ZA"
+  ],
+  "currencies": [
+    "ZAR"
+  ],
+  "payment_methods": [
+    {
+      "method": "card",
+      "authenticated_confirmation": "GET /transaction/verify/{reference} with the account's secret key answers data.status success, with amount, currency and reference matching the intent",
+      "final_settlement": "collected into the Paystack balance of the platform's provider account (custody); Paystack settles that balance to the platform's bank account on its settlement schedule",
+      "remaining_reversal_risks": [
+        "card chargeback (charge.dispute.create) after collection",
+        "a reversal reported by verify (data.status reversed)"
+      ],
+      "release_evidence": "a verified collection (provider_api) held in escrow, and the escrow's release condition met; Paystack holds no escrow of its own",
+      "withdrawal_evidence": "GET /transfer/verify/{reference} answers success for the payout's reference, to a destination verified with POST /bank/validate",
+      "refund_evidence": "a refund notification confirmed by reading the collection again; a refund outcome that stays unknown keeps money off until reconciled",
+      "timing_and_reconciliation": "collections and transfers are read by our reference; refunds have no idempotency key and are never resent; provider reconciliation re-reads every collection, refund and payout still open"
+    }
+  ],
+  "signature_verification": "HMAC-SHA512 of the raw body with the account's secret key, hex, header x-paystack-signature, compared in constant time",
+  "replay_protection": "provider_event_id_only",
+  "supports_idempotency": false,
+  "unknown_outcome_recovery": "never start an operation again whose outcome is unknown; read the collection or transfer by our reference, or settle a refund by its notification and the collection's status"
+}

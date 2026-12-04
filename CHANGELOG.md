@@ -19,6 +19,14 @@ installation. Additive only.
   bundle first.
 - Tests run on Windows too (portable schema reference and fixture paths).
 
+**Adoption track T2.1 (D38), contract-author design for BDFL review.** No schema change.
+- `docs/providers/adapter-port.md`: the whole provider adapter port. Today's collection operations, plus
+  refunds, payouts, destination checks and the provider fee in a collection's status; never resending an
+  unknown outcome; secrets by vault reference.
+- `docs/providers/paystack.md` and the declaration fixture `payment__provider-adapter-declaration__paystack-test`:
+  Paystack in test mode for South Africa (ZAR, cards, refunds, bank transfers), with the points to
+  confirm in Paystack's test mode listed.
+
 **F2 and F3 approved (BDFL, 3 Dec 2026).** Tags in amendment form; `escrow`, `fee`, `ledger`, `wallet`
 graduate to **1.0.0-rc.1** release candidates (escrow-leg, dispute and provider-reversal lifecycles
 too; no transition changes).

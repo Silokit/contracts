@@ -418,3 +418,6 @@ fixtures:
   schema: schemas/identity/erasure-request.schema.json
   valid: false
   rule: erasure needs a retention plan
+- file: valid/payment__provider-adapter-declaration__paystack-test.json
+  schema: schemas/payment/provider-adapter-declaration.schema.json
+  valid: true
