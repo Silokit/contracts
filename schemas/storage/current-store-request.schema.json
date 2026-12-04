@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Change the current store",
+  "description": "New writes in the Silo go to this store; existing objects stay where they are (rule storage.store).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "store_id": {
+      "$ref": "store-id.schema.json"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "store_id",
+    "reason"
+  ],
+  "additionalProperties": false
+}

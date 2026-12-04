@@ -27,6 +27,7 @@ tags:
 - name: Policy
 - name: Security
 - name: Silo
+- name: Storage
 - name: Wallet
 paths:
   /persons:
@@ -2436,6 +2437,230 @@ paths:
       responses:
         '200':
           description: Durably received
+        default:
+          $ref: '#/components/responses/Error'
+  /storage/objects:
+    post:
+      tags:
+      - Storage
+      operationId: storeObject
+      summary: Store a file in the context Silo
+      description: Size, SHA-256, content type check and store are decided by the server (rule storage.write). Writing a key that exists replaces that object.
+      x-silokit-action: WRITE
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                metadata:
+                  $ref: ../../schemas/storage/write-request.schema.json
+                content:
+                  type: string
+                  contentMediaType: application/octet-stream
+              required:
+              - metadata
+              - content
+            encoding:
+              metadata:
+                contentType: application/json
+      responses:
+        '201':
+          description: Stored
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/storage/object.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+    get:
+      tags:
+      - Storage
+      operationId: findStorageObject
+      summary: The Silo's object with this key, if not deleted
+      description: Exact match only; there is no listing.
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - name: key
+        in: query
+        required: true
+        schema:
+          $ref: ../../schemas/storage/key.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/storage/object.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /storage/objects/{object_id}:
+    get:
+      tags:
+      - Storage
+      operationId: getStorageObject
+      summary: A storage object's metadata
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: object_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/storage/object.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /storage/objects/{object_id}/content:
+    get:
+      tags:
+      - Storage
+      operationId: readStorageObject
+      summary: A stored file's bytes, after its integrity check
+      description: Refused with STORAGE_UNAVAILABLE, and audited, when the content does not match its SHA-256 (rule storage.read).
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: object_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: The bytes, served by the application from its own host
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                contentMediaType: application/octet-stream
+        default:
+          $ref: '#/components/responses/Error'
+  /storage/objects/{object_id}/deletion:
+    post:
+      tags:
+      - Storage
+      operationId: deleteStorageObject
+      summary: Delete a stored file
+      description: Refused while retain_until is in the future (rule storage.delete).
+      x-silokit-action: DELETE
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: object_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '202':
+          description: Deleting or deleted
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/storage/object.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /storage/objects/{object_id}/retention:
+    post:
+      tags:
+      - Storage
+      operationId: extendStorageRetention
+      summary: Keep a file until a later date
+      x-silokit-action: RETAIN
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: object_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/storage/retention-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/storage/object.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /storage/current-store:
+    post:
+      tags:
+      - Storage
+      operationId: setCurrentStore
+      summary: Send the Silo's new writes to another configured store
+      description: Existing objects stay in the store they were written to (rule storage.store).
+      x-silokit-action: CONFIGURE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/storage/current-store-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/storage/store.schema.json
         default:
           $ref: '#/components/responses/Error'
 components:

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Extend retention",
+  "description": "retain_until is only ever extended (rule storage.retention).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "retain_until": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "retain_until",
+    "reason"
+  ],
+  "additionalProperties": false
+}

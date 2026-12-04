@@ -156,3 +156,15 @@ events:
   scope: silo
   schema: ReadinessEvaluated.v1.schema.json
   name_origin: contract-author
+- type: StorageObjectStored
+  version: 1
+  domain: storage
+  scope: silo
+  schema: StorageObjectStored.v1.schema.json
+  name_origin: contract-author
+- type: StorageObjectDeleted
+  version: 1
+  domain: storage
+  scope: silo
+  schema: StorageObjectDeleted.v1.schema.json
+  name_origin: contract-author

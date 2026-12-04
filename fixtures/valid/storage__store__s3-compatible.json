@@ -1,0 +1,8 @@
+{
+  "store_id": "minio",
+  "provider": "s3",
+  "bucket": "shop-files",
+  "region": "af-south-1",
+  "endpoint": "https://files.example.test",
+  "credentials_ref": "vault://storage/primary"
+}

@@ -1,0 +1,8 @@
+{
+  "store_id": "disk",
+  "provider": "local",
+  "bucket": "shop-files",
+  "region": null,
+  "endpoint": null,
+  "credentials_ref": null
+}

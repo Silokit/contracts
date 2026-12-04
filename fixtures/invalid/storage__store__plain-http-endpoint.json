@@ -1,0 +1,8 @@
+{
+  "store_id": "primary",
+  "provider": "s3",
+  "bucket": "shop-files",
+  "region": "af-south-1",
+  "endpoint": "http://files.example.test",
+  "credentials_ref": "vault://storage/primary"
+}

@@ -164,6 +164,12 @@
       "description": "Webhook could not be accepted. Deliberately gives no detail."
     },
     {
+      "code": "STORAGE_UNAVAILABLE",
+      "http_status": 503,
+      "retryable": true,
+      "description": "File storage cannot be used now: not configured, the provider failed, or stored content failed its integrity check. Only the operation that needed storage fails."
+    },
+    {
       "code": "RATE_LIMITED",
       "http_status": 429,
       "retryable": true,

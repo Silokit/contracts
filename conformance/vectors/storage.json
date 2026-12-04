@@ -1,0 +1,305 @@
+{
+  "keys": [
+    {
+      "name": "simple",
+      "key": "logo.png",
+      "valid": true
+    },
+    {
+      "name": "nested with ids",
+      "key": "products/prd_01j00000000000000000000001/cover.webp",
+      "valid": true
+    },
+    {
+      "name": "longest extension",
+      "key": "docs/terms.jsonl",
+      "valid": true
+    },
+    {
+      "name": "traversal",
+      "key": "a/../b.png",
+      "valid": false
+    },
+    {
+      "name": "leading slash",
+      "key": "/a/b.png",
+      "valid": false
+    },
+    {
+      "name": "empty segment",
+      "key": "a//b.png",
+      "valid": false
+    },
+    {
+      "name": "backslash",
+      "key": "a\\\\b.png",
+      "valid": false
+    },
+    {
+      "name": "uppercase",
+      "key": "A/b.png",
+      "valid": false
+    },
+    {
+      "name": "no extension",
+      "key": "a/b",
+      "valid": false
+    },
+    {
+      "name": "two dots",
+      "key": "a/b.tar.gz",
+      "valid": false
+    },
+    {
+      "name": "url",
+      "key": "https://example.test/a.png",
+      "valid": false
+    },
+    {
+      "name": "too long",
+      "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+      "valid": false
+    },
+    {
+      "name": "exactly 255",
+      "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+      "valid": true
+    }
+  ],
+  "paths": [
+    {
+      "name": "built from ids",
+      "silo_id": "SILO-SHOP-ZA",
+      "object_id": "obj_01J00000000000000000000001",
+      "path": "silos/SILO-SHOP-ZA/obj_01J00000000000000000000001"
+    },
+    {
+      "name": "silo id that is a path",
+      "silo_id": "SILO-A/../SILO-B",
+      "object_id": "obj_01J00000000000000000000001",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "object id that is a key",
+      "silo_id": "SILO-SHOP-ZA",
+      "object_id": "products/cover.webp",
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "writes": [
+    {
+      "name": "png declared png",
+      "declared": "image/png",
+      "accepted": [
+        "image/png",
+        "image/jpeg"
+      ],
+      "first_bytes": "89504e470d0a1a0a0000000d",
+      "size_bytes": 1000,
+      "limit_bytes": 20971520,
+      "stored": "image/png"
+    },
+    {
+      "name": "jpeg declared jpeg",
+      "declared": "image/jpeg",
+      "accepted": [
+        "image/jpeg"
+      ],
+      "first_bytes": "ffd8ffe000104a464946",
+      "size_bytes": 1000,
+      "limit_bytes": 20971520,
+      "stored": "image/jpeg"
+    },
+    {
+      "name": "webp declared webp",
+      "declared": "image/webp",
+      "accepted": [
+        "image/webp"
+      ],
+      "first_bytes": "524946462a1c000057454250",
+      "size_bytes": 7210,
+      "limit_bytes": 20971520,
+      "stored": "image/webp"
+    },
+    {
+      "name": "pdf declared pdf",
+      "declared": "application/pdf",
+      "accepted": [
+        "application/pdf"
+      ],
+      "first_bytes": "255044462d312e37",
+      "size_bytes": 1000,
+      "limit_bytes": 20971520,
+      "stored": "application/pdf"
+    },
+    {
+      "name": "plain text, not sniffed",
+      "declared": "text/plain",
+      "accepted": [
+        "text/plain"
+      ],
+      "first_bytes": "48656c6c6f",
+      "size_bytes": 5,
+      "limit_bytes": 20971520,
+      "stored": "text/plain"
+    },
+    {
+      "name": "exactly the limit",
+      "declared": "text/plain",
+      "accepted": [
+        "text/plain"
+      ],
+      "first_bytes": "48656c6c6f",
+      "size_bytes": 20971520,
+      "limit_bytes": 20971520,
+      "stored": "text/plain"
+    },
+    {
+      "name": "one byte over the limit",
+      "declared": "text/plain",
+      "accepted": [
+        "text/plain"
+      ],
+      "first_bytes": "48656c6c6f",
+      "size_bytes": 20971521,
+      "limit_bytes": 20971520,
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "type not accepted",
+      "declared": "application/pdf",
+      "accepted": [
+        "image/png"
+      ],
+      "first_bytes": "255044462d312e37",
+      "size_bytes": 1000,
+      "limit_bytes": 20971520,
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "declared png, bytes are pdf",
+      "declared": "image/png",
+      "accepted": [
+        "image/png"
+      ],
+      "first_bytes": "255044462d312e37",
+      "size_bytes": 1000,
+      "limit_bytes": 20971520,
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "declared png, bytes unknown",
+      "declared": "image/png",
+      "accepted": [
+        "image/png"
+      ],
+      "first_bytes": "3c7376672078",
+      "size_bytes": 1000,
+      "limit_bytes": 20971520,
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "declared text, bytes are png",
+      "declared": "text/plain",
+      "accepted": [
+        "text/plain"
+      ],
+      "first_bytes": "89504e470d0a1a0a",
+      "size_bytes": 1000,
+      "limit_bytes": 20971520,
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "riff that is not webp",
+      "declared": "image/webp",
+      "accepted": [
+        "image/webp"
+      ],
+      "first_bytes": "524946462a1c000057415645",
+      "size_bytes": 1000,
+      "limit_bytes": 20971520,
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "deletes": [
+    {
+      "name": "no retention",
+      "status": "stored",
+      "retain_until": null,
+      "now": "2026-12-04T10:00:00Z",
+      "result": "deleting"
+    },
+    {
+      "name": "retention passed",
+      "status": "stored",
+      "retain_until": "2026-12-01T00:00:00Z",
+      "now": "2026-12-04T10:00:00Z",
+      "result": "deleting"
+    },
+    {
+      "name": "retention ends now",
+      "status": "stored",
+      "retain_until": "2026-12-04T10:00:00Z",
+      "now": "2026-12-04T10:00:00Z",
+      "result": "deleting"
+    },
+    {
+      "name": "retained",
+      "status": "stored",
+      "retain_until": "2027-01-01T00:00:00Z",
+      "now": "2026-12-04T10:00:00Z",
+      "error": "INVALID_TRANSITION"
+    },
+    {
+      "name": "already deleting",
+      "status": "deleting",
+      "retain_until": null,
+      "now": "2026-12-04T10:00:00Z",
+      "error": "INVALID_TRANSITION"
+    },
+    {
+      "name": "already deleted",
+      "status": "deleted",
+      "retain_until": null,
+      "now": "2026-12-04T10:00:00Z",
+      "error": "INVALID_TRANSITION"
+    }
+  ],
+  "retention": [
+    {
+      "name": "first hold",
+      "current": null,
+      "requested": "2027-01-01T00:00:00Z",
+      "now": "2026-12-04T10:00:00Z",
+      "result": "2027-01-01T00:00:00Z"
+    },
+    {
+      "name": "extended",
+      "current": "2027-01-01T00:00:00Z",
+      "requested": "2027-06-01T00:00:00Z",
+      "now": "2026-12-04T10:00:00Z",
+      "result": "2027-06-01T00:00:00Z"
+    },
+    {
+      "name": "same date again",
+      "current": "2027-01-01T00:00:00Z",
+      "requested": "2027-01-01T00:00:00Z",
+      "now": "2026-12-04T10:00:00Z",
+      "result": "2027-01-01T00:00:00Z"
+    },
+    {
+      "name": "shortened",
+      "current": "2027-06-01T00:00:00Z",
+      "requested": "2027-01-01T00:00:00Z",
+      "now": "2026-12-04T10:00:00Z",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "in the past",
+      "current": null,
+      "requested": "2026-12-01T00:00:00Z",
+      "now": "2026-12-04T10:00:00Z",
+      "error": "VALIDATION_FAILED"
+    }
+  ]
+}

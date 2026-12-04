@@ -5,6 +5,8 @@ implementation of Silo Kit: no storage, concurrency, authorization or I/O.
 """
 import hashlib
 import json
+import re
+from datetime import datetime
 from collections import defaultdict
 
 
@@ -310,3 +312,64 @@ def evaluate_policy(rules, request):
 
     effects = {r["effect"] for r in rules if matches(r)}
     return "ALLOW" if effects == {"ALLOW"} else "DENY"
+
+
+# ---- storage (D44, rules storage.*) ----
+STORAGE_KEY = re.compile(r"^[a-z0-9_-]+(/[a-z0-9_-]+)*\.[a-z0-9]{2,5}$")
+SILO_ID = re.compile(r"^SILO-[A-Z0-9]+(-[A-Z0-9]+)*$")
+OBJECT_ID = re.compile(r"^obj_[0-9A-HJKMNP-TV-Z]{26}$")
+# Types recognised from their first bytes (hex). WEBP is RIFF, any 4 size bytes, then WEBP.
+SIGNATURES = [("image/png", re.compile(r"^89504e470d0a1a0a")), ("image/jpeg", re.compile(r"^ffd8ff")),
+              ("image/gif", re.compile(r"^47494638[79]61")), ("image/webp", re.compile(r"^52494646[0-9a-f]{8}57454250")),
+              ("application/pdf", re.compile(r"^255044462d"))]
+SNIFFED = {t for t, _ in SIGNATURES}
+
+
+def storage_key(key):
+    if len(key) > 255 or not STORAGE_KEY.match(key):
+        raise RuleViolation("VALIDATION_FAILED")
+    return key
+
+
+def storage_path(silo_id, object_id):
+    """The provider path: built from ids only, never from the application's key."""
+    if not SILO_ID.match(silo_id) or not OBJECT_ID.match(object_id):
+        raise RuleViolation("VALIDATION_FAILED")
+    return f"silos/{silo_id}/{object_id}"
+
+
+def sniff(first_bytes_hex):
+    for content_type, signature in SIGNATURES:
+        if signature.match(first_bytes_hex.lower()):
+            return content_type
+    return None
+
+
+def storage_write(declared, accepted, first_bytes_hex, size_bytes, limit_bytes):
+    """Returns the content type stored, or raises."""
+    if size_bytes > limit_bytes or declared not in accepted:
+        raise RuleViolation("VALIDATION_FAILED")
+    found = sniff(first_bytes_hex)
+    if (declared in SNIFFED or found is not None) and found != declared:
+        raise RuleViolation("VALIDATION_FAILED")
+    return declared
+
+
+def _ts(value):
+    return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
+
+
+def storage_delete(status, retain_until, now):
+    """The state a delete moves the object to."""
+    if status != "stored":
+        raise RuleViolation("INVALID_TRANSITION")
+    if retain_until is not None and _ts(retain_until) > _ts(now):
+        raise RuleViolation("INVALID_TRANSITION")
+    return "deleting"
+
+
+def storage_retention(current, requested, now):
+    """retain_until only ever moves later, and never into the past."""
+    if _ts(requested) <= _ts(now) or (current is not None and _ts(requested) < _ts(current)):
+        raise RuleViolation("VALIDATION_FAILED")
+    return requested

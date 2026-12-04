@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StorageObjectStored v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "type": "object",
+  "properties": {
+    "object_id": {
+      "$ref": "../schemas/common/id-storage-object.schema.json"
+    },
+    "key": {
+      "$ref": "../schemas/storage/key.schema.json"
+    },
+    "content_type": {
+      "$ref": "../schemas/storage/content-type.schema.json"
+    },
+    "size_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sha256": {
+      "$ref": "../schemas/common/sha256.schema.json"
+    },
+    "subject_ref": {
+      "anyOf": [
+        {
+          "$ref": "../schemas/storage/subject-ref.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "store_id": {
+      "$ref": "../schemas/storage/store-id.schema.json"
+    },
+    "replaces_object_id": {
+      "anyOf": [
+        {
+          "$ref": "../schemas/common/id-storage-object.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "object_id",
+    "key",
+    "content_type",
+    "size_bytes",
+    "sha256",
+    "subject_ref",
+    "store_id",
+    "replaces_object_id"
+  ],
+  "additionalProperties": false
+}

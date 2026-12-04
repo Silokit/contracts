@@ -1,0 +1,24 @@
+machine: storage-object
+title: Storage object
+version: 0.1.0
+origin: contract-author design (adoption track D38 T3.1, D44)
+initial: stored
+terminal:
+- deleted
+states:
+- stored
+- deleting
+- deleted
+transitions:
+- from: stored
+  to: deleting
+  trigger: delete
+  source: contract-author
+  guards:
+  - not_retained
+- from: deleting
+  to: deleted
+  trigger: content_removed
+  source: contract-author
+  guards:
+  - provider_confirmed_removal

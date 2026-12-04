@@ -1,0 +1,13 @@
+{
+  "key": "profiles/psn_01j00000000000000000000001/avatar.jpg",
+  "content_type": "image/jpeg",
+  "accepted_content_types": [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ],
+  "owner_persona_id": "psn_01J00000000000000000000001",
+  "subject_ref": null,
+  "retain_until": null,
+  "store_id": "archive"
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Storage key",
+  "description": "The application's name for an object, unique among the Silo's objects that are not deleted (rule storage.key). Metadata only: never a provider path (storage.path).",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "maxLength": 255,
+  "pattern": "^[a-z0-9_-]+(/[a-z0-9_-]+)*\\.[a-z0-9]{2,5}$"
+}

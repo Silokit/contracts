@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+**Object storage (D44, amendment v12.1.13, approved).** Adoption track T3.1. Additive.
+- New domain `storage` **0.1.0** (preliminary, Gate 4): `object`, `key`, `subject-ref`, `content-type`,
+  `status`, `store-id`, `store` (providers `local`, `s3`, `gcs`; credentials are vault references),
+  `write-request`, `retention-request`, `current-store-request`; state machine `storage-object`.
+- API (tag Storage): `storeObject` (`POST /storage/objects`, multipart: JSON `metadata` plus the bytes),
+  `findStorageObject` (exact key), `getStorageObject`, `readStorageObject` (`…/content`),
+  `deleteStorageObject`, `extendStorageRetention`, `setCurrentStore`.
+- Events `StorageObjectStored.v1`, `StorageObjectDeleted.v1` (never content). ID `obj_`.
+- Error code `STORAGE_UNAVAILABLE` (503, retryable).
+- Rules `storage.*`; reference `storage_key`, `storage_path`, `storage_write`, `storage_delete`,
+  `storage_retention`, with vectors `conformance/vectors/storage.json`.
+- Tests: the domain count is 21; a multipart request's JSON `metadata` part is checked for server-owned
+  fields like a JSON body.
+
 **Service escrow and provider fees (D41, amendment v12.1.12, approved).** Adoption track T2.2 and T2.3.
 Breaking for strict consumers; migration notes below.
 - `escrow` 1.0.0-rc.1 → **1.0.0-rc.2**: an escrow may serve a **service** (`service`, new schema

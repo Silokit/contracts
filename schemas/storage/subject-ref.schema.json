@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Storage subject reference",
+  "description": "The application's own business object a file belongs to, opaque to SiloKit (as an escrow's service_ref).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "ref_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,63}$"
+    },
+    "ref_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    }
+  },
+  "required": [
+    "ref_type",
+    "ref_id"
+  ],
+  "additionalProperties": false
+}

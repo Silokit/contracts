@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Content type",
+  "description": "A media type without parameters, lowercase.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "maxLength": 127,
+  "pattern": "^[a-z]+/[a-z0-9.+-]+$"
+}

@@ -453,3 +453,94 @@ fixtures:
 - file: valid/fee__provider-fee-policy__payee.json
   schema: schemas/fee/provider-fee-policy.schema.json
   valid: true
+- file: valid/storage__object__stored.json
+  schema: schemas/storage/object.schema.json
+  valid: true
+- file: valid/storage__object__deleted.json
+  schema: schemas/storage/object.schema.json
+  valid: true
+- file: valid/storage__store__s3.json
+  schema: schemas/storage/store.schema.json
+  valid: true
+- file: valid/storage__store__s3-compatible.json
+  schema: schemas/storage/store.schema.json
+  valid: true
+- file: valid/storage__store__local.json
+  schema: schemas/storage/store.schema.json
+  valid: true
+- file: valid/storage__store__gcs.json
+  schema: schemas/storage/store.schema.json
+  valid: true
+- file: valid/storage__write-request__basic.json
+  schema: schemas/storage/write-request.schema.json
+  valid: true
+- file: valid/storage__retention-request__basic.json
+  schema: schemas/storage/retention-request.schema.json
+  valid: true
+- file: valid/storage__key__nested.json
+  schema: schemas/storage/key.schema.json
+  valid: true
+- file: invalid/storage__key__dot-dot.json
+  schema: schemas/storage/key.schema.json
+  valid: false
+  rule: 'storage.key: no traversal'
+- file: invalid/storage__key__absolute.json
+  schema: schemas/storage/key.schema.json
+  valid: false
+  rule: 'storage.key: relative segments only'
+- file: invalid/storage__key__uppercase.json
+  schema: schemas/storage/key.schema.json
+  valid: false
+  rule: 'storage.key: lowercase only'
+- file: invalid/storage__key__no-extension.json
+  schema: schemas/storage/key.schema.json
+  valid: false
+  rule: 'storage.key: ends in an extension'
+- file: invalid/storage__object__deleted-without-time.json
+  schema: schemas/storage/object.schema.json
+  valid: false
+  rule: 'deleted records deleted_at'
+- file: invalid/storage__object__stored-with-deleted-at.json
+  schema: schemas/storage/object.schema.json
+  valid: false
+  rule: 'only deleted objects have deleted_at'
+- file: invalid/storage__object__content-inline.json
+  schema: schemas/storage/object.schema.json
+  valid: false
+  rule: 'content never appears in a contract document'
+- file: invalid/storage__store__local-with-bucket.json
+  schema: schemas/storage/store.schema.json
+  valid: false
+  rule: 'local has no bucket or credentials'
+- file: invalid/storage__store__secret-value.json
+  schema: schemas/storage/store.schema.json
+  valid: false
+  rule: 'credentials are vault references, never values'
+- file: invalid/storage__store__plain-http-endpoint.json
+  schema: schemas/storage/store.schema.json
+  valid: false
+  rule: 'endpoints use https'
+- file: invalid/storage__store__s3-without-region.json
+  schema: schemas/storage/store.schema.json
+  valid: false
+  rule: 's3 needs a region'
+- file: invalid/storage__write-request__caller-hash.json
+  schema: schemas/storage/write-request.schema.json
+  valid: false
+  rule: 'storage.write: the server computes the hash'
+- file: invalid/storage__write-request__caller-size.json
+  schema: schemas/storage/write-request.schema.json
+  valid: false
+  rule: 'storage.write: the server measures the size'
+- file: invalid/storage__write-request__caller-store.json
+  schema: schemas/storage/write-request.schema.json
+  valid: false
+  rule: 'storage.store: the server picks the store'
+- file: invalid/storage__write-request__nothing-accepted.json
+  schema: schemas/storage/write-request.schema.json
+  valid: false
+  rule: 'storage.write: at least one accepted type'
+- file: invalid/storage__retention-request__no-reason.json
+  schema: schemas/storage/retention-request.schema.json
+  valid: false
+  rule: 'a retention change records a reason'

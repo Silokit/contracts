@@ -1,0 +1,18 @@
+{
+  "object_id": "obj_01J00000000000000000000001",
+  "silo_id": "SILO-SHOP-ZA",
+  "key": "products/prd_01j00000000000000000000001/cover.webp",
+  "content_type": "image/webp",
+  "size_bytes": 48213,
+  "sha256": "sha256:3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f3f",
+  "store_id": "primary",
+  "owner_persona_id": "psn_01J00000000000000000000001",
+  "subject_ref": {
+    "ref_type": "product",
+    "ref_id": "prd_01J00000000000000000000001"
+  },
+  "retain_until": null,
+  "status": "stored",
+  "created_at": "2026-12-04T10:00:00Z",
+  "deleted_at": null
+}

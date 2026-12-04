@@ -1,0 +1,8 @@
+{
+  "store_id": "archive",
+  "provider": "gcs",
+  "bucket": "shop-archive",
+  "region": null,
+  "endpoint": null,
+  "credentials_ref": "vault://storage/archive"
+}

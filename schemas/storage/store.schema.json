@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Store",
+  "description": "One configured provider (D44 S6). local keeps files in a directory set by the installation, outside the document; s3 is any S3-compatible service (endpoint null means AWS); gcs is Google Cloud Storage. Credentials are vault references, never values. Every bucket is private (rule storage.private).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "store_id": {
+      "$ref": "store-id.schema.json"
+    },
+    "provider": {
+      "type": "string",
+      "enum": [
+        "local",
+        "s3",
+        "gcs"
+      ]
+    },
+    "bucket": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,221}[a-z0-9]$"
+    },
+    "region": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9-]{2,32}$"
+    },
+    "endpoint": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "credentials_ref": {
+      "anyOf": [
+        {
+          "$ref": "../common/secret-ref.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "store_id",
+    "provider",
+    "bucket",
+    "region",
+    "endpoint",
+    "credentials_ref"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "provider": {
+            "const": "local"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "bucket": {
+            "type": "null"
+          },
+          "region": {
+            "type": "null"
+          },
+          "endpoint": {
+            "type": "null"
+          },
+          "credentials_ref": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "credentials_ref": {
+            "$ref": "../common/secret-ref.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provider": {
+            "const": "gcs"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "region": {
+            "type": "null"
+          },
+          "endpoint": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provider": {
+            "const": "s3"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "region": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

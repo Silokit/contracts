@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Store ID",
+  "description": "An installation's name for one configured store.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "pattern": "^[a-z][a-z0-9_-]{1,63}$"
+}

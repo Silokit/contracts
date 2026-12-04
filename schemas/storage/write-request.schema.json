@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Store a file",
+  "description": "The metadata of a write; the bytes travel beside it (multipart part content, or the PHP call's stream). Size, SHA-256 and store are decided by the server (rule storage.write).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "key": {
+      "$ref": "key.schema.json"
+    },
+    "content_type": {
+      "$ref": "content-type.schema.json"
+    },
+    "accepted_content_types": {
+      "type": "array",
+      "items": {
+        "$ref": "content-type.schema.json"
+      },
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true
+    },
+    "owner_persona_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-persona.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "subject_ref": {
+      "anyOf": [
+        {
+          "$ref": "subject-ref.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "retain_until": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "key",
+    "content_type",
+    "accepted_content_types"
+  ],
+  "additionalProperties": false
+}

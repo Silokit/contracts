@@ -86,3 +86,42 @@ def test_policy(c):
 @pytest.mark.parametrize("c", V("audit-chain")["cases"], ids=name)
 def test_audit_chain(c):
     assert R.verify_chain(c["records"], V("audit-chain")["checkpoint"]) == c["valid"]
+
+def _outcome(c, run):
+    if "error" in c:
+        raises(c["error"], run)
+        return None
+    return run()
+
+@pytest.mark.parametrize("c", V("storage")["keys"], ids=name)
+def test_storage_key(c):
+    if c["valid"]:
+        assert R.storage_key(c["key"]) == c["key"]
+    else:
+        raises("VALIDATION_FAILED", lambda: R.storage_key(c["key"]))
+
+@pytest.mark.parametrize("c", V("storage")["paths"], ids=name)
+def test_storage_path(c):
+    out = _outcome(c, lambda: R.storage_path(c["silo_id"], c["object_id"]))
+    assert "error" in c or out == c["path"]
+
+@pytest.mark.parametrize("c", V("storage")["writes"], ids=name)
+def test_storage_write(c):
+    out = _outcome(c, lambda: R.storage_write(c["declared"], c["accepted"], c["first_bytes"], c["size_bytes"], c["limit_bytes"]))
+    assert "error" in c or out == c["stored"]
+
+@pytest.mark.parametrize("c", V("storage")["deletes"], ids=name)
+def test_storage_delete(c):
+    out = _outcome(c, lambda: R.storage_delete(c["status"], c["retain_until"], c["now"]))
+    assert "error" in c or out == c["result"]
+
+@pytest.mark.parametrize("c", V("storage")["retention"], ids=name)
+def test_storage_retention(c):
+    out = _outcome(c, lambda: R.storage_retention(c["current"], c["requested"], c["now"]))
+    assert "error" in c or out == c["result"]
+
+def test_storage_key_vectors_agree_with_the_schema():
+    from conftest import validator
+    v = validator(ROOT / "schemas/storage/key.schema.json")
+    for c in V("storage")["keys"]:
+        assert v.is_valid(c["key"]) == c["valid"], c["name"]

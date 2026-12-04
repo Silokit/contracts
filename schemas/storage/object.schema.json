@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Storage object",
+  "description": "Metadata of one stored file. Its content is at the provider path silos/<silo_id>/<object_id> in its store (rule storage.path); the content itself never appears in a contract document.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "object_id": {
+      "$ref": "../common/id-storage-object.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "key": {
+      "$ref": "key.schema.json"
+    },
+    "content_type": {
+      "$ref": "content-type.schema.json"
+    },
+    "size_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1073741824
+    },
+    "sha256": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "store_id": {
+      "$ref": "store-id.schema.json"
+    },
+    "owner_persona_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-persona.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "subject_ref": {
+      "anyOf": [
+        {
+          "$ref": "subject-ref.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "retain_until": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "$ref": "status.schema.json"
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "deleted_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "object_id",
+    "silo_id",
+    "key",
+    "content_type",
+    "size_bytes",
+    "sha256",
+    "store_id",
+    "owner_persona_id",
+    "subject_ref",
+    "retain_until",
+    "status",
+    "created_at",
+    "deleted_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "deleted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "deleted_at": {
+            "$ref": "../common/timestamp.schema.json"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "deleted_at": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

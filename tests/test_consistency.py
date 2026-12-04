@@ -10,7 +10,7 @@ PAIRS = {"escrow": ("escrow/state", None), "payment-intent": ("payment/intent", 
     "module-installation": ("module/installation", "status"), "gig": ("gigs/gig", "status"), "domain": ("domain/domain", "status"),
     "deployment": ("deployment/deployment", "status"), "provider-reversal": ("escrow/provider-reversal", "status"),
     "dispute": ("escrow/dispute", "status"), "domain-connection": ("domain/connection", "status"), "gig-application": ("gigs/application", "status"),
-    "policy-document": ("policy/installation", "status")}
+    "policy-document": ("policy/installation", "status"), "storage-object": ("storage/status", None)}
 
 @pytest.mark.parametrize("machine", PAIRS)
 def test_status_enum_matches_state_machine(machine):
@@ -37,8 +37,10 @@ def test_api_request_bodies_have_no_server_owned_fields():
             continue
         for op in item.values():
             if "requestBody" in op:
-                ref = op["requestBody"]["content"]["application/json"]["schema"]["$ref"]
-                schema = load(ROOT / "openapi/v1" / ref)
+                content = op["requestBody"]["content"]
+                # A file upload carries its metadata as a JSON part beside the bytes.
+                body = content["application/json"]["schema"] if "application/json" in content                     else content["multipart/form-data"]["schema"]["properties"]["metadata"]
+                schema = load(ROOT / "openapi/v1" / body["$ref"])
                 # Provisioning is the one place an administrator names a new Silo.
                 found = SERVER_OWNED & set(schema["properties"]) - ({"silo_id"} if path == "/silos" else set())
                 assert not found, (path, found)
