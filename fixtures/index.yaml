@@ -421,3 +421,35 @@ fixtures:
 - file: valid/payment__provider-adapter-declaration__paystack-test.json
   schema: schemas/payment/provider-adapter-declaration.schema.json
   valid: true
+- file: valid/escrow__escrow__for-service.json
+  schema: schemas/escrow/escrow.schema.json
+  valid: true
+- file: invalid/escrow__escrow__gig-and-service.json
+  schema: schemas/escrow/escrow.schema.json
+  valid: false
+  rule: an escrow serves one order, gig or service
+- file: invalid/escrow__escrow__delivered-without-release-time.json
+  schema: schemas/escrow/escrow.schema.json
+  valid: false
+  rule: delivery sets when the hold period ends
+- file: valid/escrow__service-create-request__fixed-price.json
+  schema: schemas/escrow/service-create-request.schema.json
+  valid: true
+- file: invalid/escrow__service-create-request__expected-from-caller.json
+  schema: schemas/escrow/service-create-request.schema.json
+  valid: false
+  rule: the amount comes from the product, never the caller
+- file: invalid/escrow__leg__provider-fee-on-refund.json
+  schema: schemas/escrow/leg.schema.json
+  valid: false
+  rule: refunds carry no provider fee
+- file: valid/order__product__payer-chosen.json
+  schema: schemas/order/product.schema.json
+  valid: true
+- file: invalid/order__product__fixed-with-step.json
+  schema: schemas/order/product.schema.json
+  valid: false
+  rule: only a payer-chosen product has a maximum and step
+- file: valid/fee__provider-fee-policy__payee.json
+  schema: schemas/fee/provider-fee-policy.schema.json
+  valid: true

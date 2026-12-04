@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Order",
   "description": "Dispute, refund and chargeback status lives on Escrow and payment records.",
-  "x-silokit-version": "1.0.0-rc.2",
+  "x-silokit-version": "1.0.0-rc.3",
   "type": "object",
   "properties": {
     "order_id": {

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Service binding of an escrow",
+  "description": "The application's own business object this escrow pays for, opaque to SiloKit, and how it is released (D41; rules service.*).",
+  "x-silokit-version": "1.0.0-rc.2",
+  "type": "object",
+  "properties": {
+    "service_ref": {
+      "type": "object",
+      "properties": {
+        "ref_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "ref_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "ref_type",
+        "ref_id"
+      ],
+      "additionalProperties": false
+    },
+    "operator_principal_id": {
+      "$ref": "../common/id-service-principal.schema.json"
+    },
+    "product_id": {
+      "$ref": "../common/id-product.schema.json"
+    },
+    "hold_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7776000
+    },
+    "delivered_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "release_after": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expires_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "service_ref",
+    "operator_principal_id",
+    "product_id",
+    "hold_seconds",
+    "delivered_at",
+    "release_after",
+    "expires_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "delivered_at": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "release_after": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "release_after": {
+            "$ref": "../common/timestamp.schema.json"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Release a service's escrows",
+  "description": "By the operator, after the hold period, with no open dispute. Releases every escrow of the service in one transaction, or none (rule service.together).",
+  "x-silokit-version": "1.0.0-rc.2",
+  "type": "object",
+  "properties": {
+    "service_ref": {
+      "type": "object",
+      "properties": {
+        "ref_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "ref_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "ref_type",
+        "ref_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "service_ref"
+  ],
+  "additionalProperties": false
+}

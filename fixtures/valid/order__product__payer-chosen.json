@@ -1,0 +1,17 @@
+{
+  "product_id": "prd_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "name": "Bid",
+  "price": {
+    "amount": "2000",
+    "currency": "ZAR"
+  },
+  "pricing_mode": "payer_chosen",
+  "maximum": {
+    "amount": "500000",
+    "currency": "ZAR"
+  },
+  "step": "500",
+  "status": "active",
+  "version": 1
+}

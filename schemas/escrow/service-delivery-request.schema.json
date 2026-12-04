@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Record a service's delivery",
+  "description": "By the operator. Starts the hold period of every escrow of the service; the server records the time.",
+  "x-silokit-version": "1.0.0-rc.2",
+  "type": "object",
+  "properties": {
+    "service_ref": {
+      "type": "object",
+      "properties": {
+        "ref_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "ref_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "ref_type",
+        "ref_id"
+      ],
+      "additionalProperties": false
+    },
+    "delivery_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    }
+  },
+  "required": [
+    "service_ref",
+    "delivery_ref"
+  ],
+  "additionalProperties": false
+}

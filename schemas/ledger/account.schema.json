@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Ledger account",
-  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-version": "1.0.0-rc.2",
   "x-silokit-amendments": [
     "F3"
   ],
@@ -39,6 +39,7 @@
         "reversal_receivable",
         "loss",
         "fx_clearing",
+        "provider_fee_clearing",
         "other"
       ]
     },

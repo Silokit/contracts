@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Catalogue product",
-  "x-silokit-version": "1.0.0-rc.2",
+  "x-silokit-version": "1.0.0-rc.3",
   "type": "object",
   "properties": {
     "product_id": {
@@ -16,7 +16,35 @@
       "maxLength": 200
     },
     "price": {
-      "$ref": "../common/positive-money.schema.json"
+      "$ref": "../common/positive-money.schema.json",
+      "description": "The price of a fixed-price product; the minimum of a payer-chosen one."
+    },
+    "pricing_mode": {
+      "type": "string",
+      "enum": [
+        "fixed",
+        "payer_chosen"
+      ]
+    },
+    "maximum": {
+      "anyOf": [
+        {
+          "$ref": "../common/positive-money.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "step": {
+      "anyOf": [
+        {
+          "$ref": "../common/positive-amount.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "status": {
       "type": "string",
@@ -36,8 +64,32 @@
     "silo_id",
     "name",
     "price",
+    "pricing_mode",
+    "maximum",
+    "step",
     "status",
     "version"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "pricing_mode": {
+            "const": "fixed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "maximum": {
+            "type": "null"
+          },
+          "step": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
 }

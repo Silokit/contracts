@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Platform fee entitlement",
   "description": "A platform fee recorded as a payable (fee_payable) in the transaction-owning Silo when a release leg succeeds. Collection (F2, approved): the fee moves into the platform's wallet in that Silo by journal, then leaves only through the ordinary payout flow with withdrawal evidence (rule fee.collection). No real money until the real-money gate.",
-  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-version": "1.0.0-rc.2",
   "x-silokit-amendments": [
     "F2"
   ],

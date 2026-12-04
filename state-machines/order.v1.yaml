@@ -1,6 +1,6 @@
 machine: order
 title: Order
-version: 1.0.0-rc.2
+version: 1.0.0-rc.3
 origin: v12 section 4 order statuses, resolved by D17 (fulfilment only; disputed and refunded are derived from escrow, dispute and refund records); transitions are contract-author design
 initial: created
 terminal:

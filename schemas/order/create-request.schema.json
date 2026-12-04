@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Create order",
   "description": "Prices and totals are computed server-side.",
-  "x-silokit-version": "1.0.0-rc.2",
+  "x-silokit-version": "1.0.0-rc.3",
   "type": "object",
   "properties": {
     "seller_persona_id": {

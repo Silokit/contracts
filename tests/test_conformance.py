@@ -23,6 +23,14 @@ def test_fees(c):
     else:
         assert run() == c["fees"]
 
+@pytest.mark.parametrize("c", V("fee-and-allocation")["provider_fees"], ids=name)
+def test_provider_fees(c):
+    run = lambda: R.provider_fee_legs(c["provider_fee"], c["funded"], c["release_grosses"], c["platform_fees"])
+    if "error" in c:
+        raises(c["error"], run)
+    else:
+        assert run() == c["shares"]
+
 @pytest.mark.parametrize("c", V("fee-and-allocation")["allocations"], ids=name)
 def test_allocation(c):
     out = R.allocate(c["total"], c["weights"])

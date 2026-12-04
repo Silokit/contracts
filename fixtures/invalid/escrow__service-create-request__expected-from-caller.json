@@ -1,0 +1,16 @@
+{
+  "service_ref": {
+    "ref_type": "paid_request",
+    "ref_id": "req-2041"
+  },
+  "payer_persona_id": "psn_01J00000000000000000000001",
+  "payee_persona_id": "psn_01J00000000000000000000002",
+  "product_id": "prd_01J00000000000000000000001",
+  "chosen_amount": null,
+  "hold_seconds": 259200,
+  "expires_at": "2026-12-11T10:00:00Z",
+  "expected": {
+    "amount": "5000",
+    "currency": "ZAR"
+  }
+}

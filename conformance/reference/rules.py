@@ -107,6 +107,26 @@ def leg_fees(release_grosses, rule):
     return out
 
 
+def provider_fee_legs(provider_fee, funded, release_grosses, platform_fees):
+    """Provider fee per succeeded release leg when the payee bears it (D41). Cumulative and pro rata to
+    what has been released of what was funded, half up, so split releases never drift and a full
+    release carries exactly the whole fee. A leg whose platform fee plus provider fee is not below its
+    gross is rejected."""
+    if funded <= 0 or provider_fee < 0 or provider_fee >= funded or len(platform_fees) != len(release_grosses):
+        raise RuleViolation("VALIDATION_FAILED")
+    released, allocated, out = 0, 0, []
+    for gross, fee in zip(release_grosses, platform_fees):
+        released += gross
+        if released > funded:
+            raise RuleViolation("VALIDATION_FAILED")
+        share = (provider_fee * released * 2 + funded) // (2 * funded) - allocated
+        if fee + share >= gross:
+            raise RuleViolation("VALIDATION_FAILED")
+        allocated += share
+        out.append(share)
+    return out
+
+
 def allocate(total, weights):
     """Largest remainder. Ties go to the bytewise-lowest allocation key."""
     weight_sum = sum(weights.values())

@@ -36,7 +36,7 @@ domains:
     status: release_candidate
     open_proposals: []
   order:
-    version: 1.0.0-rc.2
+    version: 1.0.0-rc.3
     foundation_v1_required: true
     implementing_gate: 2
     status: release_candidate
@@ -61,20 +61,20 @@ domains:
     status: release_candidate
     open_proposals: []
   payment:
-    version: 0.1.0
+    version: 0.2.0
     foundation_v1_required: true
     implementing_gate: 2
     status: awaiting_amendment
     open_proposals:
     - F1
   fee:
-    version: 1.0.0-rc.1
+    version: 1.0.0-rc.2
     foundation_v1_required: true
     implementing_gate: 2
     status: release_candidate
     open_proposals: []
   ledger:
-    version: 1.0.0-rc.1
+    version: 1.0.0-rc.2
     foundation_v1_required: true
     implementing_gate: 2
     status: release_candidate
@@ -86,7 +86,7 @@ domains:
     status: release_candidate
     open_proposals: []
   escrow:
-    version: 1.0.0-rc.1
+    version: 1.0.0-rc.2
     foundation_v1_required: true
     implementing_gate: 2
     status: release_candidate

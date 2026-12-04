@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Provider fee policy ID",
+  "x-silokit-version": "1.0.0-rc.1",
+  "type": "string",
+  "pattern": "^pfp_[0-9A-HJKMNP-TV-Z]{26}$"
+}

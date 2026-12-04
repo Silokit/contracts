@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Payment intent",
   "description": "verified means collection was confirmed. It does not by itself mean settled.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "payment_intent_id": {
@@ -81,6 +81,17 @@
           "type": "null"
         }
       ]
+    },
+    "provider_fee": {
+      "anyOf": [
+        {
+          "$ref": "../common/money.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The provider's processing fee on the collection, from its API; null until verified (rule provider-fee.reported)."
     }
   },
   "required": [
@@ -95,7 +106,8 @@
     "status",
     "settlement_status",
     "created_at",
-    "expires_at"
+    "expires_at",
+    "provider_fee"
   ],
   "additionalProperties": false
 }

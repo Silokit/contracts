@@ -120,5 +120,81 @@
         "b": 0
       }
     }
+  ],
+  "provider_fees": [
+    {
+      "name": "one release carries the whole fee",
+      "provider_fee": 290,
+      "funded": 10000,
+      "release_grosses": [
+        10000
+      ],
+      "platform_fees": [
+        0
+      ],
+      "shares": [
+        290
+      ]
+    },
+    {
+      "name": "split releases never drift",
+      "provider_fee": 100,
+      "funded": 10000,
+      "release_grosses": [
+        3333,
+        3333,
+        3334
+      ],
+      "platform_fees": [
+        0,
+        0,
+        0
+      ],
+      "shares": [
+        33,
+        34,
+        33
+      ]
+    },
+    {
+      "name": "partial release leaves the rest unallocated",
+      "provider_fee": 300,
+      "funded": 10000,
+      "release_grosses": [
+        6000
+      ],
+      "platform_fees": [
+        600
+      ],
+      "shares": [
+        180
+      ]
+    },
+    {
+      "name": "fees must stay below the leg's gross",
+      "provider_fee": 290,
+      "funded": 300,
+      "release_grosses": [
+        300
+      ],
+      "platform_fees": [
+        20
+      ],
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "cannot release more than was funded",
+      "provider_fee": 10,
+      "funded": 1000,
+      "release_grosses": [
+        600,
+        600
+      ],
+      "platform_fees": [
+        0,
+        0
+      ],
+      "error": "VALIDATION_FAILED"
+    }
   ]
 }

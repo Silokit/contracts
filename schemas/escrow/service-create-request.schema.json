@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Create a service escrow",
+  "description": "By the application's operator service principal. The expected amount comes from the product: its price, or for a payer-chosen product the chosen_amount checked against its minimum, maximum and step (rule service.amount). Fee rule and provider fee policy are pinned server-side.",
+  "x-silokit-version": "1.0.0-rc.2",
+  "type": "object",
+  "properties": {
+    "service_ref": {
+      "type": "object",
+      "properties": {
+        "ref_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "ref_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "ref_type",
+        "ref_id"
+      ],
+      "additionalProperties": false
+    },
+    "payer_persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "payee_persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "product_id": {
+      "$ref": "../common/id-product.schema.json"
+    },
+    "chosen_amount": {
+      "anyOf": [
+        {
+          "$ref": "../common/positive-money.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hold_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7776000
+    },
+    "expires_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "service_ref",
+    "payer_persona_id",
+    "payee_persona_id",
+    "product_id",
+    "chosen_amount",
+    "hold_seconds",
+    "expires_at"
+  ],
+  "additionalProperties": false
+}

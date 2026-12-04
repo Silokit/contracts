@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Chargeback or provider reversal",
   "description": "notified: block up to the amount of unsubmitted held funds. confirmed: applied_to_held + shortfall = amount, with compensating journals. rejected: unblock.",
-  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-version": "1.0.0-rc.2",
   "x-silokit-amendments": [
     "F3"
   ],

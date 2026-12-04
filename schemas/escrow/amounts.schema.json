@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Escrow confirmed amounts",
   "description": "Invariant (F2, F3 approved): funded = held + released + refunded + fee_allocated + reversed. blocked and pending_* are subsets of held. shortfall is outside the sum: it is owed by the escrow's payee as a reversal_receivable (rule chargeback.shortfall).",
-  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-version": "1.0.0-rc.2",
   "x-silokit-amendments": [
     "F2",
     "F3"
@@ -45,6 +45,18 @@
     "shortfall": {
       "$ref": "../common/amount.schema.json",
       "x-silokit-amendment": "F3"
+    },
+    "provider_fee": {
+      "$ref": "../common/amount.schema.json",
+      "description": "What the provider took on collection, from its API (rule provider-fee.reported)."
+    },
+    "provider_fee_allocated": {
+      "$ref": "../common/amount.schema.json",
+      "description": "Provider fee carried by succeeded release legs (rule provider-fee.allocation)."
+    },
+    "provider_fee_unreturned": {
+      "$ref": "../common/amount.schema.json",
+      "description": "Provider fee the provider kept on refunds, owed by the bearer (rule provider-fee.unreturned)."
     }
   },
   "required": [
@@ -58,7 +70,10 @@
     "blocked",
     "pending_release",
     "pending_refund",
-    "shortfall"
+    "shortfall",
+    "provider_fee",
+    "provider_fee_allocated",
+    "provider_fee_unreturned"
   ],
   "additionalProperties": false
 }

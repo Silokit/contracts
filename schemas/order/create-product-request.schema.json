@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Create product",
-  "x-silokit-version": "1.0.0-rc.2",
+  "x-silokit-version": "1.0.0-rc.3",
   "type": "object",
   "properties": {
     "name": {
@@ -11,11 +11,55 @@
     },
     "price": {
       "$ref": "../common/positive-money.schema.json"
+    },
+    "pricing_mode": {
+      "type": "string",
+      "enum": [
+        "fixed",
+        "payer_chosen"
+      ],
+      "description": "Default fixed. A payer-chosen product is used only by service escrows (rule product.payer-chosen)."
+    },
+    "maximum": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "step": {
+      "$ref": "../common/positive-amount.schema.json"
     }
   },
   "required": [
     "name",
     "price"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "pricing_mode": {
+            "const": "payer_chosen"
+          }
+        },
+        "required": [
+          "pricing_mode"
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "maximum"
+              ]
+            },
+            {
+              "required": [
+                "step"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

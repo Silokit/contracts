@@ -1917,6 +1917,183 @@ paths:
                 $ref: ../../schemas/gigs/gig.schema.json
         default:
           $ref: '#/components/responses/Error'
+  /service-escrows:
+    post:
+      tags:
+      - Escrow
+      operationId: createServiceEscrow
+      summary: Open a service escrow
+      description: By the application operator service principal (rule service.operator). The amount comes from the product (rule service.amount).
+      x-silokit-action: CREATE
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/escrow/service-create-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/escrow/escrow.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /service-escrows/delivery:
+    post:
+      tags:
+      - Escrow
+      operationId: recordServiceDelivery
+      summary: Record a service's delivery
+      description: Starts the hold period of every escrow of the service (rule service.hold).
+      x-silokit-action: DELIVER
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/escrow/service-delivery-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - escrows
+                additionalProperties: false
+                properties:
+                  escrows:
+                    type: array
+                    minItems: 1
+                    items:
+                      $ref: ../../schemas/escrow/escrow.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /service-escrows/release:
+    post:
+      tags:
+      - Escrow
+      operationId: releaseService
+      summary: Release a service's escrows
+      description: After the hold period, with no open dispute; all escrows of the service or none (rules service.hold, service.together).
+      x-silokit-action: RELEASE
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/escrow/service-release-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - escrows
+                additionalProperties: false
+                properties:
+                  escrows:
+                    type: array
+                    minItems: 1
+                    items:
+                      $ref: ../../schemas/escrow/escrow.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /service-escrows/refund:
+    post:
+      tags:
+      - Escrow
+      operationId: refundService
+      summary: Refund a service's escrows
+      description: Everything held, to the original payers; all escrows of the service or none (rule service.together).
+      x-silokit-action: REFUND
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/escrow/service-refund-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - escrows
+                additionalProperties: false
+                properties:
+                  escrows:
+                    type: array
+                    minItems: 1
+                    items:
+                      $ref: ../../schemas/escrow/escrow.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /provider-fee-policies:
+    post:
+      tags:
+      - Fee
+      operationId: setProviderFeePolicy
+      summary: Set who bears provider fees in the context Silo
+      description: A new version; escrows already created keep the policy they were pinned to (rule provider-fee.bearer).
+      x-silokit-action: CONFIGURE_FEES
+      x-silokit-action-class: administrative
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/fee/provider-fee-policy-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/fee/provider-fee-policy.schema.json
+        default:
+          $ref: '#/components/responses/Error'
   /readiness/runs:
     post:
       tags:

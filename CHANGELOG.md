@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+**Service escrow and provider fees (D41, amendment v12.1.12, approved).** Adoption track T2.2 and T2.3.
+Breaking for strict consumers; migration notes below.
+- `escrow` 1.0.0-rc.1 → **1.0.0-rc.2**: an escrow may serve a **service** (`service`, new schema
+  `service`), run by the application's operator: `createServiceEscrow`, `recordServiceDelivery`,
+  `releaseService`, `refundService` (`/service-escrows…`), with requests `service-create-request`,
+  `service-delivery-request`, `service-release-request`, `service-refund-request`. New required
+  `service` and `provider_fee_policy_id` on the escrow; `provider_fee`, `provider_fee_allocated`,
+  `provider_fee_unreturned` in amounts; `provider_fee` on legs (zero on refunds). Escrow, escrow-leg,
+  dispute and provider-reversal lifecycles become 1.0.0-rc.2 (no transition changes).
+  *Migration:* escrow producers add `service: null`, `provider_fee_policy_id: null` and the three
+  amounts (`"0"`); leg producers add `provider_fee` (zero).
+- `order` 1.0.0-rc.2 → **1.0.0-rc.3**: products are `fixed` or `payer_chosen` (`pricing_mode`, `maximum`,
+  `step`; the price is the minimum of a payer-chosen product). *Migration:* product producers add
+  `pricing_mode: fixed`, `maximum: null`, `step: null`. Product requests are unchanged unless they opt in.
+- `fee` 1.0.0-rc.1 → **1.0.0-rc.2**: `provider-fee-policy` and `setProviderFeePolicy`. ID `pfp_`.
+- `ledger` 1.0.0-rc.1 → **1.0.0-rc.2**: account purpose `provider_fee_clearing`.
+- `payment` 0.1.0 → **0.2.0**: `provider_fee` on the intent (null until verified). *Migration:* intent
+  producers add it.
+- Rules `service.*`, `product.payer-chosen`, `provider-fee.*`; reference `provider_fee_legs` with
+  vectors.
+
 **Adoption track T1 (D38), contract-author design for BDFL review.** Contracts for integrating an
 existing application: the hand-off from its own sign-in, the missing Hub operations, and Policy
 installation. Additive only.

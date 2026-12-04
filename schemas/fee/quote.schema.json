@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Fee calculation",
   "description": "net + fee = gross, one currency.",
-  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-version": "1.0.0-rc.2",
   "type": "object",
   "properties": {
     "fee_rule_id": {

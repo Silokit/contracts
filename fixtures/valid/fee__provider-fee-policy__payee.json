@@ -1,0 +1,7 @@
+{
+  "provider_fee_policy_id": "pfp_01J00000000000000000000001",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "version": 1,
+  "bearer": "payee",
+  "effective_from": "2026-12-04T00:00:00Z"
+}

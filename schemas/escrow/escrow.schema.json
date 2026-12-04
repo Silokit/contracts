@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Escrow",
-  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-version": "1.0.0-rc.2",
   "x-silokit-amendments": [
     "F2",
     "F3"
@@ -33,7 +33,17 @@
           "type": "null"
         }
       ],
-      "description": "The gig this escrow pays for (module-gigs). An escrow serves at most one order or one gig; releases are bound to it (rule gig.release-binding)."
+      "description": "The gig this escrow pays for (module-gigs). An escrow serves at most one order, gig or service (rule service.binding); releases are bound to it (rule gig.release-binding)."
+    },
+    "service": {
+      "anyOf": [
+        {
+          "$ref": "service.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "expected": {
       "$ref": "../common/positive-money.schema.json"
@@ -48,6 +58,16 @@
       "anyOf": [
         {
           "$ref": "../common/id-fee-rule.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "provider_fee_policy_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-provider-fee-policy.schema.json"
         },
         {
           "type": "null"
@@ -76,10 +96,12 @@
     "silo_id",
     "order_id",
     "gig_id",
+    "service",
     "expected",
     "state",
     "amounts",
     "fee_rule_id",
+    "provider_fee_policy_id",
     "version",
     "open_case_ids",
     "created_at",
@@ -99,5 +121,47 @@
       "order_id",
       "gig_id"
     ]
-  }
+  },
+  "allOf": [
+    {
+      "not": {
+        "properties": {
+          "order_id": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "service": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "required": [
+          "order_id",
+          "service"
+        ]
+      }
+    },
+    {
+      "not": {
+        "properties": {
+          "gig_id": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "service": {
+            "not": {
+              "type": "null"
+            }
+          }
+        },
+        "required": [
+          "gig_id",
+          "service"
+        ]
+      }
+    }
+  ]
 }
