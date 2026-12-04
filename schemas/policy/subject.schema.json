@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Policy subject",
   "description": "\"unauthenticated\" exists only so denials can be recorded.",
-  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-version": "1.0.0-rc.2",
   "oneOf": [
     {
       "type": "object",

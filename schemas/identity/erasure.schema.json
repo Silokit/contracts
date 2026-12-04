@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PERSON erasure",
+  "description": "The tombstones an erasure ordered, one per Silo where the PERSON held a PERSONA, plus the Hub. The erasure is applied when every tombstone is applied.",
+  "x-silokit-version": "1.0.0-rc.2",
+  "type": "object",
+  "properties": {
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ordered",
+        "applied"
+      ]
+    },
+    "tombstone_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/id-tombstone.schema.json"
+      },
+      "minItems": 1
+    },
+    "retention_plan_ref": {
+      "type": "string"
+    },
+    "ordered_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "applied_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "person_id",
+    "status",
+    "tombstone_ids",
+    "retention_plan_ref",
+    "ordered_at",
+    "applied_at"
+  ],
+  "additionalProperties": false
+}

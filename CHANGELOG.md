@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+**Adoption track T1 (D38), contract-author design for BDFL review.** Contracts for integrating an
+existing application: the hand-off from its own sign-in, the missing Hub operations, and Policy
+installation. Additive only.
+- `identity` 1.0.0-rc.1 → **1.0.0-rc.2**: `findPersonByAuthRef` (`GET /persons`, exact match only),
+  `linkAuthRef` (`POST /persons/{person_id}/auth-refs`), `orderPersonErasure`
+  (`POST /persons/{person_id}/erasure`, `erasure-request`, `erasure`). Rules `identity.auth-ref-unique`,
+  `identity.lookup`, `identity.erasure`.
+- `persona`: `listPersonas` (`GET /personas`, context Silo, paginated). No schema change.
+- `policy` 1.0.0-rc.1 → **1.0.0-rc.2**: installing a document goes through a `security_policy` sensitive
+  change. `installPolicy` (`POST /policy/documents`), `getActivePolicy` (`GET /policy/active`),
+  `getPolicyInstallation`; schemas `install-request`, `installation`, and `rule` (the document's rule,
+  extracted; the document's shape is unchanged); state machine `policy-document`. Rule `policy.install`.
+- Rules `idempotency.atomic-completion` (T1.3) and `event.broker-delivery` (T1.4).
+- `docs/framework-integration.md`: the service contract for framework integrations (T1.1), the Symfony
+  bundle first.
+- Tests run on Windows too (portable schema reference and fixture paths).
+
 **F2 and F3 approved (BDFL, 3 Dec 2026).** Tags in amendment form; `escrow`, `fee`, `ledger`, `wallet`
 graduate to **1.0.0-rc.1** release candidates (escrow-leg, dispute and provider-reversal lifecycles
 too; no transition changes).

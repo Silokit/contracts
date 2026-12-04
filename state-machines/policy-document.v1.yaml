@@ -1,0 +1,32 @@
+machine: policy-document
+title: Policy document installation
+version: 1.0.0-rc.2
+origin: contract-author design (adoption track D38, T1.2); the spec says only that a Silo has an active Policy
+initial: proposed
+terminal:
+- superseded
+- rejected
+states:
+- proposed
+- active
+- superseded
+- rejected
+transitions:
+- from: proposed
+  to: active
+  trigger: activate
+  source: contract-author
+  guards:
+  - change_authorized_for_digest
+  - version_above_active
+  - replaces_active_in_same_transaction
+- from: proposed
+  to: rejected
+  trigger: reject
+  source: contract-author
+- from: active
+  to: superseded
+  trigger: supersede
+  source: contract-author
+  guards:
+  - replacement_activated_in_same_transaction

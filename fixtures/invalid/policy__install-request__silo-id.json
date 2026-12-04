@@ -1,0 +1,20 @@
+{
+  "version": "1.1.0",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "rules": [
+    {
+      "rule_id": "buyers-create-orders",
+      "effect": "ALLOW",
+      "actions": [
+        "CREATE"
+      ],
+      "resource_types": [
+        "order"
+      ],
+      "roles": [
+        "buyer"
+      ]
+    }
+  ],
+  "reason": "The server decides the Silo."
+}

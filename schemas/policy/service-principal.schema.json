@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Service principal (Hub registry)",
   "description": "Deny by default. No wildcard Silo scope exists. Each job opens one verified context per Silo.",
-  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-version": "1.0.0-rc.2",
   "type": "object",
   "properties": {
     "service_principal_id": {

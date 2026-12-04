@@ -1,0 +1,6 @@
+{
+  "auth_ref": {
+    "provider": "app:my-faka",
+    "subject": "member-1042"
+  }
+}

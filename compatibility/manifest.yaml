@@ -6,7 +6,7 @@ common:
   version: 1.0.0-rc.1
 domains:
   identity:
-    version: 1.0.0-rc.1
+    version: 1.0.0-rc.2
     foundation_v1_required: true
     implementing_gate: 1
     status: release_candidate
@@ -49,7 +49,7 @@ domains:
     open_proposals:
     - F4
   policy:
-    version: 1.0.0-rc.1
+    version: 1.0.0-rc.2
     foundation_v1_required: true
     implementing_gate: 1
     status: release_candidate

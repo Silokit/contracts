@@ -9,7 +9,8 @@ PAIRS = {"escrow": ("escrow/state", None), "payment-intent": ("payment/intent", 
     "silo": ("silo/silo", "status"), "freeze": ("security/freeze", "status"), "sensitive-change": ("deployment/change", "stage"),
     "module-installation": ("module/installation", "status"), "gig": ("gigs/gig", "status"), "domain": ("domain/domain", "status"),
     "deployment": ("deployment/deployment", "status"), "provider-reversal": ("escrow/provider-reversal", "status"),
-    "dispute": ("escrow/dispute", "status"), "domain-connection": ("domain/connection", "status"), "gig-application": ("gigs/application", "status")}
+    "dispute": ("escrow/dispute", "status"), "domain-connection": ("domain/connection", "status"), "gig-application": ("gigs/application", "status"),
+    "policy-document": ("policy/installation", "status")}
 
 @pytest.mark.parametrize("machine", PAIRS)
 def test_status_enum_matches_state_machine(machine):

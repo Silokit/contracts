@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Link a sign-in to a PERSON",
+  "description": "Adds an authentication reference to an existing PERSON. A reference belongs to at most one PERSON in the Hub (rule identity.auth-ref-unique).",
+  "x-silokit-version": "1.0.0-rc.2",
+  "type": "object",
+  "properties": {
+    "auth_ref": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "auth_ref",
+    "reason"
+  ],
+  "additionalProperties": false
+}

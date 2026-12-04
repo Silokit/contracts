@@ -1,0 +1,14 @@
+{
+  "policy_id": "pol_01JFZ0000000000000000000P1",
+  "silo_id": "SILO-MY-FAKA-ZA",
+  "version": "1.1.0",
+  "status": "active",
+  "document_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "change_id": "chg_01JFZ0000000000000000000C1",
+  "supersedes_policy_id": "pol_01JFZ0000000000000000000P0",
+  "proposed_by": "per_01JFZ000000000000000000P01",
+  "reason": "Let buyers create orders.",
+  "proposed_at": "2026-12-04T08:00:00Z",
+  "activated_at": null,
+  "closed_at": null
+}

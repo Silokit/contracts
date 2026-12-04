@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Policy document",
   "description": "Evaluation: any matching DENY wins; otherwise a matching ALLOW is required; otherwise DENY. A rule without roles or service principals matches nobody. All conditions must hold.",
-  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-version": "1.0.0-rc.2",
   "type": "object",
   "properties": {
     "policy_id": {
@@ -17,81 +17,7 @@
     "rules": {
       "type": "array",
       "items": {
-        "type": "object",
-        "properties": {
-          "rule_id": {
-            "type": "string"
-          },
-          "effect": {
-            "type": "string",
-            "enum": [
-              "ALLOW",
-              "DENY"
-            ]
-          },
-          "actions": {
-            "type": "array",
-            "items": {
-              "$ref": "action.schema.json"
-            },
-            "minItems": 1
-          },
-          "resource_types": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "minItems": 1
-          },
-          "roles": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "service_principal_ids": {
-            "type": "array",
-            "items": {
-              "$ref": "../common/id-service-principal.schema.json"
-            }
-          },
-          "conditions": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "attribute": {
-                  "type": "string"
-                },
-                "operator": {
-                  "type": "string",
-                  "enum": [
-                    "eq",
-                    "neq",
-                    "in",
-                    "lte",
-                    "gte",
-                    "is_true",
-                    "is_false"
-                  ]
-                },
-                "value": {}
-              },
-              "required": [
-                "attribute",
-                "operator"
-              ],
-              "additionalProperties": false
-            }
-          }
-        },
-        "required": [
-          "rule_id",
-          "effect",
-          "actions",
-          "resource_types"
-        ],
-        "additionalProperties": false
+        "$ref": "rule.schema.json"
       }
     }
   },

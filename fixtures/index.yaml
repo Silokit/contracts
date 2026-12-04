@@ -379,3 +379,42 @@ fixtures:
   schema: schemas/fee/entitlement.schema.json
   valid: false
   rule: fee.collection
+- file: valid/policy__install-request__basic.json
+  schema: schemas/policy/install-request.schema.json
+  valid: true
+- file: invalid/policy__install-request__silo-id.json
+  schema: schemas/policy/install-request.schema.json
+  valid: false
+  rule: the server sets the Silo from the context
+- file: invalid/policy__install-request__no-reason.json
+  schema: schemas/policy/install-request.schema.json
+  valid: false
+  rule: a Policy change states its reason
+- file: valid/policy__installation__active.json
+  schema: schemas/policy/installation.schema.json
+  valid: true
+- file: valid/policy__installation__proposed.json
+  schema: schemas/policy/installation.schema.json
+  valid: true
+- file: invalid/policy__installation__active-not-activated.json
+  schema: schemas/policy/installation.schema.json
+  valid: false
+  rule: an active document records when it became active
+- file: invalid/policy__installation__rejected-was-active.json
+  schema: schemas/policy/installation.schema.json
+  valid: false
+  rule: a rejected document was never active
+- file: valid/identity__link-auth-ref-request__basic.json
+  schema: schemas/identity/link-auth-ref-request.schema.json
+  valid: true
+- file: invalid/identity__link-auth-ref-request__no-reason.json
+  schema: schemas/identity/link-auth-ref-request.schema.json
+  valid: false
+  rule: linking a sign-in states its reason
+- file: valid/identity__erasure-request__basic.json
+  schema: schemas/identity/erasure-request.schema.json
+  valid: true
+- file: invalid/identity__erasure-request__no-plan.json
+  schema: schemas/identity/erasure-request.schema.json
+  valid: false
+  rule: erasure needs a retention plan

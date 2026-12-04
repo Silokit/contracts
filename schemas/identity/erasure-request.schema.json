@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order a PERSON's erasure",
+  "description": "Erases or de-identifies a PERSON's personal data in the Hub and in every Silo where they hold a PERSONA, by tombstones (rule identity.erasure). Records the law requires are kept restricted, never deleted.",
+  "x-silokit-version": "1.0.0-rc.2",
+  "type": "object",
+  "properties": {
+    "retention_plan_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "retention_plan_ref",
+    "reason"
+  ],
+  "additionalProperties": false
+}

@@ -57,6 +57,40 @@ paths:
                 $ref: ../../schemas/identity/person.schema.json
         default:
           $ref: '#/components/responses/Error'
+    get:
+      tags:
+      - Identity
+      operationId: findPersonByAuthRef
+      summary: Find the PERSON an authentication reference belongs to
+      description: For an application's trusted integration, which maps its own signed-in user to a PERSON
+        (docs/framework-integration.md). Exact match only; no listing or partial search (rule identity.lookup).
+      x-silokit-action: READ
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: auth_provider
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+      - name: auth_subject
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/identity/person.schema.json
+        default:
+          $ref: '#/components/responses/Error'
   /persons/{person_id}:
     get:
       tags:
@@ -81,6 +115,74 @@ paths:
             application/json:
               schema:
                 $ref: ../../schemas/identity/person.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /persons/{person_id}/auth-refs:
+    post:
+      tags:
+      - Identity
+      operationId: linkAuthRef
+      summary: Link another sign-in to a PERSON
+      x-silokit-action: LINK_AUTH_REF
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: person_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/identity/link-auth-ref-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/identity/person.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /persons/{person_id}/erasure:
+    post:
+      tags:
+      - Identity
+      operationId: orderPersonErasure
+      summary: Order the erasure of a PERSON's personal data
+      description: Refused while the PERSON has unsettled funds, an open dispute or a legal hold in any Silo (rule
+        identity.erasure). Financial and audit records are kept restricted, with personal fields de-identified.
+      x-silokit-action: ERASE_PERSON
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: person_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/identity/erasure-request.schema.json
+      responses:
+        '202':
+          description: Ordered
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/identity/erasure.schema.json
         default:
           $ref: '#/components/responses/Error'
   /silos:
@@ -265,6 +367,45 @@ paths:
                 $ref: ../../schemas/persona/persona.schema.json
         default:
           $ref: '#/components/responses/Error'
+    get:
+      tags:
+      - PERSONA
+      operationId: listPersonas
+      summary: List PERSONAs in the context Silo
+      x-silokit-action: READ
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - name: person_id
+        in: query
+        required: false
+        schema:
+          $ref: ../../schemas/common/id-person.schema.json
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - items
+                - page
+                additionalProperties: false
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: ../../schemas/persona/persona.schema.json
+                  page:
+                    $ref: ../../schemas/common/page-info.schema.json
+        default:
+          $ref: '#/components/responses/Error'
   /personas/{persona_id}/revoke:
     post:
       tags:
@@ -326,6 +467,86 @@ paths:
             application/json:
               schema:
                 $ref: ../../schemas/module/installation.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /policy/documents:
+    post:
+      tags:
+      - Policy
+      operationId: installPolicy
+      summary: Propose a new Policy document version for the context Silo
+      description: Creates a security_policy sensitive change. The document becomes active only when that change
+        is authorized for its digest (rule policy.install); until then the current document stays in force.
+      x-silokit-action: INSTALL_POLICY
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/policy/install-request.schema.json
+      responses:
+        '201':
+          description: Proposed
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/policy/installation.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /policy/active:
+    get:
+      tags:
+      - Policy
+      operationId: getActivePolicy
+      summary: The context Silo's active Policy installation
+      x-silokit-action: READ
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/policy/installation.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /policy/documents/{policy_id}/installation:
+    get:
+      tags:
+      - Policy
+      operationId: getPolicyInstallation
+      summary: A Policy document version's installation status
+      x-silokit-action: READ
+      x-silokit-action-class: administrative
+      x-silokit-gate: 1
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: policy_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/policy/installation.schema.json
         default:
           $ref: '#/components/responses/Error'
   /policy/documents/{policy_id}:

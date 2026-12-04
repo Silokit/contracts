@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Policy installation",
+  "description": "A Policy document version and its place in the Silo's lifecycle. At most one active per Silo.",
+  "x-silokit-version": "1.0.0-rc.2",
+  "type": "object",
+  "properties": {
+    "policy_id": {
+      "$ref": "../common/id-policy.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "version": {
+      "$ref": "../common/semver.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "active",
+        "superseded",
+        "rejected"
+      ]
+    },
+    "document_digest": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "change_id": {
+      "$ref": "../common/id-change.schema.json"
+    },
+    "supersedes_policy_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-policy.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "proposed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "proposed_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "activated_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "closed_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "policy_id",
+    "silo_id",
+    "version",
+    "status",
+    "document_digest",
+    "change_id",
+    "supersedes_policy_id",
+    "proposed_by",
+    "reason",
+    "proposed_at",
+    "activated_at",
+    "closed_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "proposed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "activated_at": {
+            "type": "null"
+          },
+          "closed_at": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "activated_at": {
+            "$ref": "../common/timestamp.schema.json"
+          },
+          "closed_at": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "superseded"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "activated_at": {
+            "$ref": "../common/timestamp.schema.json"
+          },
+          "closed_at": {
+            "$ref": "../common/timestamp.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "rejected"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "activated_at": {
+            "type": "null"
+          },
+          "closed_at": {
+            "$ref": "../common/timestamp.schema.json"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "auth_ref": {
+    "provider": "app:my-faka",
+    "subject": "member-1042"
+  },
+  "reason": "The member added a second sign-in."
+}
