@@ -13,8 +13,9 @@ def load(path):
     return yaml.safe_load(text) if str(path).endswith((".yaml", ".yml")) else json.loads(text)
 
 def _retrieve(uri):
-    from urllib.parse import urlparse, unquote
-    return Resource.from_contents(load(unquote(urlparse(uri).path)))
+    from urllib.parse import urlparse
+    from urllib.request import url2pathname
+    return Resource.from_contents(load(url2pathname(urlparse(uri).path)))
 
 def validator(path):
     # Schemas carry no $id, so relative $refs resolve against the file location.

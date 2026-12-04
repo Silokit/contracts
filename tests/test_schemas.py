@@ -70,7 +70,7 @@ def test_invalid_fixture_has_a_stated_rule(entry):
     assert entry.get("rule")
 
 def test_every_fixture_file_is_indexed():
-    on_disk = {str(p.relative_to(ROOT / "fixtures")) for p in (ROOT / "fixtures").rglob("*.json")}
+    on_disk = {p.relative_to(ROOT / "fixtures").as_posix() for p in (ROOT / "fixtures").rglob("*.json")}
     assert on_disk == {e["file"] for e in INDEX}
 
 def test_every_domain_has_a_valid_fixture():
