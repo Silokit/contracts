@@ -1,7 +1,7 @@
 # Payment provider adapters
 
-**Status:** contract-author design for the adoption track ([D38](https://github.com/Silokit/docs/blob/main/decisions.md#d38),
-T2.1), for BDFL review. Today `module-ecommerce` has the collection half of this port
+**Status:** APPROVED by the BDFL, 4 December 2026 ([D42](https://github.com/Silokit/docs/blob/main/decisions.md#d42)); adoption track
+([D38](https://github.com/Silokit/docs/blob/main/decisions.md#d38)) T2.1. Today `module-ecommerce` has the collection half of this port
 (`ProviderAdapter`: `verify`, `parse`, `startCollection`, `collectionStatus`) and one adapter, `TestProvider`.
 
 An adapter connects the financial engine to one payment provider. It is the only place a provider's API

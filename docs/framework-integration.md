@@ -1,7 +1,7 @@
 # Framework integrations
 
-**Status:** contract-author design for the adoption track ([D38](https://github.com/Silokit/docs/blob/main/decisions.md#d38),
-T1.1), for BDFL review. No integration exists yet; the first is `Silokit/symfony-bundle`.
+**Status:** APPROVED by the BDFL, 4 December 2026 ([D42](https://github.com/Silokit/docs/blob/main/decisions.md#d42)); adoption track
+([D38](https://github.com/Silokit/docs/blob/main/decisions.md#d38)) T1.1. No integration exists yet; the first is `Silokit/symfony-bundle`.
 
 A framework integration connects an application built on a web framework (Symfony first; Laravel or
 others later) to SiloKit Core. It is an **adapter**: it holds no Policy, Audit, Ledger or Silo logic of its

@@ -1,7 +1,7 @@
 # Paystack adapter
 
-**Status:** contract-author design for the adoption track ([D38](https://github.com/Silokit/docs/blob/main/decisions.md#d38),
-T2.1), for BDFL review. Not built. **Test mode only**: a live Paystack key is refused while the real-money
+**Status:** design APPROVED by the BDFL, 4 December 2026 ([D42](https://github.com/Silokit/docs/blob/main/decisions.md#d42)); adoption track
+([D38](https://github.com/Silokit/docs/blob/main/decisions.md#d38)) T2.1. Not built. **Test mode only**: a live Paystack key is refused while the real-money
 gate is closed. Declaration: `fixtures/valid/payment__provider-adapter-declaration__paystack-test.json`.
 
 Scope of version 0.1.0: South Africa, ZAR, card payments, refunds, and transfers to South African bank

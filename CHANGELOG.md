@@ -23,7 +23,7 @@ Breaking for strict consumers; migration notes below.
 - Rules `service.*`, `product.payer-chosen`, `provider-fee.*`; reference `provider_fee_legs` with
   vectors.
 
-**Adoption track T1 (D38), contract-author design for BDFL review.** Contracts for integrating an
+**Adoption track T1 (D38), approved (D42).** Contracts for integrating an
 existing application: the hand-off from its own sign-in, the missing Hub operations, and Policy
 installation. Additive only.
 - `identity` 1.0.0-rc.1 → **1.0.0-rc.2**: `findPersonByAuthRef` (`GET /persons`, exact match only),
@@ -40,7 +40,7 @@ installation. Additive only.
   bundle first.
 - Tests run on Windows too (portable schema reference and fixture paths).
 
-**Adoption track T2.1 (D38), contract-author design for BDFL review.** No schema change.
+**Adoption track T2.1 (D38), approved (D42).** No schema change.
 - `docs/providers/adapter-port.md`: the whole provider adapter port. Today's collection operations, plus
   refunds, payouts, destination checks and the provider fee in a collection's status; never resending an
   unknown outcome; secrets by vault reference.
