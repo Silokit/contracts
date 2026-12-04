@@ -2485,7 +2485,7 @@ paths:
       tags:
       - Storage
       operationId: findStorageObject
-      summary: The Silo's object with this key, if not deleted
+      summary: The Silo's stored object with this key
       description: Exact match only; there is no listing.
       x-silokit-action: READ
       x-silokit-action-class: other
