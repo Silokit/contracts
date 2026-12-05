@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Message status",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "enum": [
+    "queued",
+    "sending",
+    "retrying",
+    "sent",
+    "given_up",
+    "expired",
+    "suppressed",
+    "dropped"
+  ]
+}

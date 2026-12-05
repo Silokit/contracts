@@ -544,3 +544,80 @@ fixtures:
   schema: schemas/storage/retention-request.schema.json
   valid: false
   rule: 'a retention change records a reason'
+- file: valid/communications__send-request__email.json
+  schema: schemas/communications/send-request.schema.json
+  valid: true
+- file: valid/communications__send-request__sms-code.json
+  schema: schemas/communications/send-request.schema.json
+  valid: true
+- file: valid/communications__message__queued.json
+  schema: schemas/communications/message.schema.json
+  valid: true
+- file: valid/communications__message__sent.json
+  schema: schemas/communications/message.schema.json
+  valid: true
+- file: valid/communications__message__retrying.json
+  schema: schemas/communications/message.schema.json
+  valid: true
+- file: valid/communications__message__erased.json
+  schema: schemas/communications/message.schema.json
+  valid: true
+- file: valid/communications__settings__basic.json
+  schema: schemas/communications/settings.schema.json
+  valid: true
+- file: invalid/communications__send-request__marketing.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'communications.marketing: not until consent exists'
+- file: invalid/communications__send-request__whatsapp.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'email and SMS only'
+- file: invalid/communications__send-request__local-number.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'communications.recipient: E.164 only'
+- file: invalid/communications__send-request__sms-with-subject.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'SMS content is text only'
+- file: invalid/communications__send-request__email-to-phone.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'an email goes to an address'
+- file: invalid/communications__send-request__long-sms.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'an SMS is at most 1600 characters'
+- file: invalid/communications__send-request__template.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'D46 C6: no templates'
+- file: invalid/communications__send-request__caller-status.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'the server decides the status'
+- file: invalid/communications__message__recipient-in-clear.json
+  schema: schemas/communications/message.schema.json
+  valid: false
+  rule: 'a record never holds the recipient'
+- file: invalid/communications__message__content-in-clear.json
+  schema: schemas/communications/message.schema.json
+  valid: false
+  rule: 'a record never holds content'
+- file: invalid/communications__message__sent-without-provider.json
+  schema: schemas/communications/message.schema.json
+  valid: false
+  rule: 'a sent message names its provider'
+- file: invalid/communications__message__open-with-closed-at.json
+  schema: schemas/communications/message.schema.json
+  valid: false
+  rule: 'only a closed message has closed_at'
+- file: invalid/communications__message__half-erased.json
+  schema: schemas/communications/message.schema.json
+  valid: false
+  rule: 'erasure replaces both'
+- file: invalid/communications__settings__no-cap.json
+  schema: schemas/communications/settings.schema.json
+  valid: false
+  rule: 'a cap is at least 1'

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Email content",
+  "description": "Final text supplied by the application (D46 C6: no templates). Sealed in the queue; never in a record, event or log.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100000
+    },
+    "html": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500000
+    }
+  },
+  "required": [
+    "subject",
+    "text",
+    "html"
+  ],
+  "additionalProperties": false
+}

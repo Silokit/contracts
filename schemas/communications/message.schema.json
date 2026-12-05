@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Message",
+  "description": "The record of one message. Recipient and content never appear here: only the masked recipient and its keyed fingerprint (rule communications.recipient).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "message_id": {
+      "$ref": "../common/id-message.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "channel": {
+      "$ref": "channel.schema.json"
+    },
+    "category": {
+      "$ref": "category.schema.json"
+    },
+    "purpose": {
+      "$ref": "purpose.schema.json"
+    },
+    "recipient_masked": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "recipient_fingerprint": {
+      "type": "string",
+      "pattern": "^(hmac-sha256:[0-9a-f]{64}|erased)$"
+    },
+    "subject_ref": {
+      "anyOf": [
+        {
+          "$ref": "../storage/subject-ref.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "$ref": "status.schema.json"
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "provider": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z][a-z0-9_-]{1,63}$"
+    },
+    "provider_message_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "next_attempt_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sent_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "closed_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "message_id",
+    "silo_id",
+    "channel",
+    "category",
+    "purpose",
+    "recipient_masked",
+    "recipient_fingerprint",
+    "subject_ref",
+    "expires_at",
+    "status",
+    "attempts",
+    "provider",
+    "provider_message_id",
+    "created_at",
+    "next_attempt_at",
+    "sent_at",
+    "closed_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "sent",
+              "given_up",
+              "expired",
+              "suppressed",
+              "dropped"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "closed_at": {
+            "$ref": "../common/timestamp.schema.json"
+          },
+          "next_attempt_at": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "closed_at": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "sent"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sent_at": {
+            "$ref": "../common/timestamp.schema.json"
+          },
+          "provider": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "sent_at": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "retrying"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "next_attempt_at": {
+            "$ref": "../common/timestamp.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "recipient_fingerprint": {
+            "const": "erased"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "recipient_masked": {
+            "const": "erased"
+          }
+        }
+      }
+    }
+  ]
+}

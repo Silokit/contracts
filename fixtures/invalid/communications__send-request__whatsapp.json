@@ -1,0 +1,10 @@
+{
+  "channel": "whatsapp",
+  "category": "transactional",
+  "purpose": "verification_code",
+  "recipient": "+27821234589",
+  "content": {
+    "text": "Your code is 123456"
+  },
+  "expires_at": "2026-12-05T10:10:00Z"
+}

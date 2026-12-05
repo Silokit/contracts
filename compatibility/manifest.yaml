@@ -136,3 +136,9 @@ domains:
     implementing_gate: 4
     status: preliminary
     open_proposals: []
+  communications:
+    version: 0.1.0
+    foundation_v1_required: false
+    implementing_gate: 4
+    status: preliminary
+    open_proposals: []

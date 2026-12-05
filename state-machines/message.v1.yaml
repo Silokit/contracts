@@ -1,0 +1,75 @@
+machine: message
+title: Outbound message
+version: 0.1.0
+origin: contract-author design (adoption track D38 T3.2, D46)
+initial: queued
+terminal:
+- sent
+- given_up
+- expired
+- suppressed
+- dropped
+states:
+- queued
+- sending
+- retrying
+- sent
+- given_up
+- expired
+- suppressed
+- dropped
+transitions:
+- from: queued
+  to: sending
+  trigger: claim
+  source: contract-author
+  guards:
+  - not_expired
+  - under_daily_cap
+- from: queued
+  to: suppressed
+  trigger: over_cap
+  source: contract-author
+- from: queued
+  to: expired
+  trigger: expire
+  source: contract-author
+- from: queued
+  to: dropped
+  trigger: drop
+  source: contract-author
+- from: sending
+  to: sent
+  trigger: provider_accepted
+  source: contract-author
+- from: sending
+  to: retrying
+  trigger: provider_failed
+  source: contract-author
+  guards:
+  - attempts_left
+- from: sending
+  to: given_up
+  trigger: provider_failed
+  source: contract-author
+  guards:
+  - no_attempts_left
+- from: sending
+  to: dropped
+  trigger: cannot_open
+  source: contract-author
+- from: retrying
+  to: sending
+  trigger: claim
+  source: contract-author
+  guards:
+  - not_expired
+  - due
+- from: retrying
+  to: expired
+  trigger: expire
+  source: contract-author
+- from: retrying
+  to: dropped
+  trigger: drop
+  source: contract-author

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SMS content",
+  "description": "Final text supplied by the application. Sealed in the queue; never in a record, event or log.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1600
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "additionalProperties": false
+}

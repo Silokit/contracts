@@ -168,3 +168,15 @@ events:
   scope: silo
   schema: StorageObjectDeleted.v1.schema.json
   name_origin: contract-author
+- type: MessageSent
+  version: 1
+  domain: communications
+  scope: silo
+  schema: MessageSent.v1.schema.json
+  name_origin: contract-author
+- type: MessageClosed
+  version: 1
+  domain: communications
+  scope: silo
+  schema: MessageClosed.v1.schema.json
+  name_origin: contract-author

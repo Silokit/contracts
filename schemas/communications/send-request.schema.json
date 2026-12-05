@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Send a message",
+  "description": "Recipients are normalised by the server (rule communications.recipient): email lowercased, phone numbers E.164. Sealed with the content at once (rule communications.sealing).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "channel": {
+      "$ref": "channel.schema.json"
+    },
+    "category": {
+      "$ref": "category.schema.json"
+    },
+    "purpose": {
+      "$ref": "purpose.schema.json"
+    },
+    "recipient": {
+      "type": "string"
+    },
+    "content": {
+      "type": "object"
+    },
+    "subject_ref": {
+      "anyOf": [
+        {
+          "$ref": "../storage/subject-ref.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "channel",
+    "category",
+    "purpose",
+    "recipient",
+    "content"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "channel": {
+            "const": "email"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "recipient": {
+            "type": "string",
+            "maxLength": 254,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+          },
+          "content": {
+            "$ref": "email-content.schema.json"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "recipient": {
+            "type": "string",
+            "pattern": "^\\+[1-9][0-9]{6,14}$"
+          },
+          "content": {
+            "$ref": "sms-content.schema.json"
+          }
+        }
+      }
+    }
+  ]
+}

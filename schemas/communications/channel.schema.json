@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Channel",
+  "description": "D46 C1: email and SMS only, for now.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "enum": [
+    "email",
+    "sms"
+  ]
+}

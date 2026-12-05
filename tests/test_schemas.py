@@ -5,7 +5,7 @@ from jsonschema import Draft202012Validator
 from conftest import ROOT, SCHEMA_FILES, load, validator
 
 DOMAINS = ["identity", "persona", "silo", "module", "policy", "audit", "idempotency", "event", "payment", "fee",
-           "ledger", "wallet", "escrow", "order", "domain", "deployment", "gigs", "security", "frontend-connection", "readiness", "storage"]
+           "ledger", "wallet", "escrow", "order", "domain", "deployment", "gigs", "security", "frontend-connection", "readiness", "storage", "communications"]
 rel = lambda p: str(p.relative_to(ROOT))
 
 @pytest.mark.parametrize("path", SCHEMA_FILES, ids=rel)
@@ -18,7 +18,7 @@ def test_schema_is_valid_and_refs_resolve(path):
 
 def test_all_domains_present_and_in_manifest():
     manifest = load(ROOT / "compatibility/manifest.yaml")["domains"]
-    assert len(DOMAINS) == 21 and set(manifest) == set(DOMAINS)
+    assert len(DOMAINS) == 22 and set(manifest) == set(DOMAINS)
     for name in DOMAINS:
         files = list((ROOT / "schemas" / name).glob("*.schema.json"))
         assert files, name

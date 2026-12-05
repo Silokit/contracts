@@ -1,0 +1,207 @@
+{
+  "fingerprint_key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "recipients": [
+    {
+      "name": "email lowercased",
+      "channel": "email",
+      "recipient": "  Alice@Example.CO.za ",
+      "normalised": "alice@example.co.za",
+      "masked": "a***@e***.za",
+      "fingerprint": "hmac-sha256:6e4fe0fb2cc81bf6356b0d98f56f9937339deeb91edb964655016a21cb6378b2"
+    },
+    {
+      "name": "email simple",
+      "channel": "email",
+      "recipient": "bob@mail.com",
+      "normalised": "bob@mail.com",
+      "masked": "b***@m***.com",
+      "fingerprint": "hmac-sha256:72f0778cae7e9aebe98ae984a10a72541c925ac5884150bf012a91b2f276af71"
+    },
+    {
+      "name": "sms e164",
+      "channel": "sms",
+      "recipient": "+27821234589",
+      "normalised": "+27821234589",
+      "masked": "+27*******89",
+      "fingerprint": "hmac-sha256:b20d7a76e4a276ff7da7b5af8ea9308eccfa8445d26182fa4e0cd7f80c6f464b"
+    },
+    {
+      "name": "sms short international",
+      "channel": "sms",
+      "recipient": "+4412345678",
+      "normalised": "+4412345678",
+      "masked": "+44******78",
+      "fingerprint": "hmac-sha256:eb4d93c2e44dd352b3db7abaf88a9708d0893cdabbf77e9733f7400054952efd"
+    },
+    {
+      "name": "the channel is part of the fingerprint",
+      "channel": "email",
+      "recipient": "+27821234589@x.io",
+      "normalised": "+27821234589@x.io",
+      "masked": "+***@x***.io",
+      "fingerprint": "hmac-sha256:4118ae4aad13d0fb34787fb7fd57d6ffdc77c2f534d54505cb7a508861988b1a"
+    },
+    {
+      "name": "local number",
+      "channel": "sms",
+      "recipient": "0821234589",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "number with spaces",
+      "channel": "sms",
+      "recipient": "+27 82 123 4589",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "email without domain",
+      "channel": "email",
+      "recipient": "alice@",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "email with two at signs",
+      "channel": "email",
+      "recipient": "a@b@c.com",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "unknown channel",
+      "channel": "whatsapp",
+      "recipient": "+27821234589",
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "seal_keys": [
+    {
+      "name": "silo A",
+      "ikm": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "silo_id": "SILO-SHOP-ZA",
+      "key": "76b28d4644184d6b4a375cdfae7285214b035ae06bb9cd3f0a5e8165617817ad"
+    },
+    {
+      "name": "another silo gets another key",
+      "ikm": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "silo_id": "SILO-SHOP-KE",
+      "key": "2309bcf5f32aa0d71b80250ce2dbab8ea8eb441b101619df0e87708e2a50d20d"
+    }
+  ],
+  "associated_data": [
+    {
+      "name": "fields bound to the sealed part",
+      "message": {
+        "message_id": "msg_01J00000000000000000000001",
+        "silo_id": "SILO-SHOP-ZA",
+        "channel": "sms",
+        "purpose": "verification_code",
+        "expires_at": "2026-12-05T10:10:00Z",
+        "key_id": "k1",
+        "attempts": 3
+      },
+      "associated_data": "{\"channel\":\"sms\",\"expires_at\":\"2026-12-05T10:10:00Z\",\"key_id\":\"k1\",\"message_id\":\"msg_01J00000000000000000000001\",\"purpose\":\"verification_code\",\"silo_id\":\"SILO-SHOP-ZA\"}"
+    }
+  ],
+  "caps": [
+    {
+      "name": "first of the day",
+      "admitted_at": [],
+      "now": "2026-12-05T10:00:00Z",
+      "cap": 10,
+      "admits": true
+    },
+    {
+      "name": "last slot",
+      "admitted_at": [
+        "2026-12-05T00:00:00Z",
+        "2026-12-05T01:00:00Z",
+        "2026-12-05T02:00:00Z",
+        "2026-12-05T03:00:00Z",
+        "2026-12-05T04:00:00Z",
+        "2026-12-05T05:00:00Z",
+        "2026-12-05T06:00:00Z",
+        "2026-12-05T07:00:00Z",
+        "2026-12-05T08:00:00Z"
+      ],
+      "now": "2026-12-05T10:00:00Z",
+      "cap": 10,
+      "admits": true
+    },
+    {
+      "name": "over the cap",
+      "admitted_at": [
+        "2026-12-05T00:00:00Z",
+        "2026-12-05T01:00:00Z",
+        "2026-12-05T02:00:00Z",
+        "2026-12-05T03:00:00Z",
+        "2026-12-05T04:00:00Z",
+        "2026-12-05T05:00:00Z",
+        "2026-12-05T06:00:00Z",
+        "2026-12-05T07:00:00Z",
+        "2026-12-05T08:00:00Z",
+        "2026-12-05T09:00:00Z"
+      ],
+      "now": "2026-12-05T10:00:00Z",
+      "cap": 10,
+      "admits": false
+    },
+    {
+      "name": "yesterday does not count",
+      "admitted_at": [
+        "2026-12-04T23:59:59Z",
+        "2026-12-04T23:59:59Z",
+        "2026-12-04T23:59:59Z",
+        "2026-12-04T23:59:59Z",
+        "2026-12-04T23:59:59Z",
+        "2026-12-04T23:59:59Z",
+        "2026-12-04T23:59:59Z",
+        "2026-12-04T23:59:59Z",
+        "2026-12-04T23:59:59Z",
+        "2026-12-04T23:59:59Z"
+      ],
+      "now": "2026-12-05T00:00:00Z",
+      "cap": 10,
+      "admits": true
+    },
+    {
+      "name": "cap of one",
+      "admitted_at": [
+        "2026-12-05T00:00:01Z"
+      ],
+      "now": "2026-12-05T23:59:59Z",
+      "cap": 1,
+      "admits": false
+    }
+  ],
+  "retries": [
+    {
+      "name": "after the first failure",
+      "failures": 1,
+      "delay_seconds": 240
+    },
+    {
+      "name": "after the second",
+      "failures": 2,
+      "delay_seconds": 480
+    },
+    {
+      "name": "after the third",
+      "failures": 3,
+      "delay_seconds": 960
+    },
+    {
+      "name": "after the fourth",
+      "failures": 4,
+      "delay_seconds": 1920
+    },
+    {
+      "name": "after the fifth: give up",
+      "failures": 5,
+      "delay_seconds": null
+    },
+    {
+      "name": "no failure yet",
+      "failures": 0,
+      "error": "VALIDATION_FAILED"
+    }
+  ]
+}

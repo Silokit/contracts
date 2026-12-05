@@ -1,0 +1,19 @@
+{
+  "message_id": "msg_01J00000000000000000000001",
+  "silo_id": "SILO-SHOP-ZA",
+  "channel": "sms",
+  "category": "transactional",
+  "purpose": "verification_code",
+  "recipient_masked": "+27*******89",
+  "recipient_fingerprint": "hmac-sha256:abababababababababababababababababababababababababababababababab",
+  "subject_ref": null,
+  "expires_at": "2026-12-05T10:10:00Z",
+  "status": "retrying",
+  "attempts": 2,
+  "provider": null,
+  "provider_message_id": null,
+  "created_at": "2026-12-05T10:00:00Z",
+  "next_attempt_at": "2026-12-05T10:08:00Z",
+  "sent_at": null,
+  "closed_at": null
+}

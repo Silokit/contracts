@@ -125,3 +125,42 @@ def test_storage_key_vectors_agree_with_the_schema():
     v = validator(ROOT / "schemas/storage/key.schema.json")
     for c in V("storage")["keys"]:
         assert v.is_valid(c["key"]) == c["valid"], c["name"]
+
+@pytest.mark.parametrize("c", V("communications")["recipients"], ids=name)
+def test_communications_recipient(c):
+    if "error" in c:
+        raises(c["error"], lambda: R.normalise_recipient(c["channel"], c["recipient"]))
+        return
+    n = R.normalise_recipient(c["channel"], c["recipient"])
+    assert n == c["normalised"]
+    assert R.mask_recipient(c["channel"], n) == c["masked"]
+    assert R.recipient_fingerprint(V("communications")["fingerprint_key"], c["channel"], n) == c["fingerprint"]
+
+def test_communications_recipient_vectors_agree_with_the_send_request_schema():
+    from conftest import validator
+    v = validator(ROOT / "schemas/communications/send-request.schema.json")
+    for c in V("communications")["recipients"]:
+        if c["channel"] not in ("email", "sms"):
+            continue
+        content = {"subject": "s", "text": "t", "html": None} if c["channel"] == "email" else {"text": "t"}
+        body = {"channel": c["channel"], "category": "transactional", "purpose": "test", "recipient": c.get("normalised", c["recipient"]), "content": content}
+        assert v.is_valid(body) == ("error" not in c), c["name"]
+
+@pytest.mark.parametrize("c", V("communications")["seal_keys"], ids=name)
+def test_communications_seal_key(c):
+    assert R.seal_key(c["ikm"], c["silo_id"]) == c["key"]
+
+@pytest.mark.parametrize("c", V("communications")["associated_data"], ids=name)
+def test_communications_associated_data(c):
+    assert R.seal_associated_data(c["message"]) == c["associated_data"]
+
+@pytest.mark.parametrize("c", V("communications")["caps"], ids=name)
+def test_communications_cap(c):
+    assert R.cap_admits(c["admitted_at"], c["now"], c["cap"]) == c["admits"]
+
+@pytest.mark.parametrize("c", V("communications")["retries"], ids=name)
+def test_communications_retry(c):
+    if "error" in c:
+        raises(c["error"], lambda: R.retry_delay(c["failures"]))
+    else:
+        assert R.retry_delay(c["failures"]) == c["delay_seconds"]

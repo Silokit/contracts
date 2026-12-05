@@ -1,0 +1,11 @@
+{
+  "channel": "sms",
+  "category": "transactional",
+  "purpose": "verification_code",
+  "recipient": "+27821234589",
+  "content": {
+    "subject": "Code",
+    "text": "123456"
+  },
+  "expires_at": "2026-12-05T10:10:00Z"
+}

@@ -10,6 +10,7 @@ security:
 - bearerAuth: []
 tags:
 - name: Audit
+- name: Communications
 - name: Deployment
 - name: Domain
 - name: Escrow
@@ -2661,6 +2662,92 @@ paths:
             application/json:
               schema:
                 $ref: ../../schemas/storage/store.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /messages:
+    post:
+      tags:
+      - Communications
+      operationId: sendMessage
+      summary: Queue an email or SMS in the context Silo
+      description: Seals recipient and content at once and returns; delivery happens in the worker (rules communications.queue, communications.sealing). Marketing is refused.
+      x-silokit-action: SEND
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/communications/send-request.schema.json
+      responses:
+        '202':
+          description: Queued
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/communications/message.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /messages/{message_id}:
+    get:
+      tags:
+      - Communications
+      operationId: getMessage
+      summary: A message's record (never its recipient or content)
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: message_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/communications/message.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /communications/settings:
+    post:
+      tags:
+      - Communications
+      operationId: setCommunicationSettings
+      summary: Set the Silo's daily cap and retention
+      x-silokit-action: CONFIGURE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/communications/settings.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/communications/settings.schema.json
         default:
           $ref: '#/components/responses/Error'
 components:

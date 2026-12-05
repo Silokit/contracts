@@ -373,3 +373,62 @@ def storage_retention(current, requested, now):
     if _ts(requested) <= _ts(now) or (current is not None and _ts(requested) < _ts(current)):
         raise RuleViolation("VALIDATION_FAILED")
     return requested
+
+
+# ---- communications (D46, rules communications.*) ----
+import hmac as _hmac
+
+EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+E164 = re.compile(r"^\+[1-9][0-9]{6,14}$")
+MAX_ATTEMPTS = 5
+BACKOFF_BASE_SECONDS = 240
+
+
+def normalise_recipient(channel, recipient):
+    value = recipient.strip()
+    if channel == "email":
+        value = value.lower()
+        if len(value) > 254 or not EMAIL.match(value):
+            raise RuleViolation("VALIDATION_FAILED")
+        return value
+    if channel == "sms" and E164.match(value):
+        return value
+    raise RuleViolation("VALIDATION_FAILED")
+
+
+def mask_recipient(channel, normalised):
+    if channel == "email":
+        local, domain = normalised.rsplit("@", 1)
+        return f"{local[0]}***@{domain[0]}***.{domain.rsplit('.', 1)[1]}"
+    digits = normalised[1:]
+    return "+" + digits[:2] + "*" * (len(digits) - 4) + digits[-2:]
+
+
+def recipient_fingerprint(key_hex, channel, normalised):
+    mac = _hmac.new(bytes.fromhex(key_hex), f"{channel}:{normalised}".encode(), hashlib.sha256).hexdigest()
+    return "hmac-sha256:" + mac
+
+
+def seal_key(ikm_hex, silo_id):
+    """HKDF-SHA256 (RFC 5869), empty salt, 32 bytes, per Silo."""
+    prk = _hmac.new(b"\0" * 32, bytes.fromhex(ikm_hex), hashlib.sha256).digest()
+    info = f"silokit.communications.seal.v1:{silo_id}".encode()
+    return _hmac.new(prk, info + b"\x01", hashlib.sha256).hexdigest()
+
+
+def seal_associated_data(message):
+    """The message fields a sealed part is bound to."""
+    return canonical({k: message[k] for k in ("message_id", "silo_id", "channel", "purpose", "expires_at", "key_id")})
+
+
+def cap_admits(admitted_at, now, cap):
+    """Messages already admitted for one fingerprint and channel; the cap counts the UTC day of now."""
+    day = now[:10]
+    return sum(1 for t in admitted_at if t[:10] == day) < cap
+
+
+def retry_delay(failures):
+    """Seconds until the next attempt after this many failed attempts, or None: give up."""
+    if failures < 1:
+        raise RuleViolation("VALIDATION_FAILED")
+    return None if failures >= MAX_ATTEMPTS else BACKOFF_BASE_SECONDS * 2 ** (failures - 1)

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+**Outbound email and SMS (D46, amendment v12.1.15, approved).** Adoption track T3.2. Additive.
+- New domain `communications` **0.1.0** (preliminary, Gate 4): `channel` (email, sms), `category`
+  (transactional, operational; no marketing), `purpose`, `status`, `email-content`, `sms-content`,
+  `send-request`, `message` (masked recipient and keyed fingerprint only), `settings`; state machine
+  `message`. ID `msg_`.
+- API (tag Communications): `sendMessage` (`POST /messages`, 202), `getMessage`, `setCommunicationSettings`.
+  The worker that delivers queued messages is a service contract, not an endpoint.
+- Events `MessageSent.v1`, `MessageClosed.v1`: never a recipient or content.
+- Rules `communications.*`; reference `normalise_recipient`, `mask_recipient`, `recipient_fingerprint`,
+  `seal_key`, `seal_associated_data`, `cap_admits`, `retry_delay`, with vectors
+  `conformance/vectors/communications.json`.
+- Tests: the domain count is 22.
+
 **Object storage (D44, amendment v12.1.13, approved).** Adoption track T3.1. Additive.
 - New domain `storage` **0.1.0** (preliminary, Gate 4): `object`, `key`, `subject-ref`, `content-type`,
   `status`, `store-id`, `store` (providers `local`, `s3`, `gcs`; credentials are vault references),

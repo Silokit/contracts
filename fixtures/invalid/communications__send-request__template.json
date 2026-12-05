@@ -1,0 +1,17 @@
+{
+  "channel": "email",
+  "category": "transactional",
+  "purpose": "order_receipt",
+  "recipient": "Alice@Example.co.za",
+  "content": {
+    "subject": "Your receipt",
+    "text": "Thank you for your order.",
+    "html": null
+  },
+  "subject_ref": {
+    "ref_type": "order",
+    "ref_id": "ord_01J00000000000000000000001"
+  },
+  "expires_at": null,
+  "template_id": "welcome"
+}

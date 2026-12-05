@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Purpose",
+  "description": "The application's own name for why it sends, e.g. verification_code. Opaque to SiloKit.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "pattern": "^[a-z][a-z0-9_]{1,63}$"
+}
