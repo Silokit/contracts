@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Email content",
   "description": "Final text supplied by the application (D46 C6: no templates). Sealed in the queue; never in a record, event or log.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "subject": {

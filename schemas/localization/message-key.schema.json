@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Message key",
+  "description": "<namespace>.<dotted.name>, lowercase; it starts with its catalogue's namespace (rule localization.key).",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "maxLength": 200,
+  "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$"
+}

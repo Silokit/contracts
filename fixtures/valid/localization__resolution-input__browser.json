@@ -1,0 +1,12 @@
+{
+  "explicit": null,
+  "preference": null,
+  "accept_language": "zu-ZA,zu;q=0.9,en;q=0.8",
+  "supported": {
+    "default_locale": "en-ZA",
+    "supported_locales": [
+      "en-ZA",
+      "zu-ZA"
+    ]
+  }
+}

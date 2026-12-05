@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Category",
   "description": "D46 C1: marketing is refused until consent, preferences and suppression exist.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "string",
   "enum": [
     "transactional",

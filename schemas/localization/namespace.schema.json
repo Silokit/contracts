@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catalogue namespace",
+  "description": "An application's namespace, or silokit.<module> for a SiloKit module's own text (rule localization.catalogue). Applications never use silokit.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "maxLength": 64,
+  "pattern": "^(silokit\\.[a-z0-9_]+|[a-z0-9_]+)$",
+  "not": {
+    "const": "silokit"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Where a request's locale came from",
+  "description": "Rule localization.resolve.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "enum": [
+    "explicit",
+    "preference",
+    "negotiated",
+    "default"
+  ]
+}

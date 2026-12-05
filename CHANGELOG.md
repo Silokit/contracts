@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+**Translations and localization (D50, amendment v12.1.17, approved).** Adoption track, front (D47). Additive.
+- New `common/locale` (BCP 47 subset, canonical case).
+- New domain `localization` **0.1.0** (preliminary, Gate 4): `namespace` (`silokit` reserved; modules use
+  `silokit.<module>`), `message-key`, `message`, `catalogue` (one file per namespace and locale),
+  `direction`, `resolution-source`, `supported-locales`, `resolution-input`, `resolution`, `format-request`.
+- `identity` 1.0.0-rc.2 → **1.0.0-rc.3**: `person` gains optional `preferred_locale`; new
+  `set-preferred-locale-request`. *Migration:* none for readers; writers that echo a PERSON keep the field.
+- `communications` 0.1.0 → **0.2.0**: `message` and `send-request` gain optional `locale` (not sealed).
+  *Migration:* implementations accept and store it; until then it is dropped.
+- API: `setPreferredLocale` (`PUT /persons/{person_id}/preferred-locale`, Gate 4). The `Error` response
+  documents `Content-Language`.
+- Rules `localization.*`; reference `canonical_locale`, `check_supported`, `parse_accept_language`, `negotiate`,
+  `resolve_locale`, `locale_direction`, `fallback_chain`, `message_key`, `catalogue_file_name`,
+  `message_arguments`, `check_catalogues`, `lookup`, `render_simple`, `format_money`, `format_integer`,
+  `format_datetime`, with vectors `conformance/vectors/localization.json`. Formatting vectors are the output of
+  ICU 71.1 (CLDR 41): 252 money, 60 integer and 192 date and time cases in 12 locales, all reproduced by the
+  reference from CLDR data with integer arithmetic.
+- Tests: the domain count is 24; the schema tests read files as UTF-8.
+
 **Configuration and secrets (D48, amendment v12.1.16, approved).** Adoption track T3.3. Additive.
 - New domain `configuration` **0.1.0** (preliminary, Gate 4): `key` (reserved owners silokit, core,
   security, ledger, payment), `layer`, `override-layer`, `value-type` (no floating point), `value`,

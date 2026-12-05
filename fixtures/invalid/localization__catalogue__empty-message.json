@@ -1,0 +1,7 @@
+{
+  "namespace": "shop",
+  "locale": "en",
+  "messages": {
+    "shop.checkout.pay_button": ""
+  }
+}

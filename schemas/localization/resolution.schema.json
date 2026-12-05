@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resolved locale",
+  "description": "Belongs to the request, not to the Silo context; Policy never reads it (rule localization.resolve).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "locale": {
+      "$ref": "../common/locale.schema.json"
+    },
+    "source": {
+      "$ref": "resolution-source.schema.json"
+    },
+    "direction": {
+      "$ref": "direction.schema.json"
+    }
+  },
+  "required": [
+    "locale",
+    "source",
+    "direction"
+  ],
+  "additionalProperties": false
+}

@@ -726,3 +726,102 @@ fixtures:
   schema: schemas/configuration/setting.schema.json
   valid: false
   rule: 'the resolved value names its layer'
+- file: valid/common__locale__region.json
+  schema: schemas/common/locale.schema.json
+  valid: true
+- file: valid/common__locale__script.json
+  schema: schemas/common/locale.schema.json
+  valid: true
+- file: valid/common__locale__un-region.json
+  schema: schemas/common/locale.schema.json
+  valid: true
+- file: invalid/common__locale__lowercase-region.json
+  schema: schemas/common/locale.schema.json
+  valid: false
+  rule: 'localization.tag: canonical case'
+- file: invalid/common__locale__underscore.json
+  schema: schemas/common/locale.schema.json
+  valid: false
+  rule: 'localization.tag: BCP 47 hyphens'
+- file: invalid/common__locale__extension.json
+  schema: schemas/common/locale.schema.json
+  valid: false
+  rule: 'localization.tag: no extensions'
+- file: invalid/common__locale__private-use.json
+  schema: schemas/common/locale.schema.json
+  valid: false
+  rule: 'localization.tag: no private use'
+- file: valid/localization__catalogue__application.json
+  schema: schemas/localization/catalogue.schema.json
+  valid: true
+- file: valid/localization__catalogue__module.json
+  schema: schemas/localization/catalogue.schema.json
+  valid: true
+- file: invalid/localization__catalogue__reserved-namespace.json
+  schema: schemas/localization/catalogue.schema.json
+  valid: false
+  rule: 'localization.catalogue: silokit is reserved'
+- file: invalid/localization__catalogue__uppercase-key.json
+  schema: schemas/localization/catalogue.schema.json
+  valid: false
+  rule: 'localization.key: lowercase'
+- file: invalid/localization__catalogue__empty-message.json
+  schema: schemas/localization/catalogue.schema.json
+  valid: false
+  rule: 'localization.message: never empty'
+- file: invalid/localization__catalogue__non-canonical-locale.json
+  schema: schemas/localization/catalogue.schema.json
+  valid: false
+  rule: 'localization.tag: canonical case'
+- file: valid/localization__supported-locales__basic.json
+  schema: schemas/localization/supported-locales.schema.json
+  valid: true
+- file: invalid/localization__supported-locales__empty.json
+  schema: schemas/localization/supported-locales.schema.json
+  valid: false
+  rule: 'localization.supported: at least one'
+- file: invalid/localization__supported-locales__repeated.json
+  schema: schemas/localization/supported-locales.schema.json
+  valid: false
+  rule: 'localization.supported: no repeats'
+- file: valid/localization__resolution-input__browser.json
+  schema: schemas/localization/resolution-input.schema.json
+  valid: true
+- file: invalid/localization__resolution-input__country.json
+  schema: schemas/localization/resolution-input.schema.json
+  valid: false
+  rule: 'localization.resolve: never from country'
+- file: valid/localization__resolution__negotiated.json
+  schema: schemas/localization/resolution.schema.json
+  valid: true
+- file: valid/localization__resolution__rtl.json
+  schema: schemas/localization/resolution.schema.json
+  valid: true
+- file: invalid/localization__resolution__country-source.json
+  schema: schemas/localization/resolution.schema.json
+  valid: false
+  rule: 'localization.resolve: never from country'
+- file: valid/localization__format-request__money.json
+  schema: schemas/localization/format-request.schema.json
+  valid: true
+- file: valid/localization__format-request__date.json
+  schema: schemas/localization/format-request.schema.json
+  valid: true
+- file: invalid/localization__format-request__float-money.json
+  schema: schemas/localization/format-request.schema.json
+  valid: false
+  rule: 'localization.format: minor units, never floating point'
+- file: invalid/localization__format-request__date-without-zone.json
+  schema: schemas/localization/format-request.schema.json
+  valid: false
+  rule: 'localization.format: time zone passed explicitly'
+- file: valid/identity__set-preferred-locale-request__set.json
+  schema: schemas/identity/set-preferred-locale-request.schema.json
+  valid: true
+- file: valid/identity__set-preferred-locale-request__clear.json
+  schema: schemas/identity/set-preferred-locale-request.schema.json
+  valid: true
+- file: invalid/identity__set-preferred-locale-request__non-canonical.json
+  schema: schemas/identity/set-preferred-locale-request.schema.json
+  valid: false
+  rule: 'localization.tag: canonical BCP 47'

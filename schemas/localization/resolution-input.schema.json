@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Locale resolution input",
+  "description": "What resolve() is given for one request. Never a country, IP address or currency (rule localization.resolve). Tags may arrive in any case and are canonicalized.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "explicit": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 35
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "preference": {
+      "anyOf": [
+        {
+          "$ref": "../common/locale.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "accept_language": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 1000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "supported": {
+      "$ref": "supported-locales.schema.json"
+    }
+  },
+  "required": [
+    "explicit",
+    "preference",
+    "accept_language",
+    "supported"
+  ],
+  "additionalProperties": false
+}

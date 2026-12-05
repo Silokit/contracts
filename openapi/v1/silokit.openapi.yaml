@@ -188,6 +188,42 @@ paths:
                 $ref: ../../schemas/identity/erasure.schema.json
         default:
           $ref: '#/components/responses/Error'
+  /persons/{person_id}/preferred-locale:
+    put:
+      tags:
+      - Identity
+      operationId: setPreferredLocale
+      summary: Set or clear a PERSON's preferred locale
+      description: Called by the application's integration principal on the person's behalf, through the PERSON
+        directory. Policy UPDATE on person; Hub Audit (rule localization.preference). The locale must be canonical;
+        it is kept even where a Silo does not support it, and resolution skips it there (rule localization.resolve).
+      x-silokit-action: UPDATE
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: person_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/identity/set-preferred-locale-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/identity/person.schema.json
+        default:
+          $ref: '#/components/responses/Error'
   /silos:
     post:
       tags:
@@ -3054,7 +3090,13 @@ components:
         maxLength: 512
   responses:
     Error:
-      description: Error
+      description: Error. `title` and `detail` are in the request's locale for errors shown to people; `code` is
+        never localized (rule localization.errors).
+      headers:
+        Content-Language:
+          description: The locale of `title` and `detail`.
+          schema:
+            $ref: ../../schemas/common/locale.schema.json
       content:
         application/problem+json:
           schema:

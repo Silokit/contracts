@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Supported locales",
+  "description": "Settings localization.default_locale and localization.supported_locales in module-configuration, overridable at the Silo layer. The default is one of the supported locales (rule localization.supported).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "default_locale": {
+      "$ref": "../common/locale.schema.json"
+    },
+    "supported_locales": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../common/locale.schema.json"
+      }
+    }
+  },
+  "required": [
+    "default_locale",
+    "supported_locales"
+  ],
+  "additionalProperties": false
+}

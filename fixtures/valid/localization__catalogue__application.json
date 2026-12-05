@@ -1,0 +1,8 @@
+{
+  "namespace": "shop",
+  "locale": "zu-ZA",
+  "messages": {
+    "shop.checkout.pay_button": "Khokha {amount}",
+    "shop.cart.items": "{count, plural, one {into eyodwa} other {izinto ezingu-#}}"
+  }
+}

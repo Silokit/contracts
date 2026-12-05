@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "PERSON erasure",
   "description": "The tombstones an erasure ordered, one per Silo where the PERSON held a PERSONA, plus the Hub. The erasure is applied when every tombstone is applied.",
-  "x-silokit-version": "1.0.0-rc.2",
+  "x-silokit-version": "1.0.0-rc.3",
   "type": "object",
   "properties": {
     "person_id": {

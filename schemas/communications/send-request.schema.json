@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Send a message",
   "description": "Recipients are normalised by the server (rule communications.recipient): email lowercased, phone numbers E.164. Sealed with the content at once (rule communications.sealing).",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "channel": {
@@ -34,6 +34,17 @@
       "anyOf": [
         {
           "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "locale": {
+      "description": "The locale the application rendered the text in (rule localization.messages). Not sealed.",
+      "anyOf": [
+        {
+          "$ref": "../common/locale.schema.json"
         },
         {
           "type": "null"

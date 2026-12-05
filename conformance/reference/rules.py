@@ -562,3 +562,395 @@ def reveal_allowed(declared, ref):
     if not VAULT_REF.match(ref) or ".." in ref:
         return False
     return any(ref == p or ref.startswith(p.rstrip("/") + "/") for p in declared)
+
+
+# ---- localization (D50, rules localization.*) ----
+import unicodedata as _ud
+from datetime import timezone as _utc_tz
+from zoneinfo import ZoneInfo as _Zone
+
+_TAG = re.compile(r"([A-Za-z]{2,3})(?:-([A-Za-z]{4}))?(?:-([A-Za-z]{2}|[0-9]{3}))?")
+_NAMESPACE = re.compile(r"silokit\.[a-z0-9_]+|[a-z0-9_]+")
+_MESSAGE_KEY = re.compile(r"[a-z0-9_]+(\.[a-z0-9_]+)+")
+_Q = re.compile(r"q=(0(\.[0-9]{0,3})?|1(\.0{0,3})?)")
+RTL_SCRIPTS = {"Adlm", "Arab", "Hebr", "Mand", "Nkoo", "Rohg", "Samr", "Syrc", "Thaa"}
+RTL_LANGUAGES = {"ar", "ckb", "dv", "fa", "he", "ks", "lrc", "mzn", "ps", "sd", "syr", "ug", "ur", "yi"}
+PLURAL_KEYWORDS = {"zero", "one", "two", "few", "many", "other"}
+NUMBER_STYLES = {"integer", "percent"}
+DATE_STYLES = {"short", "medium", "long", "full"}
+FSI, PDI, NBSP = "⁨", "⁩", " "
+
+
+def canonical_locale(tag):
+    """language[-Script][-REGION] in canonical case; anything else is refused."""
+    m = _TAG.fullmatch(tag) if isinstance(tag, str) else None
+    if not m:
+        raise RuleViolation("VALIDATION_FAILED")
+    language, script, region = m.groups()
+    return language.lower() + (f"-{script.title()}" if script else "") + (f"-{region.upper()}" if region else "")
+
+
+def _base(tag):
+    """The tag without its region: zu-ZA -> zu, sr-Latn-RS -> sr-Latn."""
+    parts = tag.split("-")
+    return "-".join(p for p in parts if not (p.isupper() or p.isdigit()))
+
+
+def check_supported(default, supported):
+    if not 1 <= len(supported) <= 50 or len(set(supported)) != len(supported):
+        raise RuleViolation("VALIDATION_FAILED")
+    if any(canonical_locale(t) != t for t in supported + [default]) or default not in supported:
+        raise RuleViolation("VALIDATION_FAILED")
+    return supported
+
+
+def parse_accept_language(header):
+    """Language ranges in order of preference; malformed ranges, * and q=0 are skipped."""
+    if header is None or len(header) > 1000:
+        return []
+    ranges = []
+    for position, item in enumerate(header.split(",")):
+        parts = [p.strip() for p in item.split(";")]
+        weight = 1.0
+        if len(parts) > 2 or not parts[0] or parts[0] == "*":
+            continue
+        if len(parts) == 2:
+            if not _Q.fullmatch(parts[1]):
+                continue
+            weight = float(parts[1][2:])
+        try:
+            tag = canonical_locale(parts[0])
+        except RuleViolation:
+            continue
+        if weight > 0:
+            ranges.append((-weight, position, tag))
+    return [tag for _, _, tag in sorted(ranges)]
+
+
+def negotiate(tag, supported):
+    """The exact tag; else the same language (and script) with a region, first in the supported list; else the bare language."""
+    if tag in supported:
+        return tag
+    base = _base(tag)
+    for candidate in supported:
+        if _base(candidate) == base and candidate != base:
+            return candidate
+    return base if base in supported else None
+
+
+def locale_direction(tag):
+    parts = tag.split("-")
+    script = next((p for p in parts[1:] if len(p) == 4), None)
+    return "rtl" if (script in RTL_SCRIPTS if script else parts[0] in RTL_LANGUAGES) else "ltr"
+
+
+def resolve_locale(explicit, preference, accept_language, default, supported):
+    """Explicit choice, preference, Accept-Language, Silo default. Never country, IP address or currency."""
+    check_supported(default, supported)
+
+    def result(locale, source):
+        return {"locale": locale, "source": source, "direction": locale_direction(locale)}
+
+    for source, candidate in (("explicit", explicit), ("preference", preference)):
+        if candidate is None:
+            continue
+        try:
+            tag = canonical_locale(candidate)
+        except RuleViolation:
+            continue
+        if tag in supported:
+            return result(tag, source)
+    for tag in parse_accept_language(accept_language):
+        found = negotiate(tag, supported)
+        if found:
+            return result(found, "negotiated")
+    return result(default, "default")
+
+
+def fallback_chain(locale, silo_default, application_default):
+    chain = [locale, _base(locale), silo_default, application_default]
+    return [t for i, t in enumerate(chain) if t not in chain[:i]]
+
+
+def message_key(namespace, key):
+    if not _NAMESPACE.fullmatch(namespace) or namespace == "silokit" or len(namespace) > 64:
+        raise RuleViolation("VALIDATION_FAILED")
+    if len(key) > 200 or not _MESSAGE_KEY.fullmatch(key) or not key.startswith(namespace + "."):
+        raise RuleViolation("VALIDATION_FAILED")
+    return key
+
+
+def catalogue_file_name(namespace, locale):
+    message_key(namespace, namespace + ".x")
+    if canonical_locale(locale) != locale:
+        raise RuleViolation("VALIDATION_FAILED")
+    return f"{namespace}.{locale}.json"
+
+
+class _MessageParser:
+    """The ICU MessageFormat subset SiloKit allows: simple, number, date and time arguments; plural, selectordinal and
+    select with an `other` case; apostrophe quoting. No markup, no HTML entities, no skeletons, no numbered arguments."""
+
+    def __init__(self, text):
+        self.s, self.args = text, {}
+
+    def fail(self):
+        raise RuleViolation("VALIDATION_FAILED")
+
+    def ws(self, i):
+        while i < len(self.s) and self.s[i].isspace():
+            i += 1
+        return i
+
+    def word(self, i, pattern=r"[a-z][a-z0-9_]*"):
+        m = re.compile(pattern).match(self.s, i)
+        if not m:
+            self.fail()
+        return m.group(0), m.end()
+
+    def text(self, i, nested, plural, out=None):
+        s = self.s
+        while i < len(s):
+            c = s[i]
+            if c == "'":
+                if s[i + 1:i + 2] == "'":
+                    out is not None and out.append("'")
+                    i += 2
+                elif s[i + 1:i + 2] in ("{", "}") or (plural and s[i + 1:i + 2] == "#"):
+                    j = s.find("'", i + 1)
+                    if j < 0:
+                        self.fail()
+                    out is not None and out.append(s[i + 1:j])
+                    i = j + 1
+                else:
+                    out is not None and out.append(c)
+                    i += 1
+            elif c == "{":
+                i = self.argument(i + 1, out)
+            elif c == "}":
+                if not nested:
+                    self.fail()
+                return i
+            elif c == "<" and re.match(r"<[A-Za-z/!?]", s[i:i + 2]):
+                self.fail()
+            elif c == "&" and re.match(r"&(#[0-9]+|#x[0-9A-Fa-f]+|[A-Za-z][A-Za-z0-9]*);", s[i:]):
+                self.fail()
+            else:
+                out is not None and out.append(c)
+                i += 1
+        if nested:
+            self.fail()
+        return i
+
+    def record(self, name, kind):
+        if self.args.setdefault(name, kind) != kind or len(self.args) > 20:
+            self.fail()
+
+    def argument(self, i, out):
+        name, i = self.word(self.ws(i))
+        i = self.ws(i)
+        if self.s[i:i + 1] == "}":
+            self.record(name, "simple")
+            if out is not None:
+                out.append(("arg", name))
+            return i + 1
+        if self.s[i:i + 1] != ",":
+            self.fail()
+        if out is not None:
+            raise RuleViolation("UNSUPPORTED_BY_REFERENCE")
+        kind, i = self.word(self.ws(i + 1), r"[a-z]+")
+        i = self.ws(i)
+        if kind in ("number", "date", "time"):
+            self.record(name, kind)
+            if self.s[i:i + 1] == ",":
+                style, i = self.word(self.ws(i + 1), r"[a-z]+")
+                if style not in (NUMBER_STYLES if kind == "number" else DATE_STYLES):
+                    self.fail()
+                i = self.ws(i)
+            if self.s[i:i + 1] != "}":
+                self.fail()
+            return i + 1
+        if kind not in ("plural", "selectordinal", "select") or self.s[i:i + 1] != ",":
+            self.fail()
+        self.record(name, kind)
+        i = self.ws(i + 1)
+        plural = kind != "select"
+        if plural and self.s.startswith("offset:", i):
+            _, i = self.word(i + 7, r"[0-9]+")
+        cases = set()
+        while True:
+            i = self.ws(i)
+            if self.s[i:i + 1] == "}":
+                break
+            if plural:
+                case, i = self.word(i, r"=[0-9]+|[a-z]+")
+                if not case.startswith("=") and case not in PLURAL_KEYWORDS:
+                    self.fail()
+            else:
+                case, i = self.word(i, r"[a-z0-9_]+")
+            if case in cases:
+                self.fail()
+            cases.add(case)
+            i = self.ws(i)
+            if self.s[i:i + 1] != "{":
+                self.fail()
+            i = self.text(i + 1, True, plural) + 1
+        if "other" not in cases:
+            self.fail()
+        return i + 1
+
+
+def message_arguments(text):
+    """The argument names and kinds a message uses; raises for anything outside the allowed subset."""
+    if not isinstance(text, str) or not 1 <= len(text) <= 2000:
+        raise RuleViolation("VALIDATION_FAILED")
+    parser = _MessageParser(text)
+    parser.text(0, False, False)
+    return parser.args
+
+
+def check_catalogues(namespace, default_locale, catalogues):
+    """CI check for one namespace: the default-locale catalogue is the complete set; other locales use only its keys,
+    with the same argument names. Returns the keys each other locale lacks (they fall back at run time)."""
+    if default_locale not in catalogues:
+        raise RuleViolation("VALIDATION_FAILED")
+    arguments = {}
+    for locale, messages in catalogues.items():
+        if canonical_locale(locale) != locale:
+            raise RuleViolation("VALIDATION_FAILED")
+        arguments[locale] = {message_key(namespace, k): set(message_arguments(v)) for k, v in messages.items()}
+    default = arguments[default_locale]
+    missing = {}
+    for locale, args in arguments.items():
+        if locale == default_locale:
+            continue
+        if not set(args) <= set(default) or any(args[k] != default[k] for k in args):
+            raise RuleViolation("VALIDATION_FAILED")
+        missing[locale] = sorted(set(default) - set(args))
+    return missing
+
+
+def lookup(key, chain, catalogues):
+    for locale in chain:
+        if key in catalogues.get(locale, {}):
+            return {"locale": locale, "message": catalogues[locale][key]}
+    raise RuleViolation("VALIDATION_FAILED")
+
+
+def render_simple(text, params):
+    """Renders a message whose arguments are all simple; each value is wrapped in directional isolates. Plural,
+    select and typed arguments are ICU's (the reference refuses them with UNSUPPORTED_BY_REFERENCE)."""
+    message_arguments(text)
+    out = []
+    _MessageParser(text).text(0, False, False, out)
+    rendered = []
+    for part in out:
+        if isinstance(part, tuple):
+            if part[1] not in params:
+                raise RuleViolation("VALIDATION_FAILED")
+            rendered.append(FSI + str(params[part[1]]) + PDI)
+        else:
+            rendered.append(part)
+    return "".join(rendered)
+
+
+# Formatting from CLDR data (rule localization.format). The data is read from the pinned CLDR version; the
+# digits always come from integers, never floating point.
+def _split_number_pattern(pattern):
+    positive = pattern.split(";")[0]
+    start = min(i for i, ch in enumerate(positive) if ch in "#0")
+    end = max(i for i, ch in enumerate(positive) if ch in "#0") + 1
+    while start > 0 and positive[start - 1] in "#0,":
+        start -= 1
+    if end < len(positive) and positive[end] == ".":
+        end += 1
+        while end < len(positive) and positive[end] in "#0":
+            end += 1
+    return positive[:start], positive[start:end], positive[end:]
+
+
+def _group_sizes(number_pattern):
+    parts = number_pattern.split(".")[0].split(",")
+    if len(parts) == 1:
+        return 0, 0
+    return len(parts[-1]), len(parts[-2]) if len(parts) > 2 else len(parts[-1])
+
+
+def _group_digits(digits, primary, secondary):
+    if not primary or len(digits) <= primary:
+        return [digits]
+    head, groups = digits[:-primary], [digits[-primary:]]
+    while len(head) > secondary:
+        groups.insert(0, head[-secondary:])
+        head = head[:-secondary]
+    return ([head] if head else []) + groups
+
+
+def _digits(text, zero):
+    return "".join(chr(ord(zero) + ord(c) - 48) if "0" <= c <= "9" else c for c in text)
+
+
+def format_integer(value, data):
+    if not re.fullmatch(r"0|[1-9][0-9]{0,17}", value):
+        raise RuleViolation("VALIDATION_FAILED")
+    prefix, number, suffix = _split_number_pattern(data["decimal_pattern"])
+    groups = [_digits(g, data["zero"]) for g in _group_digits(value, *_group_sizes(number))]
+    return prefix + data["group"].join(groups) + suffix
+
+
+def format_money(amount, currency, data, registry):
+    """Integer minor units with the SiloKit currency registry's scale (not CLDR's fraction digits). CLDR currency
+    spacing: a no-break space between the symbol and the digits when the symbol's adjacent character is not a symbol."""
+    if not re.fullmatch(r"0|[1-9][0-9]{0,17}", amount) or currency not in registry:
+        raise RuleViolation("VALIDATION_FAILED")
+    scale, symbol = registry[currency]["minor_unit_scale"], data["currency_symbols"][currency]
+    prefix, number, suffix = _split_number_pattern(data["currency_pattern"])
+    digits = amount.rjust(scale + 1, "0")
+    integer, fraction = (digits[:-scale], digits[-scale:]) if scale else (digits, "")
+    body = data["group"].join(_digits(g, data["zero"]) for g in _group_digits(integer, *_group_sizes(number)))
+    if scale:
+        body += data["decimal"] + _digits(fraction, data["zero"])
+    if prefix.endswith("¤") and not _ud.category(symbol[-1]).startswith("S"):
+        prefix += NBSP
+    if suffix.startswith("¤") and not _ud.category(symbol[0]).startswith("S"):
+        suffix = NBSP + suffix
+    return prefix.replace("¤", symbol) + body + suffix.replace("¤", symbol)
+
+
+def _date_tokens(pattern):
+    i = 0
+    while i < len(pattern):
+        ch = pattern[i]
+        if ch == "'":
+            j = pattern.index("'", i + 1)
+            yield "literal", pattern[i + 1:j] or "'"
+            i = j + 1
+        elif ch.isascii() and ch.isalpha():
+            j = i
+            while j < len(pattern) and pattern[j] == ch:
+                j += 1
+            yield "field", pattern[i:j]
+            i = j
+        else:
+            yield "literal", ch
+            i += 1
+
+
+def format_datetime(at, time_zone, style, data):
+    """The locale's short date or short time pattern, in an explicit IANA time zone (never the server's)."""
+    t = datetime.strptime(at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_utc_tz.utc).astimezone(_Zone(time_zone))
+    fields = {"y": lambda n: str(t.year % 100).zfill(2) if n == 2 else str(t.year).zfill(n),
+              "M": lambda n: str(t.month).zfill(n), "d": lambda n: str(t.day).zfill(n),
+              "H": lambda n: str(t.hour).zfill(n), "h": lambda n: str(t.hour % 12 or 12).zfill(n),
+              "m": lambda n: str(t.minute).zfill(n)}
+    out = []
+    for kind, token in _date_tokens(data[style]):
+        if kind == "literal":
+            out.append(token)
+        elif token[0] == "a":
+            out.append(data["am_pm"][t.hour >= 12])
+        elif token[0] in fields:
+            out.append(_digits(fields[token[0]](len(token)), data["zero"]))
+        else:
+            raise RuleViolation("UNSUPPORTED_BY_REFERENCE")
+    return "".join(out)

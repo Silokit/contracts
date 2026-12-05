@@ -1,0 +1,7 @@
+{
+  "namespace": "silokit.storage",
+  "locale": "en",
+  "messages": {
+    "silokit.storage.errors.unavailable": "The file store is not available. Try again later."
+  }
+}

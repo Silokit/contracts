@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Text direction",
+  "description": "From the locale's script (rule localization.direction).",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "enum": [
+    "ltr",
+    "rtl"
+  ]
+}

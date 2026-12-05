@@ -1,6 +1,6 @@
 machine: message
 title: Outbound message
-version: 0.1.0
+version: 0.2.0
 origin: contract-author design (adoption track D38 T3.2, D46)
 initial: queued
 terminal:

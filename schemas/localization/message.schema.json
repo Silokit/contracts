@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Message",
+  "description": "ICU MessageFormat text: plain text with {argument} placeholders, plural, select and selectordinal only. Never HTML (rule localization.message).",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "minLength": 1,
+  "maxLength": 2000
+}

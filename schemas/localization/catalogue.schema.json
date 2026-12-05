@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catalogue file",
+  "description": "One file per namespace and locale, named <namespace>.<locale>.json; both must match the file name (rule localization.catalogue). Shipped in the release, never edited at run time (D50 L5).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "namespace": {
+      "$ref": "namespace.schema.json"
+    },
+    "locale": {
+      "$ref": "../common/locale.schema.json"
+    },
+    "messages": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 5000,
+      "propertyNames": {
+        "$ref": "message-key.schema.json"
+      },
+      "additionalProperties": {
+        "$ref": "message.schema.json"
+      }
+    }
+  },
+  "required": [
+    "namespace",
+    "locale",
+    "messages"
+  ],
+  "additionalProperties": false
+}

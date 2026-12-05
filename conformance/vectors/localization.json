@@ -1,0 +1,4419 @@
+{
+  "note": "Synthetic. Formatting cases were produced by ICU 71.1 (CLDR 41) and are the golden output for CLDR 41; an implementation runs the cases for the CLDR version it pins (rule localization.format).",
+  "tags": [
+    {
+      "name": "canonical already",
+      "tag": "en-ZA",
+      "canonical": "en-ZA"
+    },
+    {
+      "name": "case folded",
+      "tag": "EN-za",
+      "canonical": "en-ZA"
+    },
+    {
+      "name": "script title case",
+      "tag": "SR-LATN-rs",
+      "canonical": "sr-Latn-RS"
+    },
+    {
+      "name": "UN M.49 region",
+      "tag": "es-419",
+      "canonical": "es-419"
+    },
+    {
+      "name": "three-letter language",
+      "tag": "nso",
+      "canonical": "nso"
+    },
+    {
+      "name": "underscore",
+      "tag": "en_ZA",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "extension",
+      "tag": "en-ZA-u-nu-latn",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "private use",
+      "tag": "x-pirate",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "grandfathered",
+      "tag": "i-klingon",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "variant",
+      "tag": "de-DE-1996",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "empty",
+      "tag": "",
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "supported": [
+    {
+      "name": "default listed",
+      "default": "en-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA"
+      ]
+    },
+    {
+      "name": "default not listed",
+      "default": "fr-FR",
+      "supported": [
+        "en-ZA"
+      ],
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "repeated",
+      "default": "en",
+      "supported": [
+        "en",
+        "en"
+      ],
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "not canonical",
+      "default": "en-za",
+      "supported": [
+        "en-za"
+      ],
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "empty",
+      "default": "en",
+      "supported": [],
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "fifty-one",
+      "default": "en",
+      "supported": [
+        "en",
+        "en-AU",
+        "en-BE",
+        "en-BW",
+        "en-BZ",
+        "en-CA",
+        "en-CM",
+        "en-DE",
+        "en-DK",
+        "en-FI",
+        "en-FJ",
+        "en-GB",
+        "en-GH",
+        "en-GI",
+        "en-GM",
+        "en-GY",
+        "en-HK",
+        "en-IE",
+        "en-IL",
+        "en-IN",
+        "en-JM",
+        "en-KE",
+        "en-LS",
+        "en-MT",
+        "en-MU",
+        "en-MW",
+        "en-MY",
+        "en-NA",
+        "en-NG",
+        "en-NL",
+        "en-NZ",
+        "en-PG",
+        "en-PH",
+        "en-PK",
+        "en-RW",
+        "en-SB",
+        "en-SC",
+        "en-SE",
+        "en-SG",
+        "en-SL",
+        "en-SZ",
+        "en-TT",
+        "en-TZ",
+        "en-UG",
+        "en-US",
+        "en-VU",
+        "en-WS",
+        "en-ZA",
+        "en-ZM",
+        "en-ZW",
+        "en-AT"
+      ],
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "accept_language": [
+    {
+      "name": "ordered by weight",
+      "header": "en;q=0.5, zu-ZA, af;q=0.8",
+      "ranges": [
+        "zu-ZA",
+        "af",
+        "en"
+      ]
+    },
+    {
+      "name": "equal weights keep order",
+      "header": "af,zu",
+      "ranges": [
+        "af",
+        "zu"
+      ]
+    },
+    {
+      "name": "q=0 excluded",
+      "header": "zu-ZA;q=0, en",
+      "ranges": [
+        "en"
+      ]
+    },
+    {
+      "name": "wildcard skipped",
+      "header": "*, en;q=0.1",
+      "ranges": [
+        "en"
+      ]
+    },
+    {
+      "name": "malformed ranges skipped",
+      "header": "en_US, zu;q=2, af;q=0.7, de;x=1",
+      "ranges": [
+        "af"
+      ]
+    },
+    {
+      "name": "case folded",
+      "header": "EN-gb",
+      "ranges": [
+        "en-GB"
+      ]
+    },
+    {
+      "name": "absent",
+      "header": null,
+      "ranges": []
+    },
+    {
+      "name": "longer than 1000 characters",
+      "header": "en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,en,zu",
+      "ranges": []
+    }
+  ],
+  "resolve": [
+    {
+      "name": "explicit wins",
+      "explicit": "af-ZA",
+      "preference": "zu-ZA",
+      "accept_language": "en-GB",
+      "default": "en-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "result": {
+        "locale": "af-ZA",
+        "source": "explicit",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "explicit canonicalized",
+      "explicit": "AF-za",
+      "preference": null,
+      "accept_language": null,
+      "default": "en-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "result": {
+        "locale": "af-ZA",
+        "source": "explicit",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "unsupported explicit skipped",
+      "explicit": "de-DE",
+      "preference": "zu-ZA",
+      "accept_language": null,
+      "default": "en-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "result": {
+        "locale": "zu-ZA",
+        "source": "preference",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "malformed explicit skipped",
+      "explicit": "zu_ZA",
+      "preference": null,
+      "accept_language": "af",
+      "default": "en-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "result": {
+        "locale": "af-ZA",
+        "source": "negotiated",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "preference over browser",
+      "explicit": null,
+      "preference": "zu-ZA",
+      "accept_language": "en-GB",
+      "default": "en-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "result": {
+        "locale": "zu-ZA",
+        "source": "preference",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "preference must match exactly",
+      "explicit": null,
+      "preference": "zu",
+      "accept_language": null,
+      "default": "en-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "result": {
+        "locale": "en-ZA",
+        "source": "default",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "browser exact",
+      "explicit": null,
+      "preference": null,
+      "accept_language": "en-GB,en;q=0.9",
+      "default": "en-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "result": {
+        "locale": "en-GB",
+        "source": "negotiated",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "browser same language other region, first in list",
+      "explicit": null,
+      "preference": null,
+      "accept_language": "en-US",
+      "default": "zu-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "result": {
+        "locale": "en-ZA",
+        "source": "negotiated",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "browser bare language takes a region",
+      "explicit": null,
+      "preference": null,
+      "accept_language": "zu",
+      "default": "en-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "result": {
+        "locale": "zu-ZA",
+        "source": "negotiated",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "region falls back to the bare language",
+      "explicit": null,
+      "preference": null,
+      "accept_language": "fr-CA",
+      "default": "en",
+      "supported": [
+        "en",
+        "fr"
+      ],
+      "result": {
+        "locale": "fr",
+        "source": "negotiated",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "script is kept",
+      "explicit": null,
+      "preference": null,
+      "accept_language": "sr-Cyrl-RS",
+      "default": "en-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "result": {
+        "locale": "en-ZA",
+        "source": "default",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "script matched",
+      "explicit": null,
+      "preference": null,
+      "accept_language": "sr-Latn-BA",
+      "default": "en-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "result": {
+        "locale": "sr-Latn",
+        "source": "negotiated",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "next browser range",
+      "explicit": null,
+      "preference": null,
+      "accept_language": "de-DE, ar;q=0.5",
+      "default": "en-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "result": {
+        "locale": "ar-EG",
+        "source": "negotiated",
+        "direction": "rtl"
+      }
+    },
+    {
+      "name": "nothing matches",
+      "explicit": null,
+      "preference": null,
+      "accept_language": "de-DE",
+      "default": "zu-ZA",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "result": {
+        "locale": "zu-ZA",
+        "source": "default",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "invalid settings",
+      "explicit": null,
+      "preference": null,
+      "accept_language": null,
+      "default": "de-DE",
+      "supported": [
+        "en-ZA",
+        "zu-ZA",
+        "af-ZA",
+        "en-GB",
+        "sr-Latn",
+        "ar-EG"
+      ],
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "direction": [
+    {
+      "tag": "en-ZA",
+      "direction": "ltr"
+    },
+    {
+      "tag": "ar-EG",
+      "direction": "rtl"
+    },
+    {
+      "tag": "he",
+      "direction": "rtl"
+    },
+    {
+      "tag": "fa-IR",
+      "direction": "rtl"
+    },
+    {
+      "tag": "ur-PK",
+      "direction": "rtl"
+    },
+    {
+      "tag": "pa-Arab-PK",
+      "direction": "rtl"
+    },
+    {
+      "tag": "az-Latn",
+      "direction": "ltr"
+    },
+    {
+      "tag": "zu-ZA",
+      "direction": "ltr"
+    },
+    {
+      "tag": "uz-Arab",
+      "direction": "rtl"
+    }
+  ],
+  "fallback": [
+    {
+      "name": "region then language then defaults",
+      "locale": "zu-ZA",
+      "silo_default": "en-ZA",
+      "application_default": "en",
+      "chain": [
+        "zu-ZA",
+        "zu",
+        "en-ZA",
+        "en"
+      ]
+    },
+    {
+      "name": "script kept",
+      "locale": "sr-Latn-RS",
+      "silo_default": "en",
+      "application_default": "en",
+      "chain": [
+        "sr-Latn-RS",
+        "sr-Latn",
+        "en"
+      ]
+    },
+    {
+      "name": "no repeats",
+      "locale": "en-ZA",
+      "silo_default": "en-ZA",
+      "application_default": "en",
+      "chain": [
+        "en-ZA",
+        "en"
+      ]
+    },
+    {
+      "name": "bare language",
+      "locale": "af",
+      "silo_default": "en-ZA",
+      "application_default": "en-ZA",
+      "chain": [
+        "af",
+        "en-ZA"
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "name": "application key",
+      "namespace": "shop",
+      "key": "shop.checkout.pay_button",
+      "valid": true
+    },
+    {
+      "name": "module key",
+      "namespace": "silokit.storage",
+      "key": "silokit.storage.errors.unavailable",
+      "valid": true
+    },
+    {
+      "name": "other namespace",
+      "namespace": "shop",
+      "key": "cart.items",
+      "valid": false
+    },
+    {
+      "name": "namespace alone",
+      "namespace": "shop",
+      "key": "shop",
+      "valid": false
+    },
+    {
+      "name": "reserved namespace",
+      "namespace": "silokit",
+      "key": "silokit.welcome",
+      "valid": false
+    },
+    {
+      "name": "uppercase",
+      "namespace": "shop",
+      "key": "shop.Pay",
+      "valid": false
+    },
+    {
+      "name": "hyphen",
+      "namespace": "shop",
+      "key": "shop.pay-button",
+      "valid": false
+    },
+    {
+      "name": "module prefix only in its namespace",
+      "namespace": "silokit.storage",
+      "key": "silokit.cache.miss",
+      "valid": false
+    }
+  ],
+  "files": [
+    {
+      "namespace": "shop",
+      "locale": "zu-ZA",
+      "file": "shop.zu-ZA.json"
+    },
+    {
+      "namespace": "silokit.storage",
+      "locale": "en",
+      "file": "silokit.storage.en.json"
+    },
+    {
+      "namespace": "shop",
+      "locale": "zu_ZA",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "namespace": "silokit",
+      "locale": "en",
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "messages": [
+    {
+      "name": "plain text",
+      "message": "Pay now",
+      "arguments": {}
+    },
+    {
+      "name": "simple argument",
+      "message": "Pay {amount} to {name}",
+      "arguments": {
+        "amount": "simple",
+        "name": "simple"
+      }
+    },
+    {
+      "name": "typed arguments",
+      "message": "{count, number, integer} on {when, date, short} at {when2, time}",
+      "arguments": {
+        "count": "number",
+        "when": "date",
+        "when2": "time"
+      }
+    },
+    {
+      "name": "plural with offset and exact case",
+      "message": "{count, plural, offset:1 =0 {nobody} one {# person} other {# people}}",
+      "arguments": {
+        "count": "plural"
+      }
+    },
+    {
+      "name": "select nested",
+      "message": "{gender, select, female {{count, plural, one {her one} other {her #}}} other {theirs}}",
+      "arguments": {
+        "gender": "select",
+        "count": "plural"
+      }
+    },
+    {
+      "name": "quoted braces",
+      "message": "Use '{'curly'}' braces and it''s fine",
+      "arguments": {}
+    },
+    {
+      "name": "lone apostrophe is text",
+      "message": "Don't panic, {name}",
+      "arguments": {
+        "name": "simple"
+      }
+    },
+    {
+      "name": "markup refused",
+      "message": "Click <a href=\"https://example.test\">here</a>",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "closing tag refused",
+      "message": "Bold</b>",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "entity refused",
+      "message": "Fish &amp; chips",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "comparison is text",
+      "message": "Fewer than 5 < 6 items & more",
+      "arguments": {}
+    },
+    {
+      "name": "numbered argument",
+      "message": "Pay {0}",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "plural without other",
+      "message": "{count, plural, one {one}}",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "unknown plural keyword",
+      "message": "{count, plural, lots {many} other {#}}",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "skeleton refused",
+      "message": "{amount, number, ::currency/ZAR}",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "choice refused",
+      "message": "{n, choice, 0#none|1#one}",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "unknown style",
+      "message": "{n, number, currency}",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "same name two kinds",
+      "message": "{n} and {n, number}",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "unbalanced",
+      "message": "Pay {amount",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "stray closing brace",
+      "message": "Pay }",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "unterminated quote",
+      "message": "Use '{ braces",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "empty",
+      "message": "",
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "catalogues": [
+    {
+      "name": "partial translation falls back",
+      "namespace": "shop",
+      "default_locale": "en",
+      "catalogues": {
+        "en": {
+          "shop.pay": "Pay {amount}",
+          "shop.cart": "Cart"
+        },
+        "zu-ZA": {
+          "shop.pay": "Khokha {amount}"
+        }
+      },
+      "missing": {
+        "zu-ZA": [
+          "shop.cart"
+        ]
+      }
+    },
+    {
+      "name": "default catalogue absent",
+      "namespace": "shop",
+      "default_locale": "en",
+      "catalogues": {
+        "zu-ZA": {
+          "shop.pay": "Khokha {amount}"
+        }
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "key the default lacks",
+      "namespace": "shop",
+      "default_locale": "en",
+      "catalogues": {
+        "en": {
+          "shop.pay": "Pay"
+        },
+        "af": {
+          "shop.pay": "Betaal",
+          "shop.extra": "Ekstra"
+        }
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "placeholder renamed",
+      "namespace": "shop",
+      "default_locale": "en",
+      "catalogues": {
+        "en": {
+          "shop.pay": "Pay {amount}"
+        },
+        "af": {
+          "shop.pay": "Betaal {bedrag}"
+        }
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "placeholder dropped",
+      "namespace": "shop",
+      "default_locale": "en",
+      "catalogues": {
+        "en": {
+          "shop.pay": "Pay {amount} to {name}"
+        },
+        "af": {
+          "shop.pay": "Betaal {amount}"
+        }
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "translation adds markup",
+      "namespace": "shop",
+      "default_locale": "en",
+      "catalogues": {
+        "en": {
+          "shop.pay": "Pay"
+        },
+        "af": {
+          "shop.pay": "<b>Betaal</b>"
+        }
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "plural forms may differ",
+      "namespace": "shop",
+      "default_locale": "en",
+      "catalogues": {
+        "en": {
+          "shop.items": "{n, plural, one {# item} other {# items}}"
+        },
+        "ar-EG": {
+          "shop.items": "{n, plural, zero {لا شيء} one {عنصر} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}"
+        }
+      },
+      "missing": {
+        "ar-EG": []
+      }
+    }
+  ],
+  "lookups": [
+    {
+      "name": "exact locale",
+      "key": "shop.pay",
+      "chain": [
+        "zu-ZA",
+        "zu",
+        "en-ZA",
+        "en"
+      ],
+      "catalogues": {
+        "zu-ZA": {
+          "shop.pay": "Khokha"
+        },
+        "en": {
+          "shop.pay": "Pay"
+        }
+      },
+      "result": {
+        "locale": "zu-ZA",
+        "message": "Khokha"
+      }
+    },
+    {
+      "name": "language catalogue",
+      "key": "shop.pay",
+      "chain": [
+        "zu-ZA",
+        "zu",
+        "en-ZA",
+        "en"
+      ],
+      "catalogues": {
+        "zu": {
+          "shop.pay": "Khokha"
+        },
+        "en": {
+          "shop.pay": "Pay"
+        }
+      },
+      "result": {
+        "locale": "zu",
+        "message": "Khokha"
+      }
+    },
+    {
+      "name": "application default",
+      "key": "shop.cart",
+      "chain": [
+        "zu-ZA",
+        "zu",
+        "en-ZA",
+        "en"
+      ],
+      "catalogues": {
+        "zu-ZA": {
+          "shop.pay": "Khokha"
+        },
+        "en": {
+          "shop.pay": "Pay",
+          "shop.cart": "Cart"
+        }
+      },
+      "result": {
+        "locale": "en",
+        "message": "Cart"
+      }
+    },
+    {
+      "name": "missing everywhere",
+      "key": "shop.none",
+      "chain": [
+        "en"
+      ],
+      "catalogues": {
+        "en": {
+          "shop.pay": "Pay"
+        }
+      },
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "render": [
+    {
+      "name": "values isolated",
+      "message": "Pay {amount} to {name}",
+      "params": {
+        "amount": "R 10,00",
+        "name": "שרה"
+      },
+      "text": "Pay ⁨R 10,00⁩ to ⁨שרה⁩"
+    },
+    {
+      "name": "quoting",
+      "message": "It''s '{'name'}': {name}",
+      "params": {
+        "name": "Thandi"
+      },
+      "text": "It's {name}: ⁨Thandi⁩"
+    },
+    {
+      "name": "missing value",
+      "message": "Hello {name}",
+      "params": {},
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "typed argument is ICU's",
+      "message": "{n, number}",
+      "params": {
+        "n": 1
+      },
+      "error": "UNSUPPORTED_BY_REFERENCE"
+    }
+  ],
+  "cldr": {
+    "version": "41",
+    "produced_by": "ICU 71.1",
+    "locales": {
+      "en": {
+        "decimal": ".",
+        "group": ",",
+        "zero": "0",
+        "decimal_pattern": "#,##0.###",
+        "currency_pattern": "¤#,##0.00",
+        "currency_symbols": {
+          "ZAR": "ZAR",
+          "USD": "$",
+          "EUR": "€",
+          "JPY": "¥",
+          "UGX": "UGX"
+        },
+        "date_short": "M/d/yy",
+        "time_short": "h:mm a",
+        "am_pm": [
+          "AM",
+          "PM"
+        ]
+      },
+      "en-ZA": {
+        "decimal": ",",
+        "group": " ",
+        "zero": "0",
+        "decimal_pattern": "#,##0.###",
+        "currency_pattern": "¤#,##0.00",
+        "currency_symbols": {
+          "ZAR": "R",
+          "USD": "US$",
+          "EUR": "€",
+          "JPY": "JP¥",
+          "UGX": "UGX"
+        },
+        "date_short": "y/MM/dd",
+        "time_short": "HH:mm",
+        "am_pm": [
+          "am",
+          "pm"
+        ]
+      },
+      "en-GB": {
+        "decimal": ".",
+        "group": ",",
+        "zero": "0",
+        "decimal_pattern": "#,##0.###",
+        "currency_pattern": "¤#,##0.00",
+        "currency_symbols": {
+          "ZAR": "ZAR",
+          "USD": "US$",
+          "EUR": "€",
+          "JPY": "JP¥",
+          "UGX": "UGX"
+        },
+        "date_short": "dd/MM/y",
+        "time_short": "HH:mm",
+        "am_pm": [
+          "am",
+          "pm"
+        ]
+      },
+      "en-US": {
+        "decimal": ".",
+        "group": ",",
+        "zero": "0",
+        "decimal_pattern": "#,##0.###",
+        "currency_pattern": "¤#,##0.00",
+        "currency_symbols": {
+          "ZAR": "ZAR",
+          "USD": "$",
+          "EUR": "€",
+          "JPY": "¥",
+          "UGX": "UGX"
+        },
+        "date_short": "M/d/yy",
+        "time_short": "h:mm a",
+        "am_pm": [
+          "AM",
+          "PM"
+        ]
+      },
+      "en-IN": {
+        "decimal": ".",
+        "group": ",",
+        "zero": "0",
+        "decimal_pattern": "#,##,##0.###",
+        "currency_pattern": "¤#,##,##0.00",
+        "currency_symbols": {
+          "ZAR": "ZAR",
+          "USD": "$",
+          "EUR": "€",
+          "JPY": "JP¥",
+          "UGX": "UGX"
+        },
+        "date_short": "dd/MM/yy",
+        "time_short": "h:mm a",
+        "am_pm": [
+          "am",
+          "pm"
+        ]
+      },
+      "zu-ZA": {
+        "decimal": ".",
+        "group": ",",
+        "zero": "0",
+        "decimal_pattern": "#,##0.###",
+        "currency_pattern": "¤#,##0.00",
+        "currency_symbols": {
+          "ZAR": "R",
+          "USD": "$",
+          "EUR": "€",
+          "JPY": "JP¥",
+          "UGX": "UGX"
+        },
+        "date_short": "M/d/yy",
+        "time_short": "HH:mm",
+        "am_pm": [
+          "AM",
+          "PM"
+        ]
+      },
+      "af-ZA": {
+        "decimal": ",",
+        "group": " ",
+        "zero": "0",
+        "decimal_pattern": "#,##0.###",
+        "currency_pattern": "¤#,##0.00",
+        "currency_symbols": {
+          "ZAR": "R",
+          "USD": "USD",
+          "EUR": "€",
+          "JPY": "JP¥",
+          "UGX": "UGX"
+        },
+        "date_short": "y-MM-dd",
+        "time_short": "HH:mm",
+        "am_pm": [
+          "vm.",
+          "nm."
+        ]
+      },
+      "de-DE": {
+        "decimal": ",",
+        "group": ".",
+        "zero": "0",
+        "decimal_pattern": "#,##0.###",
+        "currency_pattern": "#,##0.00 ¤",
+        "currency_symbols": {
+          "ZAR": "ZAR",
+          "USD": "$",
+          "EUR": "€",
+          "JPY": "¥",
+          "UGX": "UGX"
+        },
+        "date_short": "dd.MM.yy",
+        "time_short": "HH:mm",
+        "am_pm": [
+          "AM",
+          "PM"
+        ]
+      },
+      "fr-FR": {
+        "decimal": ",",
+        "group": " ",
+        "zero": "0",
+        "decimal_pattern": "#,##0.###",
+        "currency_pattern": "#,##0.00 ¤",
+        "currency_symbols": {
+          "ZAR": "ZAR",
+          "USD": "$US",
+          "EUR": "€",
+          "JPY": "JPY",
+          "UGX": "UGX"
+        },
+        "date_short": "dd/MM/y",
+        "time_short": "HH:mm",
+        "am_pm": [
+          "AM",
+          "PM"
+        ]
+      },
+      "ja-JP": {
+        "decimal": ".",
+        "group": ",",
+        "zero": "0",
+        "decimal_pattern": "#,##0.###",
+        "currency_pattern": "¤#,##0",
+        "currency_symbols": {
+          "ZAR": "ZAR",
+          "USD": "$",
+          "EUR": "€",
+          "JPY": "￥",
+          "UGX": "UGX"
+        },
+        "date_short": "y/MM/dd",
+        "time_short": "H:mm",
+        "am_pm": [
+          "午前",
+          "午後"
+        ]
+      },
+      "he-IL": {
+        "decimal": ".",
+        "group": ",",
+        "zero": "0",
+        "decimal_pattern": "#,##0.###",
+        "currency_pattern": "‏#,##0.00 ¤;‏-#,##0.00 ¤",
+        "currency_symbols": {
+          "ZAR": "ZAR",
+          "USD": "$",
+          "EUR": "€",
+          "JPY": "¥",
+          "UGX": "UGX"
+        },
+        "date_short": "d.M.y",
+        "time_short": "H:mm",
+        "am_pm": [
+          "לפנה״צ",
+          "אחה״צ"
+        ]
+      },
+      "ar-EG": {
+        "decimal": "٫",
+        "group": "٬",
+        "zero": "٠",
+        "decimal_pattern": "#,##0.###",
+        "currency_pattern": "#,##0.00 ¤",
+        "currency_symbols": {
+          "ZAR": "ZAR",
+          "USD": "US$",
+          "EUR": "€",
+          "JPY": "JP¥",
+          "UGX": "UGX"
+        },
+        "date_short": "d‏/M‏/y",
+        "time_short": "h:mm a",
+        "am_pm": [
+          "ص",
+          "م"
+        ]
+      }
+    },
+    "money": [
+      {
+        "locale": "en",
+        "amount": "0",
+        "currency": "ZAR",
+        "text": "ZAR 0.00"
+      },
+      {
+        "locale": "en",
+        "amount": "5",
+        "currency": "ZAR",
+        "text": "ZAR 0.05"
+      },
+      {
+        "locale": "en",
+        "amount": "123456",
+        "currency": "ZAR",
+        "text": "ZAR 1,234.56"
+      },
+      {
+        "locale": "en",
+        "amount": "100000000",
+        "currency": "ZAR",
+        "text": "ZAR 1,000,000.00"
+      },
+      {
+        "locale": "en",
+        "amount": "123456789012",
+        "currency": "ZAR",
+        "text": "ZAR 1,234,567,890.12"
+      },
+      {
+        "locale": "en",
+        "amount": "0",
+        "currency": "USD",
+        "text": "$0.00"
+      },
+      {
+        "locale": "en",
+        "amount": "5",
+        "currency": "USD",
+        "text": "$0.05"
+      },
+      {
+        "locale": "en",
+        "amount": "123456",
+        "currency": "USD",
+        "text": "$1,234.56"
+      },
+      {
+        "locale": "en",
+        "amount": "100000000",
+        "currency": "USD",
+        "text": "$1,000,000.00"
+      },
+      {
+        "locale": "en",
+        "amount": "123456789012",
+        "currency": "USD",
+        "text": "$1,234,567,890.12"
+      },
+      {
+        "locale": "en",
+        "amount": "0",
+        "currency": "EUR",
+        "text": "€0.00"
+      },
+      {
+        "locale": "en",
+        "amount": "5",
+        "currency": "EUR",
+        "text": "€0.05"
+      },
+      {
+        "locale": "en",
+        "amount": "123456",
+        "currency": "EUR",
+        "text": "€1,234.56"
+      },
+      {
+        "locale": "en",
+        "amount": "100000000",
+        "currency": "EUR",
+        "text": "€1,000,000.00"
+      },
+      {
+        "locale": "en",
+        "amount": "123456789012",
+        "currency": "EUR",
+        "text": "€1,234,567,890.12"
+      },
+      {
+        "locale": "en",
+        "amount": "0",
+        "currency": "JPY",
+        "text": "¥0"
+      },
+      {
+        "locale": "en",
+        "amount": "7",
+        "currency": "JPY",
+        "text": "¥7"
+      },
+      {
+        "locale": "en",
+        "amount": "1234567",
+        "currency": "JPY",
+        "text": "¥1,234,567"
+      },
+      {
+        "locale": "en",
+        "amount": "0",
+        "currency": "UGX",
+        "text": "UGX 0"
+      },
+      {
+        "locale": "en",
+        "amount": "7",
+        "currency": "UGX",
+        "text": "UGX 7"
+      },
+      {
+        "locale": "en",
+        "amount": "1234567",
+        "currency": "UGX",
+        "text": "UGX 1,234,567"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "0",
+        "currency": "ZAR",
+        "text": "R 0,00"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "5",
+        "currency": "ZAR",
+        "text": "R 0,05"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "123456",
+        "currency": "ZAR",
+        "text": "R 1 234,56"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "100000000",
+        "currency": "ZAR",
+        "text": "R 1 000 000,00"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "123456789012",
+        "currency": "ZAR",
+        "text": "R 1 234 567 890,12"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "0",
+        "currency": "USD",
+        "text": "US$0,00"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "5",
+        "currency": "USD",
+        "text": "US$0,05"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "123456",
+        "currency": "USD",
+        "text": "US$1 234,56"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "100000000",
+        "currency": "USD",
+        "text": "US$1 000 000,00"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "123456789012",
+        "currency": "USD",
+        "text": "US$1 234 567 890,12"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "0",
+        "currency": "EUR",
+        "text": "€0,00"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "5",
+        "currency": "EUR",
+        "text": "€0,05"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "123456",
+        "currency": "EUR",
+        "text": "€1 234,56"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "100000000",
+        "currency": "EUR",
+        "text": "€1 000 000,00"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "123456789012",
+        "currency": "EUR",
+        "text": "€1 234 567 890,12"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "0",
+        "currency": "JPY",
+        "text": "JP¥0"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "7",
+        "currency": "JPY",
+        "text": "JP¥7"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "1234567",
+        "currency": "JPY",
+        "text": "JP¥1 234 567"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "0",
+        "currency": "UGX",
+        "text": "UGX 0"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "7",
+        "currency": "UGX",
+        "text": "UGX 7"
+      },
+      {
+        "locale": "en-ZA",
+        "amount": "1234567",
+        "currency": "UGX",
+        "text": "UGX 1 234 567"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "0",
+        "currency": "ZAR",
+        "text": "ZAR 0.00"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "5",
+        "currency": "ZAR",
+        "text": "ZAR 0.05"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "123456",
+        "currency": "ZAR",
+        "text": "ZAR 1,234.56"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "100000000",
+        "currency": "ZAR",
+        "text": "ZAR 1,000,000.00"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "123456789012",
+        "currency": "ZAR",
+        "text": "ZAR 1,234,567,890.12"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "0",
+        "currency": "USD",
+        "text": "US$0.00"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "5",
+        "currency": "USD",
+        "text": "US$0.05"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "123456",
+        "currency": "USD",
+        "text": "US$1,234.56"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "100000000",
+        "currency": "USD",
+        "text": "US$1,000,000.00"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "123456789012",
+        "currency": "USD",
+        "text": "US$1,234,567,890.12"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "0",
+        "currency": "EUR",
+        "text": "€0.00"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "5",
+        "currency": "EUR",
+        "text": "€0.05"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "123456",
+        "currency": "EUR",
+        "text": "€1,234.56"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "100000000",
+        "currency": "EUR",
+        "text": "€1,000,000.00"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "123456789012",
+        "currency": "EUR",
+        "text": "€1,234,567,890.12"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "0",
+        "currency": "JPY",
+        "text": "JP¥0"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "7",
+        "currency": "JPY",
+        "text": "JP¥7"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "1234567",
+        "currency": "JPY",
+        "text": "JP¥1,234,567"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "0",
+        "currency": "UGX",
+        "text": "UGX 0"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "7",
+        "currency": "UGX",
+        "text": "UGX 7"
+      },
+      {
+        "locale": "en-GB",
+        "amount": "1234567",
+        "currency": "UGX",
+        "text": "UGX 1,234,567"
+      },
+      {
+        "locale": "en-US",
+        "amount": "0",
+        "currency": "ZAR",
+        "text": "ZAR 0.00"
+      },
+      {
+        "locale": "en-US",
+        "amount": "5",
+        "currency": "ZAR",
+        "text": "ZAR 0.05"
+      },
+      {
+        "locale": "en-US",
+        "amount": "123456",
+        "currency": "ZAR",
+        "text": "ZAR 1,234.56"
+      },
+      {
+        "locale": "en-US",
+        "amount": "100000000",
+        "currency": "ZAR",
+        "text": "ZAR 1,000,000.00"
+      },
+      {
+        "locale": "en-US",
+        "amount": "123456789012",
+        "currency": "ZAR",
+        "text": "ZAR 1,234,567,890.12"
+      },
+      {
+        "locale": "en-US",
+        "amount": "0",
+        "currency": "USD",
+        "text": "$0.00"
+      },
+      {
+        "locale": "en-US",
+        "amount": "5",
+        "currency": "USD",
+        "text": "$0.05"
+      },
+      {
+        "locale": "en-US",
+        "amount": "123456",
+        "currency": "USD",
+        "text": "$1,234.56"
+      },
+      {
+        "locale": "en-US",
+        "amount": "100000000",
+        "currency": "USD",
+        "text": "$1,000,000.00"
+      },
+      {
+        "locale": "en-US",
+        "amount": "123456789012",
+        "currency": "USD",
+        "text": "$1,234,567,890.12"
+      },
+      {
+        "locale": "en-US",
+        "amount": "0",
+        "currency": "EUR",
+        "text": "€0.00"
+      },
+      {
+        "locale": "en-US",
+        "amount": "5",
+        "currency": "EUR",
+        "text": "€0.05"
+      },
+      {
+        "locale": "en-US",
+        "amount": "123456",
+        "currency": "EUR",
+        "text": "€1,234.56"
+      },
+      {
+        "locale": "en-US",
+        "amount": "100000000",
+        "currency": "EUR",
+        "text": "€1,000,000.00"
+      },
+      {
+        "locale": "en-US",
+        "amount": "123456789012",
+        "currency": "EUR",
+        "text": "€1,234,567,890.12"
+      },
+      {
+        "locale": "en-US",
+        "amount": "0",
+        "currency": "JPY",
+        "text": "¥0"
+      },
+      {
+        "locale": "en-US",
+        "amount": "7",
+        "currency": "JPY",
+        "text": "¥7"
+      },
+      {
+        "locale": "en-US",
+        "amount": "1234567",
+        "currency": "JPY",
+        "text": "¥1,234,567"
+      },
+      {
+        "locale": "en-US",
+        "amount": "0",
+        "currency": "UGX",
+        "text": "UGX 0"
+      },
+      {
+        "locale": "en-US",
+        "amount": "7",
+        "currency": "UGX",
+        "text": "UGX 7"
+      },
+      {
+        "locale": "en-US",
+        "amount": "1234567",
+        "currency": "UGX",
+        "text": "UGX 1,234,567"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "0",
+        "currency": "ZAR",
+        "text": "ZAR 0.00"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "5",
+        "currency": "ZAR",
+        "text": "ZAR 0.05"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "123456",
+        "currency": "ZAR",
+        "text": "ZAR 1,234.56"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "100000000",
+        "currency": "ZAR",
+        "text": "ZAR 10,00,000.00"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "123456789012",
+        "currency": "ZAR",
+        "text": "ZAR 1,23,45,67,890.12"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "0",
+        "currency": "USD",
+        "text": "$0.00"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "5",
+        "currency": "USD",
+        "text": "$0.05"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "123456",
+        "currency": "USD",
+        "text": "$1,234.56"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "100000000",
+        "currency": "USD",
+        "text": "$10,00,000.00"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "123456789012",
+        "currency": "USD",
+        "text": "$1,23,45,67,890.12"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "0",
+        "currency": "EUR",
+        "text": "€0.00"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "5",
+        "currency": "EUR",
+        "text": "€0.05"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "123456",
+        "currency": "EUR",
+        "text": "€1,234.56"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "100000000",
+        "currency": "EUR",
+        "text": "€10,00,000.00"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "123456789012",
+        "currency": "EUR",
+        "text": "€1,23,45,67,890.12"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "0",
+        "currency": "JPY",
+        "text": "JP¥0"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "7",
+        "currency": "JPY",
+        "text": "JP¥7"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "1234567",
+        "currency": "JPY",
+        "text": "JP¥12,34,567"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "0",
+        "currency": "UGX",
+        "text": "UGX 0"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "7",
+        "currency": "UGX",
+        "text": "UGX 7"
+      },
+      {
+        "locale": "en-IN",
+        "amount": "1234567",
+        "currency": "UGX",
+        "text": "UGX 12,34,567"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "0",
+        "currency": "ZAR",
+        "text": "R 0.00"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "5",
+        "currency": "ZAR",
+        "text": "R 0.05"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "123456",
+        "currency": "ZAR",
+        "text": "R 1,234.56"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "100000000",
+        "currency": "ZAR",
+        "text": "R 1,000,000.00"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "123456789012",
+        "currency": "ZAR",
+        "text": "R 1,234,567,890.12"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "0",
+        "currency": "USD",
+        "text": "$0.00"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "5",
+        "currency": "USD",
+        "text": "$0.05"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "123456",
+        "currency": "USD",
+        "text": "$1,234.56"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "100000000",
+        "currency": "USD",
+        "text": "$1,000,000.00"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "123456789012",
+        "currency": "USD",
+        "text": "$1,234,567,890.12"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "0",
+        "currency": "EUR",
+        "text": "€0.00"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "5",
+        "currency": "EUR",
+        "text": "€0.05"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "123456",
+        "currency": "EUR",
+        "text": "€1,234.56"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "100000000",
+        "currency": "EUR",
+        "text": "€1,000,000.00"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "123456789012",
+        "currency": "EUR",
+        "text": "€1,234,567,890.12"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "0",
+        "currency": "JPY",
+        "text": "JP¥0"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "7",
+        "currency": "JPY",
+        "text": "JP¥7"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "1234567",
+        "currency": "JPY",
+        "text": "JP¥1,234,567"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "0",
+        "currency": "UGX",
+        "text": "UGX 0"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "7",
+        "currency": "UGX",
+        "text": "UGX 7"
+      },
+      {
+        "locale": "zu-ZA",
+        "amount": "1234567",
+        "currency": "UGX",
+        "text": "UGX 1,234,567"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "0",
+        "currency": "ZAR",
+        "text": "R 0,00"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "5",
+        "currency": "ZAR",
+        "text": "R 0,05"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "123456",
+        "currency": "ZAR",
+        "text": "R 1 234,56"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "100000000",
+        "currency": "ZAR",
+        "text": "R 1 000 000,00"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "123456789012",
+        "currency": "ZAR",
+        "text": "R 1 234 567 890,12"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "0",
+        "currency": "USD",
+        "text": "USD 0,00"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "5",
+        "currency": "USD",
+        "text": "USD 0,05"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "123456",
+        "currency": "USD",
+        "text": "USD 1 234,56"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "100000000",
+        "currency": "USD",
+        "text": "USD 1 000 000,00"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "123456789012",
+        "currency": "USD",
+        "text": "USD 1 234 567 890,12"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "0",
+        "currency": "EUR",
+        "text": "€0,00"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "5",
+        "currency": "EUR",
+        "text": "€0,05"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "123456",
+        "currency": "EUR",
+        "text": "€1 234,56"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "100000000",
+        "currency": "EUR",
+        "text": "€1 000 000,00"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "123456789012",
+        "currency": "EUR",
+        "text": "€1 234 567 890,12"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "0",
+        "currency": "JPY",
+        "text": "JP¥0"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "7",
+        "currency": "JPY",
+        "text": "JP¥7"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "1234567",
+        "currency": "JPY",
+        "text": "JP¥1 234 567"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "0",
+        "currency": "UGX",
+        "text": "UGX 0"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "7",
+        "currency": "UGX",
+        "text": "UGX 7"
+      },
+      {
+        "locale": "af-ZA",
+        "amount": "1234567",
+        "currency": "UGX",
+        "text": "UGX 1 234 567"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "0",
+        "currency": "ZAR",
+        "text": "0,00 ZAR"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "5",
+        "currency": "ZAR",
+        "text": "0,05 ZAR"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "123456",
+        "currency": "ZAR",
+        "text": "1.234,56 ZAR"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "100000000",
+        "currency": "ZAR",
+        "text": "1.000.000,00 ZAR"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "123456789012",
+        "currency": "ZAR",
+        "text": "1.234.567.890,12 ZAR"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "0",
+        "currency": "USD",
+        "text": "0,00 $"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "5",
+        "currency": "USD",
+        "text": "0,05 $"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "123456",
+        "currency": "USD",
+        "text": "1.234,56 $"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "100000000",
+        "currency": "USD",
+        "text": "1.000.000,00 $"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "123456789012",
+        "currency": "USD",
+        "text": "1.234.567.890,12 $"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "0",
+        "currency": "EUR",
+        "text": "0,00 €"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "5",
+        "currency": "EUR",
+        "text": "0,05 €"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "123456",
+        "currency": "EUR",
+        "text": "1.234,56 €"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "100000000",
+        "currency": "EUR",
+        "text": "1.000.000,00 €"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "123456789012",
+        "currency": "EUR",
+        "text": "1.234.567.890,12 €"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "0",
+        "currency": "JPY",
+        "text": "0 ¥"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "7",
+        "currency": "JPY",
+        "text": "7 ¥"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "1234567",
+        "currency": "JPY",
+        "text": "1.234.567 ¥"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "0",
+        "currency": "UGX",
+        "text": "0 UGX"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "7",
+        "currency": "UGX",
+        "text": "7 UGX"
+      },
+      {
+        "locale": "de-DE",
+        "amount": "1234567",
+        "currency": "UGX",
+        "text": "1.234.567 UGX"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "0",
+        "currency": "ZAR",
+        "text": "0,00 ZAR"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "5",
+        "currency": "ZAR",
+        "text": "0,05 ZAR"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "123456",
+        "currency": "ZAR",
+        "text": "1 234,56 ZAR"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "100000000",
+        "currency": "ZAR",
+        "text": "1 000 000,00 ZAR"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "123456789012",
+        "currency": "ZAR",
+        "text": "1 234 567 890,12 ZAR"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "0",
+        "currency": "USD",
+        "text": "0,00 $US"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "5",
+        "currency": "USD",
+        "text": "0,05 $US"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "123456",
+        "currency": "USD",
+        "text": "1 234,56 $US"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "100000000",
+        "currency": "USD",
+        "text": "1 000 000,00 $US"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "123456789012",
+        "currency": "USD",
+        "text": "1 234 567 890,12 $US"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "0",
+        "currency": "EUR",
+        "text": "0,00 €"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "5",
+        "currency": "EUR",
+        "text": "0,05 €"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "123456",
+        "currency": "EUR",
+        "text": "1 234,56 €"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "100000000",
+        "currency": "EUR",
+        "text": "1 000 000,00 €"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "123456789012",
+        "currency": "EUR",
+        "text": "1 234 567 890,12 €"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "0",
+        "currency": "JPY",
+        "text": "0 JPY"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "7",
+        "currency": "JPY",
+        "text": "7 JPY"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "1234567",
+        "currency": "JPY",
+        "text": "1 234 567 JPY"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "0",
+        "currency": "UGX",
+        "text": "0 UGX"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "7",
+        "currency": "UGX",
+        "text": "7 UGX"
+      },
+      {
+        "locale": "fr-FR",
+        "amount": "1234567",
+        "currency": "UGX",
+        "text": "1 234 567 UGX"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "0",
+        "currency": "ZAR",
+        "text": "ZAR 0.00"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "5",
+        "currency": "ZAR",
+        "text": "ZAR 0.05"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "123456",
+        "currency": "ZAR",
+        "text": "ZAR 1,234.56"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "100000000",
+        "currency": "ZAR",
+        "text": "ZAR 1,000,000.00"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "123456789012",
+        "currency": "ZAR",
+        "text": "ZAR 1,234,567,890.12"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "0",
+        "currency": "USD",
+        "text": "$0.00"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "5",
+        "currency": "USD",
+        "text": "$0.05"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "123456",
+        "currency": "USD",
+        "text": "$1,234.56"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "100000000",
+        "currency": "USD",
+        "text": "$1,000,000.00"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "123456789012",
+        "currency": "USD",
+        "text": "$1,234,567,890.12"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "0",
+        "currency": "EUR",
+        "text": "€0.00"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "5",
+        "currency": "EUR",
+        "text": "€0.05"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "123456",
+        "currency": "EUR",
+        "text": "€1,234.56"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "100000000",
+        "currency": "EUR",
+        "text": "€1,000,000.00"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "123456789012",
+        "currency": "EUR",
+        "text": "€1,234,567,890.12"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "0",
+        "currency": "JPY",
+        "text": "￥0"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "7",
+        "currency": "JPY",
+        "text": "￥7"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "1234567",
+        "currency": "JPY",
+        "text": "￥1,234,567"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "0",
+        "currency": "UGX",
+        "text": "UGX 0"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "7",
+        "currency": "UGX",
+        "text": "UGX 7"
+      },
+      {
+        "locale": "ja-JP",
+        "amount": "1234567",
+        "currency": "UGX",
+        "text": "UGX 1,234,567"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "0",
+        "currency": "ZAR",
+        "text": "‏0.00 ZAR"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "5",
+        "currency": "ZAR",
+        "text": "‏0.05 ZAR"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "123456",
+        "currency": "ZAR",
+        "text": "‏1,234.56 ZAR"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "100000000",
+        "currency": "ZAR",
+        "text": "‏1,000,000.00 ZAR"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "123456789012",
+        "currency": "ZAR",
+        "text": "‏1,234,567,890.12 ZAR"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "0",
+        "currency": "USD",
+        "text": "‏0.00 $"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "5",
+        "currency": "USD",
+        "text": "‏0.05 $"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "123456",
+        "currency": "USD",
+        "text": "‏1,234.56 $"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "100000000",
+        "currency": "USD",
+        "text": "‏1,000,000.00 $"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "123456789012",
+        "currency": "USD",
+        "text": "‏1,234,567,890.12 $"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "0",
+        "currency": "EUR",
+        "text": "‏0.00 €"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "5",
+        "currency": "EUR",
+        "text": "‏0.05 €"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "123456",
+        "currency": "EUR",
+        "text": "‏1,234.56 €"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "100000000",
+        "currency": "EUR",
+        "text": "‏1,000,000.00 €"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "123456789012",
+        "currency": "EUR",
+        "text": "‏1,234,567,890.12 €"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "0",
+        "currency": "JPY",
+        "text": "‏0 ¥"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "7",
+        "currency": "JPY",
+        "text": "‏7 ¥"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "1234567",
+        "currency": "JPY",
+        "text": "‏1,234,567 ¥"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "0",
+        "currency": "UGX",
+        "text": "‏0 UGX"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "7",
+        "currency": "UGX",
+        "text": "‏7 UGX"
+      },
+      {
+        "locale": "he-IL",
+        "amount": "1234567",
+        "currency": "UGX",
+        "text": "‏1,234,567 UGX"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "0",
+        "currency": "ZAR",
+        "text": "٠٫٠٠ ZAR"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "5",
+        "currency": "ZAR",
+        "text": "٠٫٠٥ ZAR"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "123456",
+        "currency": "ZAR",
+        "text": "١٬٢٣٤٫٥٦ ZAR"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "100000000",
+        "currency": "ZAR",
+        "text": "١٬٠٠٠٬٠٠٠٫٠٠ ZAR"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "123456789012",
+        "currency": "ZAR",
+        "text": "١٬٢٣٤٬٥٦٧٬٨٩٠٫١٢ ZAR"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "0",
+        "currency": "USD",
+        "text": "٠٫٠٠ US$"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "5",
+        "currency": "USD",
+        "text": "٠٫٠٥ US$"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "123456",
+        "currency": "USD",
+        "text": "١٬٢٣٤٫٥٦ US$"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "100000000",
+        "currency": "USD",
+        "text": "١٬٠٠٠٬٠٠٠٫٠٠ US$"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "123456789012",
+        "currency": "USD",
+        "text": "١٬٢٣٤٬٥٦٧٬٨٩٠٫١٢ US$"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "0",
+        "currency": "EUR",
+        "text": "٠٫٠٠ €"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "5",
+        "currency": "EUR",
+        "text": "٠٫٠٥ €"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "123456",
+        "currency": "EUR",
+        "text": "١٬٢٣٤٫٥٦ €"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "100000000",
+        "currency": "EUR",
+        "text": "١٬٠٠٠٬٠٠٠٫٠٠ €"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "123456789012",
+        "currency": "EUR",
+        "text": "١٬٢٣٤٬٥٦٧٬٨٩٠٫١٢ €"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "0",
+        "currency": "JPY",
+        "text": "٠ JP¥"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "7",
+        "currency": "JPY",
+        "text": "٧ JP¥"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "1234567",
+        "currency": "JPY",
+        "text": "١٬٢٣٤٬٥٦٧ JP¥"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "0",
+        "currency": "UGX",
+        "text": "٠ UGX"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "7",
+        "currency": "UGX",
+        "text": "٧ UGX"
+      },
+      {
+        "locale": "ar-EG",
+        "amount": "1234567",
+        "currency": "UGX",
+        "text": "١٬٢٣٤٬٥٦٧ UGX"
+      }
+    ],
+    "integers": [
+      {
+        "locale": "en",
+        "value": "0",
+        "text": "0"
+      },
+      {
+        "locale": "en",
+        "value": "7",
+        "text": "7"
+      },
+      {
+        "locale": "en",
+        "value": "1234",
+        "text": "1,234"
+      },
+      {
+        "locale": "en",
+        "value": "1234567",
+        "text": "1,234,567"
+      },
+      {
+        "locale": "en",
+        "value": "1234567890",
+        "text": "1,234,567,890"
+      },
+      {
+        "locale": "en-ZA",
+        "value": "0",
+        "text": "0"
+      },
+      {
+        "locale": "en-ZA",
+        "value": "7",
+        "text": "7"
+      },
+      {
+        "locale": "en-ZA",
+        "value": "1234",
+        "text": "1 234"
+      },
+      {
+        "locale": "en-ZA",
+        "value": "1234567",
+        "text": "1 234 567"
+      },
+      {
+        "locale": "en-ZA",
+        "value": "1234567890",
+        "text": "1 234 567 890"
+      },
+      {
+        "locale": "en-GB",
+        "value": "0",
+        "text": "0"
+      },
+      {
+        "locale": "en-GB",
+        "value": "7",
+        "text": "7"
+      },
+      {
+        "locale": "en-GB",
+        "value": "1234",
+        "text": "1,234"
+      },
+      {
+        "locale": "en-GB",
+        "value": "1234567",
+        "text": "1,234,567"
+      },
+      {
+        "locale": "en-GB",
+        "value": "1234567890",
+        "text": "1,234,567,890"
+      },
+      {
+        "locale": "en-US",
+        "value": "0",
+        "text": "0"
+      },
+      {
+        "locale": "en-US",
+        "value": "7",
+        "text": "7"
+      },
+      {
+        "locale": "en-US",
+        "value": "1234",
+        "text": "1,234"
+      },
+      {
+        "locale": "en-US",
+        "value": "1234567",
+        "text": "1,234,567"
+      },
+      {
+        "locale": "en-US",
+        "value": "1234567890",
+        "text": "1,234,567,890"
+      },
+      {
+        "locale": "en-IN",
+        "value": "0",
+        "text": "0"
+      },
+      {
+        "locale": "en-IN",
+        "value": "7",
+        "text": "7"
+      },
+      {
+        "locale": "en-IN",
+        "value": "1234",
+        "text": "1,234"
+      },
+      {
+        "locale": "en-IN",
+        "value": "1234567",
+        "text": "12,34,567"
+      },
+      {
+        "locale": "en-IN",
+        "value": "1234567890",
+        "text": "1,23,45,67,890"
+      },
+      {
+        "locale": "zu-ZA",
+        "value": "0",
+        "text": "0"
+      },
+      {
+        "locale": "zu-ZA",
+        "value": "7",
+        "text": "7"
+      },
+      {
+        "locale": "zu-ZA",
+        "value": "1234",
+        "text": "1,234"
+      },
+      {
+        "locale": "zu-ZA",
+        "value": "1234567",
+        "text": "1,234,567"
+      },
+      {
+        "locale": "zu-ZA",
+        "value": "1234567890",
+        "text": "1,234,567,890"
+      },
+      {
+        "locale": "af-ZA",
+        "value": "0",
+        "text": "0"
+      },
+      {
+        "locale": "af-ZA",
+        "value": "7",
+        "text": "7"
+      },
+      {
+        "locale": "af-ZA",
+        "value": "1234",
+        "text": "1 234"
+      },
+      {
+        "locale": "af-ZA",
+        "value": "1234567",
+        "text": "1 234 567"
+      },
+      {
+        "locale": "af-ZA",
+        "value": "1234567890",
+        "text": "1 234 567 890"
+      },
+      {
+        "locale": "de-DE",
+        "value": "0",
+        "text": "0"
+      },
+      {
+        "locale": "de-DE",
+        "value": "7",
+        "text": "7"
+      },
+      {
+        "locale": "de-DE",
+        "value": "1234",
+        "text": "1.234"
+      },
+      {
+        "locale": "de-DE",
+        "value": "1234567",
+        "text": "1.234.567"
+      },
+      {
+        "locale": "de-DE",
+        "value": "1234567890",
+        "text": "1.234.567.890"
+      },
+      {
+        "locale": "fr-FR",
+        "value": "0",
+        "text": "0"
+      },
+      {
+        "locale": "fr-FR",
+        "value": "7",
+        "text": "7"
+      },
+      {
+        "locale": "fr-FR",
+        "value": "1234",
+        "text": "1 234"
+      },
+      {
+        "locale": "fr-FR",
+        "value": "1234567",
+        "text": "1 234 567"
+      },
+      {
+        "locale": "fr-FR",
+        "value": "1234567890",
+        "text": "1 234 567 890"
+      },
+      {
+        "locale": "ja-JP",
+        "value": "0",
+        "text": "0"
+      },
+      {
+        "locale": "ja-JP",
+        "value": "7",
+        "text": "7"
+      },
+      {
+        "locale": "ja-JP",
+        "value": "1234",
+        "text": "1,234"
+      },
+      {
+        "locale": "ja-JP",
+        "value": "1234567",
+        "text": "1,234,567"
+      },
+      {
+        "locale": "ja-JP",
+        "value": "1234567890",
+        "text": "1,234,567,890"
+      },
+      {
+        "locale": "he-IL",
+        "value": "0",
+        "text": "0"
+      },
+      {
+        "locale": "he-IL",
+        "value": "7",
+        "text": "7"
+      },
+      {
+        "locale": "he-IL",
+        "value": "1234",
+        "text": "1,234"
+      },
+      {
+        "locale": "he-IL",
+        "value": "1234567",
+        "text": "1,234,567"
+      },
+      {
+        "locale": "he-IL",
+        "value": "1234567890",
+        "text": "1,234,567,890"
+      },
+      {
+        "locale": "ar-EG",
+        "value": "0",
+        "text": "٠"
+      },
+      {
+        "locale": "ar-EG",
+        "value": "7",
+        "text": "٧"
+      },
+      {
+        "locale": "ar-EG",
+        "value": "1234",
+        "text": "١٬٢٣٤"
+      },
+      {
+        "locale": "ar-EG",
+        "value": "1234567",
+        "text": "١٬٢٣٤٬٥٦٧"
+      },
+      {
+        "locale": "ar-EG",
+        "value": "1234567890",
+        "text": "١٬٢٣٤٬٥٦٧٬٨٩٠"
+      }
+    ],
+    "dates": [
+      {
+        "locale": "en",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "12/5/26"
+      },
+      {
+        "locale": "en",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "10:05 AM"
+      },
+      {
+        "locale": "en",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "12/5/26"
+      },
+      {
+        "locale": "en",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "8:05 AM"
+      },
+      {
+        "locale": "en",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "12/5/26"
+      },
+      {
+        "locale": "en",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "1:35 PM"
+      },
+      {
+        "locale": "en",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "12/5/26"
+      },
+      {
+        "locale": "en",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "3:05 AM"
+      },
+      {
+        "locale": "en",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "2/1/27"
+      },
+      {
+        "locale": "en",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "1:30 AM"
+      },
+      {
+        "locale": "en",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "1/31/27"
+      },
+      {
+        "locale": "en",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "11:30 PM"
+      },
+      {
+        "locale": "en",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "2/1/27"
+      },
+      {
+        "locale": "en",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "5:00 AM"
+      },
+      {
+        "locale": "en",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "1/31/27"
+      },
+      {
+        "locale": "en",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "6:30 PM"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "2026/12/05"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "10:05"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "2026/12/05"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "08:05"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "2026/12/05"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "13:35"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "2026/12/05"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "03:05"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "2027/02/01"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "01:30"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "2027/01/31"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "23:30"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "2027/02/01"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "05:00"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "2027/01/31"
+      },
+      {
+        "locale": "en-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "18:30"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "05/12/2026"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "10:05"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "05/12/2026"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "08:05"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "05/12/2026"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "13:35"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "05/12/2026"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "03:05"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "01/02/2027"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "01:30"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "31/01/2027"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "23:30"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "01/02/2027"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "05:00"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "31/01/2027"
+      },
+      {
+        "locale": "en-GB",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "18:30"
+      },
+      {
+        "locale": "en-US",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "12/5/26"
+      },
+      {
+        "locale": "en-US",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "10:05 AM"
+      },
+      {
+        "locale": "en-US",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "12/5/26"
+      },
+      {
+        "locale": "en-US",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "8:05 AM"
+      },
+      {
+        "locale": "en-US",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "12/5/26"
+      },
+      {
+        "locale": "en-US",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "1:35 PM"
+      },
+      {
+        "locale": "en-US",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "12/5/26"
+      },
+      {
+        "locale": "en-US",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "3:05 AM"
+      },
+      {
+        "locale": "en-US",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "2/1/27"
+      },
+      {
+        "locale": "en-US",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "1:30 AM"
+      },
+      {
+        "locale": "en-US",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "1/31/27"
+      },
+      {
+        "locale": "en-US",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "11:30 PM"
+      },
+      {
+        "locale": "en-US",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "2/1/27"
+      },
+      {
+        "locale": "en-US",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "5:00 AM"
+      },
+      {
+        "locale": "en-US",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "1/31/27"
+      },
+      {
+        "locale": "en-US",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "6:30 PM"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "05/12/26"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "10:05 am"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "05/12/26"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "8:05 am"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "05/12/26"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "1:35 pm"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "05/12/26"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "3:05 am"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "01/02/27"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "1:30 am"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "31/01/27"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "11:30 pm"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "01/02/27"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "5:00 am"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "31/01/27"
+      },
+      {
+        "locale": "en-IN",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "6:30 pm"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "12/5/26"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "10:05"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "12/5/26"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "08:05"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "12/5/26"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "13:35"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "12/5/26"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "03:05"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "2/1/27"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "01:30"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "1/31/27"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "23:30"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "2/1/27"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "05:00"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "1/31/27"
+      },
+      {
+        "locale": "zu-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "18:30"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "2026-12-05"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "10:05"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "2026-12-05"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "08:05"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "2026-12-05"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "13:35"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "2026-12-05"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "03:05"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "2027-02-01"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "01:30"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "2027-01-31"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "23:30"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "2027-02-01"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "05:00"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "2027-01-31"
+      },
+      {
+        "locale": "af-ZA",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "18:30"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "05.12.26"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "10:05"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "05.12.26"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "08:05"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "05.12.26"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "13:35"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "05.12.26"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "03:05"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "01.02.27"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "01:30"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "31.01.27"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "23:30"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "01.02.27"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "05:00"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "31.01.27"
+      },
+      {
+        "locale": "de-DE",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "18:30"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "05/12/2026"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "10:05"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "05/12/2026"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "08:05"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "05/12/2026"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "13:35"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "05/12/2026"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "03:05"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "01/02/2027"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "01:30"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "31/01/2027"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "23:30"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "01/02/2027"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "05:00"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "31/01/2027"
+      },
+      {
+        "locale": "fr-FR",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "18:30"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "2026/12/05"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "10:05"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "2026/12/05"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "8:05"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "2026/12/05"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "13:35"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "2026/12/05"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "3:05"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "2027/02/01"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "1:30"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "2027/01/31"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "23:30"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "2027/02/01"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "5:00"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "2027/01/31"
+      },
+      {
+        "locale": "ja-JP",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "18:30"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "5.12.2026"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "10:05"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "5.12.2026"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "8:05"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "5.12.2026"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "13:35"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "5.12.2026"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "3:05"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "1.2.2027"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "1:30"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "31.1.2027"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "23:30"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "1.2.2027"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "5:00"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "31.1.2027"
+      },
+      {
+        "locale": "he-IL",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "18:30"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "٥‏/١٢‏/٢٠٢٦"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "١٠:٠٥ ص"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "٥‏/١٢‏/٢٠٢٦"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "٨:٠٥ ص"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "٥‏/١٢‏/٢٠٢٦"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "١:٣٥ م"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "٥‏/١٢‏/٢٠٢٦"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2026-12-05T08:05:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "٣:٠٥ ص"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "date_short",
+        "text": "١‏/٢‏/٢٠٢٧"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Africa/Johannesburg",
+        "style": "time_short",
+        "text": "١:٣٠ ص"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "date_short",
+        "text": "٣١‏/١‏/٢٠٢٧"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "UTC",
+        "style": "time_short",
+        "text": "١١:٣٠ م"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "date_short",
+        "text": "١‏/٢‏/٢٠٢٧"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "Asia/Kolkata",
+        "style": "time_short",
+        "text": "٥:٠٠ ص"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "date_short",
+        "text": "٣١‏/١‏/٢٠٢٧"
+      },
+      {
+        "locale": "ar-EG",
+        "at": "2027-01-31T23:30:00Z",
+        "time_zone": "America/New_York",
+        "style": "time_short",
+        "text": "٦:٣٠ م"
+      }
+    ]
+  }
+}

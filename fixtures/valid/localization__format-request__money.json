@@ -1,0 +1,8 @@
+{
+  "kind": "money",
+  "locale": "en-ZA",
+  "money": {
+    "amount": "123456",
+    "currency": "ZAR"
+  }
+}

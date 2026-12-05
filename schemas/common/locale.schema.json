@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Locale",
+  "description": "A BCP 47 subset, language[-Script][-REGION], in canonical case (rule localization.tag). Extensions and private-use subtags are refused.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "maxLength": 12,
+  "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$"
+}

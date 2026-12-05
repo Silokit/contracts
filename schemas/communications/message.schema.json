@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Message",
   "description": "The record of one message. Recipient and content never appear here: only the masked recipient and its keyed fingerprint (rule communications.recipient).",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "message_id": {
@@ -99,6 +99,17 @@
       "anyOf": [
         {
           "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "locale": {
+      "description": "The locale the application rendered the text in (rule localization.messages). Not sealed.",
+      "anyOf": [
+        {
+          "$ref": "../common/locale.schema.json"
         },
         {
           "type": "null"

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Set a PERSON's preferred locale",
+  "description": "Through the PERSON directory by the application's integration principal on the person's behalf; Policy UPDATE on person; Hub Audit (rule localization.preference). null clears it.",
+  "x-silokit-version": "1.0.0-rc.3",
+  "type": "object",
+  "properties": {
+    "preferred_locale": {
+      "anyOf": [
+        {
+          "$ref": "../common/locale.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "preferred_locale"
+  ],
+  "additionalProperties": false
+}

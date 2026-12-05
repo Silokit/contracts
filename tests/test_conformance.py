@@ -226,3 +226,105 @@ def test_configuration_secret_fingerprint(c):
 @pytest.mark.parametrize("c", V("configuration")["reveals"], ids=name)
 def test_configuration_reveal(c):
     assert R.reveal_allowed(c["declared"], c["ref"]) == c["allowed"]
+
+# ---- localization (D50) ----
+LV = V("localization")
+
+@pytest.mark.parametrize("c", LV["tags"], ids=name)
+def test_locale_tag(c):
+    out = _outcome(c, lambda: R.canonical_locale(c["tag"]))
+    assert "error" in c or out == c["canonical"]
+
+def test_locale_tag_vectors_agree_with_the_schema():
+    from conftest import validator
+    v = validator(ROOT / "schemas/common/locale.schema.json")
+    for c in LV["tags"]:
+        assert v.is_valid(c["tag"]) == (c.get("canonical") == c["tag"]), c["name"]
+
+@pytest.mark.parametrize("c", LV["supported"], ids=name)
+def test_supported_locales(c):
+    out = _outcome(c, lambda: R.check_supported(c["default"], c["supported"]))
+    assert "error" in c or out == c["supported"]
+
+@pytest.mark.parametrize("c", LV["accept_language"], ids=name)
+def test_accept_language(c):
+    assert R.parse_accept_language(c["header"]) == c["ranges"]
+
+@pytest.mark.parametrize("c", LV["resolve"], ids=name)
+def test_resolve_locale(c):
+    out = _outcome(c, lambda: R.resolve_locale(c["explicit"], c["preference"], c["accept_language"], c["default"], c["supported"]))
+    assert "error" in c or out == c["result"]
+
+def test_resolution_results_agree_with_the_schema():
+    from conftest import validator
+    v = validator(ROOT / "schemas/localization/resolution.schema.json")
+    for c in LV["resolve"]:
+        if "result" in c:
+            v.validate(c["result"])
+
+@pytest.mark.parametrize("c", LV["direction"], ids=lambda c: c["tag"])
+def test_locale_direction(c):
+    assert R.locale_direction(c["tag"]) == c["direction"]
+
+@pytest.mark.parametrize("c", LV["fallback"], ids=name)
+def test_fallback_chain(c):
+    assert R.fallback_chain(c["locale"], c["silo_default"], c["application_default"]) == c["chain"]
+
+@pytest.mark.parametrize("c", LV["keys"], ids=name)
+def test_message_key(c):
+    if c["valid"]:
+        assert R.message_key(c["namespace"], c["key"]) == c["key"]
+    else:
+        raises("VALIDATION_FAILED", lambda: R.message_key(c["namespace"], c["key"]))
+
+def test_message_key_vectors_agree_with_the_schemas():
+    from conftest import validator
+    ns, key = validator(ROOT / "schemas/localization/namespace.schema.json"), validator(ROOT / "schemas/localization/message-key.schema.json")
+    for c in LV["keys"]:
+        schema_ok = ns.is_valid(c["namespace"]) and key.is_valid(c["key"]) and c["key"].startswith(c["namespace"] + ".")
+        assert schema_ok == c["valid"], c["name"]
+
+@pytest.mark.parametrize("c", LV["files"], ids=lambda c: c.get("file", c["locale"]))
+def test_catalogue_file_name(c):
+    out = _outcome(c, lambda: R.catalogue_file_name(c["namespace"], c["locale"]))
+    assert "error" in c or out == c["file"]
+
+@pytest.mark.parametrize("c", LV["messages"], ids=name)
+def test_message_arguments(c):
+    out = _outcome(c, lambda: R.message_arguments(c["message"]))
+    assert "error" in c or out == c["arguments"]
+
+@pytest.mark.parametrize("c", LV["catalogues"], ids=name)
+def test_catalogues(c):
+    out = _outcome(c, lambda: R.check_catalogues(c["namespace"], c["default_locale"], c["catalogues"]))
+    assert "error" in c or out == c["missing"]
+
+@pytest.mark.parametrize("c", LV["lookups"], ids=name)
+def test_lookup(c):
+    out = _outcome(c, lambda: R.lookup(c["key"], c["chain"], c["catalogues"]))
+    assert "error" in c or out == c["result"]
+
+@pytest.mark.parametrize("c", LV["render"], ids=name)
+def test_render(c):
+    out = _outcome(c, lambda: R.render_simple(c["message"], c["params"]))
+    assert "error" in c or out == c["text"]
+
+CLDR = LV["cldr"]
+REGISTRY = load(ROOT / "schemas/common/currency-registry.json")["currencies"]
+fmt_id = lambda c: f'{c["locale"]}-{c.get("currency", "")}{c.get("amount", c.get("value", ""))}{c.get("at", "")}{c.get("time_zone", "")}{c.get("style", "")}'
+
+@pytest.mark.parametrize("c", CLDR["money"], ids=fmt_id)
+def test_format_money(c):
+    assert R.format_money(c["amount"], c["currency"], CLDR["locales"][c["locale"]], REGISTRY) == c["text"]
+
+@pytest.mark.parametrize("c", CLDR["integers"], ids=fmt_id)
+def test_format_integer(c):
+    assert R.format_integer(c["value"], CLDR["locales"][c["locale"]]) == c["text"]
+
+@pytest.mark.parametrize("c", CLDR["dates"], ids=fmt_id)
+def test_format_datetime(c):
+    assert R.format_datetime(c["at"], c["time_zone"], c["style"], CLDR["locales"][c["locale"]]) == c["text"]
+
+def test_money_is_never_floating_point():
+    raises("VALIDATION_FAILED", lambda: R.format_money("12.34", "ZAR", CLDR["locales"]["en-ZA"], REGISTRY))
+    raises("VALIDATION_FAILED", lambda: R.format_money("100", "XXX", CLDR["locales"]["en-ZA"], REGISTRY))

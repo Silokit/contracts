@@ -1,0 +1,8 @@
+{
+  "default_locale": "en-ZA",
+  "supported_locales": [
+    "en-ZA",
+    "zu-ZA",
+    "af-ZA"
+  ]
+}

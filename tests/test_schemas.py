@@ -5,7 +5,7 @@ from jsonschema import Draft202012Validator
 from conftest import ROOT, SCHEMA_FILES, load, validator
 
 DOMAINS = ["identity", "persona", "silo", "module", "policy", "audit", "idempotency", "event", "payment", "fee",
-           "ledger", "wallet", "escrow", "order", "domain", "deployment", "gigs", "security", "frontend-connection", "readiness", "storage", "communications", "configuration"]
+           "ledger", "wallet", "escrow", "order", "domain", "deployment", "gigs", "security", "frontend-connection", "readiness", "storage", "communications", "configuration", "localization"]
 rel = lambda p: str(p.relative_to(ROOT))
 
 @pytest.mark.parametrize("path", SCHEMA_FILES, ids=rel)
@@ -18,7 +18,7 @@ def test_schema_is_valid_and_refs_resolve(path):
 
 def test_all_domains_present_and_in_manifest():
     manifest = load(ROOT / "compatibility/manifest.yaml")["domains"]
-    assert len(DOMAINS) == 23 and set(manifest) == set(DOMAINS)
+    assert len(DOMAINS) == 24 and set(manifest) == set(DOMAINS)
     for name in DOMAINS:
         files = list((ROOT / "schemas" / name).glob("*.schema.json"))
         assert files, name
@@ -30,27 +30,27 @@ def test_open_proposals_force_0x():
             assert d["version"].startswith("0."), name
 
 def test_proposal_tags_are_declared_in_amendment():
-    text = (ROOT / "docs/amendments/v12.1.2-proposed.md").read_text()
+    text = (ROOT / "docs/amendments/v12.1.2-proposed.md").read_text(encoding="utf-8")
     declared = set(re.findall(r"^## (F\d+)\.", text, re.M))
     used = set()
     for p in SCHEMA_FILES + list(ROOT.glob("state-machines/*.yaml")) + [ROOT / "compatibility/manifest.yaml", ROOT / "events/catalog.yaml"]:
-        used |= set(re.findall(r"\bF(?:10|[1-9])\b", p.read_text()))
+        used |= set(re.findall(r"\bF(?:10|[1-9])\b", p.read_text(encoding="utf-8")))
     assert used <= declared, used - declared
 
 def _decisions():
-    text = (ROOT / "docs/amendments/v12.1.2-decisions.md").read_text()
+    text = (ROOT / "docs/amendments/v12.1.2-decisions.md").read_text(encoding="utf-8")
     rows = re.findall(r"^\| (F\d+) [^|]*\| ([^|]+)\|", text, re.M)
     return {f for f, status in rows if status.strip() == "**Approved**"}, {f for f, _ in rows}
 
 def _tags(pattern):
     found = set()
     for p in SCHEMA_FILES + list(ROOT.glob("state-machines/*.yaml")) + list(ROOT.glob("conformance/vectors/*.json")) + [ROOT / "events/catalog.yaml"]:
-        found |= set(re.findall(pattern, p.read_text()))
+        found |= set(re.findall(pattern, p.read_text(encoding="utf-8")))
     return found
 
 def test_amendments_are_approved_and_no_longer_open():
     approved, decided = _decisions()
-    assert decided == set(re.findall(r"^## (F\d+)\.", (ROOT / "docs/amendments/v12.1.2-proposed.md").read_text(), re.M))
+    assert decided == set(re.findall(r"^## (F\d+)\.", (ROOT / "docs/amendments/v12.1.2-proposed.md").read_text(encoding="utf-8"), re.M))
     amended = _tags(r'"x-silokit-amendments?": (?:"(F\d+)"|\[\s*"(F\d+)")') | _tags(r"amended:(F\d+)") | _tags(r"amendment: (F\d+)")
     amended = {x for t in amended for x in (t if isinstance(t, tuple) else (t,)) if x}
     assert amended and amended <= approved, amended - approved
