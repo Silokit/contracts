@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+**Configuration and secrets (D48, amendment v12.1.16, approved).** Adoption track T3.3. Additive.
+- New domain `configuration` **0.1.0** (preliminary, Gate 4): `key` (reserved owners silokit, core,
+  security, ledger, payment), `layer`, `override-layer`, `value-type` (no floating point), `value`,
+  `definition`, `setting`, `version`, `set-request`, `clear-request`, `rollback-request`, `secret-status`,
+  `set-secret-request`, `clear-secret-request`. ID `stv_`.
+- API (tag Configuration): `listSettings`, `getSetting`, `setSetting`, `clearSetting`, `rollbackSetting`,
+  `listSettingVersions`, `getSecretStatus`, `setSecret`, `clearSecret`. No operation returns a secret value.
+  Policy: `READ` and `CONFIGURE` on `setting` and on `secret`.
+- Event `SettingChanged.v1`: never the value.
+- `deployment` 0.2.0 → **0.3.0**: change type `configuration` (D48 G6). *Migration:* implementations of the
+  sensitive-change register accept the new type; until they do, changes to sensitive settings are refused.
+- Rules `configuration.*`; reference `setting_key`, `check_definition`, `check_value`, `resolve_setting`,
+  `setting_change_digest`, `secret_key`, `secret_associated_data`, `secret_fingerprint`, `reveal_allowed`,
+  with vectors `conformance/vectors/configuration.json`.
+- Tests: the domain count is 23.
+
 **Outbound email and SMS (D46, amendment v12.1.15, approved).** Adoption track T3.2. Additive.
 - New domain `communications` **0.1.0** (preliminary, Gate 4): `channel` (email, sms), `category`
   (transactional, operational; no marketing), `purpose`, `status`, `email-content`, `sms-content`,

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Configuration layer",
+  "description": "Where a value comes from, least to most specific (rule configuration.layers). P16 adds a Hub-held application layer and a tenant layer later.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "enum": [
+    "default",
+    "application",
+    "silo"
+  ]
+}

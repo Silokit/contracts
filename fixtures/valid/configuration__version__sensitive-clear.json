@@ -1,0 +1,17 @@
+{
+  "version_id": "stv_01JFVR8Z0000000000000000A1",
+  "silo_id": "SILO-SHOP",
+  "key": "shop.payouts.minimum",
+  "version": 4,
+  "change": "clear",
+  "value": null,
+  "previous_value": {
+    "amount": "2500",
+    "currency": "ZAR"
+  },
+  "rolled_back_to": null,
+  "reason": "Pilot cap.",
+  "changed_by": "psn_01JFVR8Z0000000000000000AA",
+  "change_id": "chg_01JFVR8Z0000000000000000C1",
+  "created_at": "2026-12-05T10:00:00Z"
+}

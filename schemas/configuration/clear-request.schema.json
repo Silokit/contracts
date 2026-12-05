@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Clear a setting",
+  "description": "Removes the Silo override; the next layer applies again.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "key": {
+      "$ref": "key.schema.json"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "change_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-change.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "key",
+    "reason"
+  ],
+  "additionalProperties": false
+}

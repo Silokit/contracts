@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Propose a sensitive change",
-  "x-silokit-version": "0.2.0",
+  "x-silokit-version": "0.3.0",
   "type": "object",
   "properties": {
     "type": {
@@ -11,7 +11,8 @@
         "dns",
         "database_migration",
         "payment_configuration",
-        "security_policy"
+        "security_policy",
+        "configuration"
       ]
     },
     "proposed_after_state": {

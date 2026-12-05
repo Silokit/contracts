@@ -1,0 +1,9 @@
+{
+  "key": "shop.payouts.minimum",
+  "value": {
+    "amount": "2500",
+    "currency": "ZAR"
+  },
+  "reason": "Lower minimum.",
+  "change_id": "chg_01JFVR8Z0000000000000000C1"
+}

@@ -1,0 +1,512 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Setting definition",
+  "description": "Declared by an application or module at boot, never through the API (D48 G1). Bounds that JSON Schema cannot check (min ≤ max, the default within them, a pattern that compiles) are rule configuration.definition.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "key": {
+      "$ref": "key.schema.json"
+    },
+    "type": {
+      "$ref": "value-type.schema.json"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "default": {
+      "$ref": "value.schema.json"
+    },
+    "overridable_at": {
+      "type": "array",
+      "items": {
+        "$ref": "override-layer.schema.json"
+      },
+      "uniqueItems": true,
+      "maxItems": 2
+    },
+    "sensitive": {
+      "type": "boolean"
+    },
+    "min": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "max": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "max_length": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "pattern": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "enum": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "max_items": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "item_max_length": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+    },
+    "currency": {
+      "$ref": "../common/currency.schema.json"
+    },
+    "min_amount": {
+      "$ref": "../common/amount.schema.json"
+    },
+    "max_amount": {
+      "$ref": "../common/amount.schema.json"
+    },
+    "ref_prefix": {
+      "type": "string",
+      "pattern": "^vault://[A-Za-z0-9/_.-]+$"
+    }
+  },
+  "required": [
+    "key",
+    "type",
+    "description",
+    "default",
+    "overridable_at",
+    "sensitive"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "integer",
+              "duration_seconds"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "min",
+          "max"
+        ],
+        "properties": {
+          "default": {
+            "type": "integer"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "max_length"
+              ]
+            },
+            {
+              "required": [
+                "pattern"
+              ]
+            },
+            {
+              "required": [
+                "enum"
+              ]
+            },
+            {
+              "required": [
+                "max_items"
+              ]
+            },
+            {
+              "required": [
+                "item_max_length"
+              ]
+            },
+            {
+              "required": [
+                "currency"
+              ]
+            },
+            {
+              "required": [
+                "min_amount"
+              ]
+            },
+            {
+              "required": [
+                "max_amount"
+              ]
+            },
+            {
+              "required": [
+                "ref_prefix"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "boolean"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "default": {
+            "type": "boolean"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "min"
+              ]
+            },
+            {
+              "required": [
+                "max"
+              ]
+            },
+            {
+              "required": [
+                "max_length"
+              ]
+            },
+            {
+              "required": [
+                "pattern"
+              ]
+            },
+            {
+              "required": [
+                "enum"
+              ]
+            },
+            {
+              "required": [
+                "max_items"
+              ]
+            },
+            {
+              "required": [
+                "item_max_length"
+              ]
+            },
+            {
+              "required": [
+                "currency"
+              ]
+            },
+            {
+              "required": [
+                "min_amount"
+              ]
+            },
+            {
+              "required": [
+                "max_amount"
+              ]
+            },
+            {
+              "required": [
+                "ref_prefix"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "string"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "max_length"
+        ],
+        "properties": {
+          "default": {
+            "type": "string"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "min"
+              ]
+            },
+            {
+              "required": [
+                "max"
+              ]
+            },
+            {
+              "required": [
+                "max_items"
+              ]
+            },
+            {
+              "required": [
+                "item_max_length"
+              ]
+            },
+            {
+              "required": [
+                "currency"
+              ]
+            },
+            {
+              "required": [
+                "min_amount"
+              ]
+            },
+            {
+              "required": [
+                "max_amount"
+              ]
+            },
+            {
+              "required": [
+                "ref_prefix"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "string_list"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "max_items",
+          "item_max_length"
+        ],
+        "properties": {
+          "default": {
+            "type": "array"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "min"
+              ]
+            },
+            {
+              "required": [
+                "max"
+              ]
+            },
+            {
+              "required": [
+                "max_length"
+              ]
+            },
+            {
+              "required": [
+                "pattern"
+              ]
+            },
+            {
+              "required": [
+                "enum"
+              ]
+            },
+            {
+              "required": [
+                "currency"
+              ]
+            },
+            {
+              "required": [
+                "min_amount"
+              ]
+            },
+            {
+              "required": [
+                "max_amount"
+              ]
+            },
+            {
+              "required": [
+                "ref_prefix"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "money"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "currency",
+          "min_amount",
+          "max_amount"
+        ],
+        "properties": {
+          "default": {
+            "$ref": "../common/money.schema.json"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "min"
+              ]
+            },
+            {
+              "required": [
+                "max"
+              ]
+            },
+            {
+              "required": [
+                "max_length"
+              ]
+            },
+            {
+              "required": [
+                "pattern"
+              ]
+            },
+            {
+              "required": [
+                "enum"
+              ]
+            },
+            {
+              "required": [
+                "max_items"
+              ]
+            },
+            {
+              "required": [
+                "item_max_length"
+              ]
+            },
+            {
+              "required": [
+                "ref_prefix"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "secret_ref"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "default": {
+            "$ref": "../common/secret-ref.schema.json"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "min"
+              ]
+            },
+            {
+              "required": [
+                "max"
+              ]
+            },
+            {
+              "required": [
+                "max_length"
+              ]
+            },
+            {
+              "required": [
+                "pattern"
+              ]
+            },
+            {
+              "required": [
+                "enum"
+              ]
+            },
+            {
+              "required": [
+                "max_items"
+              ]
+            },
+            {
+              "required": [
+                "item_max_length"
+              ]
+            },
+            {
+              "required": [
+                "currency"
+              ]
+            },
+            {
+              "required": [
+                "min_amount"
+              ]
+            },
+            {
+              "required": [
+                "max_amount"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Setting value",
+  "description": "Any setting's value; the definition decides which form and bounds apply (rule configuration.value). A secret_ref value is a vault reference, never the secret.",
+  "x-silokit-version": "0.1.0",
+  "anyOf": [
+    {
+      "type": "integer"
+    },
+    {
+      "type": "boolean"
+    },
+    {
+      "type": "string",
+      "maxLength": 1000
+    },
+    {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    },
+    {
+      "$ref": "../common/money.schema.json"
+    }
+  ]
+}

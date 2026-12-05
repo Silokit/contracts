@@ -621,3 +621,108 @@ fixtures:
   schema: schemas/communications/settings.schema.json
   valid: false
   rule: 'a cap is at least 1'
+- file: valid/configuration__definition__money.json
+  schema: schemas/configuration/definition.schema.json
+  valid: true
+- file: valid/configuration__definition__integer.json
+  schema: schemas/configuration/definition.schema.json
+  valid: true
+- file: valid/configuration__definition__secret-ref.json
+  schema: schemas/configuration/definition.schema.json
+  valid: true
+- file: valid/configuration__setting__silo-override.json
+  schema: schemas/configuration/setting.schema.json
+  valid: true
+- file: valid/configuration__version__set.json
+  schema: schemas/configuration/version.schema.json
+  valid: true
+- file: valid/configuration__version__rollback.json
+  schema: schemas/configuration/version.schema.json
+  valid: true
+- file: valid/configuration__version__sensitive-clear.json
+  schema: schemas/configuration/version.schema.json
+  valid: true
+- file: valid/configuration__set-request__basic.json
+  schema: schemas/configuration/set-request.schema.json
+  valid: true
+- file: valid/configuration__set-request__sensitive.json
+  schema: schemas/configuration/set-request.schema.json
+  valid: true
+- file: valid/configuration__rollback-request__basic.json
+  schema: schemas/configuration/rollback-request.schema.json
+  valid: true
+- file: valid/configuration__clear-request__basic.json
+  schema: schemas/configuration/clear-request.schema.json
+  valid: true
+- file: valid/configuration__secret-status__set.json
+  schema: schemas/configuration/secret-status.schema.json
+  valid: true
+- file: valid/configuration__secret-status__not-set.json
+  schema: schemas/configuration/secret-status.schema.json
+  valid: true
+- file: valid/configuration__set-secret-request__basic.json
+  schema: schemas/configuration/set-secret-request.schema.json
+  valid: true
+- file: valid/configuration__clear-secret-request__basic.json
+  schema: schemas/configuration/clear-secret-request.schema.json
+  valid: true
+- file: invalid/configuration__definition__float-default.json
+  schema: schemas/configuration/definition.schema.json
+  valid: false
+  rule: 'no floating-point values'
+- file: invalid/configuration__definition__integer-without-bounds.json
+  schema: schemas/configuration/definition.schema.json
+  valid: false
+  rule: 'integers declare min and max'
+- file: invalid/configuration__definition__reserved-key.json
+  schema: schemas/configuration/definition.schema.json
+  valid: false
+  rule: 'core invariants are never configured'
+- file: invalid/configuration__definition__bounds-on-boolean.json
+  schema: schemas/configuration/definition.schema.json
+  valid: false
+  rule: 'bounds belong to their type'
+- file: invalid/configuration__definition__tenant-layer.json
+  schema: schemas/configuration/definition.schema.json
+  valid: false
+  rule: 'the tenant layer waits for P16'
+- file: invalid/configuration__set-request__reserved-key.json
+  schema: schemas/configuration/set-request.schema.json
+  valid: false
+  rule: 'core invariants are never configured'
+- file: invalid/configuration__set-request__server-owned-silo.json
+  schema: schemas/configuration/set-request.schema.json
+  valid: false
+  rule: 'the Silo comes from the context'
+- file: invalid/configuration__set-request__no-reason.json
+  schema: schemas/configuration/set-request.schema.json
+  valid: false
+  rule: 'every change has a reason'
+- file: invalid/configuration__set-request__float.json
+  schema: schemas/configuration/set-request.schema.json
+  valid: false
+  rule: 'no floating-point values'
+- file: invalid/configuration__version__clear-with-value.json
+  schema: schemas/configuration/version.schema.json
+  valid: false
+  rule: 'a cleared version has no value'
+- file: invalid/configuration__version__rollback-without-target.json
+  schema: schemas/configuration/version.schema.json
+  valid: false
+  rule: 'a rollback names the version it restores'
+- file: invalid/configuration__secret-status__value-shown.json
+  schema: schemas/configuration/secret-status.schema.json
+  valid: false
+  rule: 'a secret is never returned'
+- file: invalid/configuration__secret-status__set-without-fingerprint.json
+  schema: schemas/configuration/secret-status.schema.json
+  valid: false
+  rule: 'a set secret shows its fingerprint'
+- file: invalid/configuration__set-secret-request__not-a-reference.json
+  schema: schemas/configuration/set-secret-request.schema.json
+  valid: false
+  rule: 'secrets are named by vault reference'
+- file: invalid/configuration__setting__no-source.json
+  schema: schemas/configuration/setting.schema.json
+  valid: false
+  rule: 'the resolved value names its layer'

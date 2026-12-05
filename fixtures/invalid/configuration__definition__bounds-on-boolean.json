@@ -1,0 +1,9 @@
+{
+  "key": "shop.flag.on",
+  "type": "boolean",
+  "description": "x",
+  "default": true,
+  "overridable_at": [],
+  "sensitive": false,
+  "max": 1
+}

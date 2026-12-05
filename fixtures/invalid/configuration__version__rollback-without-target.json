@@ -1,0 +1,14 @@
+{
+  "version_id": "stv_01JFVR8Z0000000000000000A1",
+  "silo_id": "SILO-SHOP",
+  "key": "shop.codes.daily_cap",
+  "version": 2,
+  "change": "rollback",
+  "value": 5,
+  "previous_value": 10,
+  "rolled_back_to": null,
+  "reason": "Pilot cap.",
+  "changed_by": "psn_01JFVR8Z0000000000000000AA",
+  "change_id": null,
+  "created_at": "2026-12-05T10:00:00Z"
+}

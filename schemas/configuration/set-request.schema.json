@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Set a setting",
+  "description": "Overrides a setting at the Silo layer. change_id: the approved change, required for a sensitive setting (rule configuration.sensitive).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "key": {
+      "$ref": "key.schema.json"
+    },
+    "value": {
+      "$ref": "value.schema.json"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "change_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-change.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "key",
+    "value",
+    "reason"
+  ],
+  "additionalProperties": false
+}

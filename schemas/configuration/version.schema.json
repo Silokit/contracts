@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Setting version",
+  "description": "One change of a setting's Silo layer, kept (rule configuration.history). value null: the override was cleared.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "version_id": {
+      "$ref": "../common/id-setting-version.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "key": {
+      "$ref": "key.schema.json"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "change": {
+      "type": "string",
+      "enum": [
+        "set",
+        "clear",
+        "rollback"
+      ]
+    },
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "value.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "previous_value": {
+      "anyOf": [
+        {
+          "$ref": "value.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rolled_back_to": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "changed_by": {
+      "type": "string",
+      "pattern": "^(psn|spn)_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "change_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-change.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "version_id",
+    "silo_id",
+    "key",
+    "version",
+    "change",
+    "value",
+    "previous_value",
+    "rolled_back_to",
+    "reason",
+    "changed_by",
+    "change_id",
+    "created_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "change": {
+            "const": "clear"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "null"
+          },
+          "rolled_back_to": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "change": {
+            "const": "set"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "not": {
+              "type": "null"
+            }
+          },
+          "rolled_back_to": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "change": {
+            "const": "rollback"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rolled_back_to": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  ]
+}

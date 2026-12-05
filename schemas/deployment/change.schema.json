@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Sensitive change (approval workflow)",
   "description": "An approval is bound to proposal_digest. Changing the proposal voids it.",
-  "x-silokit-version": "0.2.0",
+  "x-silokit-version": "0.3.0",
   "type": "object",
   "properties": {
     "change_id": {
@@ -25,7 +25,8 @@
         "dns",
         "database_migration",
         "payment_configuration",
-        "security_policy"
+        "security_policy",
+        "configuration"
       ]
     },
     "stage": {

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Setting key",
+  "description": "`<owner>.<name>`: two to four lowercase dotted segments; the first is the owner (an application or module). Prefixes silokit, core, security, ledger and payment are reserved: Core invariants are never configured (rule configuration.invariants).",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "maxLength": 128,
+  "pattern": "^[a-z][a-z0-9_]{0,31}(\\.[a-z][a-z0-9_]{0,47}){1,3}$",
+  "not": {
+    "pattern": "^(silokit|core|security|ledger|payment)\\."
+  }
+}

@@ -11,6 +11,7 @@ security:
 tags:
 - name: Audit
 - name: Communications
+- name: Configuration
 - name: Deployment
 - name: Domain
 - name: Escrow
@@ -2748,6 +2749,256 @@ paths:
             application/json:
               schema:
                 $ref: ../../schemas/communications/settings.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /settings:
+    get:
+      tags:
+      - Configuration
+      operationId: listSettings
+      summary: Every setting this Silo sees, with its layers and resolved value
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: ../../schemas/configuration/setting.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      tags:
+      - Configuration
+      operationId: setSetting
+      summary: Override a setting at the Silo layer
+      x-silokit-action: CONFIGURE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/configuration/set-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/configuration/version.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /settings/clear:
+    post:
+      tags:
+      - Configuration
+      operationId: clearSetting
+      summary: Remove a Silo override
+      x-silokit-action: CONFIGURE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/configuration/clear-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/configuration/version.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /settings/rollback:
+    post:
+      tags:
+      - Configuration
+      operationId: rollbackSetting
+      summary: Restore the value of an earlier version
+      x-silokit-action: CONFIGURE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/configuration/rollback-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/configuration/version.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /settings/{key}:
+    get:
+      tags:
+      - Configuration
+      operationId: getSetting
+      summary: One setting with its layers and resolved value
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: key
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/configuration/key.schema.json
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/configuration/setting.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /settings/{key}/versions:
+    get:
+      tags:
+      - Configuration
+      operationId: listSettingVersions
+      summary: A setting's history at the Silo layer
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: key
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/configuration/key.schema.json
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: ../../schemas/configuration/version.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /secrets:
+    get:
+      tags:
+      - Configuration
+      operationId: getSecretStatus
+      summary: Whether a secret is set (never its value)
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: ref
+        in: query
+        required: true
+        schema:
+          $ref: ../../schemas/common/secret-ref.schema.json
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/configuration/secret-status.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      tags:
+      - Configuration
+      operationId: setSecret
+      summary: Store or replace a secret in the sealed store
+      x-silokit-action: CONFIGURE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/configuration/set-secret-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/configuration/secret-status.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /secrets/clear:
+    post:
+      tags:
+      - Configuration
+      operationId: clearSecret
+      summary: Remove a secret from the sealed store
+      x-silokit-action: CONFIGURE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/configuration/clear-secret-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/configuration/secret-status.schema.json
         default:
           $ref: '#/components/responses/Error'
 components:

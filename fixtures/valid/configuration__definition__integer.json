@@ -1,0 +1,13 @@
+{
+  "key": "shop.codes.daily_cap",
+  "type": "integer",
+  "description": "Codes per day.",
+  "default": 10,
+  "overridable_at": [
+    "application",
+    "silo"
+  ],
+  "sensitive": false,
+  "min": 1,
+  "max": 1000
+}

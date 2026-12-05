@@ -1,0 +1,32 @@
+{
+  "key": "shop.codes.daily_cap",
+  "silo_id": "SILO-SHOP",
+  "type": "integer",
+  "description": "Codes per day.",
+  "sensitive": false,
+  "overridable_at": [
+    "application",
+    "silo"
+  ],
+  "layers": [
+    {
+      "layer": "default",
+      "value": 10,
+      "version": null,
+      "updated_at": null
+    },
+    {
+      "layer": "application",
+      "value": 20,
+      "version": null,
+      "updated_at": null
+    },
+    {
+      "layer": "silo",
+      "value": 5,
+      "version": 2,
+      "updated_at": "2026-12-05T10:00:00Z"
+    }
+  ],
+  "value": 5
+}

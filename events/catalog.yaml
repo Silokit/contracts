@@ -180,3 +180,9 @@ events:
   scope: silo
   schema: MessageClosed.v1.schema.json
   name_origin: contract-author
+- type: SettingChanged
+  version: 1
+  domain: configuration
+  scope: silo
+  schema: SettingChanged.v1.schema.json
+  name_origin: contract-author

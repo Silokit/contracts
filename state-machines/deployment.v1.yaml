@@ -1,6 +1,6 @@
 machine: deployment
 title: Deployment (Gate 4, preliminary)
-version: 0.2.0
+version: 0.3.0
 origin: contract-author design; the spec does not define this lifecycle
 initial: queued
 terminal:

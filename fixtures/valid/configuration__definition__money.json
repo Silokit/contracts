@@ -1,0 +1,16 @@
+{
+  "key": "shop.payouts.minimum",
+  "type": "money",
+  "description": "Smallest payout.",
+  "default": {
+    "amount": "5000",
+    "currency": "ZAR"
+  },
+  "overridable_at": [
+    "silo"
+  ],
+  "sensitive": true,
+  "currency": "ZAR",
+  "min_amount": "0",
+  "max_amount": "10000000"
+}

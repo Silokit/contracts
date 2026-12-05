@@ -432,3 +432,133 @@ def retry_delay(failures):
     if failures < 1:
         raise RuleViolation("VALIDATION_FAILED")
     return None if failures >= MAX_ATTEMPTS else BACKOFF_BASE_SECONDS * 2 ** (failures - 1)
+
+
+# ---- configuration (D48, rules configuration.*) ----
+SETTING_KEY = re.compile(r"^[a-z][a-z0-9_]{0,31}(\.[a-z][a-z0-9_]{0,47}){1,3}$")
+RESERVED_OWNERS = ("silokit", "core", "security", "ledger", "payment")
+VAULT_REF = re.compile(r"^vault://[A-Za-z0-9/_.-]+$")
+SETTING_TYPES = ("integer", "boolean", "string", "string_list", "money", "duration_seconds", "secret_ref")
+LAYERS = ("default", "application", "silo")
+SAFE_PATTERN = re.compile(r"^(?!.*\(\?)(?!.*\\[1-9kpPbB])[^\n]{1,200}$")  # no lookaround, flags, backreferences or \b
+
+
+def setting_key(key):
+    """Returns the owner (first segment) of a valid key."""
+    if not isinstance(key, str) or len(key) > 128 or not SETTING_KEY.match(key):
+        raise RuleViolation("VALIDATION_FAILED")
+    owner = key.split(".", 1)[0]
+    if owner in RESERVED_OWNERS:
+        raise RuleViolation("VALIDATION_FAILED")
+    return owner
+
+
+def _amount(v):
+    if not isinstance(v, str) or not re.match(r"^(0|[1-9][0-9]{0,17})$", v):
+        raise RuleViolation("VALIDATION_FAILED")
+    return int(v)
+
+
+def _is_int(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def check_definition(d):
+    """A definition is consistent: bounds in order, a usable pattern, and its default a valid value."""
+    setting_key(d["key"])
+    t = d["type"]
+    if t not in SETTING_TYPES or any(l not in ("application", "silo") for l in d["overridable_at"]):
+        raise RuleViolation("VALIDATION_FAILED")
+    if t in ("integer", "duration_seconds"):
+        if not (_is_int(d["min"]) and _is_int(d["max"]) and d["min"] <= d["max"]):
+            raise RuleViolation("VALIDATION_FAILED")
+        if t == "duration_seconds" and d["min"] < 0:
+            raise RuleViolation("VALIDATION_FAILED")
+    if t == "string" and "pattern" in d:
+        if not SAFE_PATTERN.match(d["pattern"]):
+            raise RuleViolation("VALIDATION_FAILED")
+        try:
+            re.compile(d["pattern"])
+        except re.error:
+            raise RuleViolation("VALIDATION_FAILED")
+    if t == "string" and "enum" in d and any(len(e) > d["max_length"] for e in d["enum"]):
+        raise RuleViolation("VALIDATION_FAILED")
+    if t == "money" and _amount(d["min_amount"]) > _amount(d["max_amount"]):
+        raise RuleViolation("VALIDATION_FAILED")
+    if t == "secret_ref" and "ref_prefix" in d and not VAULT_REF.match(d["ref_prefix"]):
+        raise RuleViolation("VALIDATION_FAILED")
+    check_value(d, d["default"])
+    return True
+
+
+def check_value(d, v):
+    """A value fits its definition exactly; nothing is coerced (a "3" is not 3)."""
+    t = d["type"]
+    ok = False
+    if t in ("integer", "duration_seconds"):
+        ok = _is_int(v) and d["min"] <= v <= d["max"]
+    elif t == "boolean":
+        ok = isinstance(v, bool)
+    elif t == "string":
+        ok = (isinstance(v, str) and len(v) <= d["max_length"]
+              and ("enum" not in d or v in d["enum"])
+              and ("pattern" not in d or re.fullmatch(d["pattern"], v) is not None))
+    elif t == "string_list":
+        ok = (isinstance(v, list) and len(v) <= d["max_items"] and len(set(v)) == len(v)
+              and all(isinstance(i, str) and 1 <= len(i) <= d["item_max_length"] for i in v))
+    elif t == "money":
+        ok = (isinstance(v, dict) and set(v) == {"amount", "currency"} and v["currency"] == d["currency"]
+              and _amount(d["min_amount"]) <= _amount(v["amount"]) <= _amount(d["max_amount"]))
+    elif t == "secret_ref":
+        prefix = d.get("ref_prefix")
+        ok = (isinstance(v, str) and VAULT_REF.match(v) is not None and ".." not in v
+              and (prefix is None or v == prefix or v.startswith(prefix.rstrip("/") + "/")))
+    if not ok:
+        raise RuleViolation("VALIDATION_FAILED")
+    return v
+
+
+def resolve_setting(d, layers):
+    """(value, source): the most specific layer the definition lets override and whose value still fits it;
+    otherwise the default. layers maps application/silo to a value or None."""
+    for layer in ("silo", "application"):
+        v = layers.get(layer)
+        if v is None or layer not in d["overridable_at"]:
+            continue
+        try:
+            return check_value(d, v), layer
+        except RuleViolation:
+            continue
+    return d["default"], "default"
+
+
+def setting_change_digest(silo_id, key, value):
+    """The proposal digest an approved change of type `configuration` is bound to."""
+    return digest({"key": key, "silo_id": silo_id, "value": value})
+
+
+def _hkdf32(ikm_hex, info):
+    prk = _hmac.new(b"\0" * 32, bytes.fromhex(ikm_hex), hashlib.sha256).digest()
+    return _hmac.new(prk, info.encode() + b"\x01", hashlib.sha256).digest()
+
+
+def secret_key(master_hex, silo_id):
+    """The sealed store's key for one Silo: HKDF-SHA256, empty salt, 32 bytes."""
+    return _hkdf32(master_hex, f"silokit.configuration.secret.v1:{silo_id}").hex()
+
+
+def secret_associated_data(ref, silo_id, key_id):
+    return canonical({"key_id": key_id, "ref": ref, "silo_id": silo_id})
+
+
+def secret_fingerprint(master_hex, silo_id, value):
+    """16 hex characters that tell two values apart without revealing either."""
+    key = _hkdf32(master_hex, f"silokit.configuration.fingerprint.v1:{silo_id}")
+    return _hmac.new(key, value.encode("utf-8"), hashlib.sha256).hexdigest()[:16]
+
+
+def reveal_allowed(declared, ref):
+    """A module may reveal a reference only under a prefix its manifest declares (whole path segments)."""
+    if not VAULT_REF.match(ref) or ".." in ref:
+        return False
+    return any(ref == p or ref.startswith(p.rstrip("/") + "/") for p in declared)

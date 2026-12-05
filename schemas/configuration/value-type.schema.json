@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Setting type",
+  "description": "No floating-point type.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "enum": [
+    "integer",
+    "boolean",
+    "string",
+    "string_list",
+    "money",
+    "duration_seconds",
+    "secret_ref"
+  ]
+}

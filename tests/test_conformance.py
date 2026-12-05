@@ -164,3 +164,65 @@ def test_communications_retry(c):
         raises(c["error"], lambda: R.retry_delay(c["failures"]))
     else:
         assert R.retry_delay(c["failures"]) == c["delay_seconds"]
+
+CFG = lambda: V("configuration")
+
+@pytest.mark.parametrize("c", V("configuration")["keys"], ids=name)
+def test_configuration_key(c):
+    if c["valid"]:
+        assert R.setting_key(c["key"]) == c["owner"]
+    else:
+        raises("VALIDATION_FAILED", lambda: R.setting_key(c["key"]))
+
+def test_configuration_key_vectors_agree_with_the_schema():
+    from conftest import validator
+    v = validator(ROOT / "schemas/configuration/key.schema.json")
+    for c in CFG()["keys"]:
+        assert v.is_valid(c["key"]) == c["valid"], c["name"]
+
+@pytest.mark.parametrize("c", V("configuration")["definitions"], ids=name)
+def test_configuration_definition(c):
+    if c["valid"]:
+        assert R.check_definition(c["definition"])
+    else:
+        raises("VALIDATION_FAILED", lambda: R.check_definition(c["definition"]))
+
+def test_valid_definitions_validate_against_the_schema():
+    from conftest import validator
+    v = validator(ROOT / "schemas/configuration/definition.schema.json")
+    for c in CFG()["definitions"]:
+        if c["valid"]:
+            assert v.is_valid(c["definition"]), c["name"]
+
+@pytest.mark.parametrize("c", V("configuration")["values"], ids=name)
+def test_configuration_value(c):
+    d = CFG()["definitions_by_key"][c["definition"]]
+    if c["valid"]:
+        assert R.check_value(d, c["value"]) == c["value"]
+    else:
+        raises("VALIDATION_FAILED", lambda: R.check_value(d, c["value"]))
+
+@pytest.mark.parametrize("c", V("configuration")["resolutions"], ids=name)
+def test_configuration_resolution(c):
+    d = CFG()["definitions_by_key"][c["definition"]]
+    assert R.resolve_setting(d, c["layers"]) == (c["value"], c["source"])
+
+@pytest.mark.parametrize("c", V("configuration")["change_digests"], ids=name)
+def test_configuration_change_digest(c):
+    assert R.setting_change_digest(c["silo_id"], c["key"], c["value"]) == c["digest"]
+
+@pytest.mark.parametrize("c", V("configuration")["secret_keys"], ids=name)
+def test_configuration_secret_key(c):
+    assert R.secret_key(c["master"], c["silo_id"]) == c["key"]
+
+@pytest.mark.parametrize("c", V("configuration")["secret_associated_data"], ids=name)
+def test_configuration_secret_associated_data(c):
+    assert R.secret_associated_data(c["ref"], c["silo_id"], c["key_id"]) == c["associated_data"]
+
+@pytest.mark.parametrize("c", V("configuration")["secret_fingerprints"], ids=name)
+def test_configuration_secret_fingerprint(c):
+    assert R.secret_fingerprint(c["master"], c["silo_id"], c["value"]) == c["fingerprint"]
+
+@pytest.mark.parametrize("c", V("configuration")["reveals"], ids=name)
+def test_configuration_reveal(c):
+    assert R.reveal_allowed(c["declared"], c["ref"]) == c["allowed"]

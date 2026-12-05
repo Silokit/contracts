@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Setting",
+  "description": "A definition as one Silo sees it: each layer that has a value, and the resolved value with the layer it came from (rule configuration.layers).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "key": {
+      "$ref": "key.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "type": {
+      "$ref": "value-type.schema.json"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "sensitive": {
+      "type": "boolean"
+    },
+    "overridable_at": {
+      "type": "array",
+      "items": {
+        "$ref": "override-layer.schema.json"
+      },
+      "uniqueItems": true
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "layer": {
+            "$ref": "layer.schema.json"
+          },
+          "value": {
+            "$ref": "value.schema.json"
+          },
+          "version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "$ref": "../common/timestamp.schema.json"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "layer",
+          "value",
+          "version",
+          "updated_at"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "value": {
+      "$ref": "value.schema.json"
+    },
+    "source": {
+      "$ref": "layer.schema.json"
+    }
+  },
+  "required": [
+    "key",
+    "silo_id",
+    "type",
+    "description",
+    "sensitive",
+    "overridable_at",
+    "layers",
+    "value",
+    "source"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,1071 @@
+{
+  "description": "Rules configuration.* (D48). Validity is stated, not derived; keys, digests and fingerprints come from conformance/reference/rules.py.",
+  "definitions_by_key": {
+    "shop.payouts.cool_off_seconds": {
+      "key": "shop.payouts.cool_off_seconds",
+      "type": "duration_seconds",
+      "description": "Cool-off.",
+      "default": 86400,
+      "overridable_at": [
+        "application",
+        "silo"
+      ],
+      "sensitive": true,
+      "min": 3600,
+      "max": 7776000
+    },
+    "shop.codes.daily_cap": {
+      "key": "shop.codes.daily_cap",
+      "type": "integer",
+      "description": "Codes per day.",
+      "default": 10,
+      "overridable_at": [
+        "silo"
+      ],
+      "sensitive": false,
+      "min": 1,
+      "max": 1000
+    },
+    "shop.payouts.fee_borne_by_creator": {
+      "key": "shop.payouts.fee_borne_by_creator",
+      "type": "boolean",
+      "description": "Who pays.",
+      "default": false,
+      "overridable_at": [
+        "application",
+        "silo"
+      ],
+      "sensitive": true
+    },
+    "shop.storage.provider": {
+      "key": "shop.storage.provider",
+      "type": "string",
+      "description": "Provider.",
+      "default": "local",
+      "overridable_at": [
+        "application",
+        "silo"
+      ],
+      "sensitive": false,
+      "max_length": 20,
+      "enum": [
+        "local",
+        "s3",
+        "gcs"
+      ]
+    },
+    "shop.storage.region": {
+      "key": "shop.storage.region",
+      "type": "string",
+      "description": "Region.",
+      "default": "af-south-1",
+      "overridable_at": [
+        "silo"
+      ],
+      "sensitive": false,
+      "max_length": 32,
+      "pattern": "[a-z]{2}-[a-z]+-[0-9]"
+    },
+    "shop.safety.blocked_terms": {
+      "key": "shop.safety.blocked_terms",
+      "type": "string_list",
+      "description": "Terms.",
+      "default": [],
+      "overridable_at": [
+        "silo"
+      ],
+      "sensitive": false,
+      "max_items": 3,
+      "item_max_length": 10
+    },
+    "shop.payouts.minimum": {
+      "key": "shop.payouts.minimum",
+      "type": "money",
+      "description": "Smallest payout.",
+      "default": {
+        "amount": "5000",
+        "currency": "ZAR"
+      },
+      "overridable_at": [
+        "silo"
+      ],
+      "sensitive": true,
+      "currency": "ZAR",
+      "min_amount": "0",
+      "max_amount": "10000000"
+    },
+    "shop.storage.credentials": {
+      "key": "shop.storage.credentials",
+      "type": "secret_ref",
+      "description": "Credentials.",
+      "default": "vault://storage/default",
+      "overridable_at": [
+        "silo"
+      ],
+      "sensitive": true,
+      "ref_prefix": "vault://storage"
+    },
+    "shop.name.short": {
+      "key": "shop.name.short",
+      "type": "string",
+      "description": "Provider.",
+      "default": "abc",
+      "overridable_at": [
+        "application",
+        "silo"
+      ],
+      "sensitive": false,
+      "max_length": 3
+    }
+  },
+  "keys": [
+    {
+      "name": "two segments",
+      "key": "shop.cap",
+      "owner": "shop",
+      "valid": true
+    },
+    {
+      "name": "four segments",
+      "key": "app.a.b.c",
+      "owner": "app",
+      "valid": true
+    },
+    {
+      "name": "five segments",
+      "key": "app.a.b.c.d",
+      "valid": false
+    },
+    {
+      "name": "one segment",
+      "key": "shop",
+      "valid": false
+    },
+    {
+      "name": "uppercase",
+      "key": "Shop.cap",
+      "valid": false
+    },
+    {
+      "name": "dash",
+      "key": "shop.daily-cap",
+      "valid": false
+    },
+    {
+      "name": "reserved silokit",
+      "key": "silokit.anything",
+      "valid": false
+    },
+    {
+      "name": "reserved core",
+      "key": "core.boot.mode",
+      "valid": false
+    },
+    {
+      "name": "reserved security",
+      "key": "security.freeze.off",
+      "valid": false
+    },
+    {
+      "name": "reserved ledger",
+      "key": "ledger.allow_negative",
+      "valid": false
+    },
+    {
+      "name": "reserved payment",
+      "key": "payment.live",
+      "valid": false
+    },
+    {
+      "name": "reserved word later is fine",
+      "key": "shop.payment.minimum",
+      "owner": "shop",
+      "valid": true
+    },
+    {
+      "name": "prefix-like owner",
+      "key": "payments.minimum",
+      "owner": "payments",
+      "valid": true
+    },
+    {
+      "name": "too long segment",
+      "key": "shop.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "valid": false
+    }
+  ],
+  "definitions": [
+    {
+      "name": "duration",
+      "definition": {
+        "key": "shop.payouts.cool_off_seconds",
+        "type": "duration_seconds",
+        "description": "Cool-off.",
+        "default": 86400,
+        "overridable_at": [
+          "application",
+          "silo"
+        ],
+        "sensitive": true,
+        "min": 3600,
+        "max": 7776000
+      },
+      "valid": true
+    },
+    {
+      "name": "integer",
+      "definition": {
+        "key": "shop.codes.daily_cap",
+        "type": "integer",
+        "description": "Codes per day.",
+        "default": 10,
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": false,
+        "min": 1,
+        "max": 1000
+      },
+      "valid": true
+    },
+    {
+      "name": "boolean",
+      "definition": {
+        "key": "shop.payouts.fee_borne_by_creator",
+        "type": "boolean",
+        "description": "Who pays.",
+        "default": false,
+        "overridable_at": [
+          "application",
+          "silo"
+        ],
+        "sensitive": true
+      },
+      "valid": true
+    },
+    {
+      "name": "string enum",
+      "definition": {
+        "key": "shop.storage.provider",
+        "type": "string",
+        "description": "Provider.",
+        "default": "local",
+        "overridable_at": [
+          "application",
+          "silo"
+        ],
+        "sensitive": false,
+        "max_length": 20,
+        "enum": [
+          "local",
+          "s3",
+          "gcs"
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "string pattern",
+      "definition": {
+        "key": "shop.storage.region",
+        "type": "string",
+        "description": "Region.",
+        "default": "af-south-1",
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": false,
+        "max_length": 32,
+        "pattern": "[a-z]{2}-[a-z]+-[0-9]"
+      },
+      "valid": true
+    },
+    {
+      "name": "string list",
+      "definition": {
+        "key": "shop.safety.blocked_terms",
+        "type": "string_list",
+        "description": "Terms.",
+        "default": [],
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": false,
+        "max_items": 3,
+        "item_max_length": 10
+      },
+      "valid": true
+    },
+    {
+      "name": "money",
+      "definition": {
+        "key": "shop.payouts.minimum",
+        "type": "money",
+        "description": "Smallest payout.",
+        "default": {
+          "amount": "5000",
+          "currency": "ZAR"
+        },
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": true,
+        "currency": "ZAR",
+        "min_amount": "0",
+        "max_amount": "10000000"
+      },
+      "valid": true
+    },
+    {
+      "name": "secret ref",
+      "definition": {
+        "key": "shop.storage.credentials",
+        "type": "secret_ref",
+        "description": "Credentials.",
+        "default": "vault://storage/default",
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": true,
+        "ref_prefix": "vault://storage"
+      },
+      "valid": true
+    },
+    {
+      "name": "min above max",
+      "definition": {
+        "key": "shop.codes.daily_cap",
+        "type": "integer",
+        "description": "Codes per day.",
+        "default": 10,
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": false,
+        "min": 10,
+        "max": 5
+      },
+      "valid": false
+    },
+    {
+      "name": "default below min",
+      "definition": {
+        "key": "shop.codes.daily_cap",
+        "type": "integer",
+        "description": "Codes per day.",
+        "default": 0,
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": false,
+        "min": 1,
+        "max": 1000
+      },
+      "valid": false
+    },
+    {
+      "name": "negative duration",
+      "definition": {
+        "key": "shop.payouts.cool_off_seconds",
+        "type": "duration_seconds",
+        "description": "Cool-off.",
+        "default": 0,
+        "overridable_at": [
+          "application",
+          "silo"
+        ],
+        "sensitive": true,
+        "min": -1,
+        "max": 7776000
+      },
+      "valid": false
+    },
+    {
+      "name": "default not in enum",
+      "definition": {
+        "key": "shop.storage.provider",
+        "type": "string",
+        "description": "Provider.",
+        "default": "ftp",
+        "overridable_at": [
+          "application",
+          "silo"
+        ],
+        "sensitive": false,
+        "max_length": 20,
+        "enum": [
+          "local",
+          "s3",
+          "gcs"
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "enum value longer than max_length",
+      "definition": {
+        "key": "shop.storage.provider",
+        "type": "string",
+        "description": "Provider.",
+        "default": "local",
+        "overridable_at": [
+          "application",
+          "silo"
+        ],
+        "sensitive": false,
+        "max_length": 3,
+        "enum": [
+          "local",
+          "s3",
+          "gcs"
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "enum value longer than max_length, default fits",
+      "definition": {
+        "key": "shop.storage.provider",
+        "type": "string",
+        "description": "Provider.",
+        "default": "s3",
+        "overridable_at": [
+          "application",
+          "silo"
+        ],
+        "sensitive": false,
+        "max_length": 3,
+        "enum": [
+          "s3",
+          "local"
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "default does not match pattern",
+      "definition": {
+        "key": "shop.storage.region",
+        "type": "string",
+        "description": "Region.",
+        "default": "AF-SOUTH-1",
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": false,
+        "max_length": 32,
+        "pattern": "[a-z]{2}-[a-z]+-[0-9]"
+      },
+      "valid": false
+    },
+    {
+      "name": "lookahead pattern",
+      "definition": {
+        "key": "shop.storage.region",
+        "type": "string",
+        "description": "Region.",
+        "default": "a",
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": false,
+        "max_length": 32,
+        "pattern": "(?=a)[a-z]+"
+      },
+      "valid": false
+    },
+    {
+      "name": "backreference pattern",
+      "definition": {
+        "key": "shop.storage.region",
+        "type": "string",
+        "description": "Region.",
+        "default": "aa",
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": false,
+        "max_length": 32,
+        "pattern": "([a-z])\\1"
+      },
+      "valid": false
+    },
+    {
+      "name": "money bounds reversed",
+      "definition": {
+        "key": "shop.payouts.minimum",
+        "type": "money",
+        "description": "Smallest payout.",
+        "default": {
+          "amount": "5000",
+          "currency": "ZAR"
+        },
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": true,
+        "currency": "ZAR",
+        "min_amount": "10",
+        "max_amount": "1"
+      },
+      "valid": false
+    },
+    {
+      "name": "money default other currency",
+      "definition": {
+        "key": "shop.payouts.minimum",
+        "type": "money",
+        "description": "Smallest payout.",
+        "default": {
+          "amount": "5000",
+          "currency": "USD"
+        },
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": true,
+        "currency": "ZAR",
+        "min_amount": "0",
+        "max_amount": "10000000"
+      },
+      "valid": false
+    },
+    {
+      "name": "string default as list",
+      "definition": {
+        "key": "shop.storage.provider",
+        "type": "string",
+        "description": "Provider.",
+        "default": [
+          "local"
+        ],
+        "overridable_at": [
+          "application",
+          "silo"
+        ],
+        "sensitive": false,
+        "max_length": 20,
+        "enum": [
+          "local",
+          "s3",
+          "gcs"
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "secret default outside prefix",
+      "definition": {
+        "key": "shop.storage.credentials",
+        "type": "secret_ref",
+        "description": "Credentials.",
+        "default": "vault://payments/key",
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": true,
+        "ref_prefix": "vault://storage"
+      },
+      "valid": false
+    },
+    {
+      "name": "reserved key",
+      "definition": {
+        "key": "security.codes.daily_cap",
+        "type": "integer",
+        "description": "Codes per day.",
+        "default": 10,
+        "overridable_at": [
+          "silo"
+        ],
+        "sensitive": false,
+        "min": 1,
+        "max": 1000
+      },
+      "valid": false
+    },
+    {
+      "name": "unknown layer",
+      "definition": {
+        "key": "shop.codes.daily_cap",
+        "type": "integer",
+        "description": "Codes per day.",
+        "default": 10,
+        "overridable_at": [
+          "tenant"
+        ],
+        "sensitive": false,
+        "min": 1,
+        "max": 1000
+      },
+      "valid": false
+    }
+  ],
+  "values": [
+    {
+      "name": "integer in bounds",
+      "definition": "shop.codes.daily_cap",
+      "value": 5,
+      "valid": true
+    },
+    {
+      "name": "integer at max",
+      "definition": "shop.codes.daily_cap",
+      "value": 1000,
+      "valid": true
+    },
+    {
+      "name": "integer above max",
+      "definition": "shop.codes.daily_cap",
+      "value": 1001,
+      "valid": false
+    },
+    {
+      "name": "integer as string",
+      "definition": "shop.codes.daily_cap",
+      "value": "5",
+      "valid": false
+    },
+    {
+      "name": "boolean is not an integer",
+      "definition": "shop.codes.daily_cap",
+      "value": true,
+      "valid": false
+    },
+    {
+      "name": "integer null",
+      "definition": "shop.codes.daily_cap",
+      "value": null,
+      "valid": false
+    },
+    {
+      "name": "duration at min",
+      "definition": "shop.payouts.cool_off_seconds",
+      "value": 3600,
+      "valid": true
+    },
+    {
+      "name": "duration below min",
+      "definition": "shop.payouts.cool_off_seconds",
+      "value": 3599,
+      "valid": false
+    },
+    {
+      "name": "boolean",
+      "definition": "shop.payouts.fee_borne_by_creator",
+      "value": true,
+      "valid": true
+    },
+    {
+      "name": "boolean as 1",
+      "definition": "shop.payouts.fee_borne_by_creator",
+      "value": 1,
+      "valid": false
+    },
+    {
+      "name": "boolean as string",
+      "definition": "shop.payouts.fee_borne_by_creator",
+      "value": "true",
+      "valid": false
+    },
+    {
+      "name": "enum member",
+      "definition": "shop.storage.provider",
+      "value": "s3",
+      "valid": true
+    },
+    {
+      "name": "not in enum",
+      "definition": "shop.storage.provider",
+      "value": "S3",
+      "valid": false
+    },
+    {
+      "name": "pattern full match",
+      "definition": "shop.storage.region",
+      "value": "eu-west-1",
+      "valid": true
+    },
+    {
+      "name": "pattern partial match",
+      "definition": "shop.storage.region",
+      "value": "eu-west-1x",
+      "valid": false
+    },
+    {
+      "name": "pattern too long",
+      "definition": "shop.storage.region",
+      "value": "aa-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb-1",
+      "valid": false
+    },
+    {
+      "name": "list",
+      "definition": "shop.safety.blocked_terms",
+      "value": [
+        "spam",
+        "scam"
+      ],
+      "valid": true
+    },
+    {
+      "name": "empty list",
+      "definition": "shop.safety.blocked_terms",
+      "value": [],
+      "valid": true
+    },
+    {
+      "name": "list too long",
+      "definition": "shop.safety.blocked_terms",
+      "value": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "valid": false
+    },
+    {
+      "name": "list duplicate",
+      "definition": "shop.safety.blocked_terms",
+      "value": [
+        "a",
+        "a"
+      ],
+      "valid": false
+    },
+    {
+      "name": "list empty item",
+      "definition": "shop.safety.blocked_terms",
+      "value": [
+        ""
+      ],
+      "valid": false
+    },
+    {
+      "name": "list item too long",
+      "definition": "shop.safety.blocked_terms",
+      "value": [
+        "abcdefghijk"
+      ],
+      "valid": false
+    },
+    {
+      "name": "list with number",
+      "definition": "shop.safety.blocked_terms",
+      "value": [
+        "a",
+        1
+      ],
+      "valid": false
+    },
+    {
+      "name": "money",
+      "definition": "shop.payouts.minimum",
+      "value": {
+        "amount": "10000",
+        "currency": "ZAR"
+      },
+      "valid": true
+    },
+    {
+      "name": "money above max",
+      "definition": "shop.payouts.minimum",
+      "value": {
+        "amount": "10000001",
+        "currency": "ZAR"
+      },
+      "valid": false
+    },
+    {
+      "name": "money other currency",
+      "definition": "shop.payouts.minimum",
+      "value": {
+        "amount": "1",
+        "currency": "USD"
+      },
+      "valid": false
+    },
+    {
+      "name": "money amount as number",
+      "definition": "shop.payouts.minimum",
+      "value": {
+        "amount": 1,
+        "currency": "ZAR"
+      },
+      "valid": false
+    },
+    {
+      "name": "money with decimals",
+      "definition": "shop.payouts.minimum",
+      "value": {
+        "amount": "1.50",
+        "currency": "ZAR"
+      },
+      "valid": false
+    },
+    {
+      "name": "money extra field",
+      "definition": "shop.payouts.minimum",
+      "value": {
+        "amount": "1",
+        "currency": "ZAR",
+        "x": 1
+      },
+      "valid": false
+    },
+    {
+      "name": "secret ref under prefix",
+      "definition": "shop.storage.credentials",
+      "value": "vault://storage/aws",
+      "valid": true
+    },
+    {
+      "name": "secret ref is the prefix",
+      "definition": "shop.storage.credentials",
+      "value": "vault://storage",
+      "valid": true
+    },
+    {
+      "name": "secret ref sibling prefix",
+      "definition": "shop.storage.credentials",
+      "value": "vault://storagex/aws",
+      "valid": false
+    },
+    {
+      "name": "secret ref other prefix",
+      "definition": "shop.storage.credentials",
+      "value": "vault://payments/key",
+      "valid": false
+    },
+    {
+      "name": "secret ref climbs",
+      "definition": "shop.storage.credentials",
+      "value": "vault://storage/../payments",
+      "valid": false
+    },
+    {
+      "name": "secret value instead of ref",
+      "definition": "shop.storage.credentials",
+      "value": "AKIAEXAMPLE",
+      "valid": false
+    },
+    {
+      "name": "unicode length counts characters",
+      "definition": "shop.name.short",
+      "value": "été",
+      "valid": true
+    }
+  ],
+  "resolutions": [
+    {
+      "name": "nothing set",
+      "definition": "shop.payouts.cool_off_seconds",
+      "layers": {
+        "application": null,
+        "silo": null
+      },
+      "value": 86400,
+      "source": "default"
+    },
+    {
+      "name": "application wins over default",
+      "definition": "shop.payouts.cool_off_seconds",
+      "layers": {
+        "application": 7200,
+        "silo": null
+      },
+      "value": 7200,
+      "source": "application"
+    },
+    {
+      "name": "silo wins over application",
+      "definition": "shop.payouts.cool_off_seconds",
+      "layers": {
+        "application": 7200,
+        "silo": 3600
+      },
+      "value": 3600,
+      "source": "silo"
+    },
+    {
+      "name": "layer not overridable is ignored",
+      "definition": "shop.codes.daily_cap",
+      "layers": {
+        "application": 50,
+        "silo": null
+      },
+      "value": 10,
+      "source": "default"
+    },
+    {
+      "name": "stored silo value no longer fits",
+      "definition": "shop.payouts.cool_off_seconds",
+      "layers": {
+        "application": 7200,
+        "silo": 60
+      },
+      "value": 7200,
+      "source": "application"
+    },
+    {
+      "name": "false is a value",
+      "definition": "shop.payouts.fee_borne_by_creator",
+      "layers": {
+        "application": true,
+        "silo": false
+      },
+      "value": false,
+      "source": "silo"
+    }
+  ],
+  "change_digests": [
+    {
+      "name": "integer",
+      "silo_id": "SILO-SHOP",
+      "key": "shop.payouts.cool_off_seconds",
+      "value": 7200,
+      "digest": "sha256:e6b50e55b4796c8e2a38a8e7c32aef1af5ce9f67d764a17bd96433b3998a9cdd"
+    },
+    {
+      "name": "money",
+      "silo_id": "SILO-SHOP",
+      "key": "shop.payouts.minimum",
+      "value": {
+        "currency": "ZAR",
+        "amount": "2500"
+      },
+      "digest": "sha256:a21402bb186e2c38bd4e198a966c5f505d013a28be2dd1ebf95e85729cf3fd11"
+    },
+    {
+      "name": "cleared",
+      "silo_id": "SILO-SHOP",
+      "key": "shop.payouts.cool_off_seconds",
+      "value": null,
+      "digest": "sha256:9da16d5b87e93b2c3390718643708e5e87187f37d10e68dad65c4c26cb4bbdf9"
+    },
+    {
+      "name": "other silo",
+      "silo_id": "SILO-OTHER",
+      "key": "shop.payouts.cool_off_seconds",
+      "value": 7200,
+      "digest": "sha256:e5c4e8b305d9fc01b67112d5a3241d44da84473095a80120112beaa141ddac24"
+    }
+  ],
+  "secret_keys": [
+    {
+      "name": "shop",
+      "master": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "silo_id": "SILO-SHOP",
+      "key": "07ea74116c2adcf0313197b7b02839f8ba32eb15b934b25ea0e3f180de9b211a"
+    },
+    {
+      "name": "other",
+      "master": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "silo_id": "SILO-OTHER",
+      "key": "b9b33ef11d1e34e4d3c2e73a71081e0878ad81064b425416b567d1dafb8353c5"
+    }
+  ],
+  "secret_associated_data": [
+    {
+      "name": "sealed store binding",
+      "ref": "vault://storage/aws",
+      "silo_id": "SILO-SHOP",
+      "key_id": "k1",
+      "associated_data": "{\"key_id\":\"k1\",\"ref\":\"vault://storage/aws\",\"silo_id\":\"SILO-SHOP\"}"
+    }
+  ],
+  "secret_fingerprints": [
+    {
+      "name": "ascii",
+      "master": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "silo_id": "SILO-SHOP",
+      "value": "secret-one",
+      "fingerprint": "2e8825ce46522e4a"
+    },
+    {
+      "name": "other value",
+      "master": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "silo_id": "SILO-SHOP",
+      "value": "secret-two",
+      "fingerprint": "007844e0efedb36d"
+    },
+    {
+      "name": "same value other silo",
+      "master": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "silo_id": "SILO-OTHER",
+      "value": "secret-one",
+      "fingerprint": "47241244690902cc"
+    },
+    {
+      "name": "unicode",
+      "master": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "silo_id": "SILO-SHOP",
+      "value": "pässwörd",
+      "fingerprint": "0ba3fcc94ceded83"
+    }
+  ],
+  "reveals": [
+    {
+      "name": "under declared prefix",
+      "declared": [
+        "vault://storage"
+      ],
+      "ref": "vault://storage/aws",
+      "allowed": true
+    },
+    {
+      "name": "the prefix itself",
+      "declared": [
+        "vault://storage"
+      ],
+      "ref": "vault://storage",
+      "allowed": true
+    },
+    {
+      "name": "sibling name",
+      "declared": [
+        "vault://storage"
+      ],
+      "ref": "vault://storage-old/aws",
+      "allowed": false
+    },
+    {
+      "name": "trailing slash prefix",
+      "declared": [
+        "vault://storage/"
+      ],
+      "ref": "vault://storage/gcs",
+      "allowed": true
+    },
+    {
+      "name": "climbs out",
+      "declared": [
+        "vault://storage"
+      ],
+      "ref": "vault://storage/../payments",
+      "allowed": false
+    },
+    {
+      "name": "undeclared",
+      "declared": [
+        "vault://communications"
+      ],
+      "ref": "vault://storage/aws",
+      "allowed": false
+    },
+    {
+      "name": "nothing declared",
+      "declared": [],
+      "ref": "vault://storage/aws",
+      "allowed": false
+    },
+    {
+      "name": "not a reference",
+      "declared": [
+        "vault://storage"
+      ],
+      "ref": "storage/aws",
+      "allowed": false
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SettingChanged v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "description": "A setting's Silo layer changed. Never the value (D48 proposal 9).",
+  "type": "object",
+  "properties": {
+    "key": {
+      "$ref": "../schemas/configuration/key.schema.json"
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}$"
+    },
+    "layer": {
+      "$ref": "../schemas/configuration/override-layer.schema.json"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "change": {
+      "type": "string",
+      "enum": [
+        "set",
+        "clear",
+        "rollback"
+      ]
+    },
+    "sensitive": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "key",
+    "owner",
+    "layer",
+    "version",
+    "change",
+    "sensitive"
+  ],
+  "additionalProperties": false
+}
