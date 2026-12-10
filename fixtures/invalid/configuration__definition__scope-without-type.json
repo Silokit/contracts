@@ -1,0 +1,11 @@
+{
+  "key": "shop.payments.card_enabled",
+  "type": "boolean",
+  "description": "Card payments offered.",
+  "default": true,
+  "overridable_at": [
+    "silo",
+    "scope"
+  ],
+  "sensitive": false
+}

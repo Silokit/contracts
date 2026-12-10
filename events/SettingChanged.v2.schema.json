@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SettingChanged v2 data",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-origin": "contract-author",
+  "description": "A setting's Silo layer, or one place's value, changed (D51 S4). Never the value. scope: the place, null for the Silo layer. During the migration a Silo-layer change is also published as SettingChanged.v1.",
+  "type": "object",
+  "properties": {
+    "key": {
+      "$ref": "../schemas/configuration/key.schema.json"
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}$"
+    },
+    "layer": {
+      "$ref": "../schemas/configuration/override-layer.schema.json"
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "$ref": "../schemas/configuration/scope-ref.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "change": {
+      "type": "string",
+      "enum": [
+        "set",
+        "clear",
+        "rollback"
+      ]
+    },
+    "sensitive": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "key",
+    "owner",
+    "layer",
+    "scope",
+    "version",
+    "change",
+    "sensitive"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "layer": {
+        "const": "scope"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "scope": {
+        "type": "string"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "scope": {
+        "type": "null"
+      }
+    }
+  }
+}

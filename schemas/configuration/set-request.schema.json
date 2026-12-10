@@ -1,12 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Set a setting",
-  "description": "Overrides a setting at the Silo layer. change_id: the approved change, required for a sensitive setting (rule configuration.sensitive).",
-  "x-silokit-version": "0.1.0",
+  "description": "Overrides a setting at the Silo layer, or for one place when `scope` is given (D51). change_id: the approved change, required for a sensitive setting (rule configuration.sensitive).",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "key": {
       "$ref": "key.schema.json"
+    },
+    "scope": {
+      "$ref": "scope-ref.schema.json"
     },
     "value": {
       "$ref": "value.schema.json"

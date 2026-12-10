@@ -2792,7 +2792,7 @@ paths:
       tags:
       - Configuration
       operationId: listSettings
-      summary: Every setting this Silo sees, with its layers and resolved value
+      summary: Every setting this Silo, or one place in it, sees, with its layers and resolved value
       x-silokit-action: READ
       x-silokit-action-class: other
       x-silokit-gate: 4
@@ -2800,6 +2800,7 @@ paths:
       - $ref: '#/components/parameters/RequestId'
       - $ref: '#/components/parameters/CorrelationId'
       - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/SettingScope'
       responses:
         '200':
           description: Success
@@ -2815,7 +2816,7 @@ paths:
       tags:
       - Configuration
       operationId: setSetting
-      summary: Override a setting at the Silo layer
+      summary: Override a setting at the Silo layer, or for one place
       x-silokit-action: CONFIGURE
       x-silokit-action-class: administrative
       x-silokit-gate: 4
@@ -2844,7 +2845,7 @@ paths:
       tags:
       - Configuration
       operationId: clearSetting
-      summary: Remove a Silo override
+      summary: Remove a Silo or place override
       x-silokit-action: CONFIGURE
       x-silokit-action-class: administrative
       x-silokit-gate: 4
@@ -2915,6 +2916,7 @@ paths:
         schema:
           $ref: ../../schemas/configuration/key.schema.json
       - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/SettingScope'
       responses:
         '200':
           description: Success
@@ -2929,7 +2931,37 @@ paths:
       tags:
       - Configuration
       operationId: listSettingVersions
-      summary: A setting's history at the Silo layer
+      summary: A setting's history at the Silo layer, or at one place
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: key
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/configuration/key.schema.json
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/SettingScope'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: ../../schemas/configuration/version.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /settings/{key}/overrides:
+    get:
+      tags:
+      - Configuration
+      operationId: listSettingOverrides
+      summary: Every place in the Silo with its own value for a setting
       x-silokit-action: READ
       x-silokit-action-class: other
       x-silokit-gate: 4
@@ -2948,9 +2980,7 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: ../../schemas/configuration/version.schema.json
+                $ref: ../../schemas/configuration/overrides.schema.json
         default:
           $ref: '#/components/responses/Error'
   /secrets:
@@ -3065,6 +3095,14 @@ components:
       schema:
         $ref: ../../schemas/common/id-silo.schema.json
       description: Routing hint only. Never proof of authorization.
+    SettingScope:
+      name: scope
+      in: query
+      required: false
+      schema:
+        $ref: ../../schemas/configuration/scope-ref.schema.json
+      description: A place inside the Silo (D51). Definitions of that scope type include its `scope` layer;
+        others resolve as the Silo.
     IdempotencyKey:
       name: Idempotency-Key
       in: header

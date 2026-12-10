@@ -1,5 +1,5 @@
 {
-  "description": "Rules configuration.* (D48). Validity is stated, not derived; keys, digests and fingerprints come from conformance/reference/rules.py.",
+  "description": "Rules configuration.* (D48, D51). Validity is stated, not derived; keys, digests and fingerprints come from conformance/reference/rules.py.",
   "definitions_by_key": {
     "shop.payouts.cool_off_seconds": {
       "key": "shop.payouts.cool_off_seconds",
@@ -116,6 +116,49 @@
       ],
       "sensitive": false,
       "max_length": 3
+    },
+    "shop.payments.card_enabled": {
+      "key": "shop.payments.card_enabled",
+      "type": "boolean",
+      "description": "Card payments offered.",
+      "default": true,
+      "overridable_at": [
+        "application",
+        "silo",
+        "scope"
+      ],
+      "sensitive": false,
+      "scope_type": "branch"
+    },
+    "shop.orders.daily_limit": {
+      "key": "shop.orders.daily_limit",
+      "type": "money",
+      "description": "Most a customer spends per day.",
+      "default": {
+        "amount": "500000",
+        "currency": "ZAR"
+      },
+      "overridable_at": [
+        "silo",
+        "scope"
+      ],
+      "sensitive": true,
+      "scope_type": "branch",
+      "currency": "ZAR",
+      "min_amount": "0",
+      "max_amount": "10000000"
+    },
+    "shop.orders.note": {
+      "key": "shop.orders.note",
+      "type": "string",
+      "description": "Note shown at checkout.",
+      "default": "",
+      "overridable_at": [
+        "scope"
+      ],
+      "sensitive": false,
+      "scope_type": "branch",
+      "max_length": 200
     }
   },
   "keys": [
@@ -599,6 +642,143 @@
         "max": 1000
       },
       "valid": false
+    },
+    {
+      "name": "scoped boolean",
+      "definition": {
+        "key": "shop.payments.card_enabled",
+        "type": "boolean",
+        "description": "Card payments offered.",
+        "default": true,
+        "overridable_at": [
+          "application",
+          "silo",
+          "scope"
+        ],
+        "sensitive": false,
+        "scope_type": "branch"
+      },
+      "valid": true
+    },
+    {
+      "name": "scoped money, sensitive",
+      "definition": {
+        "key": "shop.orders.daily_limit",
+        "type": "money",
+        "description": "Most a customer spends per day.",
+        "default": {
+          "amount": "500000",
+          "currency": "ZAR"
+        },
+        "overridable_at": [
+          "silo",
+          "scope"
+        ],
+        "sensitive": true,
+        "scope_type": "branch",
+        "currency": "ZAR",
+        "min_amount": "0",
+        "max_amount": "10000000"
+      },
+      "valid": true
+    },
+    {
+      "name": "scope layer only",
+      "definition": {
+        "key": "shop.orders.note",
+        "type": "string",
+        "description": "Note shown at checkout.",
+        "default": "",
+        "overridable_at": [
+          "scope"
+        ],
+        "sensitive": false,
+        "scope_type": "branch",
+        "max_length": 200
+      },
+      "valid": true
+    },
+    {
+      "name": "scope layer without a scope type",
+      "definition": {
+        "key": "shop.payments.card_enabled",
+        "type": "boolean",
+        "description": "Card payments offered.",
+        "default": true,
+        "overridable_at": [
+          "application",
+          "silo",
+          "scope"
+        ],
+        "sensitive": false
+      },
+      "valid": false
+    },
+    {
+      "name": "scope type without the scope layer",
+      "definition": {
+        "key": "shop.payments.card_enabled",
+        "type": "boolean",
+        "description": "Card payments offered.",
+        "default": true,
+        "overridable_at": [
+          "application",
+          "silo"
+        ],
+        "sensitive": false,
+        "scope_type": "branch"
+      },
+      "valid": false
+    },
+    {
+      "name": "scope type not lowercase",
+      "definition": {
+        "key": "shop.payments.card_enabled",
+        "type": "boolean",
+        "description": "Card payments offered.",
+        "default": true,
+        "overridable_at": [
+          "application",
+          "silo",
+          "scope"
+        ],
+        "sensitive": false,
+        "scope_type": "Branch"
+      },
+      "valid": false
+    },
+    {
+      "name": "scope type with a colon",
+      "definition": {
+        "key": "shop.payments.card_enabled",
+        "type": "boolean",
+        "description": "Card payments offered.",
+        "default": true,
+        "overridable_at": [
+          "application",
+          "silo",
+          "scope"
+        ],
+        "sensitive": false,
+        "scope_type": "branch:x"
+      },
+      "valid": false
+    },
+    {
+      "name": "secret reference never scoped",
+      "definition": {
+        "key": "shop.storage.branch_credentials",
+        "type": "secret_ref",
+        "description": "Per branch.",
+        "default": "vault://shop/storage",
+        "overridable_at": [
+          "silo",
+          "scope"
+        ],
+        "sensitive": true,
+        "scope_type": "branch"
+      },
+      "valid": false
     }
   ],
   "values": [
@@ -856,6 +1036,81 @@
       "valid": true
     }
   ],
+  "scope_refs": [
+    {
+      "name": "place",
+      "ref": "branch:park-station",
+      "valid": true,
+      "scope_type": "branch",
+      "id": "park-station"
+    },
+    {
+      "name": "digits",
+      "ref": "rank:7",
+      "valid": true,
+      "scope_type": "rank",
+      "id": "7"
+    },
+    {
+      "name": "underscore in type",
+      "ref": "pickup_point:a1",
+      "valid": true,
+      "scope_type": "pickup_point",
+      "id": "a1"
+    },
+    {
+      "name": "longest id",
+      "ref": "branch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "valid": true,
+      "scope_type": "branch",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "name": "id too long",
+      "ref": "branch:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "valid": false
+    },
+    {
+      "name": "wildcard",
+      "ref": "branch:*",
+      "valid": false
+    },
+    {
+      "name": "no id",
+      "ref": "branch:",
+      "valid": false
+    },
+    {
+      "name": "no type",
+      "ref": ":park-station",
+      "valid": false
+    },
+    {
+      "name": "type only",
+      "ref": "branch",
+      "valid": false
+    },
+    {
+      "name": "two colons",
+      "ref": "branch:a:b",
+      "valid": false
+    },
+    {
+      "name": "uppercase id",
+      "ref": "branch:Park",
+      "valid": false
+    },
+    {
+      "name": "id starts with a hyphen",
+      "ref": "branch:-park",
+      "valid": false
+    },
+    {
+      "name": "type starts with a digit",
+      "ref": "1branch:park",
+      "valid": false
+    }
+  ],
   "resolutions": [
     {
       "name": "nothing set",
@@ -916,6 +1171,278 @@
       },
       "value": false,
       "source": "silo"
+    },
+    {
+      "name": "a place's value wins",
+      "definition": "shop.payments.card_enabled",
+      "layers": {
+        "application": null,
+        "silo": true,
+        "scope": false
+      },
+      "scope": "branch:park-station",
+      "value": false,
+      "source": "scope"
+    },
+    {
+      "name": "no place named: the scope layer is not read",
+      "definition": "shop.payments.card_enabled",
+      "layers": {
+        "application": null,
+        "silo": true,
+        "scope": false
+      },
+      "value": true,
+      "source": "silo"
+    },
+    {
+      "name": "a place of another type: resolves as the Silo",
+      "definition": "shop.payments.card_enabled",
+      "layers": {
+        "application": null,
+        "silo": true,
+        "scope": false
+      },
+      "scope": "store:park-station",
+      "value": true,
+      "source": "silo"
+    },
+    {
+      "name": "place cleared: the Silo's value applies",
+      "definition": "shop.payments.card_enabled",
+      "layers": {
+        "application": null,
+        "silo": false,
+        "scope": null
+      },
+      "scope": "branch:park-station",
+      "value": false,
+      "source": "silo"
+    },
+    {
+      "name": "place and Silo cleared: the application value",
+      "definition": "shop.payments.card_enabled",
+      "layers": {
+        "application": false,
+        "silo": null,
+        "scope": null
+      },
+      "scope": "branch:park-station",
+      "value": false,
+      "source": "application"
+    },
+    {
+      "name": "a place value that no longer fits is skipped",
+      "definition": "shop.orders.daily_limit",
+      "layers": {
+        "silo": {
+          "amount": "200000",
+          "currency": "ZAR"
+        },
+        "scope": {
+          "amount": "200000",
+          "currency": "USD"
+        }
+      },
+      "scope": "branch:mbare",
+      "value": {
+        "amount": "200000",
+        "currency": "ZAR"
+      },
+      "source": "silo"
+    },
+    {
+      "name": "a place's money value",
+      "definition": "shop.orders.daily_limit",
+      "layers": {
+        "silo": {
+          "amount": "200000",
+          "currency": "ZAR"
+        },
+        "scope": {
+          "amount": "50000",
+          "currency": "ZAR"
+        }
+      },
+      "scope": "branch:mbare",
+      "value": {
+        "amount": "50000",
+        "currency": "ZAR"
+      },
+      "source": "scope"
+    },
+    {
+      "name": "unscoped definition ignores a named place",
+      "definition": "shop.codes.daily_cap",
+      "layers": {
+        "application": null,
+        "silo": 5
+      },
+      "scope": "branch:park-station",
+      "value": 5,
+      "source": "silo"
+    },
+    {
+      "name": "scope layer only, nothing set",
+      "definition": "shop.orders.note",
+      "layers": {
+        "scope": null
+      },
+      "scope": "branch:park-station",
+      "value": "",
+      "source": "default"
+    }
+  ],
+  "change_layers": [
+    {
+      "name": "Silo override",
+      "definition": "shop.payments.card_enabled",
+      "scope": null,
+      "layer": "silo"
+    },
+    {
+      "name": "a place of the definition's type",
+      "definition": "shop.payments.card_enabled",
+      "scope": "branch:park-station",
+      "layer": "scope"
+    },
+    {
+      "name": "a place of another type",
+      "definition": "shop.payments.card_enabled",
+      "scope": "store:park-station",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "a place on an unscoped definition",
+      "definition": "shop.codes.daily_cap",
+      "scope": "branch:park-station",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "no Silo layer to change",
+      "definition": "shop.orders.note",
+      "scope": null,
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "not a scope reference",
+      "definition": "shop.payments.card_enabled",
+      "scope": "branch:*",
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "next_versions": [
+    {
+      "name": "the Silo layer counts on",
+      "history": [
+        {
+          "key": "shop.payments.card_enabled",
+          "scope": null,
+          "version": 1
+        },
+        {
+          "key": "shop.payments.card_enabled",
+          "scope": null,
+          "version": 2
+        },
+        {
+          "key": "shop.payments.card_enabled",
+          "scope": "branch:park-station",
+          "version": 1
+        },
+        {
+          "key": "shop.orders.daily_limit",
+          "scope": "branch:park-station",
+          "version": 4
+        }
+      ],
+      "key": "shop.payments.card_enabled",
+      "scope": null,
+      "version": 3
+    },
+    {
+      "name": "each place counts on its own",
+      "history": [
+        {
+          "key": "shop.payments.card_enabled",
+          "scope": null,
+          "version": 1
+        },
+        {
+          "key": "shop.payments.card_enabled",
+          "scope": null,
+          "version": 2
+        },
+        {
+          "key": "shop.payments.card_enabled",
+          "scope": "branch:park-station",
+          "version": 1
+        },
+        {
+          "key": "shop.orders.daily_limit",
+          "scope": "branch:park-station",
+          "version": 4
+        }
+      ],
+      "key": "shop.payments.card_enabled",
+      "scope": "branch:park-station",
+      "version": 2
+    },
+    {
+      "name": "a new place starts at 1",
+      "history": [
+        {
+          "key": "shop.payments.card_enabled",
+          "scope": null,
+          "version": 1
+        },
+        {
+          "key": "shop.payments.card_enabled",
+          "scope": null,
+          "version": 2
+        },
+        {
+          "key": "shop.payments.card_enabled",
+          "scope": "branch:park-station",
+          "version": 1
+        },
+        {
+          "key": "shop.orders.daily_limit",
+          "scope": "branch:park-station",
+          "version": 4
+        }
+      ],
+      "key": "shop.payments.card_enabled",
+      "scope": "branch:mbare",
+      "version": 1
+    },
+    {
+      "name": "another key is separate",
+      "history": [
+        {
+          "key": "shop.payments.card_enabled",
+          "scope": null,
+          "version": 1
+        },
+        {
+          "key": "shop.payments.card_enabled",
+          "scope": null,
+          "version": 2
+        },
+        {
+          "key": "shop.payments.card_enabled",
+          "scope": "branch:park-station",
+          "version": 1
+        },
+        {
+          "key": "shop.orders.daily_limit",
+          "scope": "branch:park-station",
+          "version": 4
+        }
+      ],
+      "key": "shop.orders.daily_limit",
+      "scope": null,
+      "version": 1
     }
   ],
   "change_digests": [
@@ -949,6 +1476,36 @@
       "key": "shop.payouts.cool_off_seconds",
       "value": 7200,
       "digest": "sha256:e5c4e8b305d9fc01b67112d5a3241d44da84473095a80120112beaa141ddac24"
+    },
+    {
+      "name": "place, money",
+      "silo_id": "SILO-SHOP",
+      "key": "shop.orders.daily_limit",
+      "scope": "branch:mbare",
+      "value": {
+        "currency": "ZAR",
+        "amount": "50000"
+      },
+      "digest": "sha256:6218ae358ae94b56e6f702f766e370e07d8ec601e244fe917fb094dce1f68188"
+    },
+    {
+      "name": "same value, another place",
+      "silo_id": "SILO-SHOP",
+      "key": "shop.orders.daily_limit",
+      "scope": "branch:park-station",
+      "value": {
+        "currency": "ZAR",
+        "amount": "50000"
+      },
+      "digest": "sha256:96ead413d8b55f05fae6bf28ef2ce336b2145c95a4134e8165f037cfe0cfb4ef"
+    },
+    {
+      "name": "clearing a place",
+      "silo_id": "SILO-SHOP",
+      "key": "shop.orders.daily_limit",
+      "scope": "branch:mbare",
+      "value": null,
+      "digest": "sha256:b8102ce7f334ba99796cbff01d352fed618800aa5e6280fd6c34438697412d4b"
     }
   ],
   "secret_keys": [

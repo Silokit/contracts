@@ -439,7 +439,10 @@ SETTING_KEY = re.compile(r"^[a-z][a-z0-9_]{0,31}(\.[a-z][a-z0-9_]{0,47}){1,3}$")
 RESERVED_OWNERS = ("silokit", "core", "security", "ledger", "payment")
 VAULT_REF = re.compile(r"^vault://[A-Za-z0-9/_.-]+$")
 SETTING_TYPES = ("integer", "boolean", "string", "string_list", "money", "duration_seconds", "secret_ref")
-LAYERS = ("default", "application", "silo")
+LAYERS = ("default", "application", "silo", "scope")
+OVERRIDE_LAYERS = ("application", "silo", "scope")
+SCOPE_TYPE = re.compile(r"^[a-z][a-z0-9_]{0,31}$")
+SCOPE_REF = re.compile(r"^([a-z][a-z0-9_]{0,31}):([a-z0-9][a-z0-9-]{0,63})$")
 SAFE_PATTERN = re.compile(r"^(?!.*\(\?)(?!.*\\[1-9kpPbB])[^\n]{1,200}$")  # no lookaround, flags, backreferences or \b
 
 
@@ -467,7 +470,13 @@ def check_definition(d):
     """A definition is consistent: bounds in order, a usable pattern, and its default a valid value."""
     setting_key(d["key"])
     t = d["type"]
-    if t not in SETTING_TYPES or any(l not in ("application", "silo") for l in d["overridable_at"]):
+    if t not in SETTING_TYPES or any(l not in OVERRIDE_LAYERS for l in d["overridable_at"]):
+        raise RuleViolation("VALIDATION_FAILED")
+    # D51: `scope` is overridable exactly when the definition names a scope type; secret_ref is never scoped.
+    scoped = "scope" in d["overridable_at"]
+    if scoped != ("scope_type" in d):
+        raise RuleViolation("VALIDATION_FAILED")
+    if scoped and (t == "secret_ref" or not isinstance(d["scope_type"], str) or not SCOPE_TYPE.match(d["scope_type"])):
         raise RuleViolation("VALIDATION_FAILED")
     if t in ("integer", "duration_seconds"):
         if not (_is_int(d["min"]) and _is_int(d["max"]) and d["min"] <= d["max"]):
@@ -518,10 +527,44 @@ def check_value(d, v):
     return v
 
 
-def resolve_setting(d, layers):
+def scope_ref(ref):
+    """(scope_type, id) of a valid scope reference `<type>:<id>` (D51); never a wildcard."""
+    m = SCOPE_REF.match(ref) if isinstance(ref, str) else None
+    if m is None:
+        raise RuleViolation("VALIDATION_FAILED")
+    return m.group(1), m.group(2)
+
+
+def applies_to(d, scope):
+    """Whether a read naming `scope` sees the definition's scope layer: only a place of its own scope type."""
+    if scope is None:
+        return False
+    return "scope" in d["overridable_at"] and scope_ref(scope)[0] == d.get("scope_type")
+
+
+def change_layer(d, scope=None):
+    """The layer a set, clear or rollback changes: `silo` without a scope, `scope` with a place of the
+    definition's scope type. Anything else is refused."""
+    if scope is None:
+        if "silo" not in d["overridable_at"]:
+            raise RuleViolation("VALIDATION_FAILED")
+        return "silo"
+    if not applies_to(d, scope):
+        raise RuleViolation("VALIDATION_FAILED")
+    return "scope"
+
+
+def next_setting_version(history, key, scope=None):
+    """Versions count per (key, scope): 1 for the first change, then one more than the last."""
+    return 1 + max((h["version"] for h in history if h["key"] == key and h.get("scope") == scope), default=0)
+
+
+def resolve_setting(d, layers, scope=None):
     """(value, source): the most specific layer the definition lets override and whose value still fits it;
-    otherwise the default. layers maps application/silo to a value or None."""
-    for layer in ("silo", "application"):
+    otherwise the default. layers maps application/silo/scope to a value or None; the scope layer counts only
+    when the read names a place of the definition's scope type (D51)."""
+    order = (("scope",) if applies_to(d, scope) else ()) + ("silo", "application")
+    for layer in order:
         v = layers.get(layer)
         if v is None or layer not in d["overridable_at"]:
             continue
@@ -532,9 +575,15 @@ def resolve_setting(d, layers):
     return d["default"], "default"
 
 
-def setting_change_digest(silo_id, key, value):
-    """The proposal digest an approved change of type `configuration` is bound to."""
-    return digest({"key": key, "silo_id": silo_id, "value": value})
+def setting_change_digest(silo_id, key, value, scope=None):
+    """The proposal digest an approved change of type `configuration` is bound to. A place's change also
+    binds its scope (D51), so approving a value for one place never approves it for another; a Silo-layer
+    digest is unchanged."""
+    body = {"key": key, "silo_id": silo_id, "value": value}
+    if scope is not None:
+        scope_ref(scope)
+        body["scope"] = scope
+    return digest(body)
 
 
 def _hkdf32(ikm_hex, info):

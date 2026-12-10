@@ -205,11 +205,34 @@ def test_configuration_value(c):
 @pytest.mark.parametrize("c", V("configuration")["resolutions"], ids=name)
 def test_configuration_resolution(c):
     d = CFG()["definitions_by_key"][c["definition"]]
-    assert R.resolve_setting(d, c["layers"]) == (c["value"], c["source"])
+    assert R.resolve_setting(d, c["layers"], c.get("scope")) == (c["value"], c["source"])
+
+@pytest.mark.parametrize("c", V("configuration")["scope_refs"], ids=name)
+def test_configuration_scope_ref(c):
+    if c["valid"]:
+        assert R.scope_ref(c["ref"]) == (c["scope_type"], c["id"])
+    else:
+        raises("VALIDATION_FAILED", lambda: R.scope_ref(c["ref"]))
+
+def test_configuration_scope_ref_vectors_agree_with_the_schema():
+    from conftest import validator
+    v = validator(ROOT / "schemas/configuration/scope-ref.schema.json")
+    for c in CFG()["scope_refs"]:
+        assert v.is_valid(c["ref"]) == c["valid"], c["name"]
+
+@pytest.mark.parametrize("c", V("configuration")["change_layers"], ids=name)
+def test_configuration_change_layer(c):
+    d = CFG()["definitions_by_key"][c["definition"]]
+    out = _outcome(c, lambda: R.change_layer(d, c["scope"]))
+    assert "error" in c or out == c["layer"]
+
+@pytest.mark.parametrize("c", V("configuration")["next_versions"], ids=name)
+def test_configuration_next_version(c):
+    assert R.next_setting_version(c["history"], c["key"], c["scope"]) == c["version"]
 
 @pytest.mark.parametrize("c", V("configuration")["change_digests"], ids=name)
 def test_configuration_change_digest(c):
-    assert R.setting_change_digest(c["silo_id"], c["key"], c["value"]) == c["digest"]
+    assert R.setting_change_digest(c["silo_id"], c["key"], c["value"], c.get("scope")) == c["digest"]
 
 @pytest.mark.parametrize("c", V("configuration")["secret_keys"], ids=name)
 def test_configuration_secret_key(c):

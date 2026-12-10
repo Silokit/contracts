@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Setting version",
-  "description": "One change of a setting's Silo layer, kept (rule configuration.history). value null: the override was cleared.",
-  "x-silokit-version": "0.1.0",
+  "description": "One change of a setting's Silo layer, or of one place's value when `scope` is present, kept (rule configuration.history). Versions count per (key, scope). value null: the override was cleared.",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "version_id": {
@@ -10,6 +10,9 @@
     },
     "silo_id": {
       "$ref": "../common/id-silo.schema.json"
+    },
+    "scope": {
+      "$ref": "scope-ref.schema.json"
     },
     "key": {
       "$ref": "key.schema.json"

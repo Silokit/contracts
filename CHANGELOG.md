@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+**Settings per place (D51, amendment v12.1.18, approved).** Adoption track, front (D40; Rankini's gap G5).
+- `configuration` 0.1.0 → **0.2.0**: new `scope-type`, `scope-ref` (`<scope_type>:<id>`) and `overrides`;
+  `layer` and `override-layer` gain `scope`; `definition` gains `scope_type` (with `scope` in
+  `overridable_at` exactly when named; never on a `secret_ref`); `setting`, `version`, `set-request`,
+  `clear-request` and `rollback-request` gain optional `scope`. *Migration:* breaking only for consumers that
+  switch on `layer`: they meet `scope` only when a definition declares a `scope_type`. Callers that never name a
+  scope see no change.
+- API: `scope` query parameter on `listSettings`, `getSetting` and `listSettingVersions`; new
+  `listSettingOverrides` (`GET /settings/{key}/overrides`). Policy: `setting` gains the attribute `scope`.
+- Event `SettingChanged.v2` (layer and place; still no value). `SettingChanged.v1` keeps its old layer enum,
+  and producers still publish it for Silo-layer changes during the migration.
+- Rules `configuration.layers`, `configuration.history`, `configuration.sensitive` (the digest binds the
+  place; a Silo-layer digest is unchanged) and new `configuration.scope`; reference `scope_ref`,
+  `applies_to`, `change_layer`, `next_setting_version`, and `resolve_setting` and `setting_change_digest`
+  with an optional scope; vectors `scope_refs`, `change_layers`, `next_versions` and more resolutions,
+  definitions and digests.
+
 **Translations and localization (D50, amendment v12.1.17, approved).** Adoption track, front (D47). Additive.
 - New `common/locale` (BCP 47 subset, canonical case).
 - New domain `localization` **0.1.0** (preliminary, Gate 4): `namespace` (`silokit` reserved; modules use

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scope type",
+  "description": "A kind of place inside a Silo that the application names (rank, branch, store). A definition takes values per place of at most one scope type (D51 S2).",
+  "x-silokit-version": "0.2.0",
+  "type": "string",
+  "pattern": "^[a-z][a-z0-9_]{0,31}$"
+}

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Setting",
-  "description": "A definition as one Silo sees it: each layer that has a value, and the resolved value with the layer it came from (rule configuration.layers).",
-  "x-silokit-version": "0.1.0",
+  "description": "A definition as one Silo, or one place in it, sees it: each layer that has a value, and the resolved value with the layer it came from (rule configuration.layers). `scope` is present when the read named a place of the definition's scope type; only then is there a `scope` layer.",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "key": {
@@ -10,6 +10,9 @@
     },
     "silo_id": {
       "$ref": "../common/id-silo.schema.json"
+    },
+    "scope": {
+      "$ref": "scope-ref.schema.json"
     },
     "type": {
       "$ref": "value-type.schema.json"
@@ -29,10 +32,13 @@
       },
       "uniqueItems": true
     },
+    "scope_type": {
+      "$ref": "scope-type.schema.json"
+    },
     "layers": {
       "type": "array",
       "minItems": 1,
-      "maxItems": 3,
+      "maxItems": 4,
       "items": {
         "type": "object",
         "properties": {
@@ -87,5 +93,36 @@
     "value",
     "source"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "not": {
+          "required": [
+            "scope"
+          ]
+        }
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "not": {
+              "const": "scope"
+            }
+          },
+          "layers": {
+            "items": {
+              "properties": {
+                "layer": {
+                  "not": {
+                    "const": "scope"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

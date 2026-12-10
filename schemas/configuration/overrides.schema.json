@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Setting overrides by place",
+  "description": "Every place in the Silo that has its own value for one key (D51 proposal 6), so an admin page can show where a setting differs. Sorted by scope.",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "key": {
+      "$ref": "key.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "scope_type": {
+      "$ref": "scope-type.schema.json"
+    },
+    "overrides": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "$ref": "scope-ref.schema.json"
+          },
+          "value": {
+            "$ref": "value.schema.json"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "updated_at": {
+            "$ref": "../common/timestamp.schema.json"
+          }
+        },
+        "required": [
+          "scope",
+          "value",
+          "version",
+          "updated_at"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "key",
+    "silo_id",
+    "scope_type",
+    "overrides"
+  ],
+  "additionalProperties": false
+}

@@ -666,6 +666,37 @@ fixtures:
 - file: valid/configuration__clear-secret-request__basic.json
   schema: schemas/configuration/clear-secret-request.schema.json
   valid: true
+- file: valid/configuration__definition__scoped.json
+  schema: schemas/configuration/definition.schema.json
+  valid: true
+- file: valid/configuration__setting__place-override.json
+  schema: schemas/configuration/setting.schema.json
+  valid: true
+- file: valid/configuration__version__place-set.json
+  schema: schemas/configuration/version.schema.json
+  valid: true
+- file: valid/configuration__set-request__place.json
+  schema: schemas/configuration/set-request.schema.json
+  valid: true
+- file: valid/configuration__overrides__two-places.json
+  schema: schemas/configuration/overrides.schema.json
+  valid: true
+- file: invalid/configuration__definition__scope-without-type.json
+  schema: schemas/configuration/definition.schema.json
+  valid: false
+  rule: 'the scope layer needs a scope type'
+- file: invalid/configuration__definition__scoped-secret.json
+  schema: schemas/configuration/definition.schema.json
+  valid: false
+  rule: 'secrets are never scoped'
+- file: invalid/configuration__setting__scope-layer-without-scope.json
+  schema: schemas/configuration/setting.schema.json
+  valid: false
+  rule: 'only a read naming a place has a scope layer'
+- file: invalid/configuration__set-request__wildcard-scope.json
+  schema: schemas/configuration/set-request.schema.json
+  valid: false
+  rule: 'a wildcard scope is never accepted'
 - file: invalid/configuration__definition__float-default.json
   schema: schemas/configuration/definition.schema.json
   valid: false

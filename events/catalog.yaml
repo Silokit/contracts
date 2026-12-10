@@ -186,3 +186,9 @@ events:
   scope: silo
   schema: SettingChanged.v1.schema.json
   name_origin: contract-author
+- type: SettingChanged
+  version: 2
+  domain: configuration
+  scope: silo
+  schema: SettingChanged.v2.schema.json
+  name_origin: contract-author

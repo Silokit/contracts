@@ -1,0 +1,19 @@
+{
+  "key": "shop.payments.card_enabled",
+  "silo_id": "SILO-SHOP",
+  "scope_type": "branch",
+  "overrides": [
+    {
+      "scope": "branch:mbare",
+      "value": false,
+      "version": 1,
+      "updated_at": "2026-12-10T08:30:00Z"
+    },
+    {
+      "scope": "branch:park-station",
+      "value": false,
+      "version": 2,
+      "updated_at": "2026-12-10T09:00:00Z"
+    }
+  ]
+}

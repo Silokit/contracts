@@ -1,0 +1,6 @@
+{
+  "key": "shop.payments.card_enabled",
+  "scope": "branch:park-station",
+  "value": false,
+  "reason": "Card machine broken."
+}

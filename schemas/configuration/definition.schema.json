@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Setting definition",
-  "description": "Declared by an application or module at boot, never through the API (D48 G1). Bounds that JSON Schema cannot check (min ≤ max, the default within them, a pattern that compiles) are rule configuration.definition.",
-  "x-silokit-version": "0.1.0",
+  "description": "Declared by an application or module at boot, never through the API (D48 G1). Bounds that JSON Schema cannot check (min ≤ max, the default within them, a pattern that compiles) are rule configuration.definition. A definition lists `scope` in `overridable_at` exactly when it names a `scope_type`; a `secret_ref` is never scoped (D51).",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "key": {
@@ -25,10 +25,13 @@
         "$ref": "override-layer.schema.json"
       },
       "uniqueItems": true,
-      "maxItems": 2
+      "maxItems": 3
     },
     "sensitive": {
       "type": "boolean"
+    },
+    "scope_type": {
+      "$ref": "scope-type.schema.json"
     },
     "min": {
       "type": "integer",
@@ -504,6 +507,39 @@
                 "max_amount"
               ]
             }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "overridable_at"
+        ],
+        "properties": {
+          "overridable_at": {
+            "contains": {
+              "const": "scope"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "scope_type"
+        ],
+        "properties": {
+          "type": {
+            "not": {
+              "const": "secret_ref"
+            }
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "scope_type"
           ]
         }
       }

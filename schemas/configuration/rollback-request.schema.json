@@ -1,12 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Roll a setting back",
-  "description": "A new change that restores the value of an earlier version of the same key.",
-  "x-silokit-version": "0.1.0",
+  "description": "A new change that restores the value of an earlier version of the same key and scope.",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "key": {
       "$ref": "key.schema.json"
+    },
+    "scope": {
+      "$ref": "scope-ref.schema.json"
     },
     "version": {
       "type": "integer",

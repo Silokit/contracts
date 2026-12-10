@@ -1,0 +1,6 @@
+{
+  "key": "shop.payments.card_enabled",
+  "scope": "branch:*",
+  "value": false,
+  "reason": "Everywhere."
+}

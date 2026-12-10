@@ -14,7 +14,11 @@
       "pattern": "^[a-z][a-z0-9_]{0,31}$"
     },
     "layer": {
-      "$ref": "../schemas/configuration/override-layer.schema.json"
+      "type": "string",
+      "enum": [
+        "application",
+        "silo"
+      ]
     },
     "version": {
       "type": "integer",

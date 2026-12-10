@@ -1,12 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Clear a setting",
-  "description": "Removes the Silo override; the next layer applies again.",
-  "x-silokit-version": "0.1.0",
+  "description": "Removes the Silo override, or one place's override when `scope` is given; the next layer applies again.",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "key": {
       "$ref": "key.schema.json"
+    },
+    "scope": {
+      "$ref": "scope-ref.schema.json"
     },
     "reason": {
       "type": "string",

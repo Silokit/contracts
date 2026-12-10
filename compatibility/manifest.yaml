@@ -143,7 +143,7 @@ domains:
     status: preliminary
     open_proposals: []
   configuration:
-    version: 0.1.0
+    version: 0.2.0
     foundation_v1_required: false
     implementing_gate: 4
     status: preliminary

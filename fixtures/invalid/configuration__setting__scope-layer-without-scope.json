@@ -1,0 +1,28 @@
+{
+  "key": "shop.payments.card_enabled",
+  "silo_id": "SILO-SHOP",
+  "type": "boolean",
+  "description": "Card payments offered.",
+  "sensitive": false,
+  "overridable_at": [
+    "silo",
+    "scope"
+  ],
+  "scope_type": "branch",
+  "layers": [
+    {
+      "layer": "default",
+      "value": true,
+      "version": null,
+      "updated_at": null
+    },
+    {
+      "layer": "scope",
+      "value": false,
+      "version": 1,
+      "updated_at": "2026-12-10T09:00:00Z"
+    }
+  ],
+  "value": false,
+  "source": "scope"
+}
