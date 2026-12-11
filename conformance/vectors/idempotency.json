@@ -51,5 +51,58 @@
       "incoming_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "outcome": "IDEMPOTENCY_IN_PROGRESS"
     }
+  ],
+  "atomic_cases": [
+    {
+      "name": "new key, the work succeeds: stored with the effect",
+      "existing": null,
+      "incoming_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "work_succeeds": true,
+      "outcome": "execute",
+      "work_runs": true,
+      "record_after": "completed"
+    },
+    {
+      "name": "new key, the work fails or is refused: nothing recorded",
+      "existing": null,
+      "incoming_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "work_succeeds": false,
+      "outcome": "execute",
+      "work_runs": true,
+      "record_after": null
+    },
+    {
+      "name": "after a failed attempt the key is free: runs again",
+      "existing": null,
+      "incoming_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "work_succeeds": true,
+      "outcome": "execute",
+      "work_runs": true,
+      "record_after": "completed"
+    },
+    {
+      "name": "same request completed: replayed, the work does not run",
+      "existing": {
+        "request_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "completed"
+      },
+      "incoming_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "work_succeeds": true,
+      "outcome": "return_stored_result",
+      "work_runs": false,
+      "record_after": "completed"
+    },
+    {
+      "name": "changed request under the same key",
+      "existing": {
+        "request_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "completed"
+      },
+      "incoming_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "work_succeeds": true,
+      "outcome": "IDEMPOTENCY_CONFLICT",
+      "work_runs": false,
+      "record_after": "completed"
+    }
   ]
 }

@@ -87,6 +87,8 @@ An application with its own tables (§8) also shows, against a real Core:
 6. its rows commit and roll back with their audit records and outbox events;
 7. under one Silo's context, no statement sees or writes another Silo's application rows;
 8. UPDATE and DELETE on an append-only table fail.
+9. an idempotent unit of work (§8 point 8) run twice with the same key and request has one effect and returns the
+   same result; a changed request under the key is `IDEMPOTENCY_CONFLICT`; a failed attempt leaves no record.
 
 ## 8. Application tables
 
@@ -122,3 +124,18 @@ databases, beside SiloKit's, in the same transactions (spec 3.2).
    application.events).
 7. **Erasure and restore.** A Silo restore covers the application's tables. When PERSON erasure is built, an
    application whose tables hold `person_id` registers an eraser as modules do.
+8. **Idempotency.** Approved with [D55](https://github.com/Silokit/docs/blob/main/decisions.md#d55) (amendment
+   v12.1.22). A unit of work that must have one effect per client request runs through
+   `SiloWork::runIdempotent($context, $operation, $key, $request, $work)`:
+   - Its operation is named `app:<id>:<name>`. Its record is keyed by the Silo, the context's principal, the
+     operation and the key's hash; an application acting as its integration principal puts the person in the
+     key or the request.
+   - The record is claimed, the work run, and its result stored and committed in the unit's one transaction
+     (rule idempotency.atomic-completion). A duplicate replays the stored result without running the work; a
+     concurrent one waits for the first. A changed request under the key is `IDEMPOTENCY_CONFLICT`.
+   - A failed or refused attempt rolls back with its claim, so the key runs again.
+   - The work returns a JSON document, and the first call and every replay return it decoded the same way. It
+     holds identifiers and statuses, never a grant, token or code.
+   - Only work whose every effect is in the Silo's database. A call to a provider keeps claim, call, complete
+     and reconciliation.
+   - Records are kept 90 days after completion (rule idempotency.retention).

@@ -81,6 +81,12 @@ def test_hash_rejects_floats():
 def test_idempotency(c):
     assert R.idempotency_outcome(c["existing"], c["incoming_hash"]) == c["outcome"]
 
+
+@pytest.mark.parametrize("c", V("idempotency")["atomic_cases"], ids=name)
+def test_idempotency_atomic(c):
+    assert R.atomic_attempt(c["existing"], c["incoming_hash"], c["work_succeeds"]) == {
+        "outcome": c["outcome"], "work_runs": c["work_runs"], "record_after": c["record_after"]}
+
 @pytest.mark.parametrize("c", V("policy-evaluation")["cases"], ids=name)
 def test_policy(c):
     assert R.evaluate_policy(V("policy-evaluation")["rules"], c["request"]) == c["effect"]

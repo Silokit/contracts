@@ -293,6 +293,20 @@ def idempotency_outcome(existing, incoming_hash):
             "needs_reconciliation": "IDEMPOTENCY_IN_PROGRESS"}.get(existing["status"], "return_stored_result")
 
 
+def atomic_attempt(existing, incoming_hash, work_succeeds):
+    """D55: an idempotent unit of work whose record commits in the same transaction as its effect.
+
+    `existing` is the committed record for the key, if any (a concurrent duplicate waits on the record's key
+    until the first commits or rolls back, so it only ever sees a committed record or none). A failed or
+    refused attempt rolls back with its claim and leaves no record, so the same key runs again.
+    """
+    if existing is not None:
+        return {"outcome": idempotency_outcome(existing, incoming_hash), "work_runs": False,
+                "record_after": existing["status"]}
+    return {"outcome": "execute", "work_runs": True,
+            "record_after": "completed" if work_succeeds else None}
+
+
 # ---- policy ----
 def evaluate_policy(rules, request):
     def holds(c):

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+**Idempotency inside an application's unit of work (D55, amendment v12.1.22, approved).** Adoption track
+T1.3, front (D40; Rankini's gap G15). Additive; no schema or domain version changes.
+- Rule `idempotency.atomic-completion` adds the atomic form: a failed or refused attempt leaves no record, and a
+  concurrent duplicate waits for the first and replays it. Reference `atomic_attempt`, vectors
+  `idempotency.json` `atomic_cases`.
+- `docs/framework-integration.md` §8 point 8 "Idempotency" (`SiloWork::runIdempotent`, operations
+  `app:<id>:<name>`); §7 conformance point 9.
+
 **Reading, replacing and removing a recovery email (D54, amendment v12.1.21, approved).** Adoption track,
 front (D40; Rankini's gap G14). Additive, except that replacing an existing email now needs a code to the phone.
 - `authentication` 0.1.0 → **0.2.0**:
