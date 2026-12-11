@@ -3193,7 +3193,7 @@ paths:
       - Authentication
       operationId: startSession
       summary: Sign in with a verified sign-in grant
-      description: The first sign-in with a phone creates the PERSON with auth_ref silokit:phone (rule authentication.phone-unique). New devices follow rule authentication.new-device.
+      description: The first sign-in with a phone creates the PERSON with auth_ref silokit.phone (rule authentication.phone-unique). New devices follow rule authentication.new-device.
       x-silokit-action: START_SESSION
       x-silokit-action-class: administrative
       x-silokit-gate: 4

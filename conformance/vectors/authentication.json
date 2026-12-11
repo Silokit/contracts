@@ -1493,7 +1493,7 @@
       "name": "phone subject",
       "subject": "aus_01JF0000000000000000000001",
       "auth_ref": {
-        "provider": "silokit:phone",
+        "provider": "silokit.phone",
         "subject": "aus_01JF0000000000000000000001"
       }
     },

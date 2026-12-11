@@ -12,7 +12,7 @@ Framework-specific details (service names, configuration keys) belong to each in
 
 The application authenticates its own users, its own way (passwords, one-time codes, social sign-in), or
 through `module-auth`, which does the same hand-off ([D52](https://github.com/Silokit/docs/blob/main/decisions.md#d52):
-phone sign-in, purpose-bound codes, sessions, devices and recovery; `auth_ref` provider `silokit:phone`). The
+phone sign-in, purpose-bound codes, sessions, devices and recovery; `auth_ref` provider `silokit.phone`). The
 integration turns the result into the contract's `identity/authenticated-principal`, which Core then
 resolves (spec 3.3).
 

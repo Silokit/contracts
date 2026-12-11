@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Phone sign-in subject",
-  "description": "The `subject` of a PERSON's `auth_ref` with provider `silokit:phone` (D52 A3). Issued once by module-auth and never changed, not even when the phone changes. Never derived from the phone number.",
+  "description": "The `subject` of a PERSON's `auth_ref` with provider `silokit.phone` (D52 A3). Issued once by module-auth and never changed, not even when the phone changes. Never derived from the phone number.",
   "x-silokit-version": "0.1.0",
   "type": "string",
   "pattern": "^aus_[0-9A-HJKMNP-TV-Z]{26}$"

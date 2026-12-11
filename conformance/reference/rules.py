@@ -1012,7 +1012,7 @@ from datetime import timedelta
 AUTH_PURPOSE = re.compile(r"^(sign_in|step_up|new_device|recovery|guardian_consent|[a-z][a-z0-9_]{0,31}:[a-z][a-z0-9_]{0,47})$")
 AUTH_BUILTIN = ("sign_in", "step_up", "new_device", "recovery", "guardian_consent")
 AUTH_KEY_USES = ("fingerprint", "code", "token", "access", "seal")
-PHONE_PROVIDER = "silokit:phone"
+PHONE_PROVIDER = "silokit.phone"
 # Actions reserved to module-auth's own flows, and the purpose each needs.
 AUTH_ACTIONS = {"auth.sign_in": "sign_in", "auth.recovery_email.set": "recovery", "auth.recovery.email": "recovery",
                 "auth.recovery.complete": "recovery"}
