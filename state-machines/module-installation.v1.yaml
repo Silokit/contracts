@@ -1,6 +1,6 @@
 machine: module-installation
 title: Module installation
-version: 1.0.0-rc.1
+version: 1.0.0-rc.2
 origin: contract-author design; the spec does not define this lifecycle
 initial: requested
 terminal:

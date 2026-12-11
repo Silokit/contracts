@@ -139,6 +139,28 @@ fixtures:
   schema: schemas/module/silokit-config.schema.json
   valid: false
   rule: '21.2'
+- file: valid/module__silokit-config__application-tables.json
+  schema: schemas/module/silokit-config.schema.json
+  valid: true
+- file: valid/module__silokit-config__application-id-only.json
+  schema: schemas/module/silokit-config.schema.json
+  valid: true
+- file: invalid/module__silokit-config__application-bad-id.json
+  schema: schemas/module/silokit-config.schema.json
+  valid: false
+  rule: application.tables (id)
+- file: invalid/module__silokit-config__migrations-without-id.json
+  schema: schemas/module/silokit-config.schema.json
+  valid: false
+  rule: application.migrations (needs id)
+- file: invalid/module__silokit-config__migrations-outside-project.json
+  schema: schemas/module/silokit-config.schema.json
+  valid: false
+  rule: application.migrations (inside the project)
+- file: invalid/module__silokit-config__migrations-absolute.json
+  schema: schemas/module/silokit-config.schema.json
+  valid: false
+  rule: application.migrations (relative path)
 - file: valid/event__envelope__order-created.json
   schema: schemas/event/envelope.schema.json
   valid: true

@@ -18,7 +18,7 @@ domains:
     status: release_candidate
     open_proposals: []
   module:
-    version: 1.0.0-rc.1
+    version: 1.0.0-rc.2
     foundation_v1_required: true
     implementing_gate: 1
     status: release_candidate

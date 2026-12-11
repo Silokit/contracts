@@ -1,0 +1,320 @@
+{
+  "description": "Rules application.* (D53, amendment v12.1.20): application ids, the application rules on a migration's text (beyond Core's additive rules), the tables check after a migration, and application events. Reasons are `reason:object`, sorted; an empty list conforms.",
+  "ids": [
+    {
+      "name": "plain",
+      "id": "rankini",
+      "valid": true
+    },
+    {
+      "name": "digits and underscore",
+      "id": "faka_iaction2",
+      "valid": true
+    },
+    {
+      "name": "capital",
+      "id": "Rankini",
+      "valid": false
+    },
+    {
+      "name": "leading digit",
+      "id": "2rank",
+      "valid": false
+    },
+    {
+      "name": "one letter",
+      "id": "r",
+      "valid": false
+    },
+    {
+      "name": "too long",
+      "id": "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "valid": false
+    },
+    {
+      "name": "dash",
+      "id": "rank-ini",
+      "valid": false
+    },
+    {
+      "name": "SiloKit's prefix",
+      "id": "silokit",
+      "valid": false
+    },
+    {
+      "name": "a module's name",
+      "id": "ecommerce",
+      "valid": false
+    },
+    {
+      "name": "starts with a module's name",
+      "id": "auth_extra",
+      "valid": false
+    },
+    {
+      "name": "contains a module's name, not at the start",
+      "id": "myauth",
+      "valid": true
+    }
+  ],
+  "statements": [
+    {
+      "name": "own table, protected, with the Silo default",
+      "id": "rankini",
+      "sql": "CREATE TABLE rankini_orders (silo_id text NOT NULL DEFAULT silokit_current_silo(), order_id text PRIMARY KEY, status text NOT NULL);\nSELECT silokit_protect_table('rankini_orders');",
+      "violations": []
+    },
+    {
+      "name": "append-only own table",
+      "id": "rankini",
+      "sql": "CREATE TABLE rankini_order_events (silo_id text NOT NULL DEFAULT silokit_current_silo(), event_id text PRIMARY KEY, order_id text NOT NULL REFERENCES rankini_orders (order_id) ON DELETE RESTRICT);\nSELECT silokit_protect_table('rankini_order_events');\nSELECT silokit_append_only('rankini_order_events');",
+      "violations": []
+    },
+    {
+      "name": "own indexes, named and unnamed",
+      "id": "rankini",
+      "sql": "CREATE UNIQUE INDEX rankini_orders_status ON rankini_orders (status);\nCREATE INDEX ON rankini_orders (order_id);",
+      "violations": []
+    },
+    {
+      "name": "own table schema-qualified in public",
+      "id": "rankini",
+      "sql": "CREATE TABLE public.rankini_x (silo_id text);",
+      "violations": []
+    },
+    {
+      "name": "backfill between own tables",
+      "id": "rankini",
+      "sql": "UPDATE rankini_orders SET status = 'open' FROM rankini_order_events WHERE rankini_order_events.order_id = rankini_orders.order_id;",
+      "violations": []
+    },
+    {
+      "name": "comments are ignored",
+      "id": "rankini",
+      "sql": "-- ALTER TABLE silokit_silos ADD COLUMN x int\nCREATE TABLE rankini_y (silo_id text);",
+      "violations": []
+    },
+    {
+      "name": "table without the prefix",
+      "id": "rankini",
+      "sql": "CREATE TABLE orders (silo_id text);",
+      "violations": [
+        "prefix:orders"
+      ]
+    },
+    {
+      "name": "another schema",
+      "id": "rankini",
+      "sql": "CREATE TABLE other.rankini_x (silo_id text);",
+      "violations": [
+        "prefix:other"
+      ]
+    },
+    {
+      "name": "sequence and function without the prefix",
+      "id": "rankini",
+      "sql": "CREATE SEQUENCE rk_ids;\nCREATE FUNCTION next_rk() RETURNS bigint LANGUAGE sql AS $$ SELECT nextval('rk_ids') $$;",
+      "violations": [
+        "prefix:next_rk",
+        "prefix:rk_ids"
+      ]
+    },
+    {
+      "name": "altering SiloKit's outbox",
+      "id": "rankini",
+      "sql": "ALTER TABLE silokit_outbox_messages ADD COLUMN rankini_flag int;",
+      "violations": [
+        "outside:silokit_outbox_messages"
+      ]
+    },
+    {
+      "name": "writing a module's table",
+      "id": "rankini",
+      "sql": "INSERT INTO ecommerce_journals (journal_id) VALUES ('x');",
+      "violations": [
+        "outside:ecommerce_journals"
+      ]
+    },
+    {
+      "name": "reading SiloKit's tables",
+      "id": "rankini",
+      "sql": "INSERT INTO rankini_orders SELECT * FROM silokit_silos;",
+      "violations": [
+        "outside:silokit_silos"
+      ]
+    },
+    {
+      "name": "a trigger on SiloKit's audit records",
+      "id": "rankini",
+      "sql": "CREATE TRIGGER rankini_t BEFORE UPDATE ON silokit_audit_records FOR EACH ROW EXECUTE FUNCTION rankini_f();",
+      "violations": [
+        "outside:silokit_audit_records"
+      ]
+    },
+    {
+      "name": "a trigger calling a Core function",
+      "id": "rankini",
+      "sql": "CREATE TRIGGER rankini_t BEFORE UPDATE ON rankini_orders FOR EACH ROW EXECUTE FUNCTION silokit_audit_is_append_only();",
+      "violations": [
+        "outside:silokit_audit_is_append_only"
+      ]
+    },
+    {
+      "name": "protecting a table that is not its own",
+      "id": "rankini",
+      "sql": "SELECT silokit_append_only('silokit_policy_documents');",
+      "violations": [
+        "outside:silokit_policy_documents"
+      ]
+    },
+    {
+      "name": "setting the Silo itself",
+      "id": "rankini",
+      "sql": "SELECT set_config('silokit.silo_id', 'SILO-OTHER', true);",
+      "violations": [
+        "outside:silokit.silo_id"
+      ]
+    },
+    {
+      "name": "SET LOCAL of the Silo",
+      "id": "rankini",
+      "sql": "SET LOCAL silokit.silo_id = 'SILO-OTHER';",
+      "violations": [
+        "outside:silokit.silo_id"
+      ]
+    },
+    {
+      "name": "grants are the operator's",
+      "id": "rankini",
+      "sql": "GRANT SELECT ON rankini_orders TO PUBLIC;",
+      "violations": [
+        "grant"
+      ]
+    },
+    {
+      "name": "no schemas, extensions or roles",
+      "id": "rankini",
+      "sql": "CREATE SCHEMA rankini_s;\nCREATE EXTENSION pgcrypto;\nCREATE ROLE rankini_r;",
+      "violations": [
+        "forbidden:extension",
+        "forbidden:role",
+        "forbidden:schema"
+      ]
+    },
+    {
+      "name": "another application's table",
+      "id": "faka",
+      "sql": "ALTER TABLE rankini_orders ADD COLUMN x int;",
+      "violations": [
+        "outside:rankini_orders"
+      ]
+    },
+    {
+      "name": "an invalid id is refused before anything",
+      "id": "silokit",
+      "sql": "CREATE TABLE silokit_x (silo_id text);",
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "tables": [
+    {
+      "name": "own tables with silo_id and protection",
+      "id": "rankini",
+      "tables": [
+        {
+          "table": "rankini_orders",
+          "silo_id": true,
+          "protected": true
+        },
+        {
+          "table": "silokit_silos",
+          "silo_id": false,
+          "protected": false
+        }
+      ],
+      "violations": []
+    },
+    {
+      "name": "own table without silo_id",
+      "id": "rankini",
+      "tables": [
+        {
+          "table": "rankini_people",
+          "silo_id": false,
+          "protected": false
+        }
+      ],
+      "violations": [
+        "silo_id:rankini_people"
+      ]
+    },
+    {
+      "name": "own table not protected",
+      "id": "rankini",
+      "tables": [
+        {
+          "table": "rankini_orders",
+          "silo_id": true,
+          "protected": false
+        },
+        {
+          "table": "rankini_users",
+          "silo_id": true,
+          "protected": true
+        }
+      ],
+      "violations": [
+        "unprotected:rankini_orders"
+      ]
+    },
+    {
+      "name": "other owners' tables are not the application's concern",
+      "id": "rankini",
+      "tables": [
+        {
+          "table": "configuration_values",
+          "silo_id": true,
+          "protected": false
+        }
+      ],
+      "violations": []
+    }
+  ],
+  "events": [
+    {
+      "name": "own event",
+      "id": "rankini",
+      "event_type": "OrderHandedOver",
+      "producer": "app:rankini",
+      "valid": true
+    },
+    {
+      "name": "another producer",
+      "id": "rankini",
+      "event_type": "OrderHandedOver",
+      "producer": "module:ecommerce",
+      "valid": false
+    },
+    {
+      "name": "another application",
+      "id": "rankini",
+      "event_type": "OrderHandedOver",
+      "producer": "app:faka",
+      "valid": false
+    },
+    {
+      "name": "a SiloKit catalogue type",
+      "id": "rankini",
+      "event_type": "OrderCreated",
+      "producer": "app:rankini",
+      "valid": false
+    },
+    {
+      "name": "a badly formed type",
+      "id": "rankini",
+      "event_type": "order.handed_over",
+      "producer": "app:rankini",
+      "valid": false
+    }
+  ]
+}

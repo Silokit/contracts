@@ -67,7 +67,8 @@ with their effect.
 
 ## 6. What an integration must not do
 
-- Read or write SiloKit tables directly, or open its own connections to Silo databases.
+- Read or write SiloKit tables, a module's tables or another application's directly, or open its own
+  connections to Silo databases (the application's own tables are reached through Core's unit of work, §8).
 - Hold secrets in code or configuration files; it reads them through Core's vault references.
 - Cache membership, Policy decisions or Silo resolution beyond what Core itself allows.
 - Depend on Core internals that are not public interfaces.
@@ -81,3 +82,43 @@ An integration conforms when its own test suite shows, against a real Core:
 3. a Policy denial through the framework-native path is denied and audited;
 4. an application error mapping keeps every contract code's meaning;
 5. outbox messages reach the bus at least once, and a duplicate delivery has no second effect.
+
+An application with its own tables (§8) also shows, against a real Core:
+6. its rows commit and roll back with their audit records and outbox events;
+7. under one Silo's context, no statement sees or writes another Silo's application rows;
+8. UPDATE and DELETE on an append-only table fail.
+
+## 8. Application tables
+
+Approved with [D53](https://github.com/Silokit/docs/blob/main/decisions.md#d53) (amendment v12.1.20). An
+application keeps its own business records (orders, their events, its own identifiers) in the Silo
+databases, beside SiloKit's, in the same transactions (spec 3.2).
+
+1. **Id.** `silokit.yaml` names the application's `id`. It is the same value as the integration's
+   application id (auth_refs `app:<id>`). It names the migrations' namespace `app:<id>` and the database
+   prefix `<id>_`, and is never `silokit`, a SiloKit module's name, or one of those followed by `_` (rule
+   application.tables).
+2. **Migrations.** `application.migrations` names a directory of `NNNN_name.sql` files. Core's operations run
+   them on each Silo placement in namespace `app:<id>` (rule application.migrations):
+   - They are add-only, as every SiloKit migration is.
+   - Every object they create starts with `<id>_`.
+   - They name nothing outside that prefix, other than `silokit_current_silo()`, `silokit_protect_table()`
+     and `silokit_append_only()` on the application's own tables.
+   - They never set the Silo, grant or revoke, or create schemas, extensions or roles.
+   - Every table they leave has `silo_id` and Core's forced Silo isolation (`silokit_protect_table`).
+   There are no application migrations in the Hub; data that spans Silos goes in a `platform` Silo.
+3. **Unit of work.** Application code reaches its tables only inside Core's Silo unit of work for a resolved
+   `SiloContext` (the same one modules use). The transaction's connection is the approved adapter for the
+   application's own tables (spec §2.10). Inside it:
+   - row-level security is set to the context's Silo;
+   - Policy is read in the transaction;
+   - audit records and outbox events commit or roll back with the rows.
+4. **Append-only.** A table that must never change after insert calls `silokit_append_only()`, which refuses
+   UPDATE, DELETE and TRUNCATE whatever the grants (rule application.append-only).
+5. **Policy and audit.** The application authorizes its operations through the unit of work, on resource
+   types that start with `<id>_`, and records audit for them itself. Core does not audit application SQL.
+6. **Events.** The application's events go through the transaction's outbox with `producer: app:<id>` and
+   scope `silo`. Their types are not SiloKit's catalogued ones, and the application owns their schemas (rule
+   application.events).
+7. **Erasure and restore.** A Silo restore covers the application's tables. When PERSON erasure is built, an
+   application whose tables hold `person_id` registers an eraser as modules do.

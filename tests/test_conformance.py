@@ -474,3 +474,39 @@ def test_auth_codes_grants_and_tokens_never_appear_in_events():
             props = set(_load(ROOT / "events" / e["schema"])["properties"])
             assert not props & {"code", "grant", "phone", "email", "token", "device_id", "refresh", "access"}, e["type"]
             assert not [p for p in props for pat in never if re.search(pat, p)], e["type"]
+
+
+# ---- application tables (D53) ----
+APV = V("application")
+CATALOG_TYPES = {e["type"] for e in load(ROOT / "events/catalog.yaml")["events"]}
+
+@pytest.mark.parametrize("c", APV["ids"], ids=name)
+def test_application_id(c):
+    if c["valid"]:
+        assert R.check_application_id(c["id"]) == c["id"]
+    else:
+        raises("VALIDATION_FAILED", lambda: R.check_application_id(c["id"]))
+
+@pytest.mark.parametrize("c", APV["statements"], ids=name)
+def test_application_statements(c):
+    out = _outcome(c, lambda: R.application_statement_violations(c["id"], c["sql"]))
+    assert "error" in c or out == c["violations"]
+
+@pytest.mark.parametrize("c", APV["tables"], ids=name)
+def test_application_tables(c):
+    assert R.application_table_violations(c["id"], c["tables"]) == c["violations"]
+
+@pytest.mark.parametrize("c", APV["events"], ids=name)
+def test_application_events(c):
+    run = lambda: R.check_application_event(c["id"], c["event_type"], c["producer"], CATALOG_TYPES)
+    run() if c["valid"] else raises("VALIDATION_FAILED", run)
+
+def test_reserved_application_ids_cover_every_module_with_tables():
+    # A module's table prefix can never be an application's: every Silo or Hub migration's tables start with a reserved name.
+    import pathlib
+    sdk = ROOT.parent / "sdk" / "php"
+    if not sdk.is_dir():
+        pytest.skip("SDK checkout not beside contracts")
+    for sql in sdk.glob("module-*/database/migrations/*/*.sql"):
+        for t in re.findall(r"CREATE TABLE (?:IF NOT EXISTS )?(\w+)", sql.read_text(), re.I):
+            assert t.split("_")[0] in R.RESERVED_APPLICATION_IDS, f"{sql.name}: {t}"

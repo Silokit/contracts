@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "silokit.yaml application configuration",
   "description": "real_money cannot be switched on by application configuration. Enablement is a separate signed record (security/real-money-enablement).",
-  "x-silokit-version": "1.0.0-rc.1",
+  "x-silokit-version": "1.0.0-rc.2",
   "x-silokit-proposals": [
     "F6"
   ],
@@ -17,16 +17,31 @@
         "name": {
           "type": "string"
         },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,30}$",
+          "description": "The application's id (D53): its migrations' namespace `app:<id>` and its database prefix `<id>_`. The same value as the integration's application id (auth_ref `app:<id>`). Not `silokit`, nor a SiloKit module's name, nor one followed by `_` (rule application.tables)."
+        },
         "source_directory": {
           "type": "string",
           "pattern": "^src/"
+        },
+        "migrations": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[A-Za-z0-9_./-]+$",
+          "description": "The application's Silo migrations directory, relative to the project (D53; rule application.migrations). Needs `id`."
         }
       },
       "required": [
         "name",
         "source_directory"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "dependentRequired": {
+        "migrations": [
+          "id"
+        ]
+      }
     },
     "real_money": {
       "const": false

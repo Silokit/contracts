@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+**Application tables in the Silo databases (D53, amendment v12.1.20, approved).** Adoption track, front (D40;
+Rankini's gap G13). Additive.
+- `module` 1.0.0-rc.1 → **1.0.0-rc.2**: `silokit-config` gains optional `application.id` and
+  `application.migrations` (which needs `id`). Every existing `silokit.yaml` stays valid.
+- Rules `application.tables`, `application.migrations`, `application.append-only`, `application.events`, with
+  reference functions (`check_application_id`, `application_statement_violations`,
+  `application_table_violations`, `check_application_event`) and vectors (`conformance/vectors/application.json`).
+- `docs/framework-integration.md`: new §8 "Application tables"; §6 names modules' and other applications'
+  tables; §7 conformance points 6–8.
+
 **Phone sign-in, purpose-bound codes, sessions, devices and recovery (D52, amendment v12.1.19, approved).**
 Adoption track, front (D40; Rankini's gap G6). Additive.
 - New domain `authentication` **0.1.0** (preliminary, Gate 4): identifiers (`chl_`, `ses_`, `arc_`, `aus_`,

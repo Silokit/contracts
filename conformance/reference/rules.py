@@ -1255,3 +1255,107 @@ def phone_auth_ref(subject):
     if not re.match(r"^aus_[0-9A-HJKMNP-TV-Z]{26}$", subject):
         raise RuleViolation("VALIDATION_FAILED")
     return {"provider": PHONE_PROVIDER, "subject": subject}
+
+
+# ---- application tables (D53, rules application.*) ----
+
+APPLICATION_ID = re.compile(r"^[a-z][a-z0-9_]{1,30}$")
+# Names an application id may not take, nor start with followed by "_": SiloKit's own prefix and its modules'
+# names, so that `<id>_` can never reach a SiloKit or module table.
+RESERVED_APPLICATION_IDS = frozenset([
+    "silokit", "app", "pg", "core", "agent", "auth", "backup", "cache", "channels", "communication", "communications",
+    "configuration", "content", "context", "conversation", "database", "deploy", "disaster", "domain", "ecommerce",
+    "evidence", "gateway", "gigs", "infrastructure", "launch", "localization", "memory", "networking", "observability",
+    "platform", "security", "storage", "workflow",
+])
+# Core functions an application migration may call; their table argument must still be its own.
+APPLICATION_CORE_FUNCTIONS = frozenset(["silokit_current_silo", "silokit_protect_table", "silokit_append_only"])
+
+_APP_NAME = r'((?:"[^"]+"|[A-Za-z_][\w$]*)(?:\.(?:"[^"]+"|[A-Za-z_][\w$]*))*)'
+_APP_CREATE = re.compile(r"\bCREATE\s+(?:OR\s+REPLACE\s+)?(?:UNIQUE\s+)?(?:TEMP(?:ORARY)?\s+)?"
+                         r"(MATERIALIZED\s+VIEW|TABLE|SEQUENCE|TYPE|DOMAIN|FUNCTION|PROCEDURE|TRIGGER|INDEX|VIEW|POLICY|SCHEMA|EXTENSION|ROLE)\s+"
+                         r"(?:CONCURRENTLY\s+)?(?:IF\s+NOT\s+EXISTS\s+)?" + _APP_NAME, re.I)
+_APP_FORBIDDEN_KINDS = {"SCHEMA", "EXTENSION", "ROLE"}
+_APP_REFERENCE = re.compile(r"(?=\b(ALTER\s+(?:TABLE|SEQUENCE|TYPE|FUNCTION|INDEX|VIEW)(?:\s+ONLY)?(?:\s+IF\s+EXISTS)?|INSERT\s+INTO|UPDATE|REFERENCES|ON|FROM|JOIN|INTO|EXECUTE\s+(?:FUNCTION|PROCEDURE))\s+"
+                            + _APP_NAME + ")", re.I)
+_APP_KEYWORDS = {"DELETE", "UPDATE", "INSERT", "CONFLICT", "COMMIT", "TABLE", "ONLY", "EACH", "LATERAL", "SELECT", "ROW", "STATEMENT",
+                 "CASCADE", "SET", "TRUNCATE", "IF", "COLUMN", "SEQUENCE", "TYPE", "FUNCTION", "ALL", "NOT", "ON", "NULL", "RESTRICT",
+                 "NO", "ACTION", "DEFAULT", "VALUES", "SCHEMA", "INDEX", "VIEW"}
+_APP_CORE_CALL = re.compile(r"\b(silokit_protect_table|silokit_append_only)\s*\(\s*'([^']*)'", re.I)
+_APP_GRANT = re.compile(r"^\s*(GRANT|REVOKE)\b", re.I | re.M)
+_APP_SILOKIT_CALL = re.compile(r"\b(silokit_\w+)\s*\(", re.I)
+_APP_SILO_SETTING = re.compile(r"\bset_config\s*\(\s*'silokit\.|\bSET\s+(?:LOCAL\s+|SESSION\s+)?silokit\.|\bRESET\s+silokit\.", re.I)
+
+
+def check_application_id(app_id):
+    """Rule application.tables: the application's id names its namespace (`app:<id>`) and its prefix (`<id>_`)."""
+    if not isinstance(app_id, str) or not APPLICATION_ID.match(app_id):
+        raise RuleViolation("VALIDATION_FAILED")
+    if app_id in RESERVED_APPLICATION_IDS or any(app_id.startswith(r + "_") for r in RESERVED_APPLICATION_IDS):
+        raise RuleViolation("VALIDATION_FAILED")
+    return app_id
+
+
+def _app_object(name):
+    """The object a (possibly qualified, possibly quoted) name points at, lower-cased: `public.x` is `x`;
+    `t.col` (a column) is `t`; any other schema stays as written, so it fails the prefix."""
+    parts = [p.strip('"').lower() for p in re.findall(r'"[^"]+"|[^.]+', name)]
+    if len(parts) > 1 and parts[0] == "public":
+        parts = parts[1:]
+    return parts[0]
+
+
+def application_statement_violations(app_id, sql):
+    """Rule application.tables, on a migration's text, beyond Core's additive rules: every object it creates
+    starts with `<id>_`; it names no object outside that prefix (other than Core's isolation functions), calls
+    no other `silokit_` function and never sets the Silo itself; no schemas, extensions, roles or grants. Returns sorted `reason:object` strings; empty when it conforms."""
+    check_application_id(app_id)
+    prefix = app_id + "_"
+    text = re.sub(r"^\s*--.*$", "", sql, flags=re.M)
+    found = set()
+    for m in _APP_CREATE.finditer(text):
+        kind = re.sub(r"\s+", " ", m.group(1).upper())
+        name = _app_object(m.group(2))
+        if kind in _APP_FORBIDDEN_KINDS:
+            found.add("forbidden:" + kind.lower())
+        elif not (kind == "INDEX" and name.upper() == "ON") and not name.startswith(prefix):
+            found.add("prefix:" + name)
+    for m in _APP_REFERENCE.finditer(text):
+        name = _app_object(m.group(2))
+        if name.upper() in _APP_KEYWORDS or name in APPLICATION_CORE_FUNCTIONS or name.startswith(prefix):
+            continue
+        found.add("outside:" + name)
+    for m in _APP_CORE_CALL.finditer(text):
+        if not _app_object(m.group(2)).startswith(prefix):
+            found.add("outside:" + _app_object(m.group(2)))
+    for m in _APP_SILOKIT_CALL.finditer(text):
+        if m.group(1).lower() not in APPLICATION_CORE_FUNCTIONS:
+            found.add("outside:" + m.group(1).lower())
+    if _APP_SILO_SETTING.search(text):
+        found.add("outside:silokit.silo_id")
+    if _APP_GRANT.search(text):
+        found.add("grant")
+    return sorted(found)
+
+
+def application_table_violations(app_id, tables):
+    """Rule application.tables, on the database after a migration: every table with the application's prefix
+    has `silo_id` and Core's forced isolation. `tables`: [{table, silo_id, protected}]."""
+    check_application_id(app_id)
+    found = set()
+    for t in tables:
+        if not t["table"].startswith(app_id + "_"):
+            continue
+        if not t["silo_id"]:
+            found.add("silo_id:" + t["table"])
+        elif not t["protected"]:
+            found.add("unprotected:" + t["table"])
+    return sorted(found)
+
+
+def check_application_event(app_id, event_type, producer, catalog_types):
+    """Rule application.events: an application's event names it as producer (`app:<id>`) and is not one of
+    SiloKit's catalogued types."""
+    check_application_id(app_id)
+    if producer != "app:" + app_id or event_type in catalog_types or not re.match(r"^[A-Z][A-Za-z0-9]+$", event_type):
+        raise RuleViolation("VALIDATION_FAILED")
