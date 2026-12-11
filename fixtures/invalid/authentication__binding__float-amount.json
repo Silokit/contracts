@@ -1,0 +1,10 @@
+{
+  "action": "rankini.handshake.confirm",
+  "resource_ref": "trip:TR-1042",
+  "amount": {
+    "amount": 50.0,
+    "currency": "ZAR"
+  },
+  "session_id": "ses_01JF0000000000000000000001",
+  "scope": "rank:park-station"
+}

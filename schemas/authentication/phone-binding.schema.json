@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phone binding",
+  "description": "Sealed view: never the number. A retired binding is a phone moved away by recovery.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "subject": {
+      "$ref": "subject.schema.json"
+    },
+    "phone_fingerprint": {
+      "$ref": "fingerprint.schema.json"
+    },
+    "masked_phone": {
+      "type": "string",
+      "maxLength": 20
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "retired"
+      ]
+    },
+    "verified_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "person_id",
+    "subject",
+    "phone_fingerprint",
+    "masked_phone",
+    "status",
+    "verified_at"
+  ],
+  "additionalProperties": false
+}

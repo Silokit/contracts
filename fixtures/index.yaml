@@ -856,3 +856,83 @@ fixtures:
   schema: schemas/identity/set-preferred-locale-request.schema.json
   valid: false
   rule: 'localization.tag: canonical BCP 47'
+- file: valid/authentication__binding__handshake.json
+  schema: schemas/authentication/binding.schema.json
+  valid: true
+- file: valid/authentication__challenge-request__sign-in.json
+  schema: schemas/authentication/challenge-request.schema.json
+  valid: true
+- file: valid/authentication__challenge-request__meal.json
+  schema: schemas/authentication/challenge-request.schema.json
+  valid: true
+- file: valid/authentication__challenge__issued.json
+  schema: schemas/authentication/challenge.schema.json
+  valid: true
+- file: valid/authentication__session__active.json
+  schema: schemas/authentication/session.schema.json
+  valid: true
+- file: valid/authentication__device__pending.json
+  schema: schemas/authentication/device.schema.json
+  valid: true
+- file: valid/authentication__phone-binding__active.json
+  schema: schemas/authentication/phone-binding.schema.json
+  valid: true
+- file: valid/authentication__recovery-request__attested.json
+  schema: schemas/authentication/recovery-request.schema.json
+  valid: true
+- file: valid/authentication__recovery-request__self-service.json
+  schema: schemas/authentication/recovery-request.schema.json
+  valid: true
+- file: valid/authentication__recovery__awaiting-approval.json
+  schema: schemas/authentication/recovery.schema.json
+  valid: true
+- file: valid/authentication__code-policy__rankini.json
+  schema: schemas/authentication/code-policy.schema.json
+  valid: true
+- file: valid/authentication__answer-request__no.json
+  schema: schemas/authentication/answer-request.schema.json
+  valid: true
+- file: invalid/authentication__challenge__with-code.json
+  schema: schemas/authentication/challenge.schema.json
+  valid: false
+  rule: 'authentication.code-secrecy: never the code'
+- file: invalid/authentication__phone-binding__with-number.json
+  schema: schemas/authentication/phone-binding.schema.json
+  valid: false
+  rule: 'never the number'
+- file: invalid/authentication__challenge-request__local-number.json
+  schema: schemas/authentication/challenge-request.schema.json
+  valid: false
+  rule: 'E.164 only'
+- file: invalid/authentication__challenge-request__whatsapp-delivery.json
+  schema: schemas/authentication/challenge-request.schema.json
+  valid: false
+  rule: 'codes leave by SMS or email (D52 A6)'
+- file: invalid/authentication__challenge-request__bare-purpose.json
+  schema: schemas/authentication/challenge-request.schema.json
+  valid: false
+  rule: 'application purposes are namespaced'
+- file: invalid/authentication__binding__float-amount.json
+  schema: schemas/authentication/binding.schema.json
+  valid: false
+  rule: 'minor units only'
+- file: invalid/authentication__session__multi-factor.json
+  schema: schemas/authentication/session.schema.json
+  valid: false
+  rule: 'code sign-in is single_factor (D52 A13)'
+- file: invalid/authentication__recovery-request__attested-without-evidence.json
+  schema: schemas/authentication/recovery-request.schema.json
+  valid: false
+  rule: 'attested recovery needs evidence'
+- file: invalid/authentication__code-policy__three-digits.json
+  schema: schemas/authentication/code-policy.schema.json
+  valid: false
+  rule: 'authentication.challenge-limits: at least 4 digits'
+- file: invalid/authentication__code-policy__long-access.json
+  schema: schemas/authentication/code-policy.schema.json
+  valid: false
+  rule: 'access tokens live at most 15 minutes'
+- file: invalid/authentication__recovery-decision-request__names-approver.json
+  schema: schemas/authentication/recovery-decision-request.schema.json
+  valid: false
+  rule: 'the server records who decided'

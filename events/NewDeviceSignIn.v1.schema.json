@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NewDeviceSignIn v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "description": "A sign-in from a new device or channel; \"was it you?\" was sent.",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "$ref": "../schemas/authentication/session-id.schema.json"
+    },
+    "person_id": {
+      "$ref": "../schemas/common/id-person.schema.json"
+    },
+    "device_ref": {
+      "$ref": "../schemas/authentication/device-ref.schema.json"
+    },
+    "channel": {
+      "$ref": "../schemas/authentication/channel.schema.json"
+    },
+    "mode": {
+      "$ref": "../schemas/authentication/new-device-mode.schema.json"
+    }
+  },
+  "required": [
+    "session_id",
+    "person_id",
+    "device_ref",
+    "channel",
+    "mode"
+  ],
+  "additionalProperties": false
+}

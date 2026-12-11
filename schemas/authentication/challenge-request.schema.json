@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Issue a challenge",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "purpose": {
+      "$ref": "purpose.schema.json"
+    },
+    "binding": {
+      "$ref": "binding.schema.json"
+    },
+    "target": {
+      "$ref": "challenge-target.schema.json"
+    },
+    "delivery": {
+      "$ref": "delivery.schema.json"
+    },
+    "locale": {
+      "$ref": "../common/locale.schema.json"
+    }
+  },
+  "required": [
+    "purpose",
+    "binding",
+    "target",
+    "delivery"
+  ],
+  "additionalProperties": false
+}

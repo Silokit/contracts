@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Approve or reject an attested recovery",
+  "description": "By a principal other than the one who requested it, before the deadline.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": [
+        "approve",
+        "reject"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "decision",
+    "reason"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChallengeIssued v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "description": "A challenge was issued. Never the code or the recipient.",
+  "type": "object",
+  "properties": {
+    "challenge_id": {
+      "$ref": "../schemas/authentication/challenge-id.schema.json"
+    },
+    "purpose": {
+      "$ref": "../schemas/authentication/purpose.schema.json"
+    },
+    "binding_digest": {
+      "$ref": "../schemas/common/sha256.schema.json"
+    },
+    "delivery": {
+      "$ref": "../schemas/authentication/delivery.schema.json"
+    },
+    "target_fingerprint": {
+      "$ref": "../schemas/authentication/fingerprint.schema.json"
+    }
+  },
+  "required": [
+    "challenge_id",
+    "purpose",
+    "binding_digest",
+    "delivery",
+    "target_fingerprint"
+  ],
+  "additionalProperties": false
+}

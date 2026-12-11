@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sign in by channel assertion",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "assertion": {
+      "$ref": "channel-assertion.schema.json"
+    },
+    "audience": {
+      "$ref": "audience.schema.json"
+    },
+    "device_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 256
+    }
+  },
+  "required": [
+    "assertion",
+    "audience",
+    "device_id"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Code policy",
+  "description": "The effective values. Each is a module-configuration setting `auth.<name>` within these bounds (D52 A12).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "code_length": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 10
+    },
+    "code_ttl_seconds": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 600
+    },
+    "max_attempts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "failed_block_seconds": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 86400
+    },
+    "lock_after_failed_challenges": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "lock_window_seconds": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 86400
+    },
+    "lock_seconds": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 86400
+    },
+    "grant_ttl_seconds": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 600
+    },
+    "access_ttl_seconds": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 900
+    },
+    "new_device_mode": {
+      "$ref": "new-device-mode.schema.json"
+    },
+    "suspicious_lock_seconds": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 86400
+    },
+    "retired_phone_block_seconds": {
+      "type": "integer",
+      "minimum": 86400,
+      "maximum": 31536000
+    },
+    "recovery_deadline_seconds": {
+      "type": "integer",
+      "minimum": 3600,
+      "maximum": 604800
+    }
+  },
+  "required": [
+    "code_length",
+    "code_ttl_seconds",
+    "max_attempts",
+    "failed_block_seconds",
+    "lock_after_failed_challenges",
+    "lock_window_seconds",
+    "lock_seconds",
+    "grant_ttl_seconds",
+    "access_ttl_seconds",
+    "new_device_mode",
+    "suspicious_lock_seconds",
+    "retired_phone_block_seconds",
+    "recovery_deadline_seconds"
+  ],
+  "additionalProperties": false
+}

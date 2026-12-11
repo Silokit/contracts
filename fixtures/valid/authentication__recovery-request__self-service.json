@@ -1,0 +1,5 @@
+{
+  "path": "self_service",
+  "recovery_email": "thandi@example.com",
+  "new_phone": "+27821234568"
+}

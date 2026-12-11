@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DeviceDisowned v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "description": "The person answered no: the device's sessions are revoked and new sign-ins are locked.",
+  "type": "object",
+  "properties": {
+    "person_id": {
+      "$ref": "../schemas/common/id-person.schema.json"
+    },
+    "device_ref": {
+      "$ref": "../schemas/authentication/device-ref.schema.json"
+    },
+    "sessions_revoked": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "locked_until": {
+      "$ref": "../schemas/common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "person_id",
+    "device_ref",
+    "sessions_revoked",
+    "locked_until"
+  ],
+  "additionalProperties": false
+}

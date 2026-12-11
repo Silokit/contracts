@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PhoneBindingMoved v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "description": "Recovery moved a PERSON's phone binding; the PERSON and subject are unchanged.",
+  "type": "object",
+  "properties": {
+    "person_id": {
+      "$ref": "../schemas/common/id-person.schema.json"
+    },
+    "subject": {
+      "$ref": "../schemas/authentication/subject.schema.json"
+    },
+    "from_fingerprint": {
+      "$ref": "../schemas/authentication/fingerprint.schema.json"
+    },
+    "to_fingerprint": {
+      "$ref": "../schemas/authentication/fingerprint.schema.json"
+    },
+    "recovery_id": {
+      "$ref": "../schemas/authentication/recovery-id.schema.json"
+    }
+  },
+  "required": [
+    "person_id",
+    "subject",
+    "from_fingerprint",
+    "to_fingerprint",
+    "recovery_id"
+  ],
+  "additionalProperties": false
+}

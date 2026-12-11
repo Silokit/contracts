@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recovery path",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "enum": [
+    "self_service",
+    "attested"
+  ]
+}

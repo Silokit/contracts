@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Authentication assurance",
+  "description": "Code sign-in and channel assertions are possession of one phone: `single_factor` (D52 A13). The authenticated-principal enum is unchanged.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "enum": [
+    "single_factor"
+  ]
+}

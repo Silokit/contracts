@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Refresh a session",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "refresh": {
+      "$ref": "refresh-token.schema.json"
+    }
+  },
+  "required": [
+    "refresh"
+  ],
+  "additionalProperties": false
+}

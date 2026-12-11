@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prove the recovery email",
+  "description": "A `recovery` grant bound `{action: auth.recovery.email, resource_ref: <recovery_id>}`.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "grant": {
+      "$ref": "grant-token.schema.json"
+    }
+  },
+  "required": [
+    "grant"
+  ],
+  "additionalProperties": false
+}

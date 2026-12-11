@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Consume a grant",
+  "description": "The action the application is about to perform. Atomic and once (D52 A5).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "grant": {
+      "$ref": "grant-token.schema.json"
+    },
+    "purpose": {
+      "$ref": "purpose.schema.json"
+    },
+    "binding": {
+      "$ref": "binding.schema.json"
+    }
+  },
+  "required": [
+    "grant",
+    "purpose",
+    "binding"
+  ],
+  "additionalProperties": false
+}

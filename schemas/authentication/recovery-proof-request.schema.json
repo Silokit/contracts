@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Record the application's proof",
+  "description": "The application checked its own proof (Rankini: the last order) and says whether it held. Refused proof rejects the recovery.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "accepted": {
+      "type": "boolean"
+    },
+    "proof_kind": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}$"
+    }
+  },
+  "required": [
+    "accepted",
+    "proof_kind"
+  ],
+  "additionalProperties": false
+}

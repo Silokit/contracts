@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Issue limits",
+  "description": "Challenges admitted per window (rule authentication.challenge-limits). Settings `auth.limits.<name>`.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "per_target_hour": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "per_target_day": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
+    "per_ip_minute": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "per_scope_minute": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "global_minute": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "persons_per_device": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    }
+  },
+  "required": [
+    "per_target_hour",
+    "per_target_day",
+    "per_ip_minute",
+    "per_scope_minute",
+    "global_minute",
+    "persons_per_device"
+  ],
+  "additionalProperties": false
+}

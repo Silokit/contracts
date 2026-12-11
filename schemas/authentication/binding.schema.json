@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Challenge binding",
+  "description": "What a challenge authorises. Its digest (rule authentication.challenge-binding) is stored with the challenge and its grant; consuming the grant with any other binding is refused.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "action": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}(\\.[a-z][a-z0-9_]{0,47}){1,3}$"
+    },
+    "resource_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "amount": {
+      "$ref": "../common/money.schema.json"
+    },
+    "channel": {
+      "$ref": "channel.schema.json"
+    },
+    "audience": {
+      "$ref": "audience.schema.json"
+    },
+    "session_id": {
+      "$ref": "session-id.schema.json"
+    },
+    "scope": {
+      "$ref": "../configuration/scope-ref.schema.json"
+    },
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    }
+  },
+  "required": [
+    "action"
+  ],
+  "additionalProperties": false
+}

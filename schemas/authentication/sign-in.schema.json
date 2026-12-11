@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signed in",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "session": {
+      "$ref": "session.schema.json"
+    },
+    "tokens": {
+      "$ref": "token-pair.schema.json"
+    },
+    "first_sign_in": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "session",
+    "tokens",
+    "first_sign_in"
+  ],
+  "additionalProperties": false
+}

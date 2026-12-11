@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Set the recovery email",
+  "description": "The grant is a `recovery` grant for an email target, bound `{action: auth.recovery_email.set, session_id}`. The email is the challenge's own target, never resent here.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "grant": {
+      "$ref": "grant-token.schema.json"
+    },
+    "session_id": {
+      "$ref": "session-id.schema.json"
+    }
+  },
+  "required": [
+    "grant",
+    "session_id"
+  ],
+  "additionalProperties": false
+}

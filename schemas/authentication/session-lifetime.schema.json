@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Session lifetime",
+  "description": "How long a session lives without sign-in, per audience and channel. Setting `auth.session.<audience>.<channel>`.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "audience": {
+      "$ref": "audience.schema.json"
+    },
+    "channel": {
+      "$ref": "channel.schema.json"
+    },
+    "seconds": {
+      "type": "integer",
+      "minimum": 300,
+      "maximum": 7776000
+    }
+  },
+  "required": [
+    "audience",
+    "channel",
+    "seconds"
+  ],
+  "additionalProperties": false
+}

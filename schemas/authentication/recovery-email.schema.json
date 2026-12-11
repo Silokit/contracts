@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recovery email",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "masked_email": {
+      "type": "string",
+      "maxLength": 254
+    },
+    "email_fingerprint": {
+      "$ref": "fingerprint.schema.json"
+    },
+    "verified_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "masked_email",
+    "email_fingerprint",
+    "verified_at"
+  ],
+  "additionalProperties": false
+}

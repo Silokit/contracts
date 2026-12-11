@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Session",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "$ref": "session-id.schema.json"
+    },
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "audience": {
+      "$ref": "audience.schema.json"
+    },
+    "channel": {
+      "$ref": "channel.schema.json"
+    },
+    "device_ref": {
+      "$ref": "device-ref.schema.json"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "code",
+        "channel_assertion"
+      ]
+    },
+    "status": {
+      "$ref": "session-status.schema.json"
+    },
+    "authentication_assurance": {
+      "$ref": "assurance.schema.json"
+    },
+    "authenticated_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "expires_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "revoked_reason": {
+      "anyOf": [
+        {
+          "$ref": "revoke-reason.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "session_id",
+    "person_id",
+    "audience",
+    "channel",
+    "device_ref",
+    "method",
+    "status",
+    "authentication_assurance",
+    "authenticated_at",
+    "expires_at",
+    "created_at",
+    "revoked_reason"
+  ],
+  "additionalProperties": false
+}

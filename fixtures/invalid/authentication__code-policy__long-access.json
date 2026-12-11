@@ -1,0 +1,15 @@
+{
+  "code_length": 4,
+  "code_ttl_seconds": 300,
+  "max_attempts": 3,
+  "failed_block_seconds": 600,
+  "lock_after_failed_challenges": 5,
+  "lock_window_seconds": 3600,
+  "lock_seconds": 900,
+  "grant_ttl_seconds": 120,
+  "access_ttl_seconds": 3600,
+  "new_device_mode": "notify",
+  "suspicious_lock_seconds": 1800,
+  "retired_phone_block_seconds": 7776000,
+  "recovery_deadline_seconds": 86400
+}

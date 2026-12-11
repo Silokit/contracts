@@ -1,3 +1,4 @@
+import re
 import pytest
 import rules as R
 from conftest import ROOT, load
@@ -351,3 +352,125 @@ def test_format_datetime(c):
 def test_money_is_never_floating_point():
     raises("VALIDATION_FAILED", lambda: R.format_money("12.34", "ZAR", CLDR["locales"]["en-ZA"], REGISTRY))
     raises("VALIDATION_FAILED", lambda: R.format_money("100", "XXX", CLDR["locales"]["en-ZA"], REGISTRY))
+
+
+# ---- authentication (D52) ----
+AV = V("authentication")
+AKEY = lambda use: R.auth_key(AV["master_key"], use)
+
+@pytest.mark.parametrize("c", AV["keys"], ids=name)
+def test_auth_key(c):
+    out = _outcome(c, lambda: R.auth_key(AV["master_key"], c["use"]))
+    assert "error" in c or out == c["key"]
+
+@pytest.mark.parametrize("c", AV["fingerprints"], ids=name)
+def test_auth_fingerprint(c):
+    out = _outcome(c, lambda: R.auth_fingerprint(AKEY("fingerprint"), c["kind"], c["value"]))
+    assert "error" in c or out == c["fingerprint"]
+
+@pytest.mark.parametrize("c", AV["code_hashes"], ids=name)
+def test_auth_code_hash(c):
+    assert R.code_hash(AKEY("code"), c["challenge_id"], c["code"]) == c["hash"]
+
+@pytest.mark.parametrize("c", AV["token_hashes"], ids=name)
+def test_auth_token_hash(c):
+    assert R.token_hash(AKEY("token"), c["token"]) == c["hash"]
+
+@pytest.mark.parametrize("c", AV["codes"], ids=name)
+def test_auth_code_from_bytes(c):
+    out = _outcome(c, lambda: R.code_from_bytes(c["random"], c["length"]))
+    assert "error" in c or out == c["code"]
+
+@pytest.mark.parametrize("c", AV["bindings"], ids=name)
+def test_auth_binding(c):
+    out = _outcome(c, lambda: R.binding_digest(c["purpose"], c["binding"]))
+    assert "error" in c or out == c["digest"]
+
+def test_auth_binding_vectors_agree_with_the_schemas():
+    from conftest import validator
+    purpose, binding = validator(ROOT / "schemas/authentication/purpose.schema.json"), validator(ROOT / "schemas/authentication/binding.schema.json")
+    for c in AV["bindings"]:
+        if "error" not in c:
+            assert purpose.is_valid(c["purpose"]) and binding.is_valid(c["binding"]), c["name"]
+
+@pytest.mark.parametrize("c", AV["targets"], ids=name)
+def test_auth_challenge_target(c):
+    _outcome(c, lambda: R.check_challenge_target(c["purpose"], c["target"], c["delivery"], c["recovery_status"]))
+
+@pytest.mark.parametrize("c", AV["attempts"], ids=name)
+def test_auth_attempt(c):
+    out = _outcome(c, lambda: R.challenge_after_attempt(c["challenge"], c["correct"], c["now"]))
+    assert "error" in c or out == c["result"]
+
+@pytest.mark.parametrize("c", AV["target_states"], ids=name)
+def test_auth_target_state(c):
+    assert R.target_state(c["failures"], c["now"], AV["policy"]) == c["result"]
+
+@pytest.mark.parametrize("c", AV["windows"], ids=name)
+def test_auth_window(c):
+    assert R.window_admits(c["admitted_at"], c["now"], c["window_seconds"], c["limit"]) == c["admits"]
+
+def test_auth_limit_windows_name_every_rate_limit():
+    from conftest import load as _load
+    limits = _load(ROOT / "schemas/authentication/limits.schema.json")["properties"]
+    assert set(AV["limit_windows"]) == set(limits) - {"persons_per_device"} and AV["limit_windows"] == R.LIMIT_WINDOWS
+
+@pytest.mark.parametrize("c", AV["code_policies"], ids=name)
+def test_auth_code_policy(c):
+    from conftest import validator
+    _outcome(c, lambda: R.check_code_policy(c["policy"]))
+    assert validator(ROOT / "schemas/authentication/code-policy.schema.json").is_valid(c["policy"]) == ("error" not in c)
+
+@pytest.mark.parametrize("c", AV["grants"], ids=name)
+def test_auth_grant(c):
+    out = _outcome(c, lambda: R.consume_grant(c["grant"], c["purpose"], c["binding"], c["now"]))
+    assert "error" in c or out["binding_digest"] == c["grant"]["binding_digest"]
+
+def test_auth_access_token_is_reproducible_and_its_claims_match_the_schema():
+    from conftest import validator
+    t = AV["access_tokens"]
+    assert R.access_token(AKEY("access"), t["kid"], t["claims"]) == t["token"]
+    assert validator(ROOT / "schemas/authentication/access-claims.schema.json").is_valid(t["claims"])
+
+@pytest.mark.parametrize("c", AV["access_tokens"]["verifications"], ids=name)
+def test_auth_access_verification(c):
+    run = lambda: R.verify_access(AKEY("access"), c["token"], c["audience"], c["now"])
+    if c["valid"]:
+        assert run()["sub"] == AV["access_tokens"]["claims"]["sub"]
+    else:
+        raises("UNAUTHENTICATED", run)
+
+@pytest.mark.parametrize("c", AV["refreshes"], ids=name)
+def test_auth_refresh(c):
+    out = _outcome(c, lambda: R.refresh_outcome(c["session_status"], c["current_generation"], c["presented_generation"], c["now"], c["expires_at"]))
+    assert "error" in c or out == c["outcome"]
+
+@pytest.mark.parametrize("c", AV["session_starts"], ids=name)
+def test_auth_session_start(c):
+    assert R.session_start(c["mode"], c["device_status"], c["has_other_trusted_device"], c["suspicious"]) == c["result"]
+
+@pytest.mark.parametrize("c", AV["suspicious"], ids=name)
+def test_auth_suspicious(c):
+    assert R.suspicious(c["device_status"], c["ip_country"], c["recent_countries"]) == c["suspicious"]
+
+@pytest.mark.parametrize("c", AV["answers"], ids=name)
+def test_auth_answer(c):
+    _outcome(c, lambda: R.answer_allowed(c["answering"], c["target"]))
+
+@pytest.mark.parametrize("c", AV["recovery_decisions"], ids=name)
+def test_auth_recovery_decision(c):
+    _outcome(c, lambda: R.recovery_decide(c["recovery"], c["decided_by"], c["now"]))
+
+@pytest.mark.parametrize("c", AV["auth_refs"], ids=name)
+def test_auth_phone_auth_ref(c):
+    out = _outcome(c, lambda: R.phone_auth_ref(c["subject"]))
+    assert "error" in c or out == c["auth_ref"]
+
+def test_auth_codes_grants_and_tokens_never_appear_in_events():
+    from conftest import load as _load
+    never = _load(ROOT / "security/never-log.json")["forbidden_field_name_patterns"]
+    for e in _load(ROOT / "events/catalog.yaml")["events"]:
+        if e["domain"] == "authentication":
+            props = set(_load(ROOT / "events" / e["schema"])["properties"])
+            assert not props & {"code", "grant", "phone", "email", "token", "device_id", "refresh", "access"}, e["type"]
+            assert not [p for p in props for pat in never if re.search(pat, p)], e["type"]

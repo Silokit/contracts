@@ -1,0 +1,10 @@
+{
+  "purpose": "handshake",
+  "binding": {
+    "action": "rankini.handshake.confirm"
+  },
+  "target": {
+    "session_id": "ses_01JF0000000000000000000001"
+  },
+  "delivery": "sms"
+}

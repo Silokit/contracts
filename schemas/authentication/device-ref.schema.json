@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Device reference",
+  "description": "The fingerprint of the opaque device identifier the integration supplies (kind `device`). The identifier itself is never stored.",
+  "x-silokit-version": "0.1.0",
+  "$ref": "fingerprint.schema.json"
+}

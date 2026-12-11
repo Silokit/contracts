@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Account recovery",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "recovery_id": {
+      "$ref": "recovery-id.schema.json"
+    },
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "path": {
+      "$ref": "recovery-path.schema.json"
+    },
+    "status": {
+      "$ref": "recovery-status.schema.json"
+    },
+    "masked_new_phone": {
+      "type": "string",
+      "maxLength": 20
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "../common/id-storage-object.schema.json"
+      }
+    },
+    "requested_by": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "decided_by": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "deadline": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "completed_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "recovery_id",
+    "person_id",
+    "path",
+    "status",
+    "masked_new_phone",
+    "evidence",
+    "requested_by",
+    "decided_by",
+    "deadline",
+    "created_at",
+    "completed_at"
+  ],
+  "additionalProperties": false
+}

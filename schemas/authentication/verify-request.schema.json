@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Verify a challenge",
+  "description": "A one-time code. Compared in constant time with its keyed hash; never logged (rule authentication.code-secrecy).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "pattern": "^[0-9]{4,10}$"
+    }
+  },
+  "required": [
+    "code"
+  ],
+  "additionalProperties": false
+}

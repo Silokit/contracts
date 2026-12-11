@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phone number",
+  "description": "E.164. Only ever in a request, or sealed at rest; never in a response, event, log or URL.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "pattern": "^\\+[1-9][0-9]{6,14}$"
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Session tokens",
+  "description": "Credentials: returned once, never logged, never stored in clear. The access token is an HS256 JWS whose claims are `access-claims` (rule authentication.access-tokens).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "$ref": "session-id.schema.json"
+    },
+    "session_status": {
+      "$ref": "session-status.schema.json"
+    },
+    "access": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "expires_at": {
+          "$ref": "../common/timestamp.schema.json"
+        }
+      },
+      "required": [
+        "token",
+        "expires_at"
+      ],
+      "additionalProperties": false
+    },
+    "refresh": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "$ref": "refresh-token.schema.json"
+        },
+        "expires_at": {
+          "$ref": "../common/timestamp.schema.json"
+        }
+      },
+      "required": [
+        "token",
+        "expires_at"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "session_id",
+    "session_status",
+    "access",
+    "refresh"
+  ],
+  "additionalProperties": false
+}

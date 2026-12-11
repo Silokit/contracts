@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Access token claims",
+  "description": "No roles, PERSONAs or Silo: Core resolves those live on every request (D52 A8).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "iss": {
+      "const": "silokit"
+    },
+    "sub": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "sid": {
+      "$ref": "session-id.schema.json"
+    },
+    "aud": {
+      "$ref": "audience.schema.json"
+    },
+    "chn": {
+      "$ref": "channel.schema.json"
+    },
+    "dev": {
+      "$ref": "device-ref.schema.json"
+    },
+    "sst": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "active"
+      ]
+    },
+    "amr": {
+      "$ref": "assurance.schema.json"
+    },
+    "auth_time": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "iat": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exp": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "iss",
+    "sub",
+    "sid",
+    "aud",
+    "chn",
+    "dev",
+    "sst",
+    "amr",
+    "auth_time",
+    "iat",
+    "exp"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recovery status",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "enum": [
+    "requested",
+    "awaiting_email",
+    "awaiting_proof",
+    "awaiting_approval",
+    "ready",
+    "completed",
+    "rejected",
+    "expired"
+  ]
+}

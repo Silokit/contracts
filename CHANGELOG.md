@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+**Phone sign-in, purpose-bound codes, sessions, devices and recovery (D52, amendment v12.1.19, approved).**
+Adoption track, front (D40; Rankini's gap G6). Additive.
+- New domain `authentication` **0.1.0** (preliminary, Gate 4): identifiers (`chl_`, `ses_`, `arc_`, `aus_`,
+  grants `grt_`, refresh tokens `rft_`), `fingerprint`, `phone`, `purpose` (built-ins and `<application>:<name>`),
+  `channel`, `audience`, `assurance`, `delivery`, `binding`, `challenge-target`, `challenge-request`, `challenge`,
+  `verify-request`, `grant`, `consume-grant-request`, `consumed-grant`, `session-request`, `channel-assertion`,
+  `assertion-session-request`, `session`, `token-pair`, `sign-in`, `refresh-request`, `revoke-request`,
+  `access-claims`, `device`, `answer-request`, `new-device-mode`, `phone-binding`, `recovery-email-request`,
+  `recovery-email`, `recovery-request`, `recovery`, recovery step and decision requests, `code-policy`, `limits`,
+  `session-lifetime`.
+- State machines `challenge`, `session`, `account-recovery`.
+- Events (Hub): `PhoneVerified`, `PhoneBindingMoved`, `ChallengeIssued`, `ChallengeFailed`, `ChallengeLocked`,
+  `SessionStarted`, `SessionRevoked`, `RefreshReuseDetected`, `NewDeviceSignIn`, `DeviceDisowned`,
+  `RecoveryRequested`, `RecoveryApproved`, `RecoveryRejected`, `RecoveryCompleted`. None carries a code, grant,
+  token, phone or email.
+- API under `/auth/*` (tag Authentication), called by the application's integration service principal.
+- Rules `authentication.*` with reference functions (`auth_key`, `auth_fingerprint`, `code_hash`, `token_hash`,
+  `code_from_bytes`, `binding_digest`, `check_challenge_target`, `challenge_after_attempt`, `target_state`,
+  `window_admits`, `check_code_policy`, `consume_grant`, `access_token`, `verify_access`, `refresh_outcome`,
+  `suspicious`, `session_start`, `answer_allowed`, `recovery_decide`, `phone_auth_ref`) and vectors.
+- `docs/framework-integration.md` §1: an application may authenticate through `module-auth`.
+
 **Settings per place (D51, amendment v12.1.18, approved).** Adoption track, front (D40; Rankini's gap G5).
 - `configuration` 0.1.0 → **0.2.0**: new `scope-type`, `scope-ref` (`<scope_type>:<id>`) and `overrides`;
   `layer` and `override-layer` gain `scope`; `definition` gains `scope_type` (with `scope` in

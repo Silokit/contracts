@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Challenge target",
+  "description": "Where the code goes. Which target each purpose takes is rule authentication.challenge-targets.",
+  "x-silokit-version": "0.1.0",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "phone": {
+          "$ref": "phone.schema.json"
+        }
+      },
+      "required": [
+        "phone"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "format": "email"
+        }
+      },
+      "required": [
+        "email"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "$ref": "session-id.schema.json"
+        }
+      },
+      "required": [
+        "session_id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "person_id": {
+          "$ref": "../common/id-person.schema.json"
+        }
+      },
+      "required": [
+        "person_id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "recovery_id": {
+          "$ref": "recovery-id.schema.json"
+        }
+      },
+      "required": [
+        "recovery_id"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

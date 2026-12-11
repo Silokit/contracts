@@ -1,0 +1,12 @@
+{
+  "purpose": "rankini:meal",
+  "binding": {
+    "action": "rankini.meal.collect",
+    "resource_ref": "order:OR-77",
+    "session_id": "ses_01JF0000000000000000000001"
+  },
+  "target": {
+    "session_id": "ses_01JF0000000000000000000001"
+  },
+  "delivery": "sms"
+}

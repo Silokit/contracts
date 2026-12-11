@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Session identifier",
+  "description": "Opaque identifier: prefix \"ses_\" followed by a ULID.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "pattern": "^ses_[0-9A-HJKMNP-TV-Z]{26}$"
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChallengeFailed v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "description": "A challenge ended without verification.",
+  "type": "object",
+  "properties": {
+    "challenge_id": {
+      "$ref": "../schemas/authentication/challenge-id.schema.json"
+    },
+    "purpose": {
+      "$ref": "../schemas/authentication/purpose.schema.json"
+    },
+    "target_fingerprint": {
+      "$ref": "../schemas/authentication/fingerprint.schema.json"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "attempts_exhausted",
+        "expired"
+      ]
+    }
+  },
+  "required": [
+    "challenge_id",
+    "purpose",
+    "target_fingerprint",
+    "reason"
+  ],
+  "additionalProperties": false
+}

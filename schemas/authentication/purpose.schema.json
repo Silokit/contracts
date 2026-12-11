@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Challenge purpose",
+  "description": "A built-in purpose, or an application's own as `<application>:<name>` (e.g. `rankini:handshake`). A grant for one purpose never satisfies another (rule authentication.challenge-binding).",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "maxLength": 80,
+  "pattern": "^(sign_in|step_up|new_device|recovery|guardian_consent|[a-z][a-z0-9_]{0,31}:[a-z][a-z0-9_]{0,47})$"
+}

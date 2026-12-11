@@ -1003,3 +1003,255 @@ def format_datetime(at, time_zone, style, data):
         else:
             raise RuleViolation("UNSUPPORTED_BY_REFERENCE")
     return "".join(out)
+
+
+# ---- authentication (D52, rules authentication.*) ----
+import base64 as _b64
+from datetime import timedelta
+
+AUTH_PURPOSE = re.compile(r"^(sign_in|step_up|new_device|recovery|guardian_consent|[a-z][a-z0-9_]{0,31}:[a-z][a-z0-9_]{0,47})$")
+AUTH_BUILTIN = ("sign_in", "step_up", "new_device", "recovery", "guardian_consent")
+AUTH_KEY_USES = ("fingerprint", "code", "token", "access", "seal")
+PHONE_PROVIDER = "silokit:phone"
+# Actions reserved to module-auth's own flows, and the purpose each needs.
+AUTH_ACTIONS = {"auth.sign_in": "sign_in", "auth.recovery_email.set": "recovery", "auth.recovery.email": "recovery",
+                "auth.recovery.complete": "recovery"}
+LIMIT_WINDOWS = {"per_target_hour": 3600, "per_target_day": 86400, "per_ip_minute": 60, "per_scope_minute": 60,
+                 "global_minute": 60}
+CODE_POLICY_BOUNDS = {"code_length": (4, 10), "code_ttl_seconds": (60, 600), "max_attempts": (1, 5),
+                      "failed_block_seconds": (60, 86400), "lock_after_failed_challenges": (1, 20),
+                      "lock_window_seconds": (60, 86400), "lock_seconds": (60, 86400), "grant_ttl_seconds": (30, 600),
+                      "access_ttl_seconds": (60, 900), "suspicious_lock_seconds": (60, 86400),
+                      "retired_phone_block_seconds": (86400, 31536000), "recovery_deadline_seconds": (3600, 604800)}
+
+
+def auth_key(master_hex, use):
+    """module-auth's Hub keys, one per use: HKDF-SHA256, empty salt, 32 bytes. Never per Silo: sign-in is Hub-wide."""
+    if use not in AUTH_KEY_USES:
+        raise RuleViolation("VALIDATION_FAILED")
+    return _hkdf32(master_hex, f"silokit.auth.{use}.v1").hex()
+
+
+def _hmac_tag(key_hex, message):
+    return "hmac-sha256:" + _hmac.new(bytes.fromhex(key_hex), message.encode("utf-8"), hashlib.sha256).hexdigest()
+
+
+def auth_fingerprint(key_hex, kind, value):
+    """Phones are E.164 and emails lower-cased (the communications normalisation); device identifiers are opaque."""
+    if kind == "phone":
+        value = normalise_recipient("sms", value)
+    elif kind == "email":
+        value = normalise_recipient("email", value)
+    elif kind != "device" or not 8 <= len(value) <= 256:
+        raise RuleViolation("VALIDATION_FAILED")
+    return _hmac_tag(key_hex, f"{kind}:{value}")
+
+
+def code_hash(key_hex, challenge_id, code):
+    """Bound to its challenge, so one stored hash never verifies a code for another challenge."""
+    return _hmac_tag(key_hex, f"{challenge_id}:{code}")
+
+
+def token_hash(key_hex, token):
+    """Grants and refresh tokens are stored only as this."""
+    return _hmac_tag(key_hex, token)
+
+
+def code_from_bytes(random_hex, length):
+    """A uniform code from CSPRNG output: big-endian uint32 words, rejecting words at or above the largest multiple
+    of 10**length, so no digit is more likely than another. None: more random bytes are needed."""
+    if not 4 <= length <= 10:
+        raise RuleViolation("VALIDATION_FAILED")
+    modulus = 10 ** length
+    data = bytes.fromhex(random_hex)
+    if length > 9:  # 10 digits need two words
+        limit = (2 ** 64 // modulus) * modulus
+        words = [int.from_bytes(data[i:i + 8], "big") for i in range(0, len(data) - 7, 8)]
+    else:
+        limit = (2 ** 32 // modulus) * modulus
+        words = [int.from_bytes(data[i:i + 4], "big") for i in range(0, len(data) - 3, 4)]
+    for w in words:
+        if w < limit:
+            return str(w % modulus).zfill(length)
+    return None
+
+
+def check_binding(purpose, binding):
+    if not isinstance(purpose, str) or not AUTH_PURPOSE.match(purpose):
+        raise RuleViolation("VALIDATION_FAILED")
+    action = binding.get("action")
+    if not isinstance(action, str) or not SETTING_KEY.match(action):
+        raise RuleViolation("VALIDATION_FAILED")
+    if action in AUTH_ACTIONS and AUTH_ACTIONS[action] != purpose:
+        raise RuleViolation("VALIDATION_FAILED")
+    if action.startswith("auth.") and action not in AUTH_ACTIONS:
+        raise RuleViolation("VALIDATION_FAILED")
+    if purpose == "sign_in" and (action != "auth.sign_in" or "channel" not in binding or "audience" not in binding):
+        raise RuleViolation("VALIDATION_FAILED")
+    if action.startswith("auth.recovery") and action != "auth.recovery_email.set" and "resource_ref" not in binding:
+        raise RuleViolation("VALIDATION_FAILED")
+
+
+def binding_digest(purpose, binding):
+    check_binding(purpose, binding)
+    return digest({"purpose": purpose, "binding": binding})
+
+
+def check_challenge_target(purpose, target_kind, delivery, recovery_status=None):
+    """Which target and delivery each purpose takes. A recovery_id target follows the recovery's stage."""
+    if purpose == "sign_in":
+        ok = target_kind == "phone" and delivery == "sms"
+    elif purpose in ("step_up", "new_device"):
+        ok = target_kind == "session_id" and delivery == "sms"
+    elif purpose == "guardian_consent":
+        ok = target_kind == "person_id" and delivery == "sms"
+    elif purpose == "recovery":
+        if target_kind == "recovery_id":
+            expected = {"awaiting_email": "email", "ready": "sms"}.get(recovery_status)
+            if expected is None:
+                raise RuleViolation("INVALID_TRANSITION")
+            ok = delivery == expected
+        else:
+            ok = target_kind == "email" and delivery == "email"
+    else:
+        ok = target_kind in ("session_id", "person_id") and delivery == "sms"
+    if not ok:
+        raise RuleViolation("VALIDATION_FAILED")
+
+
+def challenge_after_attempt(challenge, correct, now):
+    """One verification attempt. An expired challenge expires without its code being checked."""
+    if challenge["status"] != "issued":
+        raise RuleViolation("INVALID_TRANSITION")
+    if _ts(now) >= _ts(challenge["expires_at"]):
+        return {"status": "expired", "attempts_left": challenge["attempts_left"]}
+    if correct:
+        return {"status": "verified", "attempts_left": challenge["attempts_left"]}
+    left = challenge["attempts_left"] - 1
+    return {"status": "failed" if left == 0 else "issued", "attempts_left": left}
+
+
+def _iso(dt):
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def target_state(failures, now, policy):
+    """failures: when each failed challenge for one target ended. Locked beats blocked."""
+    t_now = _ts(now)
+    times = sorted(_ts(f) for f in failures)
+    recent = [t for t in times if (t_now - t).total_seconds() < policy["lock_window_seconds"]]
+    if len(recent) >= policy["lock_after_failed_challenges"]:
+        until = recent[-1] + timedelta(seconds=policy["lock_seconds"])
+        if until > t_now:
+            return {"state": "locked", "until": _iso(until)}
+    if times:
+        until = times[-1] + timedelta(seconds=policy["failed_block_seconds"])
+        if until > t_now:
+            return {"state": "blocked", "until": _iso(until)}
+    return {"state": "open", "until": None}
+
+
+def window_admits(admitted_at, now, window_seconds, limit):
+    """Sliding window: issues in (now - window, now] stay under the limit."""
+    t_now = _ts(now)
+    return sum(1 for t in admitted_at if 0 <= (t_now - _ts(t)).total_seconds() < window_seconds) < limit
+
+
+def check_code_policy(policy):
+    if set(policy) != set(CODE_POLICY_BOUNDS) | {"new_device_mode"}:
+        raise RuleViolation("VALIDATION_FAILED")
+    for name, (lo, hi) in CODE_POLICY_BOUNDS.items():
+        v = policy[name]
+        if not _is_int(v) or not lo <= v <= hi:
+            raise RuleViolation("VALIDATION_FAILED")
+    if policy["new_device_mode"] not in ("notify", "hold"):
+        raise RuleViolation("VALIDATION_FAILED")
+
+
+def consume_grant(grant, purpose, binding, now):
+    """grant: the stored record. Every refusal is the same error, so a caller learns nothing about why."""
+    if (grant["consumed"] or _ts(now) >= _ts(grant["expires_at"]) or grant["purpose"] != purpose
+            or grant["binding_digest"] != binding_digest(purpose, binding)):
+        raise RuleViolation("UNAUTHENTICATED")
+    return {"purpose": purpose, "binding_digest": grant["binding_digest"], "consumed_at": now}
+
+
+def _b64url(data):
+    return _b64.urlsafe_b64encode(data).rstrip(b"=").decode()
+
+
+def access_token(key_hex, kid, claims):
+    """HS256 JWS, compact. Header and claims are canonical JSON, so the token is reproducible."""
+    head = _b64url(canonical({"alg": "HS256", "kid": kid, "typ": "JWT"}).encode())
+    body = _b64url(canonical(claims).encode())
+    sig = _hmac.new(bytes.fromhex(key_hex), f"{head}.{body}".encode(), hashlib.sha256).digest()
+    return f"{head}.{body}.{_b64url(sig)}"
+
+
+def verify_access(key_hex, token, audience, now_unix):
+    """Signature in constant time, then issuer, audience, expiry and an active session status."""
+    try:
+        head, body, sig = token.split(".")
+        expected = _hmac.new(bytes.fromhex(key_hex), f"{head}.{body}".encode(), hashlib.sha256).digest()
+        pad = lambda s: s + "=" * (-len(s) % 4)
+        if not _hmac.compare_digest(_b64.urlsafe_b64decode(pad(sig)), expected):
+            raise ValueError
+        header = json.loads(_b64.urlsafe_b64decode(pad(head)))
+        claims = json.loads(_b64.urlsafe_b64decode(pad(body)))
+    except (ValueError, TypeError):
+        raise RuleViolation("UNAUTHENTICATED")
+    if (header.get("alg") != "HS256" or claims.get("iss") != "silokit" or claims.get("aud") != audience
+            or not now_unix < claims.get("exp", 0) or claims.get("sst") != "active"):
+        raise RuleViolation("UNAUTHENTICATED")
+    return claims
+
+
+def refresh_outcome(session_status, current_generation, presented_generation, now, expires_at):
+    """rotate: issue generation + 1. reuse: an already-rotated token came back, so the family is revoked."""
+    if session_status not in ("active", "pending_confirmation") or _ts(now) >= _ts(expires_at):
+        raise RuleViolation("UNAUTHENTICATED")
+    if presented_generation == current_generation:
+        return "rotate"
+    if presented_generation < current_generation:
+        return "reuse"
+    raise RuleViolation("UNAUTHENTICATED")
+
+
+def suspicious(device_status, ip_country, recent_countries):
+    """A new device signing in from a country unlike the person's recent sign-ins."""
+    return device_status != "trusted" and bool(ip_country) and bool(recent_countries) and ip_country not in recent_countries
+
+
+def session_start(mode, device_status, has_other_trusted_device, is_suspicious):
+    """device_status: None for a device never seen with this PERSON."""
+    if device_status == "disowned" or is_suspicious:
+        return {"outcome": "blocked"}
+    if device_status == "trusted":
+        return {"outcome": "started", "status": "active", "device_status": "trusted", "alert": False}
+    if not has_other_trusted_device:  # the first device: there is nobody else to ask
+        return {"outcome": "started", "status": "active", "device_status": "trusted", "alert": False}
+    status = "active" if mode == "notify" else "pending_confirmation"
+    return {"outcome": "started", "status": status, "device_status": "pending", "alert": True}
+
+
+def answer_allowed(answering, target):
+    """Sessions as {session_id, person_id, status, device_status}."""
+    if (answering["session_id"] == target["session_id"] or answering["person_id"] != target["person_id"]
+            or answering["status"] != "active" or answering["device_status"] != "trusted"
+            or target["status"] not in ("active", "pending_confirmation") or target["device_status"] != "pending"):
+        raise RuleViolation("POLICY_DENIED")
+
+
+def recovery_decide(recovery, decided_by, now):
+    if recovery["status"] != "awaiting_approval":
+        raise RuleViolation("INVALID_TRANSITION")
+    if decided_by == recovery["requested_by"]:
+        raise RuleViolation("POLICY_DENIED")
+    if _ts(now) >= _ts(recovery["deadline"]):
+        raise RuleViolation("INVALID_TRANSITION")
+
+
+def phone_auth_ref(subject):
+    if not re.match(r"^aus_[0-9A-HJKMNP-TV-Z]{26}$", subject):
+        raise RuleViolation("VALIDATION_FAILED")
+    return {"provider": PHONE_PROVIDER, "subject": subject}

@@ -1,0 +1,12 @@
+{
+  "purpose": "sign_in",
+  "binding": {
+    "action": "auth.sign_in",
+    "channel": "web",
+    "audience": "client"
+  },
+  "target": {
+    "phone": "0821234567"
+  },
+  "delivery": "sms"
+}

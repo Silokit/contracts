@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RecoveryCompleted v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "description": "The phone binding moved; every session was revoked and every device disowned.",
+  "type": "object",
+  "properties": {
+    "recovery_id": {
+      "$ref": "../schemas/authentication/recovery-id.schema.json"
+    },
+    "person_id": {
+      "$ref": "../schemas/common/id-person.schema.json"
+    },
+    "sessions_revoked": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "recovery_id",
+    "person_id",
+    "sessions_revoked"
+  ],
+  "additionalProperties": false
+}

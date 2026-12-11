@@ -10,6 +10,7 @@ security:
 - bearerAuth: []
 tags:
 - name: Audit
+- name: Authentication
 - name: Communications
 - name: Configuration
 - name: Deployment
@@ -3065,6 +3066,565 @@ paths:
             application/json:
               schema:
                 $ref: ../../schemas/configuration/secret-status.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/challenges:
+    post:
+      tags:
+      - Authentication
+      operationId: issueChallenge
+      summary: Issue a purpose-bound one-time code
+      description: The code leaves only as a sealed module-communications message (purpose verification_code) queued in the context Silo; the response never carries it (rules authentication.challenge-binding, authentication.challenge-targets, authentication.challenge-limits, authentication.code-secrecy).
+      x-silokit-action: ISSUE_CHALLENGE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/challenge-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/challenge.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/challenges/{challenge_id}:
+    get:
+      tags:
+      - Authentication
+      operationId: getChallenge
+      summary: A challenge (never its code or recipient)
+      x-silokit-action: READ
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: challenge_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/authentication/challenge-id.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/challenge.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/challenges/{challenge_id}/verify:
+    post:
+      tags:
+      - Authentication
+      operationId: verifyChallenge
+      summary: Verify a code and receive a single-use grant
+      description: A wrong code uses an attempt; the last wrong attempt fails the challenge and blocks its target. Every refusal is UNAUTHENTICATED or RATE_LIMITED.
+      x-silokit-action: VERIFY_CHALLENGE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: challenge_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/authentication/challenge-id.schema.json
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/verify-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/grant.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/grants/consume:
+    post:
+      tags:
+      - Authentication
+      operationId: consumeGrant
+      summary: Consume a grant for the action about to be performed
+      description: Atomic and once. A different purpose or binding, an expired or a consumed grant are all UNAUTHENTICATED (D52 A5).
+      x-silokit-action: CONSUME_GRANT
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/consume-grant-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/consumed-grant.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/sessions:
+    post:
+      tags:
+      - Authentication
+      operationId: startSession
+      summary: Sign in with a verified sign-in grant
+      description: The first sign-in with a phone creates the PERSON with auth_ref silokit:phone (rule authentication.phone-unique). New devices follow rule authentication.new-device.
+      x-silokit-action: START_SESSION
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/session-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/sign-in.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/sessions/assertions:
+    post:
+      tags:
+      - Authentication
+      operationId: startSessionByAssertion
+      summary: Sign in on a channel that has proved the phone
+      description: Only from the service principal configured for that channel, and only for that channel (rule authentication.channel-assertion).
+      x-silokit-action: START_SESSION
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/assertion-session-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/sign-in.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/sessions/refresh:
+    post:
+      tags:
+      - Authentication
+      operationId: refreshSession
+      summary: Rotate a refresh token
+      description: A refresh token already rotated revokes the whole session family (rule authentication.session-rotation).
+      x-silokit-action: REFRESH_SESSION
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/refresh-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/token-pair.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/sessions/{session_id}/revoke:
+    post:
+      tags:
+      - Authentication
+      operationId: revokeSession
+      summary: End a session
+      x-silokit-action: REVOKE_SESSION
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/authentication/session-id.schema.json
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/revoke-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/session.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/sessions/{session_id}/answer:
+    post:
+      tags:
+      - Authentication
+      operationId: answerNewDevice
+      summary: Answer "was it you?" for a new-device session
+      description: Yes trusts the device; no revokes its sessions, disowns it and locks new sign-ins (rule authentication.new-device).
+      x-silokit-action: ANSWER_NEW_DEVICE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: session_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/authentication/session-id.schema.json
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/answer-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/session.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/persons/{person_id}/sessions:
+    get:
+      tags:
+      - Authentication
+      operationId: listSessions
+      summary: A PERSON's sessions
+      x-silokit-action: READ
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: person_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/authentication/../common/id-person.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: ../../schemas/authentication/session.schema.json
+                required:
+                - items
+                additionalProperties: false
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/persons/{person_id}/devices:
+    get:
+      tags:
+      - Authentication
+      operationId: listDevices
+      summary: A PERSON's devices
+      x-silokit-action: READ
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: person_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/authentication/../common/id-person.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: ../../schemas/authentication/device.schema.json
+                required:
+                - items
+                additionalProperties: false
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/recovery-email:
+    post:
+      tags:
+      - Authentication
+      operationId: setRecoveryEmail
+      summary: Set the recovery email from a verified email grant
+      x-silokit-action: SET_RECOVERY_EMAIL
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/recovery-email-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/recovery-email.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/recoveries:
+    post:
+      tags:
+      - Authentication
+      operationId: startRecovery
+      summary: Start a phone-change recovery
+      description: Self-service sends a recovery code to the recovery email; attested needs the attester role and evidence (rule authentication.recovery).
+      x-silokit-action: START_RECOVERY
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/recovery-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/recovery.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/recoveries/{recovery_id}:
+    get:
+      tags:
+      - Authentication
+      operationId: getRecovery
+      summary: A recovery
+      x-silokit-action: READ
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: recovery_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/authentication/recovery-id.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/recovery.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/recoveries/{recovery_id}/email:
+    post:
+      tags:
+      - Authentication
+      operationId: proveRecoveryEmail
+      summary: Prove the recovery email
+      x-silokit-action: PROVE_RECOVERY_EMAIL
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: recovery_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/authentication/recovery-id.schema.json
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/recovery-email-step-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/recovery.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/recoveries/{recovery_id}/proof:
+    post:
+      tags:
+      - Authentication
+      operationId: recordRecoveryProof
+      summary: Record the application's own proof
+      x-silokit-action: RECORD_RECOVERY_PROOF
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: recovery_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/authentication/recovery-id.schema.json
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/recovery-proof-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/recovery.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/recoveries/{recovery_id}/decision:
+    post:
+      tags:
+      - Authentication
+      operationId: decideRecovery
+      summary: Approve or reject an attested recovery
+      description: Never by the principal who requested it, and before the deadline.
+      x-silokit-action: APPROVE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: recovery_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/authentication/recovery-id.schema.json
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/recovery-decision-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/recovery.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/recoveries/{recovery_id}/complete:
+    post:
+      tags:
+      - Authentication
+      operationId: completeRecovery
+      summary: Move the phone binding to the verified new phone
+      description: Revokes every session, disowns every device and retires the old phone; the PERSON and its subject are unchanged.
+      x-silokit-action: COMPLETE_RECOVERY
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: recovery_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/authentication/recovery-id.schema.json
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/recovery-complete-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/recovery.schema.json
         default:
           $ref: '#/components/responses/Error'
 components:

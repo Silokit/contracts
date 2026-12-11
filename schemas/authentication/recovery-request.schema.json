@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Start a recovery",
+  "description": "Self-service: the person proves the recovery email, then the application's own proof. Attested: an agent records in-person evidence (storage objects, never images inline) and another principal approves (D52 A10).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "path": {
+      "$ref": "recovery-path.schema.json"
+    },
+    "new_phone": {
+      "$ref": "phone.schema.json"
+    },
+    "recovery_email": {
+      "type": "string",
+      "maxLength": 254,
+      "format": "email"
+    },
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../common/id-storage-object.schema.json"
+      }
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "path",
+    "new_phone"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "path": {
+        "const": "self_service"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "recovery_email"
+    ],
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "person_id"
+          ]
+        },
+        {
+          "required": [
+            "evidence"
+          ]
+        },
+        {
+          "required": [
+            "note"
+          ]
+        }
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "person_id",
+      "evidence"
+    ],
+    "not": {
+      "required": [
+        "recovery_email"
+      ]
+    }
+  }
+}

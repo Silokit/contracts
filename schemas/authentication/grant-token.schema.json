@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grant",
+  "description": "A single-use, short-lived proof that a challenge was verified: 32 random bytes, base64url. Stored only as a keyed hash. A credential: never logged, never in events or audit.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "pattern": "^grt_[A-Za-z0-9_-]{43}$"
+}

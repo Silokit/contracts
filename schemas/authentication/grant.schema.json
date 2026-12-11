@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Verified challenge",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "grant": {
+      "$ref": "grant-token.schema.json"
+    },
+    "purpose": {
+      "$ref": "purpose.schema.json"
+    },
+    "binding_digest": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "expires_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "grant",
+    "purpose",
+    "binding_digest",
+    "expires_at"
+  ],
+  "additionalProperties": false
+}

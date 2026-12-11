@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Consumed grant",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "purpose": {
+      "$ref": "purpose.schema.json"
+    },
+    "binding_digest": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "consumed_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "purpose",
+    "binding_digest",
+    "consumed_at"
+  ],
+  "additionalProperties": false
+}

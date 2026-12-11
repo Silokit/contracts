@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Why a session ended",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "enum": [
+    "logout",
+    "refresh_reuse",
+    "device_disowned",
+    "recovery",
+    "administrative"
+  ]
+}

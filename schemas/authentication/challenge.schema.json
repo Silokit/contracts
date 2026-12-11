@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Challenge",
+  "description": "Never the code, the phone or the email: the recipient is masked.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "challenge_id": {
+      "$ref": "challenge-id.schema.json"
+    },
+    "purpose": {
+      "$ref": "purpose.schema.json"
+    },
+    "binding_digest": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "delivery": {
+      "$ref": "delivery.schema.json"
+    },
+    "masked_recipient": {
+      "type": "string",
+      "maxLength": 254
+    },
+    "status": {
+      "$ref": "challenge-status.schema.json"
+    },
+    "attempts_left": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "expires_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "challenge_id",
+    "purpose",
+    "binding_digest",
+    "delivery",
+    "masked_recipient",
+    "status",
+    "attempts_left",
+    "expires_at",
+    "created_at"
+  ],
+  "additionalProperties": false
+}

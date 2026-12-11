@@ -1,0 +1,91 @@
+machine: account-recovery
+title: Account recovery after a phone or SIM change
+version: 0.1.0
+origin: contract-author design (adoption track D38, D52)
+initial: requested
+terminal:
+- completed
+- rejected
+- expired
+states:
+- requested
+- awaiting_email
+- awaiting_proof
+- awaiting_approval
+- ready
+- completed
+- rejected
+- expired
+transitions:
+- from: requested
+  to: awaiting_email
+  trigger: start_self_service
+  source: contract-author
+  guards:
+  - recovery_email_matches
+- from: requested
+  to: awaiting_approval
+  trigger: start_attested
+  source: contract-author
+  guards:
+  - requester_holds_attester_role
+  - evidence_present
+- from: awaiting_email
+  to: awaiting_proof
+  trigger: email_proved
+  source: contract-author
+  guards:
+  - recovery_grant_consumed
+- from: awaiting_proof
+  to: ready
+  trigger: proof_accepted
+  source: contract-author
+- from: awaiting_proof
+  to: rejected
+  trigger: proof_refused
+  source: contract-author
+- from: awaiting_approval
+  to: ready
+  trigger: approve
+  source: contract-author
+  guards:
+  - approver_is_not_requester
+  - approver_holds_approver_role
+  - before_deadline
+- from: awaiting_approval
+  to: rejected
+  trigger: reject
+  source: contract-author
+  guards:
+  - approver_is_not_requester
+- from: awaiting_email
+  to: expired
+  trigger: expire
+  source: contract-author
+  guards:
+  - past_deadline
+- from: awaiting_proof
+  to: expired
+  trigger: expire
+  source: contract-author
+  guards:
+  - past_deadline
+- from: awaiting_approval
+  to: expired
+  trigger: expire
+  source: contract-author
+  guards:
+  - past_deadline
+- from: ready
+  to: completed
+  trigger: complete
+  source: contract-author
+  guards:
+  - new_phone_grant_consumed
+  - new_phone_unbound
+- from: ready
+  to: expired
+  trigger: expire
+  source: contract-author
+  guards:
+  - past_deadline

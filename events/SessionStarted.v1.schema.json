@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SessionStarted v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "description": "A session started.",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "$ref": "../schemas/authentication/session-id.schema.json"
+    },
+    "person_id": {
+      "$ref": "../schemas/common/id-person.schema.json"
+    },
+    "audience": {
+      "$ref": "../schemas/authentication/audience.schema.json"
+    },
+    "channel": {
+      "$ref": "../schemas/authentication/channel.schema.json"
+    },
+    "device_ref": {
+      "$ref": "../schemas/authentication/device-ref.schema.json"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "code",
+        "channel_assertion"
+      ]
+    },
+    "status": {
+      "$ref": "../schemas/authentication/session-status.schema.json"
+    },
+    "new_device": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "session_id",
+    "person_id",
+    "audience",
+    "channel",
+    "device_ref",
+    "method",
+    "status",
+    "new_device"
+  ],
+  "additionalProperties": false
+}

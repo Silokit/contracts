@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChallengeLocked v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "description": "Too many failed challenges: the target is locked.",
+  "type": "object",
+  "properties": {
+    "target_fingerprint": {
+      "$ref": "../schemas/authentication/fingerprint.schema.json"
+    },
+    "failed_challenges": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "locked_until": {
+      "$ref": "../schemas/common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "target_fingerprint",
+    "failed_challenges",
+    "locked_until"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PhoneVerified v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "description": "A phone was verified and bound to a PERSON. Never the number.",
+  "type": "object",
+  "properties": {
+    "person_id": {
+      "$ref": "../schemas/common/id-person.schema.json"
+    },
+    "subject": {
+      "$ref": "../schemas/authentication/subject.schema.json"
+    },
+    "phone_fingerprint": {
+      "$ref": "../schemas/authentication/fingerprint.schema.json"
+    },
+    "first_binding": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "person_id",
+    "subject",
+    "phone_fingerprint",
+    "first_binding"
+  ],
+  "additionalProperties": false
+}

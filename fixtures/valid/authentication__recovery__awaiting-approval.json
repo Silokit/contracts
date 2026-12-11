@@ -1,0 +1,16 @@
+{
+  "recovery_id": "arc_01JF0000000000000000000001",
+  "person_id": "per_01JF0000000000000000000001",
+  "path": "attested",
+  "status": "awaiting_approval",
+  "masked_new_phone": "+26*********67",
+  "evidence": [
+    "obj_01JF0000000000000000000001",
+    "obj_01JF0000000000000000000002"
+  ],
+  "requested_by": "per_01JF00000000000000000000M1",
+  "decided_by": null,
+  "deadline": "2026-12-12T10:00:00Z",
+  "created_at": "2026-12-11T10:00:00Z",
+  "completed_at": null
+}

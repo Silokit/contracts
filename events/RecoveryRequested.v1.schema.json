@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RecoveryRequested v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "description": "An account recovery started.",
+  "type": "object",
+  "properties": {
+    "recovery_id": {
+      "$ref": "../schemas/authentication/recovery-id.schema.json"
+    },
+    "person_id": {
+      "$ref": "../schemas/common/id-person.schema.json"
+    },
+    "path": {
+      "$ref": "../schemas/authentication/recovery-path.schema.json"
+    }
+  },
+  "required": [
+    "recovery_id",
+    "person_id",
+    "path"
+  ],
+  "additionalProperties": false
+}

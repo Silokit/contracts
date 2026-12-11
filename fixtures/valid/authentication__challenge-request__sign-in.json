@@ -1,0 +1,13 @@
+{
+  "purpose": "sign_in",
+  "binding": {
+    "action": "auth.sign_in",
+    "channel": "whatsapp",
+    "audience": "client"
+  },
+  "target": {
+    "phone": "+27821234567"
+  },
+  "delivery": "sms",
+  "locale": "en-ZA"
+}

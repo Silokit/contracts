@@ -1,0 +1,44 @@
+machine: session
+title: Sign-in session
+version: 0.1.0
+origin: contract-author design (adoption track D38, D52)
+initial: pending_confirmation
+terminal:
+- revoked
+- expired
+states:
+- pending_confirmation
+- active
+- revoked
+- expired
+transitions:
+- from: pending_confirmation
+  to: active
+  trigger: answered_yes
+  source: contract-author
+  guards:
+  - answered_from_trusted_session
+- from: pending_confirmation
+  to: active
+  trigger: start
+  source: contract-author
+  guards:
+  - device_trusted_or_mode_notify
+- from: pending_confirmation
+  to: revoked
+  trigger: answered_no
+  source: contract-author
+- from: pending_confirmation
+  to: expired
+  trigger: expire
+  source: contract-author
+- from: active
+  to: revoked
+  trigger: revoke
+  source: contract-author
+- from: active
+  to: expired
+  trigger: expire
+  source: contract-author
+  guards:
+  - past_expires_at

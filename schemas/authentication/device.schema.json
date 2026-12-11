@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Device",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "device_ref": {
+      "$ref": "device-ref.schema.json"
+    },
+    "status": {
+      "$ref": "device-status.schema.json"
+    },
+    "channel": {
+      "$ref": "channel.schema.json"
+    },
+    "first_seen_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "last_seen_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "device_ref",
+    "status",
+    "channel",
+    "first_seen_at",
+    "last_seen_at"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,1506 @@
+{
+  "description": "Rules authentication.* (D52). Outcomes are stated; keys, fingerprints, hashes, digests and tokens come from conformance/reference/rules.py. Every code, grant and token here is synthetic.",
+  "master_key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "keys": [
+    {
+      "name": "fingerprint key",
+      "use": "fingerprint",
+      "key": "81daa708a1c8b12d45508fa49ca3ab378b596ae396fadabee76d685ba9d99917"
+    },
+    {
+      "name": "code key",
+      "use": "code",
+      "key": "446db4e489cdea0199385f406a08ac09edbc26f137b6524a58583f316d2ae930"
+    },
+    {
+      "name": "token key",
+      "use": "token",
+      "key": "4d3619f11056458105ddb2b9ecd629b97905cf058d99a2f9b54e1ebc0f0a4dd9"
+    },
+    {
+      "name": "access key",
+      "use": "access",
+      "key": "f16ce252886ed2a47292718a4172ba827fc8cc28f856b0a99ade61b0b7516b53"
+    },
+    {
+      "name": "seal key",
+      "use": "seal",
+      "key": "8a1dc384eb1d1c60c8a8768845c80625dafafa050bf6f54a14bacd1b3db61bf9"
+    },
+    {
+      "name": "unknown use refused",
+      "use": "silo",
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "fingerprints": [
+    {
+      "name": "phone +27821234567",
+      "kind": "phone",
+      "value": "+27821234567",
+      "fingerprint": "hmac-sha256:fa6303eff1263df2bd9397045ee94a85e37b1d96dad696d91a4fd9564331c476"
+    },
+    {
+      "name": "phone +263771234567",
+      "kind": "phone",
+      "value": " +263771234567 ",
+      "fingerprint": "hmac-sha256:fd2a637b763344a7591dc41c8e8c1a66385da1f8874fddc18418c9fc5bedaebc"
+    },
+    {
+      "name": "email thandi@example.com",
+      "kind": "email",
+      "value": "Thandi@Example.COM",
+      "fingerprint": "hmac-sha256:9f534a63b8ac1656e8b2c0fcbca48e7ea2ea4ba7b70c502d8578b12e56dda8b1"
+    },
+    {
+      "name": "device dev-7f3a9c21",
+      "kind": "device",
+      "value": "dev-7f3a9c21",
+      "fingerprint": "hmac-sha256:3bf00fb721237c0a4b4883869fb3fece088a6df6c8eed56da92e6ae95d714ea5"
+    },
+    {
+      "name": "local phone number refused",
+      "kind": "phone",
+      "value": "0821234567",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "short device identifier refused",
+      "kind": "device",
+      "value": "abc",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "unknown kind refused",
+      "kind": "ip",
+      "value": "192.0.2.1",
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "code_hashes": [
+    {
+      "name": "4-digit code",
+      "challenge_id": "chl_01JF0000000000000000000001",
+      "code": "0427",
+      "hash": "hmac-sha256:9c54f26735df8a3873964070f1bb11e59cbbfd59281ff503edfca9e2dd18f0c8"
+    },
+    {
+      "name": "same code, another challenge",
+      "challenge_id": "chl_01JF0000000000000000000002",
+      "code": "0427",
+      "hash": "hmac-sha256:0f04002058926b51698ec4b978e3ea90407e13fd69cb2383634934812bcf0180"
+    },
+    {
+      "name": "6-digit code",
+      "challenge_id": "chl_01JF0000000000000000000001",
+      "code": "918273",
+      "hash": "hmac-sha256:d8aca0819dfc8c5637821e2b872512fc8bcdcc8c0671be61c33abba2487d4295"
+    }
+  ],
+  "token_hashes": [
+    {
+      "name": "grant",
+      "token": "grt_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "hash": "hmac-sha256:00dd27af4c875f5b92c8a26bd2281f52832786e28a68eb6c48ed188b078d6304"
+    },
+    {
+      "name": "refresh token",
+      "token": "rft_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "hash": "hmac-sha256:dded2b27de1bd4f635be9b471ec9296b5bf33a1c05598434f64e7666a04299aa"
+    }
+  ],
+  "codes": [
+    {
+      "name": "4 digits from the first word",
+      "random": "00000000ffffffff",
+      "length": 4,
+      "code": "0000"
+    },
+    {
+      "name": "4 digits: 0x000004d2 is 1234",
+      "random": "000004d2",
+      "length": 4,
+      "code": "1234"
+    },
+    {
+      "name": "a word above the last whole multiple is rejected",
+      "random": "ffffffff00000007",
+      "length": 4,
+      "code": "0007"
+    },
+    {
+      "name": "6 digits",
+      "random": "075bcd15",
+      "length": 6,
+      "code": "456789"
+    },
+    {
+      "name": "every word rejected: more bytes needed",
+      "random": "ffffffff",
+      "length": 4,
+      "code": null
+    },
+    {
+      "name": "10 digits from a 64-bit word",
+      "random": "00000002540be3ff",
+      "length": 10,
+      "code": "9999999999"
+    },
+    {
+      "name": "3 digits refused",
+      "random": "00000001",
+      "length": 3,
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "bindings": [
+    {
+      "name": "sign-in",
+      "purpose": "sign_in",
+      "binding": {
+        "action": "auth.sign_in",
+        "channel": "whatsapp",
+        "audience": "client"
+      },
+      "digest": "sha256:ca4e0c4bee9544b959bc28085db23877c3b929630baa38fbbb301c4fd7379576"
+    },
+    {
+      "name": "handshake",
+      "purpose": "rankini:handshake",
+      "binding": {
+        "action": "rankini.handshake.confirm",
+        "resource_ref": "trip:TR-1042",
+        "amount": {
+          "amount": "5000",
+          "currency": "ZAR"
+        },
+        "session_id": "ses_01JF0000000000000000000001",
+        "scope": "rank:park-station"
+      },
+      "digest": "sha256:45e1fcff31477d1c23dfacc7b2b7185842ccbde2f01867e25ececfdba479beb0"
+    },
+    {
+      "name": "handshake, keys in another order: same digest",
+      "purpose": "rankini:handshake",
+      "binding": {
+        "scope": "rank:park-station",
+        "session_id": "ses_01JF0000000000000000000001",
+        "amount": {
+          "amount": "5000",
+          "currency": "ZAR"
+        },
+        "resource_ref": "trip:TR-1042",
+        "action": "rankini.handshake.confirm"
+      },
+      "digest": "sha256:45e1fcff31477d1c23dfacc7b2b7185842ccbde2f01867e25ececfdba479beb0"
+    },
+    {
+      "name": "handshake, amount changed by one cent",
+      "purpose": "rankini:handshake",
+      "binding": {
+        "action": "rankini.handshake.confirm",
+        "resource_ref": "trip:TR-1042",
+        "amount": {
+          "amount": "5001",
+          "currency": "ZAR"
+        },
+        "session_id": "ses_01JF0000000000000000000001",
+        "scope": "rank:park-station"
+      },
+      "digest": "sha256:0866465e6af6f42bce543c47c5016e0d49970b80c8cab1a1fbb23ea705a08989"
+    },
+    {
+      "name": "same binding, another purpose",
+      "purpose": "rankini:meal",
+      "binding": {
+        "action": "rankini.handshake.confirm",
+        "resource_ref": "trip:TR-1042",
+        "amount": {
+          "amount": "5000",
+          "currency": "ZAR"
+        },
+        "session_id": "ses_01JF0000000000000000000001",
+        "scope": "rank:park-station"
+      },
+      "digest": "sha256:fcbea6840622bf3ccdc0212f758b97b6f1105ad5e4464ad752294841678db5b1"
+    },
+    {
+      "name": "recovery completion",
+      "purpose": "recovery",
+      "binding": {
+        "action": "auth.recovery.complete",
+        "resource_ref": "arc_01JF0000000000000000000001"
+      },
+      "digest": "sha256:d7dec331728788acbf0233ee6a2ac0e0950d0df69dac187454e90690d9062354"
+    },
+    {
+      "name": "step-up",
+      "purpose": "step_up",
+      "binding": {
+        "action": "rankini.payout.request",
+        "amount": {
+          "amount": "20000",
+          "currency": "ZAR"
+        },
+        "session_id": "ses_01JF0000000000000000000001"
+      },
+      "digest": "sha256:84f36d8f8c106549ee338222048d1c968c430b7e24555ce2b13c586777087747"
+    },
+    {
+      "name": "sign-in without an audience",
+      "purpose": "sign_in",
+      "binding": {
+        "action": "auth.sign_in",
+        "channel": "web"
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "sign-in purpose on another action",
+      "purpose": "sign_in",
+      "binding": {
+        "action": "rankini.order.pay",
+        "channel": "web",
+        "audience": "client"
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "application purpose on a reserved action",
+      "purpose": "rankini:handshake",
+      "binding": {
+        "action": "auth.sign_in",
+        "channel": "web",
+        "audience": "client"
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "unknown reserved action",
+      "purpose": "recovery",
+      "binding": {
+        "action": "auth.anything",
+        "resource_ref": "arc_01JF0000000000000000000001"
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "recovery step without its recovery",
+      "purpose": "recovery",
+      "binding": {
+        "action": "auth.recovery.email"
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "purpose outside the pattern",
+      "purpose": "Sign_In",
+      "binding": {
+        "action": "auth.sign_in",
+        "channel": "whatsapp",
+        "audience": "client"
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "application purpose without a namespace",
+      "purpose": "handshake",
+      "binding": {
+        "action": "rankini.handshake.confirm"
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "no action",
+      "purpose": "step_up",
+      "binding": {
+        "session_id": "ses_01JF0000000000000000000001"
+      },
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "targets": [
+    {
+      "name": "sign-in to a phone by SMS",
+      "purpose": "sign_in",
+      "target": "phone",
+      "delivery": "sms",
+      "recovery_status": null
+    },
+    {
+      "name": "sign-in by email",
+      "purpose": "sign_in",
+      "target": "email",
+      "delivery": "email",
+      "recovery_status": null,
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "sign-in to a person",
+      "purpose": "sign_in",
+      "target": "person_id",
+      "delivery": "sms",
+      "recovery_status": null,
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "step-up to the session's person",
+      "purpose": "step_up",
+      "target": "session_id",
+      "delivery": "sms",
+      "recovery_status": null
+    },
+    {
+      "name": "new device to the session's person",
+      "purpose": "new_device",
+      "target": "session_id",
+      "delivery": "sms",
+      "recovery_status": null
+    },
+    {
+      "name": "guardian consent to the guardian",
+      "purpose": "guardian_consent",
+      "target": "person_id",
+      "delivery": "sms",
+      "recovery_status": null
+    },
+    {
+      "name": "guardian consent to a phone",
+      "purpose": "guardian_consent",
+      "target": "phone",
+      "delivery": "sms",
+      "recovery_status": null,
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "recovery email being set",
+      "purpose": "recovery",
+      "target": "email",
+      "delivery": "email",
+      "recovery_status": null
+    },
+    {
+      "name": "recovery email by SMS",
+      "purpose": "recovery",
+      "target": "email",
+      "delivery": "sms",
+      "recovery_status": null,
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "recovery awaiting its email",
+      "purpose": "recovery",
+      "target": "recovery_id",
+      "delivery": "email",
+      "recovery_status": "awaiting_email"
+    },
+    {
+      "name": "recovery ready: code to the new phone",
+      "purpose": "recovery",
+      "target": "recovery_id",
+      "delivery": "sms",
+      "recovery_status": "ready"
+    },
+    {
+      "name": "recovery ready: not by email",
+      "purpose": "recovery",
+      "target": "recovery_id",
+      "delivery": "email",
+      "recovery_status": "ready",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "recovery awaiting approval: no code yet",
+      "purpose": "recovery",
+      "target": "recovery_id",
+      "delivery": "sms",
+      "recovery_status": "awaiting_approval",
+      "error": "INVALID_TRANSITION"
+    },
+    {
+      "name": "application purpose to a session",
+      "purpose": "rankini:meal",
+      "target": "session_id",
+      "delivery": "sms",
+      "recovery_status": null
+    },
+    {
+      "name": "application purpose to a person",
+      "purpose": "rankini:handshake",
+      "target": "person_id",
+      "delivery": "sms",
+      "recovery_status": null
+    },
+    {
+      "name": "application purpose to a raw phone",
+      "purpose": "rankini:handshake",
+      "target": "phone",
+      "delivery": "sms",
+      "recovery_status": null,
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "attempts": [
+    {
+      "name": "right code",
+      "challenge": {
+        "status": "issued",
+        "attempts_left": 3,
+        "expires_at": "2026-12-11T10:05:00Z"
+      },
+      "correct": true,
+      "now": "2026-12-11T10:01:00Z",
+      "result": {
+        "status": "verified",
+        "attempts_left": 3
+      }
+    },
+    {
+      "name": "wrong code, attempts left",
+      "challenge": {
+        "status": "issued",
+        "attempts_left": 3,
+        "expires_at": "2026-12-11T10:05:00Z"
+      },
+      "correct": false,
+      "now": "2026-12-11T10:01:00Z",
+      "result": {
+        "status": "issued",
+        "attempts_left": 2
+      }
+    },
+    {
+      "name": "wrong code on the last attempt",
+      "challenge": {
+        "status": "issued",
+        "attempts_left": 1,
+        "expires_at": "2026-12-11T10:05:00Z"
+      },
+      "correct": false,
+      "now": "2026-12-11T10:01:00Z",
+      "result": {
+        "status": "failed",
+        "attempts_left": 0
+      }
+    },
+    {
+      "name": "right code after expiry",
+      "challenge": {
+        "status": "issued",
+        "attempts_left": 3,
+        "expires_at": "2026-12-11T10:05:00Z"
+      },
+      "correct": true,
+      "now": "2026-12-11T10:05:00Z",
+      "result": {
+        "status": "expired",
+        "attempts_left": 3
+      }
+    },
+    {
+      "name": "already verified",
+      "challenge": {
+        "status": "verified",
+        "attempts_left": 3,
+        "expires_at": "2026-12-11T10:05:00Z"
+      },
+      "correct": true,
+      "now": "2026-12-11T10:01:00Z",
+      "error": "INVALID_TRANSITION"
+    },
+    {
+      "name": "already failed",
+      "challenge": {
+        "status": "failed",
+        "attempts_left": 0,
+        "expires_at": "2026-12-11T10:05:00Z"
+      },
+      "correct": true,
+      "now": "2026-12-11T10:01:00Z",
+      "error": "INVALID_TRANSITION"
+    }
+  ],
+  "policy": {
+    "code_length": 4,
+    "code_ttl_seconds": 300,
+    "max_attempts": 3,
+    "failed_block_seconds": 600,
+    "lock_after_failed_challenges": 5,
+    "lock_window_seconds": 3600,
+    "lock_seconds": 900,
+    "grant_ttl_seconds": 120,
+    "access_ttl_seconds": 900,
+    "new_device_mode": "notify",
+    "suspicious_lock_seconds": 1800,
+    "retired_phone_block_seconds": 7776000,
+    "recovery_deadline_seconds": 86400
+  },
+  "target_states": [
+    {
+      "name": "no failures",
+      "failures": [],
+      "now": "2026-12-11T10:00:00Z",
+      "result": {
+        "state": "open",
+        "until": null
+      }
+    },
+    {
+      "name": "one failure, inside its block",
+      "failures": [
+        "2026-12-11T09:00:00Z"
+      ],
+      "now": "2026-12-11T09:05:00Z",
+      "result": {
+        "state": "blocked",
+        "until": "2026-12-11T09:10:00Z"
+      }
+    },
+    {
+      "name": "one failure, block over",
+      "failures": [
+        "2026-12-11T09:00:00Z"
+      ],
+      "now": "2026-12-11T09:10:00Z",
+      "result": {
+        "state": "open",
+        "until": null
+      }
+    },
+    {
+      "name": "fifth failure in the hour locks",
+      "failures": [
+        "2026-12-11T09:00:00Z",
+        "2026-12-11T09:12:00Z",
+        "2026-12-11T09:24:00Z",
+        "2026-12-11T09:36:00Z",
+        "2026-12-11T09:48:00Z"
+      ],
+      "now": "2026-12-11T09:50:00Z",
+      "result": {
+        "state": "locked",
+        "until": "2026-12-11T10:03:00Z"
+      }
+    },
+    {
+      "name": "four failures only block",
+      "failures": [
+        "2026-12-11T09:00:00Z",
+        "2026-12-11T09:12:00Z",
+        "2026-12-11T09:24:00Z",
+        "2026-12-11T09:36:00Z"
+      ],
+      "now": "2026-12-11T09:40:00Z",
+      "result": {
+        "state": "blocked",
+        "until": "2026-12-11T09:46:00Z"
+      }
+    },
+    {
+      "name": "lock over",
+      "failures": [
+        "2026-12-11T09:00:00Z",
+        "2026-12-11T09:12:00Z",
+        "2026-12-11T09:24:00Z",
+        "2026-12-11T09:36:00Z",
+        "2026-12-11T09:48:00Z"
+      ],
+      "now": "2026-12-11T10:03:00Z",
+      "result": {
+        "state": "open",
+        "until": null
+      }
+    },
+    {
+      "name": "old failures outside the window do not lock",
+      "failures": [
+        "2026-12-11T07:00:00Z",
+        "2026-12-11T09:00:00Z",
+        "2026-12-11T09:12:00Z",
+        "2026-12-11T09:24:00Z",
+        "2026-12-11T09:36:00Z"
+      ],
+      "now": "2026-12-11T09:37:00Z",
+      "result": {
+        "state": "blocked",
+        "until": "2026-12-11T09:46:00Z"
+      }
+    }
+  ],
+  "windows": [
+    {
+      "name": "under the hourly limit",
+      "admitted_at": [
+        "2026-12-11T09:10:00Z",
+        "2026-12-11T09:10:00Z",
+        "2026-12-11T09:10:00Z",
+        "2026-12-11T09:10:00Z"
+      ],
+      "now": "2026-12-11T10:00:00Z",
+      "window_seconds": 3600,
+      "limit": 5,
+      "admits": true
+    },
+    {
+      "name": "at the hourly limit",
+      "admitted_at": [
+        "2026-12-11T09:10:00Z",
+        "2026-12-11T09:10:00Z",
+        "2026-12-11T09:10:00Z",
+        "2026-12-11T09:10:00Z",
+        "2026-12-11T09:10:00Z"
+      ],
+      "now": "2026-12-11T10:00:00Z",
+      "window_seconds": 3600,
+      "limit": 5,
+      "admits": false
+    },
+    {
+      "name": "an issue exactly one window old has left",
+      "admitted_at": [
+        "2026-12-11T09:00:00Z",
+        "2026-12-11T09:00:00Z",
+        "2026-12-11T09:00:00Z",
+        "2026-12-11T09:00:00Z",
+        "2026-12-11T09:00:00Z"
+      ],
+      "now": "2026-12-11T10:00:00Z",
+      "window_seconds": 3600,
+      "limit": 5,
+      "admits": true
+    },
+    {
+      "name": "per IP per minute",
+      "admitted_at": [
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z",
+        "2026-12-11T10:00:00Z"
+      ],
+      "now": "2026-12-11T10:00:30Z",
+      "window_seconds": 60,
+      "limit": 20,
+      "admits": false
+    },
+    {
+      "name": "issues in the future are not counted",
+      "admitted_at": [
+        "2026-12-11T10:01:00Z",
+        "2026-12-11T10:01:00Z",
+        "2026-12-11T10:01:00Z",
+        "2026-12-11T10:01:00Z",
+        "2026-12-11T10:01:00Z",
+        "2026-12-11T10:01:00Z",
+        "2026-12-11T10:01:00Z",
+        "2026-12-11T10:01:00Z",
+        "2026-12-11T10:01:00Z"
+      ],
+      "now": "2026-12-11T10:00:00Z",
+      "window_seconds": 60,
+      "limit": 1,
+      "admits": true
+    }
+  ],
+  "limit_windows": {
+    "per_target_hour": 3600,
+    "per_target_day": 86400,
+    "per_ip_minute": 60,
+    "per_scope_minute": 60,
+    "global_minute": 60
+  },
+  "code_policies": [
+    {
+      "name": "Rankini's values",
+      "policy": {
+        "code_length": 4,
+        "code_ttl_seconds": 300,
+        "max_attempts": 3,
+        "failed_block_seconds": 600,
+        "lock_after_failed_challenges": 5,
+        "lock_window_seconds": 3600,
+        "lock_seconds": 900,
+        "grant_ttl_seconds": 120,
+        "access_ttl_seconds": 900,
+        "new_device_mode": "notify",
+        "suspicious_lock_seconds": 1800,
+        "retired_phone_block_seconds": 7776000,
+        "recovery_deadline_seconds": 86400
+      }
+    },
+    {
+      "name": "hold mode",
+      "policy": {
+        "code_length": 4,
+        "code_ttl_seconds": 300,
+        "max_attempts": 3,
+        "failed_block_seconds": 600,
+        "lock_after_failed_challenges": 5,
+        "lock_window_seconds": 3600,
+        "lock_seconds": 900,
+        "grant_ttl_seconds": 120,
+        "access_ttl_seconds": 900,
+        "new_device_mode": "hold",
+        "suspicious_lock_seconds": 1800,
+        "retired_phone_block_seconds": 7776000,
+        "recovery_deadline_seconds": 86400
+      }
+    },
+    {
+      "name": "3-digit codes",
+      "policy": {
+        "code_length": 3,
+        "code_ttl_seconds": 300,
+        "max_attempts": 3,
+        "failed_block_seconds": 600,
+        "lock_after_failed_challenges": 5,
+        "lock_window_seconds": 3600,
+        "lock_seconds": 900,
+        "grant_ttl_seconds": 120,
+        "access_ttl_seconds": 900,
+        "new_device_mode": "notify",
+        "suspicious_lock_seconds": 1800,
+        "retired_phone_block_seconds": 7776000,
+        "recovery_deadline_seconds": 86400
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "codes living 15 minutes",
+      "policy": {
+        "code_length": 4,
+        "code_ttl_seconds": 900,
+        "max_attempts": 3,
+        "failed_block_seconds": 600,
+        "lock_after_failed_challenges": 5,
+        "lock_window_seconds": 3600,
+        "lock_seconds": 900,
+        "grant_ttl_seconds": 120,
+        "access_ttl_seconds": 900,
+        "new_device_mode": "notify",
+        "suspicious_lock_seconds": 1800,
+        "retired_phone_block_seconds": 7776000,
+        "recovery_deadline_seconds": 86400
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "6 attempts",
+      "policy": {
+        "code_length": 4,
+        "code_ttl_seconds": 300,
+        "max_attempts": 6,
+        "failed_block_seconds": 600,
+        "lock_after_failed_challenges": 5,
+        "lock_window_seconds": 3600,
+        "lock_seconds": 900,
+        "grant_ttl_seconds": 120,
+        "access_ttl_seconds": 900,
+        "new_device_mode": "notify",
+        "suspicious_lock_seconds": 1800,
+        "retired_phone_block_seconds": 7776000,
+        "recovery_deadline_seconds": 86400
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "access tokens living an hour",
+      "policy": {
+        "code_length": 4,
+        "code_ttl_seconds": 300,
+        "max_attempts": 3,
+        "failed_block_seconds": 600,
+        "lock_after_failed_challenges": 5,
+        "lock_window_seconds": 3600,
+        "lock_seconds": 900,
+        "grant_ttl_seconds": 120,
+        "access_ttl_seconds": 3600,
+        "new_device_mode": "notify",
+        "suspicious_lock_seconds": 1800,
+        "retired_phone_block_seconds": 7776000,
+        "recovery_deadline_seconds": 86400
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "retired phones free after an hour",
+      "policy": {
+        "code_length": 4,
+        "code_ttl_seconds": 300,
+        "max_attempts": 3,
+        "failed_block_seconds": 600,
+        "lock_after_failed_challenges": 5,
+        "lock_window_seconds": 3600,
+        "lock_seconds": 900,
+        "grant_ttl_seconds": 120,
+        "access_ttl_seconds": 900,
+        "new_device_mode": "notify",
+        "suspicious_lock_seconds": 1800,
+        "retired_phone_block_seconds": 3600,
+        "recovery_deadline_seconds": 86400
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "unknown mode",
+      "policy": {
+        "code_length": 4,
+        "code_ttl_seconds": 300,
+        "max_attempts": 3,
+        "failed_block_seconds": 600,
+        "lock_after_failed_challenges": 5,
+        "lock_window_seconds": 3600,
+        "lock_seconds": 900,
+        "grant_ttl_seconds": 120,
+        "access_ttl_seconds": 900,
+        "new_device_mode": "ask",
+        "suspicious_lock_seconds": 1800,
+        "retired_phone_block_seconds": 7776000,
+        "recovery_deadline_seconds": 86400
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "a missing value",
+      "policy": {
+        "code_length": 4,
+        "code_ttl_seconds": 300,
+        "max_attempts": 3,
+        "failed_block_seconds": 600,
+        "lock_after_failed_challenges": 5,
+        "lock_window_seconds": 3600,
+        "grant_ttl_seconds": 120,
+        "access_ttl_seconds": 900,
+        "new_device_mode": "notify",
+        "suspicious_lock_seconds": 1800,
+        "retired_phone_block_seconds": 7776000,
+        "recovery_deadline_seconds": 86400
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "a boolean for a number",
+      "policy": {
+        "code_length": 4,
+        "code_ttl_seconds": 300,
+        "max_attempts": true,
+        "failed_block_seconds": 600,
+        "lock_after_failed_challenges": 5,
+        "lock_window_seconds": 3600,
+        "lock_seconds": 900,
+        "grant_ttl_seconds": 120,
+        "access_ttl_seconds": 900,
+        "new_device_mode": "notify",
+        "suspicious_lock_seconds": 1800,
+        "retired_phone_block_seconds": 7776000,
+        "recovery_deadline_seconds": 86400
+      },
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "grants": [
+    {
+      "name": "the action it was issued for",
+      "grant": {
+        "purpose": "rankini:handshake",
+        "binding_digest": "sha256:45e1fcff31477d1c23dfacc7b2b7185842ccbde2f01867e25ececfdba479beb0",
+        "expires_at": "2026-12-11T10:02:00Z",
+        "consumed": false
+      },
+      "purpose": "rankini:handshake",
+      "binding": {
+        "action": "rankini.handshake.confirm",
+        "resource_ref": "trip:TR-1042",
+        "amount": {
+          "amount": "5000",
+          "currency": "ZAR"
+        },
+        "session_id": "ses_01JF0000000000000000000001",
+        "scope": "rank:park-station"
+      },
+      "now": "2026-12-11T10:01:00Z"
+    },
+    {
+      "name": "keys in another order",
+      "grant": {
+        "purpose": "rankini:handshake",
+        "binding_digest": "sha256:45e1fcff31477d1c23dfacc7b2b7185842ccbde2f01867e25ececfdba479beb0",
+        "expires_at": "2026-12-11T10:02:00Z",
+        "consumed": false
+      },
+      "purpose": "rankini:handshake",
+      "binding": {
+        "scope": "rank:park-station",
+        "session_id": "ses_01JF0000000000000000000001",
+        "amount": {
+          "amount": "5000",
+          "currency": "ZAR"
+        },
+        "resource_ref": "trip:TR-1042",
+        "action": "rankini.handshake.confirm"
+      },
+      "now": "2026-12-11T10:01:00Z"
+    },
+    {
+      "name": "amount changed",
+      "grant": {
+        "purpose": "rankini:handshake",
+        "binding_digest": "sha256:45e1fcff31477d1c23dfacc7b2b7185842ccbde2f01867e25ececfdba479beb0",
+        "expires_at": "2026-12-11T10:02:00Z",
+        "consumed": false
+      },
+      "purpose": "rankini:handshake",
+      "binding": {
+        "action": "rankini.handshake.confirm",
+        "resource_ref": "trip:TR-1042",
+        "amount": {
+          "amount": "5001",
+          "currency": "ZAR"
+        },
+        "session_id": "ses_01JF0000000000000000000001",
+        "scope": "rank:park-station"
+      },
+      "now": "2026-12-11T10:01:00Z",
+      "error": "UNAUTHENTICATED"
+    },
+    {
+      "name": "another purpose, same binding",
+      "grant": {
+        "purpose": "rankini:handshake",
+        "binding_digest": "sha256:45e1fcff31477d1c23dfacc7b2b7185842ccbde2f01867e25ececfdba479beb0",
+        "expires_at": "2026-12-11T10:02:00Z",
+        "consumed": false
+      },
+      "purpose": "rankini:meal",
+      "binding": {
+        "action": "rankini.handshake.confirm",
+        "resource_ref": "trip:TR-1042",
+        "amount": {
+          "amount": "5000",
+          "currency": "ZAR"
+        },
+        "session_id": "ses_01JF0000000000000000000001",
+        "scope": "rank:park-station"
+      },
+      "now": "2026-12-11T10:01:00Z",
+      "error": "UNAUTHENTICATED"
+    },
+    {
+      "name": "another trip",
+      "grant": {
+        "purpose": "rankini:handshake",
+        "binding_digest": "sha256:45e1fcff31477d1c23dfacc7b2b7185842ccbde2f01867e25ececfdba479beb0",
+        "expires_at": "2026-12-11T10:02:00Z",
+        "consumed": false
+      },
+      "purpose": "rankini:handshake",
+      "binding": {
+        "action": "rankini.handshake.confirm",
+        "resource_ref": "trip:TR-1043",
+        "amount": {
+          "amount": "5000",
+          "currency": "ZAR"
+        },
+        "session_id": "ses_01JF0000000000000000000001",
+        "scope": "rank:park-station"
+      },
+      "now": "2026-12-11T10:01:00Z",
+      "error": "UNAUTHENTICATED"
+    },
+    {
+      "name": "another session",
+      "grant": {
+        "purpose": "rankini:handshake",
+        "binding_digest": "sha256:45e1fcff31477d1c23dfacc7b2b7185842ccbde2f01867e25ececfdba479beb0",
+        "expires_at": "2026-12-11T10:02:00Z",
+        "consumed": false
+      },
+      "purpose": "rankini:handshake",
+      "binding": {
+        "action": "rankini.handshake.confirm",
+        "resource_ref": "trip:TR-1042",
+        "amount": {
+          "amount": "5000",
+          "currency": "ZAR"
+        },
+        "session_id": "ses_01JF0000000000000000000002",
+        "scope": "rank:park-station"
+      },
+      "now": "2026-12-11T10:01:00Z",
+      "error": "UNAUTHENTICATED"
+    },
+    {
+      "name": "expired",
+      "grant": {
+        "purpose": "rankini:handshake",
+        "binding_digest": "sha256:45e1fcff31477d1c23dfacc7b2b7185842ccbde2f01867e25ececfdba479beb0",
+        "expires_at": "2026-12-11T10:02:00Z",
+        "consumed": false
+      },
+      "purpose": "rankini:handshake",
+      "binding": {
+        "action": "rankini.handshake.confirm",
+        "resource_ref": "trip:TR-1042",
+        "amount": {
+          "amount": "5000",
+          "currency": "ZAR"
+        },
+        "session_id": "ses_01JF0000000000000000000001",
+        "scope": "rank:park-station"
+      },
+      "now": "2026-12-11T10:02:00Z",
+      "error": "UNAUTHENTICATED"
+    },
+    {
+      "name": "already consumed",
+      "grant": {
+        "purpose": "rankini:handshake",
+        "binding_digest": "sha256:45e1fcff31477d1c23dfacc7b2b7185842ccbde2f01867e25ececfdba479beb0",
+        "expires_at": "2026-12-11T10:02:00Z",
+        "consumed": true
+      },
+      "purpose": "rankini:handshake",
+      "binding": {
+        "action": "rankini.handshake.confirm",
+        "resource_ref": "trip:TR-1042",
+        "amount": {
+          "amount": "5000",
+          "currency": "ZAR"
+        },
+        "session_id": "ses_01JF0000000000000000000001",
+        "scope": "rank:park-station"
+      },
+      "now": "2026-12-11T10:01:00Z",
+      "error": "UNAUTHENTICATED"
+    }
+  ],
+  "access_tokens": {
+    "kid": "k1",
+    "claims": {
+      "iss": "silokit",
+      "sub": "per_01JF0000000000000000000001",
+      "sid": "ses_01JF0000000000000000000001",
+      "aud": "client",
+      "chn": "web",
+      "dev": "hmac-sha256:3bf00fb721237c0a4b4883869fb3fece088a6df6c8eed56da92e6ae95d714ea5",
+      "sst": "active",
+      "amr": "single_factor",
+      "auth_time": 1796983200,
+      "iat": 1796983200,
+      "exp": 1796984100
+    },
+    "token": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImsxIiwidHlwIjoiSldUIn0.eyJhbXIiOiJzaW5nbGVfZmFjdG9yIiwiYXVkIjoiY2xpZW50IiwiYXV0aF90aW1lIjoxNzk2OTgzMjAwLCJjaG4iOiJ3ZWIiLCJkZXYiOiJobWFjLXNoYTI1NjozYmYwMGZiNzIxMjM3YzBhNGI0ODgzODY5ZmIzZmVjZTA4OGE2ZGY2YzhlZWQ1NmRhOTJlNmFlOTVkNzE0ZWE1IiwiZXhwIjoxNzk2OTg0MTAwLCJpYXQiOjE3OTY5ODMyMDAsImlzcyI6InNpbG9raXQiLCJzaWQiOiJzZXNfMDFKRjAwMDAwMDAwMDAwMDAwMDAwMDAwMDEiLCJzc3QiOiJhY3RpdmUiLCJzdWIiOiJwZXJfMDFKRjAwMDAwMDAwMDAwMDAwMDAwMDAwMDEifQ.nm-ycMCuIuQlsNhPi77WayaT11WsAxrZBuNTUaIUClQ",
+    "verifications": [
+      {
+        "name": "valid for its audience",
+        "token": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImsxIiwidHlwIjoiSldUIn0.eyJhbXIiOiJzaW5nbGVfZmFjdG9yIiwiYXVkIjoiY2xpZW50IiwiYXV0aF90aW1lIjoxNzk2OTgzMjAwLCJjaG4iOiJ3ZWIiLCJkZXYiOiJobWFjLXNoYTI1NjozYmYwMGZiNzIxMjM3YzBhNGI0ODgzODY5ZmIzZmVjZTA4OGE2ZGY2YzhlZWQ1NmRhOTJlNmFlOTVkNzE0ZWE1IiwiZXhwIjoxNzk2OTg0MTAwLCJpYXQiOjE3OTY5ODMyMDAsImlzcyI6InNpbG9raXQiLCJzaWQiOiJzZXNfMDFKRjAwMDAwMDAwMDAwMDAwMDAwMDAwMDEiLCJzc3QiOiJhY3RpdmUiLCJzdWIiOiJwZXJfMDFKRjAwMDAwMDAwMDAwMDAwMDAwMDAwMDEifQ.nm-ycMCuIuQlsNhPi77WayaT11WsAxrZBuNTUaIUClQ",
+        "audience": "client",
+        "now": 1796983500,
+        "valid": true
+      },
+      {
+        "name": "another audience",
+        "token": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImsxIiwidHlwIjoiSldUIn0.eyJhbXIiOiJzaW5nbGVfZmFjdG9yIiwiYXVkIjoiY2xpZW50IiwiYXV0aF90aW1lIjoxNzk2OTgzMjAwLCJjaG4iOiJ3ZWIiLCJkZXYiOiJobWFjLXNoYTI1NjozYmYwMGZiNzIxMjM3YzBhNGI0ODgzODY5ZmIzZmVjZTA4OGE2ZGY2YzhlZWQ1NmRhOTJlNmFlOTVkNzE0ZWE1IiwiZXhwIjoxNzk2OTg0MTAwLCJpYXQiOjE3OTY5ODMyMDAsImlzcyI6InNpbG9raXQiLCJzaWQiOiJzZXNfMDFKRjAwMDAwMDAwMDAwMDAwMDAwMDAwMDEiLCJzc3QiOiJhY3RpdmUiLCJzdWIiOiJwZXJfMDFKRjAwMDAwMDAwMDAwMDAwMDAwMDAwMDEifQ.nm-ycMCuIuQlsNhPi77WayaT11WsAxrZBuNTUaIUClQ",
+        "audience": "admin",
+        "now": 1796983500,
+        "valid": false
+      },
+      {
+        "name": "at expiry",
+        "token": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImsxIiwidHlwIjoiSldUIn0.eyJhbXIiOiJzaW5nbGVfZmFjdG9yIiwiYXVkIjoiY2xpZW50IiwiYXV0aF90aW1lIjoxNzk2OTgzMjAwLCJjaG4iOiJ3ZWIiLCJkZXYiOiJobWFjLXNoYTI1NjozYmYwMGZiNzIxMjM3YzBhNGI0ODgzODY5ZmIzZmVjZTA4OGE2ZGY2YzhlZWQ1NmRhOTJlNmFlOTVkNzE0ZWE1IiwiZXhwIjoxNzk2OTg0MTAwLCJpYXQiOjE3OTY5ODMyMDAsImlzcyI6InNpbG9raXQiLCJzaWQiOiJzZXNfMDFKRjAwMDAwMDAwMDAwMDAwMDAwMDAwMDEiLCJzc3QiOiJhY3RpdmUiLCJzdWIiOiJwZXJfMDFKRjAwMDAwMDAwMDAwMDAwMDAwMDAwMDEifQ.nm-ycMCuIuQlsNhPi77WayaT11WsAxrZBuNTUaIUClQ",
+        "audience": "client",
+        "now": 1796984100,
+        "valid": false
+      },
+      {
+        "name": "pending session",
+        "token": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImsxIiwidHlwIjoiSldUIn0.eyJhbXIiOiJzaW5nbGVfZmFjdG9yIiwiYXVkIjoiY2xpZW50IiwiYXV0aF90aW1lIjoxNzk2OTgzMjAwLCJjaG4iOiJ3ZWIiLCJkZXYiOiJobWFjLXNoYTI1NjozYmYwMGZiNzIxMjM3YzBhNGI0ODgzODY5ZmIzZmVjZTA4OGE2ZGY2YzhlZWQ1NmRhOTJlNmFlOTVkNzE0ZWE1IiwiZXhwIjoxNzk2OTg0MTAwLCJpYXQiOjE3OTY5ODMyMDAsImlzcyI6InNpbG9raXQiLCJzaWQiOiJzZXNfMDFKRjAwMDAwMDAwMDAwMDAwMDAwMDAwMDEiLCJzc3QiOiJwZW5kaW5nIiwic3ViIjoicGVyXzAxSkYwMDAwMDAwMDAwMDAwMDAwMDAwMDAxIn0.t4P-moOUycNXS_B1qRYi2Wng0rdtivCnwNipLa8UhNo",
+        "audience": "client",
+        "now": 1796983500,
+        "valid": false
+      },
+      {
+        "name": "signature altered",
+        "token": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImsxIiwidHlwIjoiSldUIn0.eyJhbXIiOiJzaW5nbGVfZmFjdG9yIiwiYXVkIjoiY2xpZW50IiwiYXV0aF90aW1lIjoxNzk2OTgzMjAwLCJjaG4iOiJ3ZWIiLCJkZXYiOiJobWFjLXNoYTI1NjozYmYwMGZiNzIxMjM3YzBhNGI0ODgzODY5ZmIzZmVjZTA4OGE2ZGY2YzhlZWQ1NmRhOTJlNmFlOTVkNzE0ZWE1IiwiZXhwIjoxNzk2OTg0MTAwLCJpYXQiOjE3OTY5ODMyMDAsImlzcyI6InNpbG9raXQiLCJzaWQiOiJzZXNfMDFKRjAwMDAwMDAwMDAwMDAwMDAwMDAwMDEiLCJzc3QiOiJhY3RpdmUiLCJzdWIiOiJwZXJfMDFKRjAwMDAwMDAwMDAwMDAwMDAwMDAwMDEifQ.nm-ycMCuIuQlsNhPi77WayaT11WsAxrZBuNTUaIAAAA",
+        "audience": "client",
+        "now": 1796983500,
+        "valid": false
+      },
+      {
+        "name": "another deployment's key",
+        "token": "eyJhbGciOiJIUzI1NiIsImtpZCI6ImsxIiwidHlwIjoiSldUIn0.eyJhbXIiOiJzaW5nbGVfZmFjdG9yIiwiYXVkIjoiY2xpZW50IiwiYXV0aF90aW1lIjoxNzk2OTgzMjAwLCJjaG4iOiJ3ZWIiLCJkZXYiOiJobWFjLXNoYTI1NjozYmYwMGZiNzIxMjM3YzBhNGI0ODgzODY5ZmIzZmVjZTA4OGE2ZGY2YzhlZWQ1NmRhOTJlNmFlOTVkNzE0ZWE1IiwiZXhwIjoxNzk2OTg0MTAwLCJpYXQiOjE3OTY5ODMyMDAsImlzcyI6InNpbG9raXQiLCJzaWQiOiJzZXNfMDFKRjAwMDAwMDAwMDAwMDAwMDAwMDAwMDEiLCJzc3QiOiJhY3RpdmUiLCJzdWIiOiJwZXJfMDFKRjAwMDAwMDAwMDAwMDAwMDAwMDAwMDEifQ.3YhIWGBlP5m7_NGfELCbicj3K0Nyprvb8L14Oc7wL9c",
+        "audience": "client",
+        "now": 1796983500,
+        "valid": false
+      },
+      {
+        "name": "not a token",
+        "token": "abc",
+        "audience": "client",
+        "now": 1796983500,
+        "valid": false
+      }
+    ]
+  },
+  "refreshes": [
+    {
+      "name": "current token rotates",
+      "session_status": "active",
+      "current_generation": 3,
+      "presented_generation": 3,
+      "now": "2026-12-11T10:00:00Z",
+      "expires_at": "2026-12-18T10:00:00Z",
+      "outcome": "rotate"
+    },
+    {
+      "name": "an older token is reuse",
+      "session_status": "active",
+      "current_generation": 3,
+      "presented_generation": 2,
+      "now": "2026-12-11T10:00:00Z",
+      "expires_at": "2026-12-18T10:00:00Z",
+      "outcome": "reuse"
+    },
+    {
+      "name": "pending session can refresh",
+      "session_status": "pending_confirmation",
+      "current_generation": 1,
+      "presented_generation": 1,
+      "now": "2026-12-11T10:00:00Z",
+      "expires_at": "2026-12-18T10:00:00Z",
+      "outcome": "rotate"
+    },
+    {
+      "name": "revoked session",
+      "session_status": "revoked",
+      "current_generation": 3,
+      "presented_generation": 3,
+      "now": "2026-12-11T10:00:00Z",
+      "expires_at": "2026-12-18T10:00:00Z",
+      "error": "UNAUTHENTICATED"
+    },
+    {
+      "name": "a generation never issued",
+      "session_status": "active",
+      "current_generation": 3,
+      "presented_generation": 4,
+      "now": "2026-12-11T10:00:00Z",
+      "expires_at": "2026-12-18T10:00:00Z",
+      "error": "UNAUTHENTICATED"
+    },
+    {
+      "name": "expired session",
+      "session_status": "active",
+      "current_generation": 1,
+      "presented_generation": 1,
+      "now": "2026-12-18T10:00:00Z",
+      "expires_at": "2026-12-18T10:00:00Z",
+      "error": "UNAUTHENTICATED"
+    }
+  ],
+  "session_starts": [
+    {
+      "name": "trusted device",
+      "mode": "notify",
+      "device_status": "trusted",
+      "has_other_trusted_device": true,
+      "suspicious": false,
+      "result": {
+        "outcome": "started",
+        "status": "active",
+        "device_status": "trusted",
+        "alert": false
+      }
+    },
+    {
+      "name": "first device ever",
+      "mode": "notify",
+      "device_status": null,
+      "has_other_trusted_device": false,
+      "suspicious": false,
+      "result": {
+        "outcome": "started",
+        "status": "active",
+        "device_status": "trusted",
+        "alert": false
+      }
+    },
+    {
+      "name": "new device, notify",
+      "mode": "notify",
+      "device_status": null,
+      "has_other_trusted_device": true,
+      "suspicious": false,
+      "result": {
+        "outcome": "started",
+        "status": "active",
+        "device_status": "pending",
+        "alert": true
+      }
+    },
+    {
+      "name": "new device, hold",
+      "mode": "hold",
+      "device_status": null,
+      "has_other_trusted_device": true,
+      "suspicious": false,
+      "result": {
+        "outcome": "started",
+        "status": "pending_confirmation",
+        "device_status": "pending",
+        "alert": true
+      }
+    },
+    {
+      "name": "still-pending device, notify",
+      "mode": "notify",
+      "device_status": "pending",
+      "has_other_trusted_device": true,
+      "suspicious": false,
+      "result": {
+        "outcome": "started",
+        "status": "active",
+        "device_status": "pending",
+        "alert": true
+      }
+    },
+    {
+      "name": "disowned device",
+      "mode": "notify",
+      "device_status": "disowned",
+      "has_other_trusted_device": true,
+      "suspicious": false,
+      "result": {
+        "outcome": "blocked"
+      }
+    },
+    {
+      "name": "suspicious new device",
+      "mode": "notify",
+      "device_status": null,
+      "has_other_trusted_device": true,
+      "suspicious": true,
+      "result": {
+        "outcome": "blocked"
+      }
+    }
+  ],
+  "suspicious": [
+    {
+      "name": "new device, new country",
+      "device_status": null,
+      "ip_country": "GB",
+      "recent_countries": [
+        "ZA"
+      ],
+      "suspicious": true
+    },
+    {
+      "name": "new device, usual country",
+      "device_status": null,
+      "ip_country": "ZA",
+      "recent_countries": [
+        "ZA",
+        "ZW"
+      ],
+      "suspicious": false
+    },
+    {
+      "name": "trusted device abroad",
+      "device_status": "trusted",
+      "ip_country": "GB",
+      "recent_countries": [
+        "ZA"
+      ],
+      "suspicious": false
+    },
+    {
+      "name": "no history",
+      "device_status": null,
+      "ip_country": "GB",
+      "recent_countries": [],
+      "suspicious": false
+    },
+    {
+      "name": "country unknown",
+      "device_status": null,
+      "ip_country": null,
+      "recent_countries": [
+        "ZA"
+      ],
+      "suspicious": false
+    }
+  ],
+  "answers": [
+    {
+      "name": "answered from a trusted session",
+      "answering": {
+        "session_id": "ses_01JF0000000000000000000001",
+        "person_id": "per_01JF0000000000000000000001",
+        "status": "active",
+        "device_status": "trusted"
+      },
+      "target": {
+        "session_id": "ses_01JF0000000000000000000002",
+        "person_id": "per_01JF0000000000000000000001",
+        "status": "active",
+        "device_status": "pending"
+      }
+    },
+    {
+      "name": "answered from the new session itself",
+      "answering": {
+        "session_id": "ses_01JF0000000000000000000002",
+        "person_id": "per_01JF0000000000000000000001",
+        "status": "active",
+        "device_status": "pending"
+      },
+      "target": {
+        "session_id": "ses_01JF0000000000000000000002",
+        "person_id": "per_01JF0000000000000000000001",
+        "status": "active",
+        "device_status": "pending"
+      },
+      "error": "POLICY_DENIED"
+    },
+    {
+      "name": "answered by another person",
+      "answering": {
+        "session_id": "ses_01JF0000000000000000000001",
+        "person_id": "per_01JF0000000000000000000002",
+        "status": "active",
+        "device_status": "trusted"
+      },
+      "target": {
+        "session_id": "ses_01JF0000000000000000000002",
+        "person_id": "per_01JF0000000000000000000001",
+        "status": "active",
+        "device_status": "pending"
+      },
+      "error": "POLICY_DENIED"
+    },
+    {
+      "name": "answered from a pending device",
+      "answering": {
+        "session_id": "ses_01JF0000000000000000000001",
+        "person_id": "per_01JF0000000000000000000001",
+        "status": "active",
+        "device_status": "pending"
+      },
+      "target": {
+        "session_id": "ses_01JF0000000000000000000002",
+        "person_id": "per_01JF0000000000000000000001",
+        "status": "active",
+        "device_status": "pending"
+      },
+      "error": "POLICY_DENIED"
+    },
+    {
+      "name": "answered from a revoked session",
+      "answering": {
+        "session_id": "ses_01JF0000000000000000000001",
+        "person_id": "per_01JF0000000000000000000001",
+        "status": "revoked",
+        "device_status": "trusted"
+      },
+      "target": {
+        "session_id": "ses_01JF0000000000000000000002",
+        "person_id": "per_01JF0000000000000000000001",
+        "status": "active",
+        "device_status": "pending"
+      },
+      "error": "POLICY_DENIED"
+    },
+    {
+      "name": "the device was already decided",
+      "answering": {
+        "session_id": "ses_01JF0000000000000000000001",
+        "person_id": "per_01JF0000000000000000000001",
+        "status": "active",
+        "device_status": "trusted"
+      },
+      "target": {
+        "session_id": "ses_01JF0000000000000000000002",
+        "person_id": "per_01JF0000000000000000000001",
+        "status": "active",
+        "device_status": "trusted"
+      },
+      "error": "POLICY_DENIED"
+    }
+  ],
+  "recovery_decisions": [
+    {
+      "name": "another principal before the deadline",
+      "recovery": {
+        "status": "awaiting_approval",
+        "requested_by": "per_01JF00000000000000000000M1",
+        "deadline": "2026-12-12T10:00:00Z"
+      },
+      "decided_by": "per_01JF00000000000000000000A1",
+      "now": "2026-12-11T12:00:00Z"
+    },
+    {
+      "name": "the attester themselves",
+      "recovery": {
+        "status": "awaiting_approval",
+        "requested_by": "per_01JF00000000000000000000M1",
+        "deadline": "2026-12-12T10:00:00Z"
+      },
+      "decided_by": "per_01JF00000000000000000000M1",
+      "now": "2026-12-11T12:00:00Z",
+      "error": "POLICY_DENIED"
+    },
+    {
+      "name": "after the deadline",
+      "recovery": {
+        "status": "awaiting_approval",
+        "requested_by": "per_01JF00000000000000000000M1",
+        "deadline": "2026-12-12T10:00:00Z"
+      },
+      "decided_by": "per_01JF00000000000000000000A1",
+      "now": "2026-12-12T10:00:00Z",
+      "error": "INVALID_TRANSITION"
+    },
+    {
+      "name": "not awaiting approval",
+      "recovery": {
+        "status": "ready",
+        "requested_by": "per_01JF00000000000000000000M1",
+        "deadline": "2026-12-12T10:00:00Z"
+      },
+      "decided_by": "per_01JF00000000000000000000A1",
+      "now": "2026-12-11T12:00:00Z",
+      "error": "INVALID_TRANSITION"
+    }
+  ],
+  "auth_refs": [
+    {
+      "name": "phone subject",
+      "subject": "aus_01JF0000000000000000000001",
+      "auth_ref": {
+        "provider": "silokit:phone",
+        "subject": "aus_01JF0000000000000000000001"
+      }
+    },
+    {
+      "name": "a phone number is never a subject",
+      "subject": "+27821234567",
+      "error": "VALIDATION_FAILED"
+    }
+  ]
+}

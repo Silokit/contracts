@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SessionRevoked v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "description": "A session ended before it expired.",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "$ref": "../schemas/authentication/session-id.schema.json"
+    },
+    "person_id": {
+      "$ref": "../schemas/common/id-person.schema.json"
+    },
+    "reason": {
+      "$ref": "../schemas/authentication/revoke-reason.schema.json"
+    }
+  },
+  "required": [
+    "session_id",
+    "person_id",
+    "reason"
+  ],
+  "additionalProperties": false
+}

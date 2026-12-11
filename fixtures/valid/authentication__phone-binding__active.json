@@ -1,0 +1,8 @@
+{
+  "person_id": "per_01JF0000000000000000000001",
+  "subject": "aus_01JF0000000000000000000001",
+  "phone_fingerprint": "hmac-sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "masked_phone": "+27*******67",
+  "status": "active",
+  "verified_at": "2026-12-11T10:01:00Z"
+}
