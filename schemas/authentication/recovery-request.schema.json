@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Start a recovery",
   "description": "Self-service: the person proves the recovery email, then the application's own proof. Attested: an agent records in-person evidence (storage objects, never images inline) and another principal approves (D52 A10).",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "path": {

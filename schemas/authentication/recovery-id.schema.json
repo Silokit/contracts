@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Account recovery identifier",
   "description": "Opaque identifier: prefix \"arc_\" followed by a ULID. Not the Silo recovery-mode identifier (rcv_).",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "string",
   "pattern": "^arc_[0-9A-HJKMNP-TV-Z]{26}$"
 }

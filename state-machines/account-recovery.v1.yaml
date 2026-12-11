@@ -1,6 +1,6 @@
 machine: account-recovery
 title: Account recovery after a phone or SIM change
-version: 0.1.0
+version: 0.2.0
 origin: contract-author design (adoption track D38, D52)
 initial: requested
 terminal:

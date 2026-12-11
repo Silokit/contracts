@@ -1,3 +1,4 @@
+import json
 import re
 import pytest
 import rules as R
@@ -420,6 +421,19 @@ def test_auth_code_policy(c):
     from conftest import validator
     _outcome(c, lambda: R.check_code_policy(c["policy"]))
     assert validator(ROOT / "schemas/authentication/code-policy.schema.json").is_valid(c["policy"]) == ("error" not in c)
+
+@pytest.mark.parametrize("c", AV["recovery_email_changes"], ids=name)
+def test_auth_recovery_email_change(c):
+    out = _outcome(c, lambda: R.recovery_email_change(c["operation"], c["has_email"], c["step_up"]))
+    assert "error" in c or out == c["result"]
+
+def test_auth_recovery_email_is_masked_in_every_answer():
+    from conftest import validator
+    shown = validator(ROOT / "schemas/authentication/recovery-email.schema.json")
+    sample = {"masked_email": R.mask_recipient("email", "thandi@example.com"), "email_fingerprint": "hmac-sha256:" + "a" * 64,
+              "verified_at": "2026-12-11T10:00:00Z"}
+    assert shown.is_valid(sample) and "thandi@example.com" not in json.dumps(sample)
+    assert not shown.is_valid(dict(sample, email="thandi@example.com")), "no field carries the email itself"
 
 @pytest.mark.parametrize("c", AV["grants"], ids=name)
 def test_auth_grant(c):

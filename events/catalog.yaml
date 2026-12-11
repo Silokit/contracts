@@ -276,3 +276,15 @@ events:
   scope: hub
   schema: RecoveryCompleted.v1.schema.json
   name_origin: contract-author
+- type: RecoveryEmailChanged
+  version: 1
+  domain: authentication
+  scope: hub
+  schema: RecoveryEmailChanged.v1.schema.json
+  name_origin: contract-author
+- type: RecoveryEmailRemoved
+  version: 1
+  domain: authentication
+  scope: hub
+  schema: RecoveryEmailRemoved.v1.schema.json
+  name_origin: contract-author

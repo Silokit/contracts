@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Set the recovery email",
-  "description": "The grant is a `recovery` grant for an email target, bound `{action: auth.recovery_email.set, session_id}`. The email is the challenge's own target, never resent here.",
-  "x-silokit-version": "0.1.0",
+  "description": "The grant is a `recovery` grant for an email target, bound `{action: auth.recovery_email.set, session_id}`. The email is the challenge's own target, never resent here. When the PERSON already has a recovery email, `step_up_grant` is also needed: a `step_up` grant (a code to the session's phone) with the same binding (rule authentication.recovery-email-change). Without an existing email it is ignored.",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "grant": {
@@ -10,6 +10,9 @@
     },
     "session_id": {
       "$ref": "session-id.schema.json"
+    },
+    "step_up_grant": {
+      "$ref": "grant-token.schema.json"
     }
   },
   "required": [

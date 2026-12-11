@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Challenge",
   "description": "Never the code, the phone or the email: the recipient is masked.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "challenge_id": {

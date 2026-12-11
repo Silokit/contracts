@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Challenge binding",
   "description": "What a challenge authorises. Its digest (rule authentication.challenge-binding) is stored with the challenge and its grant; consuming the grant with any other binding is refused.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "action": {

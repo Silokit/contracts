@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RecoveryEmailRemoved v1 data",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-origin": "contract-author",
+  "description": "A PERSON removed their recovery email after a code to their phone; the email was told and deleted. Carries its fingerprint only.",
+  "type": "object",
+  "properties": {
+    "person_id": {
+      "$ref": "../schemas/common/id-person.schema.json"
+    },
+    "email_fingerprint": {
+      "$ref": "../schemas/authentication/fingerprint.schema.json"
+    }
+  },
+  "required": [
+    "person_id",
+    "email_fingerprint"
+  ],
+  "additionalProperties": false
+}

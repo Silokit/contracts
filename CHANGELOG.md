@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+**Reading, replacing and removing a recovery email (D54, amendment v12.1.21, approved).** Adoption track,
+front (D40; Rankini's gap G14). Additive, except that replacing an existing email now needs a code to the phone.
+- `authentication` 0.1.0 → **0.2.0**:
+  - `getRecoveryEmail` (`GET /auth/persons/{person_id}/recovery-email`): masked email, fingerprint, verified time;
+  - `removeRecoveryEmail` (`POST /auth/recovery-email/remove`), with `recovery-email-remove-request` and
+    `recovery-email-removed`;
+  - `recovery-email-request` gains optional `step_up_grant`, needed when an email is already set.
+  *Migration:* callers replacing an existing recovery email send a `step_up` grant.
+- Action `auth.recovery_email.remove` reserved for `step_up`; `auth.recovery_email.set` also accepts `step_up`.
+- Events (Hub): `RecoveryEmailChanged`, `RecoveryEmailRemoved`. Fingerprints only.
+- Rules `authentication.recovery-email-masked`, `authentication.recovery-email-change`, with reference
+  `recovery_email_change` and vectors.
+
 **Application tables in the Silo databases (D53, amendment v12.1.20, approved).** Adoption track, front (D40;
 Rankini's gap G13). Additive.
 - `module` 1.0.0-rc.1 → **1.0.0-rc.2**: `silokit-config` gains optional `application.id` and

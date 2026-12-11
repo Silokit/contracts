@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Challenge target",
   "description": "Where the code goes. Which target each purpose takes is rule authentication.challenge-targets.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "oneOf": [
     {
       "type": "object",

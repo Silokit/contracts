@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Code delivery",
   "description": "How the code leaves: a sealed module-communications message with purpose `verification_code` (D52 A6). `email` only for recovery (rule authentication.challenge-targets).",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "string",
   "enum": [
     "sms",

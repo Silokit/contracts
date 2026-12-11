@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Keyed fingerprint",
   "description": "HMAC-SHA256 of `<kind>:<normalised value>` under the deployment's fingerprint key (rule authentication.fingerprints). Tells two phones, emails or devices apart without revealing them.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "string",
   "pattern": "^hmac-sha256:[0-9a-f]{64}$"
 }

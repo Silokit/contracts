@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recovery email removed",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "removed_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "removed_at"
+  ],
+  "additionalProperties": false
+}

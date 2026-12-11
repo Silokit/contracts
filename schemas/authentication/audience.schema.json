@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Session audience",
   "description": "Who a session is for: `client`, `admin`, or a name the application declares. A session satisfies only its own audience (D52 A8).",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "string",
   "pattern": "^[a-z][a-z0-9_]{0,31}$"
 }

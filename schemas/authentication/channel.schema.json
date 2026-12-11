@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Sign-in channel",
   "description": "Where the person is: `web`, `app`, `whatsapp`, `sms`, or a name the application declares.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "string",
   "pattern": "^[a-z][a-z0-9_]{0,31}$"
 }

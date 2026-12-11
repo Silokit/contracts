@@ -1013,9 +1013,11 @@ AUTH_PURPOSE = re.compile(r"^(sign_in|step_up|new_device|recovery|guardian_conse
 AUTH_BUILTIN = ("sign_in", "step_up", "new_device", "recovery", "guardian_consent")
 AUTH_KEY_USES = ("fingerprint", "code", "token", "access", "seal")
 PHONE_PROVIDER = "silokit.phone"
-# Actions reserved to module-auth's own flows, and the purpose each needs.
-AUTH_ACTIONS = {"auth.sign_in": "sign_in", "auth.recovery_email.set": "recovery", "auth.recovery.email": "recovery",
-                "auth.recovery.complete": "recovery"}
+# Actions reserved to module-auth's own flows, and the purposes each may use (D54: replacing a recovery email
+# also takes a `step_up` code to the phone; removing it takes only that).
+AUTH_ACTIONS = {"auth.sign_in": ("sign_in",), "auth.recovery_email.set": ("recovery", "step_up"),
+                "auth.recovery_email.remove": ("step_up",), "auth.recovery.email": ("recovery",),
+                "auth.recovery.complete": ("recovery",)}
 LIMIT_WINDOWS = {"per_target_hour": 3600, "per_target_day": 86400, "per_ip_minute": 60, "per_scope_minute": 60,
                  "global_minute": 60}
 CODE_POLICY_BOUNDS = {"code_length": (4, 10), "code_ttl_seconds": (60, 600), "max_attempts": (1, 5),
@@ -1082,15 +1084,31 @@ def check_binding(purpose, binding):
     action = binding.get("action")
     if not isinstance(action, str) or not SETTING_KEY.match(action):
         raise RuleViolation("VALIDATION_FAILED")
-    if action in AUTH_ACTIONS and AUTH_ACTIONS[action] != purpose:
+    if action in AUTH_ACTIONS and purpose not in AUTH_ACTIONS[action]:
         raise RuleViolation("VALIDATION_FAILED")
     if action.startswith("auth.") and action not in AUTH_ACTIONS:
         raise RuleViolation("VALIDATION_FAILED")
     if purpose == "sign_in" and (action != "auth.sign_in" or "channel" not in binding or "audience" not in binding):
         raise RuleViolation("VALIDATION_FAILED")
-    if action.startswith("auth.recovery") and action != "auth.recovery_email.set" and "resource_ref" not in binding:
+    if action.startswith("auth.recovery.") and "resource_ref" not in binding:  # a recovery's own steps name it
         raise RuleViolation("VALIDATION_FAILED")
 
+
+
+def recovery_email_change(operation, has_email, step_up):
+    """Rule authentication.recovery-email-change (D54). operation: `set` or `remove`; has_email: the PERSON
+    already has a recovery email; step_up: None when no step_up grant came, else `valid` or `invalid` (as
+    consume_grant would find it, bound to the same action and session). The grant is judged first, so a
+    caller without one learns nothing about whether an email exists."""
+    if operation not in ("set", "remove"):
+        raise RuleViolation("VALIDATION_FAILED")
+    if operation == "set" and not has_email:
+        return {"step_up_required": False, "notice_to_old": False}  # the first email: its own code only
+    if step_up != "valid":
+        raise RuleViolation("UNAUTHENTICATED")
+    if not has_email:
+        raise RuleViolation("RESOURCE_NOT_FOUND")
+    return {"step_up_required": True, "notice_to_old": True}
 
 def binding_digest(purpose, binding):
     check_binding(purpose, binding)

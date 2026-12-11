@@ -1,5 +1,5 @@
 {
-  "description": "Rules authentication.* (D52). Outcomes are stated; keys, fingerprints, hashes, digests and tokens come from conformance/reference/rules.py. Every code, grant and token here is synthetic.",
+  "description": "Rules authentication.* (D52, D54). Outcomes are stated; keys, fingerprints, hashes, digests and tokens come from conformance/reference/rules.py. Every code, grant and token here is synthetic.",
   "master_key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
   "keys": [
     {
@@ -315,6 +315,44 @@
       "purpose": "step_up",
       "binding": {
         "session_id": "ses_01JF0000000000000000000001"
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "recovery email replaced: the phone's step-up code (D54)",
+      "purpose": "step_up",
+      "binding": {
+        "action": "auth.recovery_email.set",
+        "session_id": "ses_01JF0000000000000000000001"
+      },
+      "digest": "sha256:adfc4e63de84576a6d8c035d68e16b0d07ddd7d70674ae2793eae5eaeec959e4"
+    },
+    {
+      "name": "recovery email removed: the phone's step-up code (D54)",
+      "purpose": "step_up",
+      "binding": {
+        "action": "auth.recovery_email.remove",
+        "session_id": "ses_01JF0000000000000000000001"
+      },
+      "digest": "sha256:6b5fb4362ac07e620b398dd4d4caf3ff19157fd493d0d63223a3841e3f8fdbfd"
+    },
+    {
+      "name": "removing a recovery email by an email code is refused",
+      "purpose": "recovery",
+      "binding": {
+        "action": "auth.recovery_email.remove",
+        "session_id": "ses_01JF0000000000000000000001"
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "a recovery email is never set by a sign-in code",
+      "purpose": "sign_in",
+      "binding": {
+        "action": "auth.recovery_email.set",
+        "session_id": "ses_01JF0000000000000000000001",
+        "channel": "web",
+        "audience": "client"
       },
       "error": "VALIDATION_FAILED"
     }
@@ -1087,6 +1125,37 @@
       },
       "now": "2026-12-11T10:01:00Z",
       "error": "UNAUTHENTICATED"
+    },
+    {
+      "name": "a step-up grant for removal does not replace the email",
+      "grant": {
+        "purpose": "step_up",
+        "binding_digest": "sha256:6b5fb4362ac07e620b398dd4d4caf3ff19157fd493d0d63223a3841e3f8fdbfd",
+        "expires_at": "2026-12-11T10:02:00Z",
+        "consumed": false
+      },
+      "purpose": "step_up",
+      "binding": {
+        "action": "auth.recovery_email.set",
+        "session_id": "ses_01JF0000000000000000000001"
+      },
+      "now": "2026-12-11T10:01:00Z",
+      "error": "UNAUTHENTICATED"
+    },
+    {
+      "name": "a step-up grant for removal removes it",
+      "grant": {
+        "purpose": "step_up",
+        "binding_digest": "sha256:6b5fb4362ac07e620b398dd4d4caf3ff19157fd493d0d63223a3841e3f8fdbfd",
+        "expires_at": "2026-12-11T10:02:00Z",
+        "consumed": false
+      },
+      "purpose": "step_up",
+      "binding": {
+        "action": "auth.recovery_email.remove",
+        "session_id": "ses_01JF0000000000000000000001"
+      },
+      "now": "2026-12-11T10:01:00Z"
     }
   ],
   "access_tokens": {
@@ -1500,6 +1569,90 @@
     {
       "name": "a phone number is never a subject",
       "subject": "+27821234567",
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "recovery_email_changes": [
+    {
+      "name": "the first email: its own code only",
+      "operation": "set",
+      "has_email": false,
+      "step_up": null,
+      "result": {
+        "step_up_required": false,
+        "notice_to_old": false
+      }
+    },
+    {
+      "name": "the first email: a step-up grant is ignored",
+      "operation": "set",
+      "has_email": false,
+      "step_up": "invalid",
+      "result": {
+        "step_up_required": false,
+        "notice_to_old": false
+      }
+    },
+    {
+      "name": "replacing without the phone's code",
+      "operation": "set",
+      "has_email": true,
+      "step_up": null,
+      "error": "UNAUTHENTICATED"
+    },
+    {
+      "name": "replacing with a wrong or spent phone code",
+      "operation": "set",
+      "has_email": true,
+      "step_up": "invalid",
+      "error": "UNAUTHENTICATED"
+    },
+    {
+      "name": "replacing with the phone's code tells the old email",
+      "operation": "set",
+      "has_email": true,
+      "step_up": "valid",
+      "result": {
+        "step_up_required": true,
+        "notice_to_old": true
+      }
+    },
+    {
+      "name": "removing with the phone's code tells the email",
+      "operation": "remove",
+      "has_email": true,
+      "step_up": "valid",
+      "result": {
+        "step_up_required": true,
+        "notice_to_old": true
+      }
+    },
+    {
+      "name": "removing without the phone's code",
+      "operation": "remove",
+      "has_email": true,
+      "step_up": null,
+      "error": "UNAUTHENTICATED"
+    },
+    {
+      "name": "removing when none is set, without a code: the grant is judged first",
+      "operation": "remove",
+      "has_email": false,
+      "step_up": null,
+      "error": "UNAUTHENTICATED"
+    },
+    {
+      "name": "removing when none is set",
+      "operation": "remove",
+      "has_email": false,
+      "step_up": "valid",
+      "error": "RESOURCE_NOT_FOUND"
+    },
+    {
+      "name": "not an operation",
+      "operation": "clear",
+      "has_email": true,
+      "step_up": "valid",
       "error": "VALIDATION_FAILED"
     }
   ]

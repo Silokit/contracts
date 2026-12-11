@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "New device mode",
   "description": "`notify`: the new session is usable at once and \"was it you?\" is sent; `hold`: usable only after yes (D52 A9).",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "string",
   "enum": [
     "notify",

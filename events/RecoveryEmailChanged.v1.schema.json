@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RecoveryEmailChanged v1 data",
+  "x-silokit-version": "0.2.0",
+  "x-silokit-origin": "contract-author",
+  "description": "A PERSON's recovery email was replaced after a code to their phone; the old email was told. Carries fingerprints only, never an email.",
+  "type": "object",
+  "properties": {
+    "person_id": {
+      "$ref": "../schemas/common/id-person.schema.json"
+    },
+    "old_email_fingerprint": {
+      "$ref": "../schemas/authentication/fingerprint.schema.json"
+    },
+    "email_fingerprint": {
+      "$ref": "../schemas/authentication/fingerprint.schema.json"
+    }
+  },
+  "required": [
+    "person_id",
+    "old_email_fingerprint",
+    "email_fingerprint"
+  ],
+  "additionalProperties": false
+}

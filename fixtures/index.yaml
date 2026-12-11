@@ -958,3 +958,20 @@ fixtures:
   schema: schemas/authentication/recovery-decision-request.schema.json
   valid: false
   rule: 'the server records who decided'
+- file: valid/authentication__recovery-email-request__replace.json
+  schema: schemas/authentication/recovery-email-request.schema.json
+  valid: true
+- file: valid/authentication__recovery-email-remove-request__step-up.json
+  schema: schemas/authentication/recovery-email-remove-request.schema.json
+  valid: true
+- file: valid/authentication__recovery-email-removed__done.json
+  schema: schemas/authentication/recovery-email-removed.schema.json
+  valid: true
+- file: invalid/authentication__recovery-email-remove-request__no-session.json
+  schema: schemas/authentication/recovery-email-remove-request.schema.json
+  valid: false
+  rule: 'authentication.recovery-email-change: bound to the session'
+- file: invalid/authentication__recovery-email-remove-request__names-email.json
+  schema: schemas/authentication/recovery-email-remove-request.schema.json
+  valid: false
+  rule: 'authentication.recovery-email-masked: the email is never sent back'

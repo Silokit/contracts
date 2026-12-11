@@ -3415,6 +3415,7 @@ paths:
       - Authentication
       operationId: setRecoveryEmail
       summary: Set the recovery email from a verified email grant
+      description: Replacing an existing recovery email also needs step_up_grant, a code to the session's phone, and tells the old email (rule authentication.recovery-email-change). The first email needs only its own code.
       x-silokit-action: SET_RECOVERY_EMAIL
       x-silokit-action-class: administrative
       x-silokit-gate: 4
@@ -3428,6 +3429,62 @@ paths:
           application/json:
             schema:
               $ref: ../../schemas/authentication/recovery-email-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/recovery-email.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/recovery-email/remove:
+    post:
+      tags:
+      - Authentication
+      operationId: removeRecoveryEmail
+      summary: Remove the recovery email after a code to the phone
+      description: A step_up grant bound {action auth.recovery_email.remove, session_id}. The email is told, then deleted (rule authentication.recovery-email-change). RESOURCE_NOT_FOUND when the PERSON has none.
+      x-silokit-action: REMOVE_RECOVERY_EMAIL
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/authentication/recovery-email-remove-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/authentication/recovery-email-removed.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/persons/{person_id}/recovery-email:
+    get:
+      tags:
+      - Authentication
+      operationId: getRecoveryEmail
+      summary: A PERSON's recovery email, masked
+      description: Never the email itself (rule authentication.recovery-email-masked). RESOURCE_NOT_FOUND when the PERSON has none.
+      x-silokit-action: READ
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: person_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/authentication/../common/id-person.schema.json
       responses:
         '200':
           description: Success

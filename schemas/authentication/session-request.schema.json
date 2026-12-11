@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Sign in with a verified code",
   "description": "The grant is a `sign_in` grant whose binding is `{action: auth.sign_in, channel, audience}`. The first sign-in with a phone creates the PERSON and binds the phone.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "grant": {

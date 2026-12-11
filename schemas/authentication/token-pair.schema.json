@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Session tokens",
   "description": "Credentials: returned once, never logged, never stored in clear. The access token is an HS256 JWS whose claims are `access-claims` (rule authentication.access-tokens).",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "session_id": {

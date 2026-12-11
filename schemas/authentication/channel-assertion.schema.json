@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Channel assertion",
   "description": "A configured service principal states that a message came from this phone on this channel, after checking the provider's signature (D52 A7). Valid for that channel only.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "channel": {

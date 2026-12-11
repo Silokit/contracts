@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Was it you?",
   "description": "Answered from another active session of the same PERSON on a trusted device (rule authentication.new-device).",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "was_me": {
