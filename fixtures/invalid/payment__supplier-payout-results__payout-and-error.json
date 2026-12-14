@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "idempotency_key": "runner-payout-ord-1001",
+      "payout": {
+        "payout_id": "pot_01JV0000000000000000000001",
+        "silo_id": "SILO-RANKINI-ZA",
+        "source": "platform",
+        "wallet_id": null,
+        "payee_account_id": "pya_01JV0000000000000000000002",
+        "basis": {
+          "service_ref": {
+            "ref_type": "rankini_order",
+            "ref_id": "ORD-1001"
+          },
+          "purpose": "runner_delivery"
+        },
+        "amount": {
+          "amount": "3000",
+          "currency": "ZAR"
+        },
+        "netted": {
+          "amount": "0",
+          "currency": "ZAR"
+        },
+        "destination_ref": "RCP_t0ki6ar8bq3q8ry",
+        "status": "submitted",
+        "mode": "test"
+      },
+      "error": {
+        "code": "PAYOUT_BASIS_PAID",
+        "message": "x"
+      }
+    }
+  ]
+}

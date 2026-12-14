@@ -1,0 +1,24 @@
+{
+  "description": "Supplier payouts by a service principal (D58, amendment v12.1.24): never twice for a basis and payee account, receivables netted, the platform's funds checked. Amounts in minor units.",
+  "basis": [
+    {"name": "the first payout for an order", "existing": [], "basis": {"service_ref": {"ref_type": "rankini_order", "ref_id": "ORD-1001"}, "purpose": "runner_delivery"}, "payee_account_id": "pya_01JV0000000000000000000002", "allowed": true},
+    {"name": "a second request for the same order, with a new key, is refused", "existing": [{"basis": {"service_ref": {"ref_type": "rankini_order", "ref_id": "ORD-1001"}, "purpose": "runner_delivery"}, "payee_account_id": "pya_01JV0000000000000000000002", "status": "submitted"}], "basis": {"service_ref": {"ref_type": "rankini_order", "ref_id": "ORD-1001"}, "purpose": "runner_delivery"}, "payee_account_id": "pya_01JV0000000000000000000002", "error": "PAYOUT_BASIS_PAID"},
+    {"name": "an unknown outcome is still live", "existing": [{"basis": {"service_ref": {"ref_type": "rankini_order", "ref_id": "ORD-1001"}, "purpose": "runner_delivery"}, "payee_account_id": "pya_01JV0000000000000000000002", "status": "unknown"}], "basis": {"service_ref": {"ref_type": "rankini_order", "ref_id": "ORD-1001"}, "purpose": "runner_delivery"}, "payee_account_id": "pya_01JV0000000000000000000002", "error": "PAYOUT_BASIS_PAID"},
+    {"name": "a paid basis stays paid", "existing": [{"basis": {"service_ref": {"ref_type": "rankini_order", "ref_id": "ORD-1001"}, "purpose": "runner_delivery"}, "payee_account_id": "pya_01JV0000000000000000000002", "status": "succeeded"}], "basis": {"service_ref": {"ref_type": "rankini_order", "ref_id": "ORD-1001"}, "purpose": "runner_delivery"}, "payee_account_id": "pya_01JV0000000000000000000002", "error": "PAYOUT_BASIS_PAID"},
+    {"name": "a failed payout may be replaced", "existing": [{"basis": {"service_ref": {"ref_type": "rankini_order", "ref_id": "ORD-1001"}, "purpose": "runner_delivery"}, "payee_account_id": "pya_01JV0000000000000000000002", "status": "failed"}], "basis": {"service_ref": {"ref_type": "rankini_order", "ref_id": "ORD-1001"}, "purpose": "runner_delivery"}, "payee_account_id": "pya_01JV0000000000000000000002", "allowed": true},
+    {"name": "another purpose for the same order is another basis", "existing": [{"basis": {"service_ref": {"ref_type": "rankini_order", "ref_id": "ORD-1001"}, "purpose": "runner_delivery"}, "payee_account_id": "pya_01JV0000000000000000000002", "status": "succeeded"}], "basis": {"service_ref": {"ref_type": "rankini_order", "ref_id": "ORD-1001"}, "purpose": "pickup_runner"}, "payee_account_id": "pya_01JV0000000000000000000002", "allowed": true},
+    {"name": "another payee for the same basis is allowed", "existing": [{"basis": {"service_ref": {"ref_type": "rankini_order", "ref_id": "ORD-1001"}, "purpose": "runner_delivery"}, "payee_account_id": "pya_01JV0000000000000000000002", "status": "succeeded"}], "basis": {"service_ref": {"ref_type": "rankini_order", "ref_id": "ORD-1001"}, "purpose": "runner_delivery"}, "payee_account_id": "pya_01JV0000000000000000000003", "allowed": true}
+  ],
+  "netting": [
+    {"name": "nothing owed: the whole runner fee is sent", "amount": 3000, "persona_id": "psn_runner", "receivables": [], "out": {"send": 3000, "netted": [], "provider_call": true}},
+    {"name": "a receivable is taken first", "amount": 3000, "persona_id": "psn_runner", "receivables": [{"receivable_id": "rcb_1", "payee_persona_id": "psn_runner", "outstanding": 1060}], "out": {"send": 1940, "netted": [{"receivable_id": "rcb_1", "amount": 1060}], "provider_call": true}},
+    {"name": "oldest due first, up to the amount", "amount": 3000, "persona_id": "psn_runner", "receivables": [{"receivable_id": "rcb_1", "payee_persona_id": "psn_runner", "outstanding": 2000}, {"receivable_id": "rcb_2", "payee_persona_id": "psn_runner", "outstanding": 2000}], "out": {"send": 0, "netted": [{"receivable_id": "rcb_1", "amount": 2000}, {"receivable_id": "rcb_2", "amount": 1000}], "provider_call": false}},
+    {"name": "another payee's receivable is not taken", "amount": 3000, "persona_id": "psn_runner", "receivables": [{"receivable_id": "rcb_1", "payee_persona_id": "psn_vendor", "outstanding": 1060}], "out": {"send": 3000, "netted": [], "provider_call": true}}
+  ],
+  "funds": [
+    {"name": "enough after what is in flight", "custody": 10000, "in_flight": 6000, "send": 3000, "allowed": true},
+    {"name": "exactly enough", "custody": 9000, "in_flight": 6000, "send": 3000, "allowed": true},
+    {"name": "two payouts cannot spend the same balance", "custody": 8000, "in_flight": 6000, "send": 3000, "error": "INSUFFICIENT_FUNDS"},
+    {"name": "netted to nothing needs no funds", "custody": 0, "in_flight": 0, "send": 0, "allowed": true}
+  ]
+}

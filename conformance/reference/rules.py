@@ -1478,3 +1478,39 @@ def receivable_overdue(due_at, grace_days, now):
     payouts (RECEIVABLE_OVERDUE). Collections to the payee still run: that is how it is paid."""
     from datetime import timedelta as _td
     return _ts(now) >= _ts(due_at) + _td(days=grace_days)
+
+
+# ---- supplier payouts (D58) ----
+LIVE_PAYOUT_STATES = {"requested", "reserved", "submitted", "unknown", "succeeded"}
+
+
+def payout_basis_allowed(existing, basis, payee_account_id):
+    """Rule payout.basis-once. `existing`: the Silo's platform payouts [{basis, payee_account_id, status}]. A new
+    request for a basis and payee account is refused while one is live or done; failed and cancelled ones may be
+    replaced. Idempotency keys are separate: a retried request returns its own payout before this check."""
+    for p in existing:
+        if p["basis"] == basis and p["payee_account_id"] == payee_account_id and p["status"] in LIVE_PAYOUT_STATES:
+            raise RuleViolation("PAYOUT_BASIS_PAID")
+    return True
+
+
+def net_payout(amount, receivables, persona_id):
+    """Rule payout.netting. The payee PERSONA's open receivables, oldest due first (as given), take up to the
+    payout's amount. Returns what is sent to the provider, the collections, and whether the provider is called
+    at all (netted to nothing: the payout succeeds without a call)."""
+    left, netted = amount, []
+    for r in receivables:
+        if r["payee_persona_id"] != persona_id or left == 0 or r["outstanding"] == 0:
+            continue
+        take = min(left, r["outstanding"])
+        left -= take
+        netted.append({"receivable_id": r["receivable_id"], "amount": take})
+    return {"send": left, "netted": netted, "provider_call": left > 0}
+
+
+def platform_funds(custody, in_flight, send):
+    """Rule payout.platform-funds. The platform's `custody` balance less what platform payouts not yet ended will
+    send must cover what this payout sends (`INSUFFICIENT_FUNDS`)."""
+    if send < 0 or custody - in_flight < send:
+        raise RuleViolation("INSUFFICIENT_FUNDS")
+    return True

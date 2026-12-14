@@ -1,0 +1,14 @@
+{
+  "payee_account_id": "pya_01JV0000000000000000000002",
+  "amount": {
+    "amount": "3000",
+    "currency": "ZAR"
+  },
+  "basis": {
+    "service_ref": {
+      "ref_type": "rankini_order",
+      "ref_id": "ORD-1001"
+    },
+    "purpose": "runner_delivery"
+  }
+}

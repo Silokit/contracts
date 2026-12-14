@@ -558,3 +558,26 @@ def test_split_refund(c):
 @pytest.mark.parametrize("c", V("split")["overdue"], ids=name)
 def test_receivable_overdue(c):
     assert R.receivable_overdue(c["due_at"], c["grace_days"], c["now"]) is c["overdue"]
+
+# ---- supplier payouts (D58) ----
+@pytest.mark.parametrize("c", V("payout")["basis"], ids=name)
+def test_payout_basis_once(c):
+    run = lambda: R.payout_basis_allowed(c["existing"], c["basis"], c["payee_account_id"])
+    if "error" in c:
+        raises(c["error"], run)
+    else:
+        assert run() is True
+
+@pytest.mark.parametrize("c", V("payout")["netting"], ids=name)
+def test_payout_netting(c):
+    out = R.net_payout(c["amount"], c["receivables"], c["persona_id"])
+    assert out == c["out"]
+    assert out["send"] + sum(n["amount"] for n in out["netted"]) == c["amount"]
+
+@pytest.mark.parametrize("c", V("payout")["funds"], ids=name)
+def test_payout_platform_funds(c):
+    run = lambda: R.platform_funds(c["custody"], c["in_flight"], c["send"])
+    if "error" in c:
+        raises(c["error"], run)
+    else:
+        assert run() is True

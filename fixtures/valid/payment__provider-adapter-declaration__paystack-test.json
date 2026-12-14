@@ -32,5 +32,9 @@
     "max_payees": 1,
     "hold_and_release": "none",
     "refund_from_settled_share": "platform_balance"
+  },
+  "payout": {
+    "supported": true,
+    "needs_recipient": true
   }
 }

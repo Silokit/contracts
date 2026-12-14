@@ -194,6 +194,12 @@
       "description": "The payee has an overdue receivable; payouts wait until it is collected."
     },
     {
+      "code": "PAYOUT_BASIS_PAID",
+      "http_status": 409,
+      "retryable": false,
+      "description": "A supplier payout for this basis and payee account is already live or done; only a failed or cancelled one may be replaced (D58 S2)."
+    },
+    {
       "code": "INTERNAL_ERROR",
       "http_status": 500,
       "retryable": false,

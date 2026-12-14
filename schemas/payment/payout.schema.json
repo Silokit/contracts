@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Payout (withdrawal)",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "payout_id": {
@@ -10,11 +10,56 @@
     "silo_id": {
       "$ref": "../common/id-silo.schema.json"
     },
+    "source": {
+      "type": "string",
+      "enum": [
+        "wallet",
+        "platform"
+      ]
+    },
     "wallet_id": {
-      "$ref": "../common/id-wallet.schema.json"
+      "anyOf": [
+        {
+          "$ref": "../common/id-wallet.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "payee_account_id": {
+      "anyOf": [
+        {
+          "$ref": "../common/id-payee-account.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "basis": {
+      "anyOf": [
+        {
+          "$ref": "payout-basis.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "amount": {
       "$ref": "../common/positive-money.schema.json"
+    },
+    "netted": {
+      "anyOf": [
+        {
+          "$ref": "../common/money.schema.json",
+          "description": "Platform payouts: what open receivables of the payee took from the amount (D58 S6); the provider is sent amount less netted."
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "destination_ref": {
       "type": "string"
@@ -42,11 +87,68 @@
   "required": [
     "payout_id",
     "silo_id",
+    "source",
     "wallet_id",
+    "payee_account_id",
+    "basis",
     "amount",
+    "netted",
     "destination_ref",
     "status",
     "mode"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "description": "A withdrawal from a PERSONA's wallet (source wallet) or a supplier payout from the platform's own money to a verified payee account for a basis (source platform, D58). One machine, payout.v1.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "wallet"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "wallet_id": {
+            "$ref": "../common/id-wallet.schema.json"
+          },
+          "payee_account_id": {
+            "type": "null"
+          },
+          "basis": {
+            "type": "null"
+          },
+          "netted": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "platform"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "wallet_id": {
+            "type": "null"
+          },
+          "payee_account_id": {
+            "$ref": "../common/id-payee-account.schema.json"
+          },
+          "basis": {
+            "$ref": "payout-basis.schema.json"
+          },
+          "netted": {
+            "$ref": "../common/money.schema.json"
+          }
+        }
+      }
+    }
+  ]
 }

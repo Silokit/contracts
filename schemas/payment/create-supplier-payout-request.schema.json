@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Request a supplier payout",
+  "description": "Sent by the operator principal only (D58 S3, Policy PAY_SUPPLIER on payout, sensitive): the platform pays a payee's verified payee account from its own money, for a basis.",
+  "x-silokit-version": "0.4.0",
+  "type": "object",
+  "properties": {
+    "payee_account_id": {
+      "$ref": "../common/id-payee-account.schema.json"
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "basis": {
+      "$ref": "payout-basis.schema.json"
+    }
+  },
+  "required": [
+    "payee_account_id",
+    "amount",
+    "basis"
+  ],
+  "additionalProperties": false
+}

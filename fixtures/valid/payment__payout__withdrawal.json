@@ -1,0 +1,16 @@
+{
+  "payout_id": "pot_01JV0000000000000000000002",
+  "silo_id": "SILO-RANKINI-ZA",
+  "source": "wallet",
+  "wallet_id": "wal_01J00000000000000000000001",
+  "payee_account_id": null,
+  "basis": null,
+  "amount": {
+    "amount": "3000",
+    "currency": "ZAR"
+  },
+  "netted": null,
+  "destination_ref": "dest-1",
+  "status": "reserved",
+  "mode": "test"
+}

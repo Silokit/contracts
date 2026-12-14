@@ -13,6 +13,20 @@
     },
     "journal_id": {
       "$ref": "../schemas/common/id-journal.schema.json"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "wallet",
+        "platform"
+      ],
+      "description": "D58; absent means wallet."
+    },
+    "payee_account_id": {
+      "$ref": "../schemas/common/id-payee-account.schema.json"
+    },
+    "basis": {
+      "$ref": "../schemas/payment/payout-basis.schema.json"
     }
   },
   "required": [

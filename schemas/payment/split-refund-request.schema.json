@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Refund a split collection",
   "description": "The operator names how much comes from each share and from the platform share (D56 S5, rule split.refund). The payer always gets the whole refund.",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "amount": {

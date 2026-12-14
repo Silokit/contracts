@@ -1,6 +1,6 @@
 machine: split-share
 title: Split share
-version: 0.3.0
+version: 0.4.0
 origin: contract-author design (D56); the spec does not define this lifecycle
 initial: pending
 terminal:

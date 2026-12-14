@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Provider adapter declaration",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "x-silokit-proposals": [
     "F1"
   ],
@@ -138,6 +138,23 @@
         "max_payees",
         "hold_and_release",
         "refund_from_settled_share"
+      ],
+      "additionalProperties": false
+    },
+    "payout": {
+      "type": "object",
+      "description": "D58 S8: whether the adapter pays out (startPayout, payoutStatus), and whether a payee account needs the provider's payout recipient (payout_code). Absent: no payouts.",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "needs_recipient": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "supported",
+        "needs_recipient"
       ],
       "additionalProperties": false
     }

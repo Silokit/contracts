@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+**Supplier payouts by a service principal (D58, amendment v12.1.24, approved).** Adoption track T2.4, front
+(D40; Rankini's runner payouts, R3 E10).
+- `payment` 0.3.0 → **0.4.0**:
+  - `payout` gains `source` (`wallet`, `platform`), `payee_account_id`, `basis` and `netted`; `wallet_id` is null
+    for a platform payout. Every payout now carries `source` (existing withdrawals: `wallet`).
+  - New `payout-basis`, `create-supplier-payout-request`, `create-supplier-payouts-request` (1–100, each on its
+    own), `supplier-payout-results`, `evidence-supplier-payout`.
+  - `payee-account` gains `payout_code` (null where the provider needs none).
+  - The adapter declaration gains optional `payout` (`supported`, `needs_recipient`).
+- Error code `PAYOUT_BASIS_PAID`.
+- Events: `PayoutRequested` v2 (source, payee account, basis, netted); `PayoutCompleted` v1 gains optional
+  `source`, `payee_account_id`, `basis`; new `PayoutFailed`.
+- OpenAPI: `POST /supplier-payouts` and `/supplier-payouts/batch` (action `PAY_SUPPLIER`).
+- Rules `payout.supplier`, `payout.basis-once`, `payout.netting`, `payout.platform-funds`, `payout.provider-call`,
+  with references and vectors `payout.json`.
+- Provider port: `createPayeeAccount` returns `payout_code`; the engine calls `startPayout` once, after
+  `submitted` commits. Paystack registers the transfer recipient with the payee account.
+
 **Collections split at the provider (D56, amendment v12.1.23, approved).** Adoption track, front (D40;
 Rankini's gap G16). Additive: every existing intent, account and declaration stays valid.
 - `payment` 0.2.0 → **0.3.0**:

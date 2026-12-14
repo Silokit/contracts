@@ -1149,6 +1149,65 @@ paths:
                 $ref: ../../schemas/payment/payout.schema.json
         default:
           $ref: '#/components/responses/Error'
+  /supplier-payouts:
+    post:
+      tags:
+      - Payment
+      operationId: requestSupplierPayout
+      summary: Pay a payee from the platform's own money, for a basis (D58)
+      description: Operator principal only. One live payout per basis and payee account (PAYOUT_BASIS_PAID). It needs payment/evidence-supplier-payout, as a withdrawal needs its evidence.
+      x-silokit-action: PAY_SUPPLIER
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/payment/create-supplier-payout-request.schema.json
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/payout.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /supplier-payouts/batch:
+    post:
+      tags:
+      - Payment
+      operationId: requestSupplierPayouts
+      summary: Supplier payouts for many payees, each on its own (D58 S7)
+      x-silokit-action: PAY_SUPPLIER
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/payment/create-supplier-payouts-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/supplier-payout-results.schema.json
+        default:
+          $ref: '#/components/responses/Error'
   /payee-accounts:
     post:
       tags:

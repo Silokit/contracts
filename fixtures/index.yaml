@@ -1040,3 +1040,53 @@ fixtures:
 - file: valid/payment__refund__split-collection.json
   schema: schemas/payment/refund.schema.json
   valid: true
+- file: valid/payment__payout__supplier-runner.json
+  schema: schemas/payment/payout.schema.json
+  valid: true
+- file: valid/payment__payout__withdrawal.json
+  schema: schemas/payment/payout.schema.json
+  valid: true
+- file: invalid/payment__payout__supplier-with-wallet.json
+  schema: schemas/payment/payout.schema.json
+  valid: false
+  rule: 'payout.supplier: a platform payout has no wallet'
+- file: invalid/payment__payout__withdrawal-with-basis.json
+  schema: schemas/payment/payout.schema.json
+  valid: false
+  rule: 'payout.supplier: a withdrawal has no basis'
+- file: valid/payment__create-supplier-payout-request__runner.json
+  schema: schemas/payment/create-supplier-payout-request.schema.json
+  valid: true
+- file: invalid/payment__create-supplier-payout-request__no-basis.json
+  schema: schemas/payment/create-supplier-payout-request.schema.json
+  valid: false
+  rule: 'payout.basis-once: a supplier payout names its basis'
+- file: invalid/payment__create-supplier-payout-request__purpose-with-spaces.json
+  schema: schemas/payment/create-supplier-payout-request.schema.json
+  valid: false
+  rule: 'a basis purpose is a lower-case word'
+- file: valid/payment__evidence-supplier-payout__complete.json
+  schema: schemas/payment/evidence-supplier-payout.schema.json
+  valid: true
+- file: invalid/payment__evidence-supplier-payout__unverified-destination.json
+  schema: schemas/payment/evidence-supplier-payout.schema.json
+  valid: false
+  rule: 'payout.supplier: only a verified payee account is paid'
+- file: invalid/payment__evidence-supplier-payout__withdraw-operation.json
+  schema: schemas/payment/evidence-supplier-payout.schema.json
+  valid: false
+  rule: 'supplier payout evidence is for operation supplier_payout'
+- file: valid/payment__create-supplier-payouts-request__two-orders.json
+  schema: schemas/payment/create-supplier-payouts-request.schema.json
+  valid: true
+- file: invalid/payment__create-supplier-payouts-request__empty.json
+  schema: schemas/payment/create-supplier-payouts-request.schema.json
+  valid: false
+  rule: 'a batch has 1-100 requests'
+- file: valid/payment__supplier-payout-results__one-refused.json
+  schema: schemas/payment/supplier-payout-results.schema.json
+  valid: true
+- file: invalid/payment__supplier-payout-results__payout-and-error.json
+  schema: schemas/payment/supplier-payout-results.schema.json
+  valid: false
+  rule: 'each result is a payout or an error, never both'

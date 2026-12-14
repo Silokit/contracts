@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Payment intent",
   "description": "verified means collection was confirmed. It does not by itself mean settled. An intent pays an order, an escrow, or (D56) the application's own service_ref, optionally split at the provider.",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "payment_intent_id": {

@@ -50,12 +50,24 @@ events:
   scope: silo
   schema: PayoutRequested.v1.schema.json
   name_origin: spec
+- type: PayoutRequested
+  version: 2
+  domain: payment
+  scope: silo
+  schema: PayoutRequested.v2.schema.json
+  name_origin: spec
 - type: PayoutCompleted
   version: 1
   domain: payment
   scope: silo
   schema: PayoutCompleted.v1.schema.json
   name_origin: spec
+- type: PayoutFailed
+  version: 1
+  domain: payment
+  scope: silo
+  schema: PayoutFailed.v1.schema.json
+  name_origin: contract-author
 - type: RefundIssued
   version: 1
   domain: payment

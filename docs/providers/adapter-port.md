@@ -31,7 +31,7 @@ Every call to a provider happens **outside** any database transaction. Every sta
 | `verifyDestination(account, destination)` | Checks that a payout destination exists and belongs to the named holder, where the provider can | `verified`, `not_verified`, `not_supported`, `unknown` |
 | `startPayout(account, destination, amount, payoutReference)` | Sends money from the provider balance to a verified destination | `accepted`, `refused` (definite), `unknown` |
 | `payoutStatus(account, payoutReference)` | Reads a payout | `succeeded`, `pending`, `failed`, `reversed`, `unknown` |
-| `createPayeeAccount(account, destination, holder)` | Creates or checks a payee's own account at the provider, for split shares (D56) | `verified` with the provider's code and a masked display, `pending`, `refused`, `not_supported`, `unknown` |
+| `createPayeeAccount(account, destination, holder)` | Creates or checks a payee's own account at the provider, for split shares (D56) and supplier payouts (D58) | `verified` with the provider's code, its `payout_code` where the provider needs a payout recipient, and a masked display; `pending`, `refused`, `not_supported`, `unknown` |
 | `releaseShare(account, collectionReference, share)` | Releases a held share, where the declaration says `hold_and_release: api` | `accepted`, `refused` (definite), `unknown` |
 | `shareStatus(account, collectionReference, share)` | Reads a share | `held`, `settling`, `settled`, `reversed`, `unknown` |
 
@@ -40,6 +40,13 @@ declaration's `split_collection` says what the provider can do: how many payees,
 and released by API, and whether a settled share can be refunded from the platform's balance. A split intent
 to a provider without `split_collection` is refused (`SPLIT_NOT_SUPPORTED`). A payee's share is never in the
 platform's custody: the provider pays it to the payee's own account.
+
+**Supplier payouts (D58).** A payout from the platform's own money (`payout.source` `platform`) goes to a
+verified payee account. Where the declaration's `payout.needs_recipient` is true, `createPayeeAccount` also
+registers the payee as the provider's payout recipient and returns its `payout_code`, which `startPayout` then
+uses as the destination. The **engine** calls `startPayout` itself, once, after the payout is `submitted` and that
+has committed, and reads `unknown` outcomes with `payoutStatus`; it never sends a payout twice. Wallet
+withdrawals take the same path. A declaration without `payout` (or `supported: false`) refuses payouts.
 
 ## Rules
 

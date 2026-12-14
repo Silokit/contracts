@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PayoutRequested v2 data",
+  "description": "D58: a withdrawal (source wallet) or a supplier payout (source platform, with its payee account, basis and what receivables netted).",
+  "x-silokit-version": "0.4.0",
+  "x-silokit-origin": "spec",
+  "type": "object",
+  "properties": {
+    "payout_id": {
+      "$ref": "../schemas/common/id-payout.schema.json"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "wallet",
+        "platform"
+      ]
+    },
+    "wallet_id": {
+      "anyOf": [
+        {
+          "$ref": "../schemas/common/id-wallet.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "payee_account_id": {
+      "anyOf": [
+        {
+          "$ref": "../schemas/common/id-payee-account.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "basis": {
+      "anyOf": [
+        {
+          "$ref": "../schemas/payment/payout-basis.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "amount": {
+      "$ref": "../schemas/common/positive-money.schema.json"
+    },
+    "netted": {
+      "anyOf": [
+        {
+          "$ref": "../schemas/common/money.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "payout_id",
+    "source",
+    "wallet_id",
+    "payee_account_id",
+    "basis",
+    "amount",
+    "netted"
+  ],
+  "additionalProperties": false
+}

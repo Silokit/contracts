@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Split plan",
   "description": "How the provider splits one collection (D56 S2): 1-10 shares, each to a verified payee account; the platform share is the rest. In an intent, `shares` is the plan as collected (after receivables were netted, rule receivable.netting) and `requested` the plan as the operator sent it.",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "shares": {

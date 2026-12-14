@@ -1,0 +1,33 @@
+{
+  "evidence_id": "evd_01J00000000000000000000001",
+  "silo_id": "SILO-RANKINI-ZA",
+  "amount": {
+    "amount": "3000",
+    "currency": "ZAR"
+  },
+  "collected_at": "2026-11-30T12:00:00Z",
+  "source": "internal_ledger",
+  "submitted_by": "spn_01J00000000000000000000001",
+  "independent_approver": null,
+  "policy_decision_id": "dec_01J00000000000000000000001",
+  "audit_id": "aud_01J00000000000000000000001",
+  "idempotency_key_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "payee_account_id": "pya_01JV0000000000000000000002",
+  "basis": {
+    "service_ref": {
+      "ref_type": "rankini_order",
+      "ref_id": "ORD-1001"
+    },
+    "purpose": "runner_delivery"
+  },
+  "operation": "supplier_payout",
+  "funds_settled": true,
+  "funds_reconciled": true,
+  "sufficient_platform_balance": true,
+  "destination_verified": false,
+  "destination_ref": "RCP_t0ki6ar8bq3q8ry",
+  "hold_or_freeze": false,
+  "kyc_aml": "passed",
+  "kyc_aml_basis": "payee account pya_01JV0000000000000000000002 verified by the provider",
+  "unresolved_provider_outcome": false
+}
