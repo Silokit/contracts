@@ -20,6 +20,10 @@ Rankini's gap G16). Additive: every existing intent, account and declaration sta
   `receivable.overdue`, `payee-account.verified`, with references and vectors `split.json`.
 - Provider port: `createPayeeAccount`, `releaseShare`, `shareStatus`; the Paystack declaration takes one
   subaccount per collection and cannot hold a share (`hold_and_release: none`) until confirmed in test mode.
+- Corrected while building (14 Dec 2026): the `split.custody` journal debits `custody` (platform share) and
+  `agent_clearing` (shares) and credits `payee_share`, netted `payee_receivable` and revenue (the approved text
+  credited `custody`, an asset, with incoming money); `split-plan.shares` may be empty (netting took every share,
+  as vectors `split.json` already said); `refund.source` gains `split_collection`.
 
 **Idempotency inside an application's unit of work (D55, amendment v12.1.22, approved).** Adoption track
 T1.3, front (D40; Rankini's gap G15). Additive; no schema or domain version changes.

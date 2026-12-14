@@ -31,7 +31,8 @@
       "enum": [
         "escrow_held",
         "unallocated_funds",
-        "direct_payment"
+        "direct_payment",
+        "split_collection"
       ],
       "x-silokit-proposal": "F1"
     },

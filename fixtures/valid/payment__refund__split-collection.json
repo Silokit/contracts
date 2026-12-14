@@ -1,0 +1,13 @@
+{
+  "refund_id": "rfd_01JV0000000000000000000001",
+  "silo_id": "SILO-RANKINI-ZA",
+  "payment_intent_id": "pin_01JV0000000000000000000001",
+  "escrow_leg_id": null,
+  "source": "split_collection",
+  "amount": {
+    "amount": "7500",
+    "currency": "ZAR"
+  },
+  "status": "succeeded",
+  "provider_reference": "test_rf_1"
+}

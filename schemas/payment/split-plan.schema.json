@@ -27,8 +27,9 @@
         ],
         "additionalProperties": false
       },
-      "minItems": 1,
-      "maxItems": 10
+      "minItems": 0,
+      "maxItems": 10,
+      "description": "The shares as collected, after netting (rule receivable.netting); empty when netting took every share."
     },
     "requested": {
       "type": "array",
