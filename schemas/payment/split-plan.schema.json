@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Split plan",
+  "description": "How the provider splits one collection (D56 S2): 1-10 shares, each to a verified payee account; the platform share is the rest. In an intent, `shares` is the plan as collected (after receivables were netted, rule receivable.netting) and `requested` the plan as the operator sent it.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "shares": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "payee_account_id": {
+            "$ref": "../common/id-payee-account.schema.json"
+          },
+          "amount": {
+            "$ref": "../common/positive-money.schema.json"
+          },
+          "hold": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "payee_account_id",
+          "amount",
+          "hold"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 10
+    },
+    "requested": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "payee_account_id": {
+            "$ref": "../common/id-payee-account.schema.json"
+          },
+          "amount": {
+            "$ref": "../common/positive-money.schema.json"
+          },
+          "hold": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "payee_account_id",
+          "amount",
+          "hold"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 10
+    },
+    "platform_share": {
+      "$ref": "../common/money.schema.json"
+    },
+    "netted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "receivable_id": {
+            "$ref": "../common/id-receivable.schema.json"
+          },
+          "payee_account_id": {
+            "$ref": "../common/id-payee-account.schema.json"
+          },
+          "amount": {
+            "$ref": "../common/positive-money.schema.json"
+          }
+        },
+        "required": [
+          "receivable_id",
+          "payee_account_id",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "shares",
+    "requested",
+    "platform_share",
+    "netted"
+  ],
+  "additionalProperties": false
+}

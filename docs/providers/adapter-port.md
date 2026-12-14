@@ -31,6 +31,15 @@ Every call to a provider happens **outside** any database transaction. Every sta
 | `verifyDestination(account, destination)` | Checks that a payout destination exists and belongs to the named holder, where the provider can | `verified`, `not_verified`, `not_supported`, `unknown` |
 | `startPayout(account, destination, amount, payoutReference)` | Sends money from the provider balance to a verified destination | `accepted`, `refused` (definite), `unknown` |
 | `payoutStatus(account, payoutReference)` | Reads a payout | `succeeded`, `pending`, `failed`, `reversed`, `unknown` |
+| `createPayeeAccount(account, destination, holder)` | Creates or checks a payee's own account at the provider, for split shares (D56) | `verified` with the provider's code and a masked display, `pending`, `refused`, `not_supported`, `unknown` |
+| `releaseShare(account, collectionReference, share)` | Releases a held share, where the declaration says `hold_and_release: api` | `accepted`, `refused` (definite), `unknown` |
+| `shareStatus(account, collectionReference, share)` | Reads a share | `held`, `settling`, `settled`, `reversed`, `unknown` |
+
+**Splits (D56).** When an intent has a split, `startCollection` sends it in the provider's own form, and the
+declaration's `split_collection` says what the provider can do: how many payees, whether a share can be held
+and released by API, and whether a settled share can be refunded from the platform's balance. A split intent
+to a provider without `split_collection` is refused (`SPLIT_NOT_SUPPORTED`). A payee's share is never in the
+platform's custody: the provider pays it to the payee's own account.
 
 ## Rules
 

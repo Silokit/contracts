@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Receivable",
+  "description": "Money a payee owes the platform (D56 S6), collected from their next split shares and payouts; overdue (past due_at plus payment.receivable_grace_days) blocks their payouts.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "receivable_id": {
+      "$ref": "../common/id-receivable.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "payee_persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "collected": {
+      "$ref": "../common/money.schema.json"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "refund_after_settlement",
+        "direct_payment_commission",
+        "loss_recovery",
+        "other"
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "ref_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "ref_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "ref_type",
+        "ref_id"
+      ],
+      "additionalProperties": false
+    },
+    "due_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "collected",
+        "written_off"
+      ]
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "receivable_id",
+    "silo_id",
+    "payee_persona_id",
+    "amount",
+    "collected",
+    "reason",
+    "reference",
+    "due_at",
+    "status",
+    "created_at"
+  ],
+  "additionalProperties": false
+}

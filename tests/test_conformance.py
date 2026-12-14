@@ -530,3 +530,31 @@ def test_reserved_application_ids_cover_every_module_with_tables():
     for sql in sdk.glob("module-*/database/migrations/*/*.sql"):
         for t in re.findall(r"CREATE TABLE (?:IF NOT EXISTS )?(\w+)", sql.read_text(), re.I):
             assert t.split("_")[0] in R.RESERVED_APPLICATION_IDS, f"{sql.name}: {t}"
+
+
+# ---- split collections (D56) ----
+@pytest.mark.parametrize("c", V("split")["plans"], ids=name)
+def test_split_plan(c):
+    run = lambda: R.split_plan(c["amount"], c["shares"], V("split")["accounts"], c["declaration"])
+    if "error" in c:
+        raises(c["error"], run)
+    else:
+        assert run() == {"platform_share": c["platform_share"], "states": c["states"]}
+
+@pytest.mark.parametrize("c", V("split")["netting"], ids=name)
+def test_receivable_netting(c):
+    out = R.net_receivables(c["shares"], c["receivables"], c["payees"])
+    assert out == c["out"]
+    assert sum(s["amount"] for s in out["shares"]) + out["platform_extra"] == sum(s["amount"] for s in c["shares"])
+
+@pytest.mark.parametrize("c", V("split")["refunds"], ids=name)
+def test_split_refund(c):
+    run = lambda: R.split_refund(c["refund"], c["refunded_before"], c["intent_amount"], c["platform_left"], c["shares"], c["allocation"], c["refund_from_settled_share"])
+    if "error" in c:
+        raises(c["error"], run)
+    else:
+        assert run() == c["out"]
+
+@pytest.mark.parametrize("c", V("split")["overdue"], ids=name)
+def test_receivable_overdue(c):
+    assert R.receivable_overdue(c["due_at"], c["grace_days"], c["now"]) is c["overdue"]

@@ -22,6 +22,10 @@ is called built.
 | `verifyDestination` | `POST /bank/validate` (South Africa only; Paystack charges per successful call): bank code, account number, holder name, account type, ID or registration document. Answers `data.verified` |
 | `startPayout` | `POST /transferrecipient` (type `basa`, ZAR) once per destination, keeping only `recipient_code`; then `POST /transfer`: `source` `balance`, `amount`, `recipient`, `currency`, `reference` (the payout id, lowercase, 16–100 characters) |
 | `payoutStatus` | `GET /transfer/verify/{reference}`: `success` → succeeded; `failed`, `abandoned`, `blocked`, `rejected` → failed; `reversed` → reversed; `pending`, `otp`, `received` → pending |
+| `startCollection` with a split (D56) | `POST /transaction/initialize` with `subaccount` (the payee account's code), `transaction_charge` (the platform share, subunit) and `bearer` (`account` when the platform bears the provider fee, `subaccount` when the payee does, per D41's setting). One payee per collection (`max_payees` 1); several need a `split_code` (later) |
+| `createPayeeAccount` | `POST /subaccount`: `business_name`, `settlement_bank` (bank code), `account_number`, `percentage_charge` 0 (the platform share is set per collection). Answers `data.subaccount_code`; only the code and the masked number are kept. `verified` when Paystack answers `data.is_verified`, else `pending`. **To confirm:** verification of South African subaccounts in test mode |
+| `releaseShare`, `shareStatus` | **None documented.** A subaccount settles on its own schedule, so the declaration says `hold_and_release: none` and shares start `settling`. **To confirm (Rankini P1):** whether a subaccount's settlement can be held and released by API |
+| Refund of a split collection | `POST /refund` refunds the whole transaction or part of it from the platform's balance; the payee's part, once settled, becomes a receivable (`refund_from_settled_share: platform_balance`). **To confirm:** how Paystack takes a refund from a subaccount that has not settled yet |
 
 ## Idempotency and unknown outcomes
 

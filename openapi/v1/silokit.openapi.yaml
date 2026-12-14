@@ -1149,6 +1149,247 @@ paths:
                 $ref: ../../schemas/payment/payout.schema.json
         default:
           $ref: '#/components/responses/Error'
+  /payee-accounts:
+    post:
+      tags:
+      - Payment
+      operationId: createPayeeAccount
+      summary: Create or check a payee's account at the provider (D56)
+      x-silokit-action: CREATE
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/payment/create-payee-account-request.schema.json
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/payee-account.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /payee-accounts/{payee_account_id}:
+    get:
+      tags:
+      - Payment
+      operationId: getPayeeAccount
+      summary: Read a payee account
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: payee_account_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/payee-account.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /split-shares/{share_id}:
+    get:
+      tags:
+      - Payment
+      operationId: getSplitShare
+      summary: Read a split share
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: share_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/split-share.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /split-shares/{share_id}/release:
+    post:
+      tags:
+      - Payment
+      operationId: releaseSplitShare
+      summary: Release a held share (D56)
+      x-silokit-action: RELEASE
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: share_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/payment/release-share-request.schema.json
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/split-share.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /payment-intents/{payment_intent_id}/split-refunds:
+    post:
+      tags:
+      - Payment
+      operationId: refundSplitIntent
+      summary: Refund a split collection with its allocation (D56)
+      x-silokit-action: REFUND
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: payment_intent_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/payment/split-refund-request.schema.json
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/refund.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /receivables:
+    post:
+      tags:
+      - Payment
+      operationId: createReceivable
+      summary: Open a receivable on a payee (D56)
+      x-silokit-action: CREATE
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/payment/create-receivable-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/receivable.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /receivables/{receivable_id}:
+    get:
+      tags:
+      - Payment
+      operationId: getReceivable
+      summary: Read a receivable
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: receivable_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/receivable.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /receivables/{receivable_id}/write-off:
+    post:
+      tags:
+      - Payment
+      operationId: writeOffReceivable
+      summary: Write off what is left of a receivable
+      x-silokit-action: WRITE_OFF
+      x-silokit-action-class: money
+      x-silokit-gate: 2
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: receivable_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/common/reason-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/payment/receivable.schema.json
+        default:
+          $ref: '#/components/responses/Error'
   /ledger/journals/{journal_id}:
     get:
       tags:

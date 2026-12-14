@@ -975,3 +975,62 @@ fixtures:
   schema: schemas/authentication/recovery-email-remove-request.schema.json
   valid: false
   rule: 'authentication.recovery-email-masked: the email is never sent back'
+- file: valid/payment__payee-account__verified.json
+  schema: schemas/payment/payee-account.schema.json
+  valid: true
+- file: invalid/payment__payee-account__verified-without-code.json
+  schema: schemas/payment/payee-account.schema.json
+  valid: false
+  rule: a verified payee account has the provider's code
+- file: valid/payment__create-payee-account-request__bank-account.json
+  schema: schemas/payment/create-payee-account-request.schema.json
+  valid: true
+- file: invalid/payment__create-payee-account-request__merchant-code-with-account-number.json
+  schema: schemas/payment/create-payee-account-request.schema.json
+  valid: false
+  rule: a merchant code destination carries no bank account
+- file: invalid/payment__create-payee-account-request__status-from-caller.json
+  schema: schemas/payment/create-payee-account-request.schema.json
+  valid: false
+  rule: the server decides a payee account's status
+- file: valid/payment__split-share__held.json
+  schema: schemas/payment/split-share.schema.json
+  valid: true
+- file: invalid/payment__split-share__zero-amount.json
+  schema: schemas/payment/split-share.schema.json
+  valid: false
+  rule: a share is more than zero
+- file: valid/payment__release-share-request__received.json
+  schema: schemas/payment/release-share-request.schema.json
+  valid: true
+- file: valid/payment__split-refund-request__vendor-rejected.json
+  schema: schemas/payment/split-refund-request.schema.json
+  valid: true
+- file: invalid/payment__split-refund-request__no-reason.json
+  schema: schemas/payment/split-refund-request.schema.json
+  valid: false
+  rule: a refund needs a reason
+- file: valid/payment__receivable__direct-payment-commission.json
+  schema: schemas/payment/receivable.schema.json
+  valid: true
+- file: valid/payment__create-receivable-request__commission.json
+  schema: schemas/payment/create-receivable-request.schema.json
+  valid: true
+- file: invalid/payment__create-receivable-request__refund-after-settlement.json
+  schema: schemas/payment/create-receivable-request.schema.json
+  valid: false
+  rule: refunds after settlement open their own receivables
+- file: valid/payment__create-intent-request__split-service.json
+  schema: schemas/payment/create-intent-request.schema.json
+  valid: true
+- file: invalid/payment__create-intent-request__order-and-service.json
+  schema: schemas/payment/create-intent-request.schema.json
+  valid: false
+  rule: an intent pays an order or a service, not both
+- file: invalid/payment__create-intent-request__split-without-amount.json
+  schema: schemas/payment/create-intent-request.schema.json
+  valid: false
+  rule: a service intent names its amount
+- file: valid/payment__intent__split.json
+  schema: schemas/payment/intent.schema.json
+  valid: true

@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+**Collections split at the provider (D56, amendment v12.1.23, approved).** Adoption track, front (D40;
+Rankini's gap G16). Additive: every existing intent, account and declaration stays valid.
+- `payment` 0.2.0 → **0.3.0**:
+  - intents pay an order, an escrow, or the application's own `service_ref` (`intent.service_ref`, `intent.split`);
+    `create-intent-request` takes `service_ref`, `amount` and `split` instead of `order_id`;
+  - new `split-plan`, `split-share` (machine `split-share.v1`), `release-share-request`, `split-refund-request`,
+    `payee-account`, `create-payee-account-request`, `receivable`, `create-receivable-request`;
+  - the adapter declaration gains optional `split_collection` (absent: no splits).
+- `ledger` 1.0.0-rc.2 → **1.0.0-rc.3**: account purposes `agent_clearing`, `payee_share`, `payee_receivable`.
+- Common identifiers `pya_`, `shr_`, `rcv_`; error codes `SPLIT_NOT_SUPPORTED`, `PAYEE_ACCOUNT_REQUIRED`,
+  `RECEIVABLE_OVERDUE`.
+- Events (Silo): `PayeeAccountVerified`, `SplitShareChanged`, `ReceivableOpened`, `ReceivableCollected`.
+- OpenAPI: `/payee-accounts`, `/split-shares/{share_id}` and `/release`, `/payment-intents/{id}/split-refunds`,
+  `/receivables` and `/write-off`.
+- Rules `split.plan`, `split.custody`, `split.share-state`, `split.refund`, `receivable.netting`,
+  `receivable.overdue`, `payee-account.verified`, with references and vectors `split.json`.
+- Provider port: `createPayeeAccount`, `releaseShare`, `shareStatus`; the Paystack declaration takes one
+  subaccount per collection and cannot hold a share (`hold_and_release: none`) until confirmed in test mode.
+
 **Idempotency inside an application's unit of work (D55, amendment v12.1.22, approved).** Adoption track
 T1.3, front (D40; Rankini's gap G15). Additive; no schema or domain version changes.
 - Rule `idempotency.atomic-completion` adds the atomic form: a failed or refused attempt leaves no record, and a

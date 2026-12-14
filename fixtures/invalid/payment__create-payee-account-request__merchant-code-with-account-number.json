@@ -1,0 +1,12 @@
+{
+  "persona_id": "psn_01JV0000000000000000000001",
+  "provider": "ecocash",
+  "provider_account_id": "pac_01JV0000000000000000000001",
+  "destination": {
+    "kind": "merchant_code",
+    "country": "ZW",
+    "holder_name": "Mai Tendai",
+    "merchant_code": "123456",
+    "account_number": "0771234567"
+  }
+}

@@ -288,3 +288,27 @@ events:
   scope: hub
   schema: RecoveryEmailRemoved.v1.schema.json
   name_origin: contract-author
+- type: PayeeAccountVerified
+  version: 1
+  domain: payment
+  scope: silo
+  schema: PayeeAccountVerified.v1.schema.json
+  name_origin: contract-author
+- type: SplitShareChanged
+  version: 1
+  domain: payment
+  scope: silo
+  schema: SplitShareChanged.v1.schema.json
+  name_origin: contract-author
+- type: ReceivableOpened
+  version: 1
+  domain: payment
+  scope: silo
+  schema: ReceivableOpened.v1.schema.json
+  name_origin: contract-author
+- type: ReceivableCollected
+  version: 1
+  domain: payment
+  scope: silo
+  schema: ReceivableCollected.v1.schema.json
+  name_origin: contract-author

@@ -1,0 +1,52 @@
+{
+  "payment_intent_id": "pin_01JV0000000000000000000001",
+  "silo_id": "SILO-RANKINI-ZA",
+  "order_id": null,
+  "escrow_id": null,
+  "amount": {
+    "amount": "7500",
+    "currency": "ZAR"
+  },
+  "provider": "paystack",
+  "provider_account_id": "pac_01JV0000000000000000000001",
+  "mode": "test",
+  "status": "verified",
+  "settlement_status": "collected",
+  "created_at": "2026-12-14T10:00:00Z",
+  "expires_at": null,
+  "provider_fee": {
+    "amount": "219",
+    "currency": "ZAR"
+  },
+  "service_ref": {
+    "ref_type": "rankini_order",
+    "ref_id": "ORD-1001"
+  },
+  "split": {
+    "shares": [
+      {
+        "payee_account_id": "pya_01JV0000000000000000000001",
+        "amount": {
+          "amount": "6440",
+          "currency": "ZAR"
+        },
+        "hold": true
+      }
+    ],
+    "requested": [
+      {
+        "payee_account_id": "pya_01JV0000000000000000000001",
+        "amount": {
+          "amount": "6440",
+          "currency": "ZAR"
+        },
+        "hold": true
+      }
+    ],
+    "platform_share": {
+      "amount": "1060",
+      "currency": "ZAR"
+    },
+    "netted": []
+  }
+}

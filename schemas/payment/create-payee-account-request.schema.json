@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Create a payee account",
+  "description": "Sent by the application's operator principal (D56 S7). The destination goes to the provider and is never stored in clear.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]+$"
+    },
+    "provider_account_id": {
+      "$ref": "../common/id-provider-account.schema.json"
+    },
+    "destination": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "bank_account",
+            "merchant_code"
+          ]
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "holder_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "bank_code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "account_number": {
+          "type": "string",
+          "pattern": "^[0-9]{4,34}$"
+        },
+        "merchant_code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "business_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "kind",
+        "country",
+        "holder_name"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "bank_account"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bank_code",
+              "account_number"
+            ],
+            "not": {
+              "required": [
+                "merchant_code"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "merchant_code"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "merchant_code"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "bank_code"
+                  ]
+                },
+                {
+                  "required": [
+                    "account_number"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "persona_id",
+    "provider",
+    "provider_account_id",
+    "destination"
+  ],
+  "additionalProperties": false
+}

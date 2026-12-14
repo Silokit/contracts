@@ -1,0 +1,73 @@
+machine: split-share
+title: Split share
+version: 0.3.0
+origin: contract-author design (D56); the spec does not define this lifecycle
+initial: pending
+terminal:
+- settled
+- reversed
+- cancelled
+states:
+- pending
+- held
+- releasing
+- settling
+- settled
+- reversing
+- reversed
+- cancelled
+transitions:
+- from: pending
+  to: held
+  trigger: collected
+  source: approved
+  guards:
+  - share_has_hold
+  - provider_holds_and_releases_by_api
+- from: pending
+  to: settling
+  trigger: collected
+  source: approved
+  guards:
+  - share_without_hold_or_provider_cannot_hold
+- from: pending
+  to: cancelled
+  trigger: intent_failed_cancelled_or_expired
+  source: approved
+- from: held
+  to: releasing
+  trigger: release
+  source: approved
+  guards:
+  - operator_policy_release
+  - no_freeze_on_payee
+- from: releasing
+  to: settling
+  trigger: release_accepted
+  source: approved
+- from: releasing
+  to: held
+  trigger: release_refused
+  source: approved
+  guards:
+  - definite_refusal
+- from: settling
+  to: settled
+  trigger: paid_out
+  source: approved
+- from: held
+  to: reversing
+  trigger: refund
+  source: approved
+  guards:
+  - operator_policy_refund
+- from: reversing
+  to: reversed
+  trigger: refund_succeeded
+  source: approved
+- from: reversing
+  to: held
+  trigger: refund_failed
+  source: approved
+  guards:
+  - definite_failure

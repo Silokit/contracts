@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PayeeAccountVerified v1 data",
+  "x-silokit-version": "0.3.0",
+  "x-silokit-origin": "contract-author",
+  "type": "object",
+  "properties": {
+    "payee_account_id": {
+      "$ref": "../schemas/common/id-payee-account.schema.json"
+    },
+    "persona_id": {
+      "$ref": "../schemas/common/id-persona.schema.json"
+    },
+    "provider": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "payee_account_id",
+    "persona_id",
+    "provider"
+  ],
+  "additionalProperties": false
+}

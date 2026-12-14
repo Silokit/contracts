@@ -1,0 +1,12 @@
+{
+  "payee_account_id": "pya_01JV0000000000000000000001",
+  "silo_id": "SILO-RANKINI-ZA",
+  "persona_id": "psn_01JV0000000000000000000001",
+  "provider": "paystack",
+  "provider_account_id": "pac_01JV0000000000000000000001",
+  "provider_code": "ACCT_8f4s1eq7ml6rlzj",
+  "display": "FNB ****6789",
+  "status": "verified",
+  "created_at": "2026-12-14T10:00:00Z",
+  "verified_at": "2026-12-14T10:00:00Z"
+}

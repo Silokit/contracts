@@ -61,7 +61,7 @@ domains:
     status: release_candidate
     open_proposals: []
   payment:
-    version: 0.2.0
+    version: 0.3.0
     foundation_v1_required: true
     implementing_gate: 2
     status: awaiting_amendment
@@ -74,7 +74,7 @@ domains:
     status: release_candidate
     open_proposals: []
   ledger:
-    version: 1.0.0-rc.2
+    version: 1.0.0-rc.3
     foundation_v1_required: true
     implementing_gate: 2
     status: release_candidate

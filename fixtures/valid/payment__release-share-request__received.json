@@ -1,0 +1,6 @@
+{
+  "condition_ref": {
+    "ref_type": "rankini_order",
+    "ref_id": "ORD-1001"
+  }
+}

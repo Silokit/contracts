@@ -1,0 +1,20 @@
+{
+  "share_id": "shr_01JV0000000000000000000001",
+  "silo_id": "SILO-RANKINI-ZA",
+  "payment_intent_id": "pin_01JV0000000000000000000001",
+  "payee_account_id": "pya_01JV0000000000000000000001",
+  "payee_persona_id": "psn_01JV0000000000000000000001",
+  "amount": {
+    "amount": "6440",
+    "currency": "ZAR"
+  },
+  "hold": true,
+  "status": "held",
+  "reversed_amount": {
+    "amount": "0",
+    "currency": "ZAR"
+  },
+  "released_at": null,
+  "settled_at": null,
+  "created_at": "2026-12-14T10:00:00Z"
+}

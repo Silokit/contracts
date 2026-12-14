@@ -12,7 +12,7 @@ PAIRS = {"escrow": ("escrow/state", None), "payment-intent": ("payment/intent", 
     "dispute": ("escrow/dispute", "status"), "domain-connection": ("domain/connection", "status"), "gig-application": ("gigs/application", "status"),
     "policy-document": ("policy/installation", "status"), "storage-object": ("storage/status", None), "message": ("communications/status", None),
     "challenge": ("authentication/challenge-status", None), "session": ("authentication/session-status", None),
-    "account-recovery": ("authentication/recovery-status", None)}
+    "account-recovery": ("authentication/recovery-status", None), "split-share": ("payment/split-share", "status")}
 
 @pytest.mark.parametrize("machine", PAIRS)
 def test_status_enum_matches_state_machine(machine):

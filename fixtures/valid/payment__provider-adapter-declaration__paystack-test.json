@@ -26,5 +26,11 @@
   "signature_verification": "HMAC-SHA512 of the raw body with the account's secret key, hex, header x-paystack-signature, compared in constant time",
   "replay_protection": "provider_event_id_only",
   "supports_idempotency": false,
-  "unknown_outcome_recovery": "never start an operation again whose outcome is unknown; read the collection or transfer by our reference, or settle a refund by its notification and the collection's status"
+  "unknown_outcome_recovery": "never start an operation again whose outcome is unknown; read the collection or transfer by our reference, or settle a refund by its notification and the collection's status",
+  "split_collection": {
+    "supported": true,
+    "max_payees": 1,
+    "hold_and_release": "none",
+    "refund_from_settled_share": "platform_balance"
+  }
 }

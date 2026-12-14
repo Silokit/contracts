@@ -1391,3 +1391,90 @@ def check_application_event(app_id, event_type, producer, catalog_types):
     check_application_id(app_id)
     if producer != "app:" + app_id or event_type in catalog_types or not re.match(r"^[A-Z][A-Za-z0-9]+$", event_type):
         raise RuleViolation("VALIDATION_FAILED")
+
+
+# ---- split collections (D56) ----
+def split_plan(amount, shares, accounts, declaration):
+    """Rule split.plan. `amount`: the intent's amount in minor units. `shares`: [{payee_account_id, amount, hold}].
+    `accounts`: {payee_account_id: {status, provider_account_id, persona_id}}. `declaration`: the adapter's
+    split_collection (or None) with the intent's provider account under `provider_account_id`.
+    Returns the platform share and each share's first state."""
+    if not declaration or not declaration.get("supported") or len(shares) > declaration["max_payees"]:
+        raise RuleViolation("SPLIT_NOT_SUPPORTED")
+    if not 1 <= len(shares) <= 10 or amount <= 0:
+        raise RuleViolation("VALIDATION_FAILED")
+    seen, total = set(), 0
+    for s in shares:
+        if not isinstance(s["amount"], int) or s["amount"] <= 0 or s["payee_account_id"] in seen:
+            raise RuleViolation("VALIDATION_FAILED")
+        seen.add(s["payee_account_id"])
+        a = accounts.get(s["payee_account_id"])
+        if a is None or a["status"] != "verified" or a["provider_account_id"] != declaration["provider_account_id"]:
+            raise RuleViolation("PAYEE_ACCOUNT_REQUIRED")
+        total += s["amount"]
+    if total > amount:
+        raise RuleViolation("VALIDATION_FAILED")
+    return {"platform_share": amount - total,
+            "states": [share_initial(s["hold"], declaration["hold_and_release"]) for s in shares]}
+
+
+def share_initial(hold, hold_and_release):
+    """Rule split.share-state: a share waits for a release only if it asks to and the provider can hold it and
+    release it by API; otherwise it settles on the provider's schedule."""
+    return "held" if hold and hold_and_release == "api" else "settling"
+
+
+def net_receivables(shares, receivables, payees):
+    """Rule receivable.netting. When a split intent is created, each payee's open receivables (oldest due first,
+    as given) take up to the share's amount; what they take moves to the platform share. `payees`:
+    {payee_account_id: persona_id}. `receivables`: [{receivable_id, payee_persona_id, outstanding}]. Returns the
+    netted shares, the platform's extra and the collections. A share netted to zero is dropped."""
+    left = {r["receivable_id"]: r["outstanding"] for r in receivables}
+    out, netted, extra = [], [], 0
+    for s in shares:
+        amount = s["amount"]
+        for r in receivables:
+            if r["payee_persona_id"] != payees[s["payee_account_id"]] or amount == 0 or left[r["receivable_id"]] == 0:
+                continue
+            take = min(amount, left[r["receivable_id"]])
+            left[r["receivable_id"]] -= take
+            amount -= take
+            extra += take
+            netted.append({"receivable_id": r["receivable_id"], "payee_account_id": s["payee_account_id"], "amount": take})
+        if amount > 0:
+            out.append(dict(s, amount=amount))
+    return {"shares": out, "platform_extra": extra, "netted": netted}
+
+
+def split_refund(refund, refunded_before, intent_amount, platform_left, shares, allocation, refund_from_settled_share):
+    """Rule split.refund. `shares`: {share_id: {status, left}} where `left` is the share not yet refunded.
+    `allocation`: {platform, shares: {share_id: amount}}. Returns per share "reverse" (held: taken back at the
+    provider) or "receivable" (already settling or settled: refunded from the platform's balance and owed by the
+    payee). The payer always gets the whole refund."""
+    if refund <= 0 or refunded_before + refund > intent_amount:
+        raise RuleViolation("VALIDATION_FAILED")
+    if allocation["platform"] < 0 or allocation["platform"] + sum(allocation["shares"].values()) != refund or allocation["platform"] > platform_left:
+        raise RuleViolation("VALIDATION_FAILED")
+    out = {}
+    for sid, amt in allocation["shares"].items():
+        s = shares.get(sid)
+        if s is None or amt <= 0 or amt > s["left"]:
+            raise RuleViolation("VALIDATION_FAILED")
+        if s["status"] in ("releasing", "reversing"):
+            raise RuleViolation("PROVIDER_OUTCOME_UNKNOWN")
+        if s["status"] == "held":
+            out[sid] = "reverse"
+        elif s["status"] in ("settling", "settled"):
+            if refund_from_settled_share != "platform_balance":
+                raise RuleViolation("SPLIT_NOT_SUPPORTED")
+            out[sid] = "receivable"
+        else:
+            raise RuleViolation("INVALID_TRANSITION")
+    return out
+
+
+def receivable_overdue(due_at, grace_days, now):
+    """Rule receivable.overdue: past due_at plus the Silo's grace days, an open receivable blocks the payee's
+    payouts (RECEIVABLE_OVERDUE). Collections to the payee still run: that is how it is paid."""
+    from datetime import timedelta as _td
+    return _ts(now) >= _ts(due_at) + _td(days=grace_days)

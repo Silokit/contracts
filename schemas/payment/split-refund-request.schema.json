@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Refund a split collection",
+  "description": "The operator names how much comes from each share and from the platform share (D56 S5, rule split.refund). The payer always gets the whole refund.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "cancelled",
+        "rejected",
+        "not_delivered",
+        "dispute",
+        "other"
+      ]
+    },
+    "allocation": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "$ref": "../common/money.schema.json"
+        },
+        "shares": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "share_id": {
+                "$ref": "../common/id-split-share.schema.json"
+              },
+              "amount": {
+                "$ref": "../common/positive-money.schema.json"
+              }
+            },
+            "required": [
+              "share_id",
+              "amount"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "platform",
+        "shares"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "amount",
+    "reason",
+    "allocation"
+  ],
+  "additionalProperties": false
+}

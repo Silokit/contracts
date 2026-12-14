@@ -176,6 +176,24 @@
       "description": "Too many requests."
     },
     {
+      "code": "SPLIT_NOT_SUPPORTED",
+      "http_status": 422,
+      "retryable": false,
+      "description": "The provider cannot do what this split or refund needs (D56)."
+    },
+    {
+      "code": "PAYEE_ACCOUNT_REQUIRED",
+      "http_status": 422,
+      "retryable": false,
+      "description": "A share or payout names a payee account that is not verified for this provider account."
+    },
+    {
+      "code": "RECEIVABLE_OVERDUE",
+      "http_status": 409,
+      "retryable": false,
+      "description": "The payee has an overdue receivable; payouts wait until it is collected."
+    },
+    {
       "code": "INTERNAL_ERROR",
       "http_status": 500,
       "retryable": false,

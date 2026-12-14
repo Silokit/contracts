@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Payee account",
+  "description": "A PERSONA's own account at a provider that receives split shares directly (D56 S7): a Paystack subaccount, a mobile-money merchant code. Only the provider's code and a masked display are kept; account numbers never.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "payee_account_id": {
+      "$ref": "../common/id-payee-account.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]+$"
+    },
+    "provider_account_id": {
+      "$ref": "../common/id-provider-account.schema.json"
+    },
+    "provider_code": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "display": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Masked, e.g. \"FNB ****6789\"."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "verified",
+        "refused",
+        "closed"
+      ]
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "verified_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "payee_account_id",
+    "silo_id",
+    "persona_id",
+    "provider",
+    "provider_account_id",
+    "provider_code",
+    "display",
+    "status",
+    "created_at",
+    "verified_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "verified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provider_code": {
+            "type": "string"
+          },
+          "verified_at": {
+            "$ref": "../common/timestamp.schema.json"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Open a receivable",
+  "description": "Sent by the operator principal (D56 S6). Refunds after settlement open their receivables themselves.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "payee_persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "direct_payment_commission",
+        "loss_recovery",
+        "other"
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "ref_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "ref_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "ref_type",
+        "ref_id"
+      ],
+      "additionalProperties": false
+    },
+    "due_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "payee_persona_id",
+    "amount",
+    "reason",
+    "reference",
+    "due_at"
+  ],
+  "additionalProperties": false
+}

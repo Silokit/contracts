@@ -1,0 +1,13 @@
+{
+  "payee_persona_id": "psn_01JV0000000000000000000001",
+  "amount": {
+    "amount": "1060",
+    "currency": "ZAR"
+  },
+  "reason": "direct_payment_commission",
+  "reference": {
+    "ref_type": "rankini_order",
+    "ref_id": "ORD-1011"
+  },
+  "due_at": "2026-12-14T10:00:00Z"
+}

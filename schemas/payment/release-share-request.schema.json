@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Release a held share",
+  "description": "Sent by the operator principal once the application's release rule is met (D56 S4); evidence is built by the engine from its own records.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "condition_ref": {
+      "type": "object",
+      "properties": {
+        "ref_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "ref_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "ref_type",
+        "ref_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "condition_ref"
+  ],
+  "additionalProperties": false
+}

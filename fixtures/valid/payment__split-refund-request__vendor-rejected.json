@@ -1,0 +1,22 @@
+{
+  "amount": {
+    "amount": "7500",
+    "currency": "ZAR"
+  },
+  "reason": "rejected",
+  "allocation": {
+    "platform": {
+      "amount": "1060",
+      "currency": "ZAR"
+    },
+    "shares": [
+      {
+        "share_id": "shr_01JV0000000000000000000001",
+        "amount": {
+          "amount": "6440",
+          "currency": "ZAR"
+        }
+      }
+    ]
+  }
+}

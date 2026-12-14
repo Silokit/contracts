@@ -1,0 +1,13 @@
+{
+  "persona_id": "psn_01JV0000000000000000000001",
+  "provider": "paystack",
+  "provider_account_id": "pac_01JV0000000000000000000001",
+  "destination": {
+    "kind": "bank_account",
+    "country": "ZA",
+    "holder_name": "Ma Chipo's Kitchen",
+    "bank_code": "250655",
+    "account_number": "62000006789",
+    "business_name": "Ma Chipo's Kitchen"
+  }
+}

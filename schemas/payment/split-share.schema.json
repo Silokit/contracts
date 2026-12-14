@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Split share",
+  "description": "One payee's share of a split collection (D56 S3, S4): the payee's money at the provider, never custody and never a wallet.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "share_id": {
+      "$ref": "../common/id-split-share.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "payment_intent_id": {
+      "$ref": "../common/id-payment-intent.schema.json"
+    },
+    "payee_account_id": {
+      "$ref": "../common/id-payee-account.schema.json"
+    },
+    "payee_persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "amount": {
+      "$ref": "../common/positive-money.schema.json"
+    },
+    "hold": {
+      "type": "boolean"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "held",
+        "releasing",
+        "settling",
+        "settled",
+        "reversing",
+        "reversed",
+        "cancelled"
+      ]
+    },
+    "reversed_amount": {
+      "$ref": "../common/money.schema.json"
+    },
+    "released_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "settled_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "share_id",
+    "silo_id",
+    "payment_intent_id",
+    "payee_account_id",
+    "payee_persona_id",
+    "amount",
+    "hold",
+    "status",
+    "reversed_amount",
+    "released_at",
+    "settled_at",
+    "created_at"
+  ],
+  "additionalProperties": false
+}

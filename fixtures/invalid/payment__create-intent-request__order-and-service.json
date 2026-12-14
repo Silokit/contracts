@@ -1,0 +1,23 @@
+{
+  "service_ref": {
+    "ref_type": "rankini_order",
+    "ref_id": "ORD-1001"
+  },
+  "amount": {
+    "amount": "7500",
+    "currency": "ZAR"
+  },
+  "provider": "paystack",
+  "provider_account_id": "pac_01JV0000000000000000000001",
+  "split": [
+    {
+      "payee_account_id": "pya_01JV0000000000000000000001",
+      "amount": {
+        "amount": "6440",
+        "currency": "ZAR"
+      },
+      "hold": true
+    }
+  ],
+  "order_id": "ord_01JV0000000000000000000001"
+}
