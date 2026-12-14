@@ -43,17 +43,17 @@
   "netting": [
     {"name": "a refund owed is taken from the next share", "payees": {"pya_01JV0000000000000000000001": "psn_vendor_a"},
      "shares": [{"payee_account_id": "pya_01JV0000000000000000000001", "amount": 6440, "hold": true}],
-     "receivables": [{"receivable_id": "rcv_1", "payee_persona_id": "psn_vendor_a", "outstanding": 1060}],
+     "receivables": [{"receivable_id": "rcb_1", "payee_persona_id": "psn_vendor_a", "outstanding": 1060}],
      "out": {"shares": [{"payee_account_id": "pya_01JV0000000000000000000001", "amount": 5380, "hold": true}], "platform_extra": 1060,
-             "netted": [{"receivable_id": "rcv_1", "payee_account_id": "pya_01JV0000000000000000000001", "amount": 1060}]}},
+             "netted": [{"receivable_id": "rcb_1", "payee_account_id": "pya_01JV0000000000000000000001", "amount": 1060}]}},
     {"name": "oldest first, a share netted to nothing is dropped", "payees": {"pya_01JV0000000000000000000001": "psn_vendor_a"},
      "shares": [{"payee_account_id": "pya_01JV0000000000000000000001", "amount": 500, "hold": true}],
-     "receivables": [{"receivable_id": "rcv_1", "payee_persona_id": "psn_vendor_a", "outstanding": 300}, {"receivable_id": "rcv_2", "payee_persona_id": "psn_vendor_a", "outstanding": 400}],
+     "receivables": [{"receivable_id": "rcb_1", "payee_persona_id": "psn_vendor_a", "outstanding": 300}, {"receivable_id": "rcb_2", "payee_persona_id": "psn_vendor_a", "outstanding": 400}],
      "out": {"shares": [], "platform_extra": 500,
-             "netted": [{"receivable_id": "rcv_1", "payee_account_id": "pya_01JV0000000000000000000001", "amount": 300}, {"receivable_id": "rcv_2", "payee_account_id": "pya_01JV0000000000000000000001", "amount": 200}]}},
+             "netted": [{"receivable_id": "rcb_1", "payee_account_id": "pya_01JV0000000000000000000001", "amount": 300}, {"receivable_id": "rcb_2", "payee_account_id": "pya_01JV0000000000000000000001", "amount": 200}]}},
     {"name": "another payee's receivable is not taken", "payees": {"pya_01JV0000000000000000000002": "psn_vendor_b"},
      "shares": [{"payee_account_id": "pya_01JV0000000000000000000002", "amount": 400, "hold": false}],
-     "receivables": [{"receivable_id": "rcv_1", "payee_persona_id": "psn_vendor_a", "outstanding": 300}],
+     "receivables": [{"receivable_id": "rcb_1", "payee_persona_id": "psn_vendor_a", "outstanding": 300}],
      "out": {"shares": [{"payee_account_id": "pya_01JV0000000000000000000002", "amount": 400, "hold": false}], "platform_extra": 0, "netted": []}}
   ],
   "refunds": [

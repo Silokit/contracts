@@ -11,7 +11,7 @@ Rankini's gap G16). Additive: every existing intent, account and declaration sta
     `payee-account`, `create-payee-account-request`, `receivable`, `create-receivable-request`;
   - the adapter declaration gains optional `split_collection` (absent: no splits).
 - `ledger` 1.0.0-rc.2 → **1.0.0-rc.3**: account purposes `agent_clearing`, `payee_share`, `payee_receivable`.
-- Common identifiers `pya_`, `shr_`, `rcv_`; error codes `SPLIT_NOT_SUPPORTED`, `PAYEE_ACCOUNT_REQUIRED`,
+- Common identifiers `pya_`, `shr_`, `rcb_`; error codes `SPLIT_NOT_SUPPORTED`, `PAYEE_ACCOUNT_REQUIRED`,
   `RECEIVABLE_OVERDUE`.
 - Events (Silo): `PayeeAccountVerified`, `SplitShareChanged`, `ReceivableOpened`, `ReceivableCollected`.
 - OpenAPI: `/payee-accounts`, `/split-shares/{share_id}` and `/release`, `/payment-intents/{id}/split-refunds`,
