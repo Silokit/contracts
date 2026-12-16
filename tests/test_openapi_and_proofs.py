@@ -25,7 +25,7 @@ def test_every_mutation_requires_idempotency():
 def test_operation_ids_unique_and_auth_required():
     ids = [o["operationId"] for *_, o in OPS]
     assert len(ids) == len(set(ids))
-    assert [p for p, _, o in OPS if o.get("security") == []] == ["/webhooks/{endpoint_ref}"]
+    assert sorted({p for p, _, o in OPS if o.get("security") == []}) == ["/webhooks/channels/{connection_id}", "/webhooks/{endpoint_ref}"]
 
 def test_no_public_journal_posting():
     assert not [p for p, m, _ in OPS if p.startswith("/ledger") and m != "get"]

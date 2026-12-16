@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InboundMessageReceived v1 data",
+  "description": "Written to the outbox in the unit of work that stores the message (D60 W4). Ids, type and times only: no sender, no content.",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "type": "object",
+  "properties": {
+    "inbound_id": {
+      "$ref": "../schemas/common/id-inbound-message.schema.json"
+    },
+    "connection_id": {
+      "$ref": "../schemas/common/id-connection.schema.json"
+    },
+    "type": {
+      "$ref": "../schemas/channels/inbound-type.schema.json"
+    },
+    "provider_sent_at": {
+      "$ref": "../schemas/common/timestamp.schema.json"
+    },
+    "received_at": {
+      "$ref": "../schemas/common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "inbound_id",
+    "connection_id",
+    "type",
+    "provider_sent_at",
+    "received_at"
+  ],
+  "additionalProperties": false
+}

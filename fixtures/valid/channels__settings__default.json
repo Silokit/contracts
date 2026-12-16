@@ -1,0 +1,5 @@
+{
+  "flood_cap_per_minute": 30,
+  "retention_days": 90,
+  "reason": "Defaults"
+}

@@ -11,6 +11,7 @@ security:
 tags:
 - name: Audit
 - name: Authentication
+- name: Channels
 - name: Communications
 - name: Configuration
 - name: Deployment
@@ -2778,6 +2779,73 @@ paths:
           description: Durably received
         default:
           $ref: '#/components/responses/Error'
+  /webhooks/channels/{connection_id}:
+    get:
+      tags:
+      - Channels
+      operationId: verifyChannelSubscription
+      summary: Meta's subscription handshake
+      description: Answers hub.challenge as text only when hub.mode is subscribe and hub.verify_token matches the connection's (rule channels.handshake). Anything else is WEBHOOK_REJECTED.
+      security: []
+      x-silokit-action: RECEIVE_WEBHOOK
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - name: connection_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/common/id-connection.schema.json
+      - name: hub.mode
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: hub.verify_token
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: hub.challenge
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: The challenge, as text/plain
+          content:
+            text/plain:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      tags:
+      - Channels
+      operationId: receiveChannelWebhook
+      summary: Inbound messages and status updates from Meta or Twilio
+      description: No bearer token, no X-Silo-Id; the connection names its Silo. The provider's signature is checked over the raw bytes (Meta) or the configured URL and form (Twilio) before anything is read (rules channels.signature-meta, channels.signature-twilio). Each message is stored sealed and once per provider id, then 200 is returned; the application's handler runs later (rule channels.intake). Responses reveal nothing else.
+      security: []
+      x-silokit-action: RECEIVE_WEBHOOK
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - name: connection_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/common/id-connection.schema.json
+      requestBody:
+        required: true
+        content:
+          '*/*':
+            schema: {}
+      responses:
+        '200':
+          description: Durably received
+        default:
+          $ref: '#/components/responses/Error'
   /storage/objects:
     post:
       tags:
@@ -3086,6 +3154,222 @@ paths:
             application/json:
               schema:
                 $ref: ../../schemas/communications/settings.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /channels/connections:
+    post:
+      tags:
+      - Channels
+      operationId: createConnection
+      summary: Connect a provider number to the context Silo
+      description: Secrets are vault references; the number is normalised, fingerprinted and masked (D60 W2).
+      x-silokit-action: CONFIGURE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/channels/create-connection-request.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/channels/connection.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /channels/connections/{connection_id}:
+    get:
+      tags:
+      - Channels
+      operationId: getConnection
+      summary: A connection (number masked, secrets as references)
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: connection_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/common/id-connection.schema.json
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/channels/connection.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /channels/connections/{connection_id}/pause:
+    post:
+      tags:
+      - Channels
+      operationId: pauseConnection
+      summary: Pause a connection (inbound requests and sends are refused)
+      x-silokit-action: CONFIGURE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - name: connection_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/common/id-connection.schema.json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/channels/connection-change-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/channels/connection.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /channels/connections/{connection_id}/resume:
+    post:
+      tags:
+      - Channels
+      operationId: resumeConnection
+      summary: Resume a paused connection
+      x-silokit-action: CONFIGURE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - name: connection_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/common/id-connection.schema.json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/channels/connection-change-request.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/channels/connection.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /channels/connections/{connection_id}/templates:
+    post:
+      tags:
+      - Channels
+      operationId: registerWhatsAppTemplate
+      summary: Register a template the provider approved
+      description: Marketing templates are refused (rule communications.whatsapp-template).
+      x-silokit-action: CONFIGURE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - name: connection_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/common/id-connection.schema.json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/communications/whatsapp-template.schema.json
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/communications/whatsapp-template.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /channels/inbound/{inbound_id}:
+    get:
+      tags:
+      - Channels
+      operationId: getInboundMessage
+      summary: An inbound message's record (never its sender or content)
+      x-silokit-action: READ
+      x-silokit-action-class: other
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: inbound_id
+        in: path
+        required: true
+        schema:
+          $ref: ../../schemas/common/id-inbound-message.schema.json
+      - $ref: '#/components/parameters/SiloHint'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/channels/inbound-message.schema.json
+        default:
+          $ref: '#/components/responses/Error'
+  /channels/settings:
+    post:
+      tags:
+      - Channels
+      operationId: setChannelSettings
+      summary: Set the Silo's flood cap and retention
+      x-silokit-action: CONFIGURE
+      x-silokit-action-class: administrative
+      x-silokit-gate: 4
+      parameters:
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/SiloHint'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../../schemas/channels/settings.schema.json
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: ../../schemas/channels/settings.schema.json
         default:
           $ref: '#/components/responses/Error'
   /settings:

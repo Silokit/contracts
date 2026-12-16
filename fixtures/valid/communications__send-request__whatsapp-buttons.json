@@ -1,0 +1,21 @@
+{
+  "channel": "whatsapp",
+  "category": "operational",
+  "purpose": "order_update",
+  "recipient": "+27821234589",
+  "connection_id": "chn_01JW0000000000000000000001",
+  "content": {
+    "type": "buttons",
+    "body": "New order ORD-1001: Kota + Coke R70",
+    "buttons": [
+      {
+        "id": "accept:ORD-1001",
+        "title": "Accept"
+      },
+      {
+        "id": "reject:ORD-1001",
+        "title": "Reject"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Customer service window",
+  "description": "The time of a sender's last inbound message on a connection, nothing else (D60 W7, rule communications.whatsapp-window).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "connection_id": {
+      "$ref": "../common/id-connection.schema.json"
+    },
+    "sender_fingerprint": {
+      "type": "string",
+      "pattern": "^(hmac-sha256:[0-9a-f]{64}|erased)$"
+    },
+    "last_inbound_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "connection_id",
+    "sender_fingerprint",
+    "last_inbound_at"
+  ],
+  "additionalProperties": false
+}

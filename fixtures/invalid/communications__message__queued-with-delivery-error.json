@@ -1,0 +1,25 @@
+{
+  "message_id": "msg_01J00000000000000000000001",
+  "silo_id": "SILO-SHOP-ZA",
+  "channel": "whatsapp",
+  "category": "transactional",
+  "purpose": "verification_code",
+  "recipient_masked": "+27*******89",
+  "recipient_fingerprint": "hmac-sha256:abababababababababababababababababababababababababababababababab",
+  "subject_ref": null,
+  "expires_at": "2026-12-05T10:10:00Z",
+  "status": "queued",
+  "attempts": 0,
+  "provider": null,
+  "provider_message_id": null,
+  "created_at": "2026-12-05T10:00:00Z",
+  "next_attempt_at": null,
+  "sent_at": null,
+  "closed_at": null,
+  "connection_id": "chn_01JW0000000000000000000001",
+  "rendered_as": null,
+  "delivery_error": {
+    "code": "1",
+    "failed_at": "2026-12-05T10:01:00Z"
+  }
+}

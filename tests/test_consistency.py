@@ -10,7 +10,7 @@ PAIRS = {"escrow": ("escrow/state", None), "payment-intent": ("payment/intent", 
     "module-installation": ("module/installation", "status"), "gig": ("gigs/gig", "status"), "domain": ("domain/domain", "status"),
     "deployment": ("deployment/deployment", "status"), "provider-reversal": ("escrow/provider-reversal", "status"),
     "dispute": ("escrow/dispute", "status"), "domain-connection": ("domain/connection", "status"), "gig-application": ("gigs/application", "status"),
-    "policy-document": ("policy/installation", "status"), "storage-object": ("storage/status", None), "message": ("communications/status", None),
+    "policy-document": ("policy/installation", "status"), "storage-object": ("storage/status", None), "message": ("communications/status", None), "inbound-message": ("channels/inbound-status", None),
     "challenge": ("authentication/challenge-status", None), "session": ("authentication/session-status", None),
     "account-recovery": ("authentication/recovery-status", None), "split-share": ("payment/split-share", "status")}
 

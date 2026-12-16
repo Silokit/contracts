@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Inbound hand-off",
+  "description": "What the application's inbound handler receives for one message (D60 W5): the content, the sender's phone in clear, and a channel assertion for module-auth. Never stored, logged or emitted.",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "inbound_id": {
+      "$ref": "../common/id-inbound-message.schema.json"
+    },
+    "connection_id": {
+      "$ref": "../common/id-connection.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "mode": {
+      "$ref": "connection-mode.schema.json"
+    },
+    "content": {
+      "$ref": "inbound-content.schema.json"
+    },
+    "assertion": {
+      "$ref": "../authentication/channel-assertion.schema.json"
+    },
+    "provider_sent_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    }
+  },
+  "required": [
+    "inbound_id",
+    "connection_id",
+    "silo_id",
+    "mode",
+    "content",
+    "assertion",
+    "provider_sent_at",
+    "attempt"
+  ],
+  "additionalProperties": false
+}

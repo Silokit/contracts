@@ -1,7 +1,7 @@
 machine: message
 title: Outbound message
-version: 0.2.0
-origin: contract-author design (adoption track D38 T3.2, D46)
+version: 0.3.0
+origin: contract-author design (adoption track D38 T3.2, D46; D60 W7)
 initial: queued
 terminal:
 - sent
@@ -54,6 +54,12 @@ transitions:
   source: contract-author
   guards:
   - no_attempts_left
+- from: sending
+  to: given_up
+  trigger: window_closed
+  source: contract-author
+  guards:
+  - whatsapp_free_form
 - from: sending
   to: dropped
   trigger: cannot_open

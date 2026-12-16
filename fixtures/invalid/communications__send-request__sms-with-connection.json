@@ -1,10 +1,10 @@
 {
-  "channel": "whatsapp",
+  "channel": "sms",
   "category": "transactional",
   "purpose": "verification_code",
   "recipient": "+27821234589",
+  "connection_id": "chn_01JW0000000000000000000001",
   "content": {
-    "text": "Your code is 123456"
-  },
-  "expires_at": "2026-12-05T10:10:00Z"
+    "text": "x"
+  }
 }

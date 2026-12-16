@@ -192,6 +192,12 @@ events:
   scope: silo
   schema: MessageClosed.v1.schema.json
   name_origin: contract-author
+- type: InboundMessageReceived
+  version: 1
+  domain: channels
+  scope: silo
+  schema: InboundMessageReceived.v1.schema.json
+  name_origin: contract-author
 - type: SettingChanged
   version: 1
   domain: configuration

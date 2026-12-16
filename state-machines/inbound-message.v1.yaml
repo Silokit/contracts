@@ -1,0 +1,54 @@
+machine: inbound-message
+title: Inbound message
+version: 0.1.0
+origin: contract-author design (adoption track D38, D60 W4)
+initial: received
+terminal:
+- handled
+- capped
+- failed
+states:
+- received
+- handed_on
+- retrying
+- handled
+- capped
+- failed
+transitions:
+- from: received
+  to: capped
+  trigger: over_flood_cap
+  source: contract-author
+- from: received
+  to: handed_on
+  trigger: claim
+  source: contract-author
+  guards:
+  - first_open_message_of_sender
+  - under_flood_cap
+- from: handed_on
+  to: handled
+  trigger: handler_returned
+  source: contract-author
+- from: handed_on
+  to: retrying
+  trigger: handler_failed
+  source: contract-author
+  guards:
+  - attempts_left
+- from: handed_on
+  to: failed
+  trigger: handler_failed
+  source: contract-author
+  guards:
+  - no_attempts_left
+- from: handed_on
+  to: failed
+  trigger: cannot_open
+  source: contract-author
+- from: retrying
+  to: handed_on
+  trigger: claim
+  source: contract-author
+  guards:
+  - due

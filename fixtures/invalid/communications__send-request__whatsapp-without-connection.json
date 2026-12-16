@@ -1,0 +1,10 @@
+{
+  "channel": "whatsapp",
+  "category": "operational",
+  "purpose": "order_update",
+  "recipient": "+27821234589",
+  "content": {
+    "type": "text",
+    "text": "ORD-1001 is READY at Ma Chipo's"
+  }
+}

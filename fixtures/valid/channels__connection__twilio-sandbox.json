@@ -1,0 +1,17 @@
+{
+  "connection_id": "chn_01JW0000000000000000000002",
+  "silo_id": "SILO-RANKINI-PLATFORM",
+  "provider": "twilio",
+  "provider_number_ref": "+14155238886",
+  "number_masked": "+14*******86",
+  "mode": "test",
+  "status": "active",
+  "graph_api_version": null,
+  "webhook_url": "https://rankini.example/hooks/whatsapp/chn_01JW0000000000000000000001",
+  "secret_refs": {
+    "account_sid": "vault://rankini/twilio/account_sid",
+    "auth_token": "vault://rankini/twilio/auth_token"
+  },
+  "created_at": "2026-12-16T08:00:00Z",
+  "updated_at": "2026-12-16T08:00:00Z"
+}

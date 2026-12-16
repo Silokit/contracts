@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WhatsApp content",
+  "description": "Final content supplied by the application (D60 W6). Sealed in the queue; never in a record, event or log. Button and row ids are unique within the message (rule communications.whatsapp-content). Free-form types need an open window (rule communications.whatsapp-window); a template must be registered on the connection (rule communications.whatsapp-template).",
+  "x-silokit-version": "0.3.0",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "text"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "buttons"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "buttons": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "type",
+        "body",
+        "buttons"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "list"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "button_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 24
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 72
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "type",
+        "body",
+        "button_label",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "template"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]{1,512}$"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(_[A-Z]{2})?$"
+        },
+        "parameters": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        }
+      },
+      "required": [
+        "type",
+        "name",
+        "language",
+        "parameters"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

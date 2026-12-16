@@ -1,0 +1,12 @@
+{
+  "inbound_id": "inb_01JW0000000000000000000001",
+  "connection_id": "chn_01JW0000000000000000000001",
+  "silo_id": "SILO-RANKINI-PLATFORM",
+  "mode": "live",
+  "content": {
+    "type": "text",
+    "text": "MENU"
+  },
+  "provider_sent_at": "2026-12-16T08:00:00Z",
+  "attempt": 1
+}

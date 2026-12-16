@@ -1,0 +1,10 @@
+{
+  "channel": "whatsapp",
+  "category": "operational",
+  "purpose": "order_update",
+  "recipient": "+27821234589",
+  "connection_id": "chn_01JW0000000000000000000001",
+  "content": {
+    "text": "Your code is 123456"
+  }
+}

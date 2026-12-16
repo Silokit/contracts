@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Inbound message",
+  "description": "The record of one inbound message. Sender and content are sealed and never appear here (rule channels.sealing); only the masked sender and its keyed fingerprint (rule channels.sender).",
+  "x-silokit-version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "inbound_id": {
+      "$ref": "../common/id-inbound-message.schema.json"
+    },
+    "connection_id": {
+      "$ref": "../common/id-connection.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "provider": {
+      "$ref": "provider.schema.json"
+    },
+    "provider_message_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "sender_masked": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "sender_fingerprint": {
+      "type": "string",
+      "pattern": "^(hmac-sha256:[0-9a-f]{64}|erased)$"
+    },
+    "type": {
+      "$ref": "inbound-type.schema.json"
+    },
+    "status": {
+      "$ref": "inbound-status.schema.json"
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "provider_sent_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "received_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "next_attempt_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "closed_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "inbound_id",
+    "connection_id",
+    "silo_id",
+    "provider",
+    "provider_message_ref",
+    "sender_masked",
+    "sender_fingerprint",
+    "type",
+    "status",
+    "attempts",
+    "provider_sent_at",
+    "received_at",
+    "next_attempt_at",
+    "closed_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "handled",
+              "capped",
+              "failed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "closed_at": {
+            "$ref": "../common/timestamp.schema.json"
+          },
+          "next_attempt_at": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "closed_at": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "retrying"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "next_attempt_at": {
+            "$ref": "../common/timestamp.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "sender_fingerprint": {
+            "const": "erased"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sender_masked": {
+            "const": "erased"
+          }
+        }
+      }
+    }
+  ]
+}

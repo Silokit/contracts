@@ -1,0 +1,1462 @@
+{
+  "meta_signatures": [
+    {
+      "name": "raw body as received",
+      "app_secret": "meta-app-secret-1",
+      "raw_body": "{\"object\":\"whatsapp_business_account\",\"entry\":[]}",
+      "signature": "sha256=591c61d5cd8d82edc4fb053624ca097fc176aaec975b0f10930eeac6416f14ae"
+    },
+    {
+      "name": "one space changes it",
+      "app_secret": "meta-app-secret-1",
+      "raw_body": "{\"object\": \"whatsapp_business_account\",\"entry\":[]}",
+      "signature": "sha256=3b6cb2bdde5f5e8c222b188d93df6663b3c8ed4e8848dd22b0ef58f6a0873f8a"
+    }
+  ],
+  "twilio_signatures": [
+    {
+      "name": "sorted parameters after the configured URL",
+      "auth_token": "twilio-auth-token-1",
+      "url": "https://rankini.example/hooks/whatsapp/chn_01JW0000000000000000000001",
+      "params": {
+        "MessageSid": "SM0123456789abcdef0123456789abcdef",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "Body": "MENU",
+        "NumMedia": "0"
+      },
+      "signature": "g/5ivOWlaXO9Sx51vsM4k9Wk2bU="
+    },
+    {
+      "name": "Twilio documentation example",
+      "auth_token": "12345",
+      "url": "https://mycompany.com/myapp.php?foo=1&bar=2",
+      "params": {
+        "CallSid": "CA1234567890ABCDE",
+        "Caller": "+12349013030",
+        "Digits": "1234",
+        "From": "+12349013030",
+        "To": "+18005551212"
+      },
+      "signature": "0/KCTR6DLpKmkAf8muzZqo1nDgQ="
+    }
+  ],
+  "verifications": [
+    {
+      "name": "meta valid",
+      "provider": "meta",
+      "secret": "meta-app-secret-1",
+      "header": "sha256=591c61d5cd8d82edc4fb053624ca097fc176aaec975b0f10930eeac6416f14ae",
+      "raw_body": "{\"object\":\"whatsapp_business_account\",\"entry\":[]}",
+      "valid": true
+    },
+    {
+      "name": "meta wrong secret",
+      "provider": "meta",
+      "secret": "another-secret",
+      "header": "sha256=591c61d5cd8d82edc4fb053624ca097fc176aaec975b0f10930eeac6416f14ae",
+      "raw_body": "{\"object\":\"whatsapp_business_account\",\"entry\":[]}",
+      "error": "WEBHOOK_REJECTED"
+    },
+    {
+      "name": "meta secret unset",
+      "provider": "meta",
+      "secret": "",
+      "header": "sha256=591c61d5cd8d82edc4fb053624ca097fc176aaec975b0f10930eeac6416f14ae",
+      "raw_body": "{\"object\":\"whatsapp_business_account\",\"entry\":[]}",
+      "error": "WEBHOOK_REJECTED"
+    },
+    {
+      "name": "meta header missing",
+      "provider": "meta",
+      "secret": "meta-app-secret-1",
+      "header": "",
+      "raw_body": "{\"object\":\"whatsapp_business_account\",\"entry\":[]}",
+      "error": "WEBHOOK_REJECTED"
+    },
+    {
+      "name": "meta body changed",
+      "provider": "meta",
+      "secret": "meta-app-secret-1",
+      "header": "sha256=591c61d5cd8d82edc4fb053624ca097fc176aaec975b0f10930eeac6416f14ae",
+      "raw_body": "{\"object\":\"whatsapp_business_account\",\"entry\":[]} ",
+      "error": "WEBHOOK_REJECTED"
+    },
+    {
+      "name": "twilio valid",
+      "provider": "twilio",
+      "secret": "twilio-auth-token-1",
+      "header": "g/5ivOWlaXO9Sx51vsM4k9Wk2bU=",
+      "url": "https://rankini.example/hooks/whatsapp/chn_01JW0000000000000000000001",
+      "params": {
+        "MessageSid": "SM0123456789abcdef0123456789abcdef",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "Body": "MENU",
+        "NumMedia": "0"
+      },
+      "valid": true
+    },
+    {
+      "name": "twilio URL from a proxy's Host header",
+      "provider": "twilio",
+      "secret": "twilio-auth-token-1",
+      "header": "g/5ivOWlaXO9Sx51vsM4k9Wk2bU=",
+      "url": "https://10.0.0.5/hooks/whatsapp/chn_01JW0000000000000000000001",
+      "params": {
+        "MessageSid": "SM0123456789abcdef0123456789abcdef",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "Body": "MENU",
+        "NumMedia": "0"
+      },
+      "error": "WEBHOOK_REJECTED"
+    },
+    {
+      "name": "twilio parameter added",
+      "provider": "twilio",
+      "secret": "twilio-auth-token-1",
+      "header": "g/5ivOWlaXO9Sx51vsM4k9Wk2bU=",
+      "url": "https://rankini.example/hooks/whatsapp/chn_01JW0000000000000000000001",
+      "params": {
+        "MessageSid": "SM0123456789abcdef0123456789abcdef",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "Body": "YES",
+        "NumMedia": "0"
+      },
+      "error": "WEBHOOK_REJECTED"
+    },
+    {
+      "name": "twilio token unset",
+      "provider": "twilio",
+      "secret": "",
+      "header": "g/5ivOWlaXO9Sx51vsM4k9Wk2bU=",
+      "url": "https://rankini.example/hooks/whatsapp/chn_01JW0000000000000000000001",
+      "params": {
+        "MessageSid": "SM0123456789abcdef0123456789abcdef",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "Body": "MENU",
+        "NumMedia": "0"
+      },
+      "error": "WEBHOOK_REJECTED"
+    }
+  ],
+  "handshakes": [
+    {
+      "name": "matching token",
+      "verify_token": "verify-me",
+      "query": {
+        "hub.mode": "subscribe",
+        "hub.verify_token": "verify-me",
+        "hub.challenge": "1158201444"
+      },
+      "answer": "1158201444"
+    },
+    {
+      "name": "wrong token",
+      "verify_token": "verify-me",
+      "query": {
+        "hub.mode": "subscribe",
+        "hub.verify_token": "guess",
+        "hub.challenge": "1158201444"
+      },
+      "error": "WEBHOOK_REJECTED"
+    },
+    {
+      "name": "wrong mode",
+      "verify_token": "verify-me",
+      "query": {
+        "hub.mode": "unsubscribe",
+        "hub.verify_token": "verify-me",
+        "hub.challenge": "1158201444"
+      },
+      "error": "WEBHOOK_REJECTED"
+    },
+    {
+      "name": "token unset",
+      "verify_token": "",
+      "query": {
+        "hub.mode": "subscribe",
+        "hub.verify_token": "",
+        "hub.challenge": "1158201444"
+      },
+      "error": "WEBHOOK_REJECTED"
+    }
+  ],
+  "senders": [
+    {
+      "name": "meta digits",
+      "provider": "meta",
+      "raw": "27821234589",
+      "sender": "+27821234589"
+    },
+    {
+      "name": "twilio prefix",
+      "provider": "twilio",
+      "raw": "whatsapp:+263771234567",
+      "sender": "+263771234567"
+    },
+    {
+      "name": "meta with plus",
+      "provider": "meta",
+      "raw": "+27821234589",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "twilio without prefix",
+      "provider": "twilio",
+      "raw": "+27821234589",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "too short",
+      "provider": "meta",
+      "raw": "12345",
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "meta_payloads": [
+    {
+      "name": "text",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "messages": [
+                    {
+                      "from": "27821234589",
+                      "id": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA1",
+                      "timestamp": "1797408000",
+                      "type": "text",
+                      "text": {
+                        "body": "MENU"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA1",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "text",
+              "text": "MENU"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "button reply",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "messages": [
+                    {
+                      "from": "27821234589",
+                      "id": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA2",
+                      "timestamp": "1797408000",
+                      "type": "interactive",
+                      "interactive": {
+                        "type": "button_reply",
+                        "button_reply": {
+                          "id": "accept:ORD-1001",
+                          "title": "Accept"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA2",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "reply",
+              "reply_id": "accept:ORD-1001",
+              "title": "Accept"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "list reply",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "messages": [
+                    {
+                      "from": "27821234589",
+                      "id": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA3",
+                      "timestamp": "1797408000",
+                      "type": "interactive",
+                      "interactive": {
+                        "type": "list_reply",
+                        "list_reply": {
+                          "id": "kota",
+                          "title": "Kota",
+                          "description": "R50"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA3",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "reply",
+              "reply_id": "kota",
+              "title": "Kota"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "template quick reply",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "messages": [
+                    {
+                      "from": "27821234589",
+                      "id": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA4",
+                      "timestamp": "1797408000",
+                      "type": "button",
+                      "button": {
+                        "payload": "resume",
+                        "text": "Resume"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA4",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "reply",
+              "reply_id": "resume",
+              "title": "Resume"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "location",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "messages": [
+                    {
+                      "from": "27821234589",
+                      "id": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA5",
+                      "timestamp": "1797408000",
+                      "type": "location",
+                      "location": {
+                        "latitude": -26.1952,
+                        "longitude": 28.0414,
+                        "name": "Park Station"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA5",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "location",
+              "latitude": -26.1952,
+              "longitude": 28.0414,
+              "name": "Park Station"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "image is unsupported",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "messages": [
+                    {
+                      "from": "27821234589",
+                      "id": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA6",
+                      "timestamp": "1797408000",
+                      "type": "image",
+                      "image": {
+                        "id": "1479537139650973",
+                        "mime_type": "image/jpeg"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA6",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "unsupported",
+              "provider_type": "image"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "failure status",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "statuses": [
+                    {
+                      "id": "wamid.OUT1",
+                      "status": "failed",
+                      "timestamp": "1797408060",
+                      "recipient_id": "27821234589",
+                      "errors": [
+                        {
+                          "code": 131047,
+                          "title": "Re-engagement message"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [],
+        "failures": [
+          {
+            "provider_message_id": "wamid.OUT1",
+            "code": "131047",
+            "failed_at": "2026-12-16T08:01:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "delivered and read are acknowledged only",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "statuses": [
+                    {
+                      "id": "wamid.OUT2",
+                      "status": "delivered",
+                      "timestamp": "1797408060",
+                      "recipient_id": "27821234589"
+                    },
+                    {
+                      "id": "wamid.OUT2",
+                      "status": "read",
+                      "timestamp": "1797408070",
+                      "recipient_id": "27821234589"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [],
+        "failures": []
+      }
+    },
+    {
+      "name": "another number's message",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "999"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "messages": [
+                    {
+                      "from": "27821234589",
+                      "id": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA7",
+                      "timestamp": "1797408000",
+                      "type": "text",
+                      "text": {
+                        "body": "hi"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "error": "WEBHOOK_REJECTED"
+    }
+  ],
+  "twilio_posts": [
+    {
+      "name": "text",
+      "number": "+14155238886",
+      "received_at": "2026-12-16T08:00:00Z",
+      "params": {
+        "MessageSid": "SM11111111111111111111111111111111",
+        "AccountSid": "AC00000000000000000000000000000000",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "NumMedia": "0",
+        "Body": "2"
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "SM11111111111111111111111111111111",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "text",
+              "text": "2"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "quick reply",
+      "number": "+14155238886",
+      "received_at": "2026-12-16T08:00:00Z",
+      "params": {
+        "MessageSid": "SM11111111111111111111111111111111",
+        "AccountSid": "AC00000000000000000000000000000000",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "NumMedia": "0",
+        "Body": "Resume",
+        "ButtonPayload": "resume",
+        "ButtonText": "Resume"
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "SM11111111111111111111111111111111",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "reply",
+              "reply_id": "resume",
+              "title": "Resume"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "location",
+      "number": "+14155238886",
+      "received_at": "2026-12-16T08:00:00Z",
+      "params": {
+        "MessageSid": "SM11111111111111111111111111111111",
+        "AccountSid": "AC00000000000000000000000000000000",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "NumMedia": "0",
+        "Latitude": "-17.8292",
+        "Longitude": "31.0522",
+        "Label": "Mbare"
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "SM11111111111111111111111111111111",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "location",
+              "latitude": -17.8292,
+              "longitude": 31.0522,
+              "name": "Mbare"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "media",
+      "number": "+14155238886",
+      "received_at": "2026-12-16T08:00:00Z",
+      "params": {
+        "MessageSid": "SM11111111111111111111111111111111",
+        "AccountSid": "AC00000000000000000000000000000000",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "NumMedia": "1",
+        "Body": ""
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "SM11111111111111111111111111111111",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "unsupported",
+              "provider_type": "media"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "failed status",
+      "number": "+14155238886",
+      "received_at": "2026-12-16T08:00:00Z",
+      "params": {
+        "MessageSid": "SM22222222222222222222222222222222",
+        "MessageStatus": "undelivered",
+        "ErrorCode": "63016",
+        "To": "whatsapp:+14155238886",
+        "From": "whatsapp:+27821234589"
+      },
+      "normalised": {
+        "messages": [],
+        "failures": [
+          {
+            "provider_message_id": "SM22222222222222222222222222222222",
+            "code": "63016",
+            "failed_at": "2026-12-16T08:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "delivered status",
+      "number": "+14155238886",
+      "received_at": "2026-12-16T08:00:00Z",
+      "params": {
+        "MessageSid": "SM22222222222222222222222222222222",
+        "MessageStatus": "delivered",
+        "To": "whatsapp:+14155238886",
+        "From": "whatsapp:+27821234589"
+      },
+      "normalised": {
+        "messages": [],
+        "failures": []
+      }
+    },
+    {
+      "name": "another number",
+      "number": "+14155238886",
+      "received_at": "2026-12-16T08:00:00Z",
+      "params": {
+        "MessageSid": "SM11111111111111111111111111111111",
+        "AccountSid": "AC00000000000000000000000000000000",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155550000",
+        "NumMedia": "0",
+        "Body": "hi"
+      },
+      "error": "WEBHOOK_REJECTED"
+    }
+  ],
+  "flood": [
+    {
+      "name": "quiet sender",
+      "received_at": [],
+      "now": "2026-12-16T08:00:00Z",
+      "cap": 30,
+      "admits": true
+    },
+    {
+      "name": "last slot",
+      "received_at": [
+        "2026-12-16T07:59:01Z",
+        "2026-12-16T07:59:02Z",
+        "2026-12-16T07:59:03Z",
+        "2026-12-16T07:59:04Z",
+        "2026-12-16T07:59:05Z",
+        "2026-12-16T07:59:06Z",
+        "2026-12-16T07:59:07Z",
+        "2026-12-16T07:59:08Z",
+        "2026-12-16T07:59:09Z",
+        "2026-12-16T07:59:10Z",
+        "2026-12-16T07:59:11Z",
+        "2026-12-16T07:59:12Z",
+        "2026-12-16T07:59:13Z",
+        "2026-12-16T07:59:14Z",
+        "2026-12-16T07:59:15Z",
+        "2026-12-16T07:59:16Z",
+        "2026-12-16T07:59:17Z",
+        "2026-12-16T07:59:18Z",
+        "2026-12-16T07:59:19Z",
+        "2026-12-16T07:59:20Z",
+        "2026-12-16T07:59:21Z",
+        "2026-12-16T07:59:22Z",
+        "2026-12-16T07:59:23Z",
+        "2026-12-16T07:59:24Z",
+        "2026-12-16T07:59:25Z",
+        "2026-12-16T07:59:26Z",
+        "2026-12-16T07:59:27Z",
+        "2026-12-16T07:59:28Z",
+        "2026-12-16T07:59:29Z"
+      ],
+      "now": "2026-12-16T08:00:00Z",
+      "cap": 30,
+      "admits": true
+    },
+    {
+      "name": "at the cap",
+      "received_at": [
+        "2026-12-16T07:59:01Z",
+        "2026-12-16T07:59:02Z",
+        "2026-12-16T07:59:03Z",
+        "2026-12-16T07:59:04Z",
+        "2026-12-16T07:59:05Z",
+        "2026-12-16T07:59:06Z",
+        "2026-12-16T07:59:07Z",
+        "2026-12-16T07:59:08Z",
+        "2026-12-16T07:59:09Z",
+        "2026-12-16T07:59:10Z",
+        "2026-12-16T07:59:11Z",
+        "2026-12-16T07:59:12Z",
+        "2026-12-16T07:59:13Z",
+        "2026-12-16T07:59:14Z",
+        "2026-12-16T07:59:15Z",
+        "2026-12-16T07:59:16Z",
+        "2026-12-16T07:59:17Z",
+        "2026-12-16T07:59:18Z",
+        "2026-12-16T07:59:19Z",
+        "2026-12-16T07:59:20Z",
+        "2026-12-16T07:59:21Z",
+        "2026-12-16T07:59:22Z",
+        "2026-12-16T07:59:23Z",
+        "2026-12-16T07:59:24Z",
+        "2026-12-16T07:59:25Z",
+        "2026-12-16T07:59:26Z",
+        "2026-12-16T07:59:27Z",
+        "2026-12-16T07:59:28Z",
+        "2026-12-16T07:59:29Z",
+        "2026-12-16T07:59:30Z"
+      ],
+      "now": "2026-12-16T08:00:00Z",
+      "cap": 30,
+      "admits": false
+    },
+    {
+      "name": "older than a minute does not count",
+      "received_at": [
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z",
+        "2026-12-16T07:59:00Z"
+      ],
+      "now": "2026-12-16T08:00:00Z",
+      "cap": 30,
+      "admits": true
+    }
+  ],
+  "sender_order": [
+    {
+      "name": "earliest by the provider's time, not arrival",
+      "messages": [
+        {
+          "inbound_id": "inb_01JW0000000000000000000001",
+          "status": "received",
+          "provider_sent_at": "2026-12-16T08:00:02Z",
+          "received_at": "2026-12-16T08:00:03Z"
+        },
+        {
+          "inbound_id": "inb_01JW0000000000000000000002",
+          "status": "received",
+          "provider_sent_at": "2026-12-16T08:00:01Z",
+          "received_at": "2026-12-16T08:00:04Z"
+        }
+      ],
+      "next": "inb_01JW0000000000000000000002"
+    },
+    {
+      "name": "nothing while one is handed on",
+      "messages": [
+        {
+          "inbound_id": "inb_01JW0000000000000000000001",
+          "status": "handed_on",
+          "provider_sent_at": "2026-12-16T08:00:01Z",
+          "received_at": "2026-12-16T08:00:05Z"
+        },
+        {
+          "inbound_id": "inb_01JW0000000000000000000002",
+          "status": "received",
+          "provider_sent_at": "2026-12-16T08:00:02Z",
+          "received_at": "2026-12-16T08:00:05Z"
+        }
+      ],
+      "next": null
+    },
+    {
+      "name": "a retrying message keeps its place",
+      "messages": [
+        {
+          "inbound_id": "inb_01JW0000000000000000000001",
+          "status": "retrying",
+          "provider_sent_at": "2026-12-16T08:00:01Z",
+          "received_at": "2026-12-16T08:00:05Z"
+        },
+        {
+          "inbound_id": "inb_01JW0000000000000000000002",
+          "status": "received",
+          "provider_sent_at": "2026-12-16T08:00:02Z",
+          "received_at": "2026-12-16T08:00:05Z"
+        }
+      ],
+      "next": "inb_01JW0000000000000000000001"
+    },
+    {
+      "name": "closed messages are skipped",
+      "messages": [
+        {
+          "inbound_id": "inb_01JW0000000000000000000001",
+          "status": "failed",
+          "provider_sent_at": "2026-12-16T08:00:01Z",
+          "received_at": "2026-12-16T08:00:05Z"
+        },
+        {
+          "inbound_id": "inb_01JW0000000000000000000002",
+          "status": "handled",
+          "provider_sent_at": "2026-12-16T08:00:02Z",
+          "received_at": "2026-12-16T08:00:05Z"
+        },
+        {
+          "inbound_id": "inb_01JW0000000000000000000003",
+          "status": "received",
+          "provider_sent_at": "2026-12-16T08:00:03Z",
+          "received_at": "2026-12-16T08:00:05Z"
+        }
+      ],
+      "next": "inb_01JW0000000000000000000003"
+    },
+    {
+      "name": "same second: arrival, then id",
+      "messages": [
+        {
+          "inbound_id": "inb_01JW0000000000000000000002",
+          "status": "received",
+          "provider_sent_at": "2026-12-16T08:00:01Z",
+          "received_at": "2026-12-16T08:00:05Z"
+        },
+        {
+          "inbound_id": "inb_01JW0000000000000000000001",
+          "status": "received",
+          "provider_sent_at": "2026-12-16T08:00:01Z",
+          "received_at": "2026-12-16T08:00:05Z"
+        }
+      ],
+      "next": "inb_01JW0000000000000000000001"
+    }
+  ],
+  "handler_retries": [
+    {
+      "name": "after failure 1",
+      "failures": 1,
+      "delay_seconds": 30
+    },
+    {
+      "name": "after failure 2",
+      "failures": 2,
+      "delay_seconds": 60
+    },
+    {
+      "name": "after failure 3",
+      "failures": 3,
+      "delay_seconds": 120
+    },
+    {
+      "name": "after failure 4",
+      "failures": 4,
+      "delay_seconds": 240
+    },
+    {
+      "name": "after failure 5",
+      "failures": 5,
+      "delay_seconds": null
+    }
+  ],
+  "assertions": [
+    {
+      "name": "live connection, live money off",
+      "mode": "live",
+      "live_money_enabled": false,
+      "allowed": true
+    },
+    {
+      "name": "live connection, live money on",
+      "mode": "live",
+      "live_money_enabled": true,
+      "allowed": true
+    },
+    {
+      "name": "test connection, live money off",
+      "mode": "test",
+      "live_money_enabled": false,
+      "allowed": true
+    },
+    {
+      "name": "test connection, live money on",
+      "mode": "test",
+      "live_money_enabled": true,
+      "allowed": false
+    }
+  ],
+  "templates": [
+    {
+      "name": "order_update",
+      "language": "en",
+      "category": "utility",
+      "parameter_count": 2
+    },
+    {
+      "name": "sign_in_code",
+      "language": "en",
+      "category": "authentication",
+      "parameter_count": 1
+    }
+  ],
+  "sends": [
+    {
+      "name": "text inside the window",
+      "content": {
+        "type": "text",
+        "text": "ORD-1001 is READY"
+      },
+      "last_inbound_at": "2026-12-15T08:00:01Z",
+      "now": "2026-12-16T08:00:00Z",
+      "allowed": true
+    },
+    {
+      "name": "text at exactly 24 hours",
+      "content": {
+        "type": "text",
+        "text": "ORD-1001 is READY"
+      },
+      "last_inbound_at": "2026-12-15T08:00:00Z",
+      "now": "2026-12-16T08:00:00Z",
+      "error": "WHATSAPP_WINDOW_CLOSED"
+    },
+    {
+      "name": "text with no inbound message ever",
+      "content": {
+        "type": "text",
+        "text": "ORD-1001 is READY"
+      },
+      "last_inbound_at": null,
+      "now": "2026-12-16T08:00:00Z",
+      "error": "WHATSAPP_WINDOW_CLOSED"
+    },
+    {
+      "name": "buttons inside the window",
+      "content": {
+        "type": "buttons",
+        "body": "New order ORD-1001",
+        "buttons": [
+          {
+            "id": "accept",
+            "title": "Accept"
+          },
+          {
+            "id": "reject",
+            "title": "Reject"
+          }
+        ]
+      },
+      "last_inbound_at": "2026-12-16T07:00:00Z",
+      "now": "2026-12-16T08:00:00Z",
+      "allowed": true
+    },
+    {
+      "name": "duplicate button ids",
+      "content": {
+        "type": "buttons",
+        "body": "New order ORD-1001",
+        "buttons": [
+          {
+            "id": "x",
+            "title": "A"
+          },
+          {
+            "id": "x",
+            "title": "B"
+          }
+        ]
+      },
+      "last_inbound_at": "2026-12-16T07:00:00Z",
+      "now": "2026-12-16T08:00:00Z",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "registered template outside the window",
+      "content": {
+        "type": "template",
+        "name": "order_update",
+        "language": "en",
+        "parameters": [
+          "ORD-1001",
+          "READY"
+        ]
+      },
+      "last_inbound_at": null,
+      "now": "2026-12-16T08:00:00Z",
+      "allowed": true
+    },
+    {
+      "name": "template with the wrong parameter count",
+      "content": {
+        "type": "template",
+        "name": "order_update",
+        "language": "en",
+        "parameters": [
+          "ORD-1001"
+        ]
+      },
+      "last_inbound_at": null,
+      "now": "2026-12-16T08:00:00Z",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "unregistered template",
+      "content": {
+        "type": "template",
+        "name": "promo",
+        "language": "en",
+        "parameters": []
+      },
+      "last_inbound_at": null,
+      "now": "2026-12-16T08:00:00Z",
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "template in another language",
+      "content": {
+        "type": "template",
+        "name": "order_update",
+        "language": "sn",
+        "parameters": [
+          "a",
+          "b"
+        ]
+      },
+      "last_inbound_at": null,
+      "now": "2026-12-16T08:00:00Z",
+      "error": "VALIDATION_FAILED"
+    }
+  ],
+  "numbered": [
+    {
+      "name": "buttons",
+      "content": {
+        "type": "buttons",
+        "body": "New order ORD-1001",
+        "buttons": [
+          {
+            "id": "accept",
+            "title": "Accept"
+          },
+          {
+            "id": "reject",
+            "title": "Reject"
+          }
+        ]
+      },
+      "text": "New order ORD-1001\n\n1. Accept\n2. Reject"
+    },
+    {
+      "name": "list with descriptions",
+      "content": {
+        "type": "list",
+        "body": "Park Station kitchens",
+        "button_label": "Choose",
+        "rows": [
+          {
+            "id": "v1",
+            "title": "Ma Chipo",
+            "description": "Kota R50"
+          },
+          {
+            "id": "v2",
+            "title": "Gogo's"
+          }
+        ]
+      },
+      "text": "Park Station kitchens\n\n1. Ma Chipo - Kota R50\n2. Gogo's"
+    }
+  ],
+  "numbered_replies": [
+    {
+      "name": "first",
+      "content": {
+        "type": "list",
+        "body": "Park Station kitchens",
+        "button_label": "Choose",
+        "rows": [
+          {
+            "id": "v1",
+            "title": "Ma Chipo",
+            "description": "Kota R50"
+          },
+          {
+            "id": "v2",
+            "title": "Gogo's"
+          }
+        ]
+      },
+      "reply": "1",
+      "reply_id": "v1"
+    },
+    {
+      "name": "with spaces",
+      "content": {
+        "type": "list",
+        "body": "Park Station kitchens",
+        "button_label": "Choose",
+        "rows": [
+          {
+            "id": "v1",
+            "title": "Ma Chipo",
+            "description": "Kota R50"
+          },
+          {
+            "id": "v2",
+            "title": "Gogo's"
+          }
+        ]
+      },
+      "reply": " 2 ",
+      "reply_id": "v2"
+    },
+    {
+      "name": "out of range",
+      "content": {
+        "type": "list",
+        "body": "Park Station kitchens",
+        "button_label": "Choose",
+        "rows": [
+          {
+            "id": "v1",
+            "title": "Ma Chipo",
+            "description": "Kota R50"
+          },
+          {
+            "id": "v2",
+            "title": "Gogo's"
+          }
+        ]
+      },
+      "reply": "3",
+      "reply_id": null
+    },
+    {
+      "name": "zero",
+      "content": {
+        "type": "list",
+        "body": "Park Station kitchens",
+        "button_label": "Choose",
+        "rows": [
+          {
+            "id": "v1",
+            "title": "Ma Chipo",
+            "description": "Kota R50"
+          },
+          {
+            "id": "v2",
+            "title": "Gogo's"
+          }
+        ]
+      },
+      "reply": "0",
+      "reply_id": null
+    },
+    {
+      "name": "words",
+      "content": {
+        "type": "list",
+        "body": "Park Station kitchens",
+        "button_label": "Choose",
+        "rows": [
+          {
+            "id": "v1",
+            "title": "Ma Chipo",
+            "description": "Kota R50"
+          },
+          {
+            "id": "v2",
+            "title": "Gogo's"
+          }
+        ]
+      },
+      "reply": "one",
+      "reply_id": null
+    }
+  ]
+}

@@ -200,6 +200,12 @@
       "description": "A supplier payout for this basis and payee account is already live or done; only a failed or cancelled one may be replaced (D58 S2)."
     },
     {
+      "code": "WHATSAPP_WINDOW_CLOSED",
+      "http_status": 409,
+      "retryable": false,
+      "description": "A free-form WhatsApp message outside the 24 hours after the person's last message; only a registered template may be sent (D60 W7)."
+    },
+    {
       "code": "INTERNAL_ERROR",
       "http_status": 500,
       "retryable": false,

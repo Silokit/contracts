@@ -148,10 +148,12 @@ def test_communications_recipient_vectors_agree_with_the_send_request_schema():
     from conftest import validator
     v = validator(ROOT / "schemas/communications/send-request.schema.json")
     for c in V("communications")["recipients"]:
-        if c["channel"] not in ("email", "sms"):
+        if c["channel"] not in ("email", "sms", "whatsapp"):
             continue
         content = {"subject": "s", "text": "t", "html": None} if c["channel"] == "email" else {"text": "t"}
         body = {"channel": c["channel"], "category": "transactional", "purpose": "test", "recipient": c.get("normalised", c["recipient"]), "content": content}
+        if c["channel"] == "whatsapp":
+            body.update(content={"type": "text", "text": "t"}, connection_id="chn_01JW0000000000000000000001")
         assert v.is_valid(body) == ("error" not in c), c["name"]
 
 @pytest.mark.parametrize("c", V("communications")["seal_keys"], ids=name)
@@ -172,6 +174,84 @@ def test_communications_retry(c):
         raises(c["error"], lambda: R.retry_delay(c["failures"]))
     else:
         assert R.retry_delay(c["failures"]) == c["delay_seconds"]
+
+CH = lambda: V("channels")
+
+def _outcome(c, fn):
+    if "error" in c:
+        raises(c["error"], fn)
+        return None
+    return fn()
+
+@pytest.mark.parametrize("c", V("channels")["meta_signatures"], ids=name)
+def test_channels_meta_signature(c):
+    assert R.meta_signature(c["app_secret"], c["raw_body"]) == c["signature"]
+
+@pytest.mark.parametrize("c", V("channels")["twilio_signatures"], ids=name)
+def test_channels_twilio_signature(c):
+    assert R.twilio_signature(c["auth_token"], c["url"], c["params"]) == c["signature"]
+
+@pytest.mark.parametrize("c", V("channels")["verifications"], ids=name)
+def test_channels_verification(c):
+    extra = {k: c[k] for k in ("raw_body", "url", "params") if k in c}
+    assert _outcome(c, lambda: R.verify_signature(c["provider"], c["secret"], c["header"], **extra)) == (True if c.get("valid") else None)
+
+@pytest.mark.parametrize("c", V("channels")["handshakes"], ids=name)
+def test_channels_handshake(c):
+    assert _outcome(c, lambda: R.meta_handshake(c["verify_token"], c["query"])) == c.get("answer")
+
+@pytest.mark.parametrize("c", V("channels")["senders"], ids=name)
+def test_channels_sender(c):
+    assert _outcome(c, lambda: R.normalise_sender(c["provider"], c["raw"])) == c.get("sender")
+
+@pytest.mark.parametrize("c", V("channels")["meta_payloads"], ids=name)
+def test_channels_meta_payload(c):
+    assert _outcome(c, lambda: R.normalise_meta(c["payload"], c["phone_number_id"])) == c.get("normalised")
+
+@pytest.mark.parametrize("c", V("channels")["twilio_posts"], ids=name)
+def test_channels_twilio_post(c):
+    assert _outcome(c, lambda: R.normalise_twilio(c["params"], c["number"], c["received_at"])) == c.get("normalised")
+
+def test_channels_normalised_content_agrees_with_the_schema():
+    from conftest import validator
+    v = validator(ROOT / "schemas/channels/inbound-content.schema.json")
+    for c in CH()["meta_payloads"] + CH()["twilio_posts"]:
+        for m in c.get("normalised", {}).get("messages", []):
+            assert v.is_valid(m["content"]), c["name"]
+
+@pytest.mark.parametrize("c", V("channels")["flood"], ids=name)
+def test_channels_flood_cap(c):
+    assert R.flood_admits(c["received_at"], c["now"], c["cap"]) == c["admits"]
+
+@pytest.mark.parametrize("c", V("channels")["sender_order"], ids=name)
+def test_channels_sender_order(c):
+    assert R.next_for_sender(c["messages"]) == c["next"]
+
+@pytest.mark.parametrize("c", V("channels")["handler_retries"], ids=name)
+def test_channels_handler_retry(c):
+    assert R.handler_retry_delay(c["failures"]) == c["delay_seconds"]
+
+@pytest.mark.parametrize("c", V("channels")["assertions"], ids=name)
+def test_channels_assertion(c):
+    assert R.assertion_allowed(c["mode"], c["live_money_enabled"]) == c["allowed"]
+
+@pytest.mark.parametrize("c", V("channels")["sends"], ids=name)
+def test_communications_whatsapp_send(c):
+    assert _outcome(c, lambda: R.whatsapp_send_allowed(c["content"], c["last_inbound_at"], c["now"], CH()["templates"])) == (True if c.get("allowed") else None)
+
+def test_communications_whatsapp_send_content_agrees_with_the_schema():
+    from conftest import validator
+    v = validator(ROOT / "schemas/communications/whatsapp-content.schema.json")
+    for c in CH()["sends"]:
+        assert v.is_valid(c["content"]), c["name"]
+
+@pytest.mark.parametrize("c", V("channels")["numbered"], ids=name)
+def test_communications_whatsapp_numbered_text(c):
+    assert R.numbered_text(c["content"]) == c["text"]
+
+@pytest.mark.parametrize("c", V("channels")["numbered_replies"], ids=name)
+def test_communications_whatsapp_numbered_reply(c):
+    assert R.numbered_reply(c["content"], c["reply"]) == c["reply_id"]
 
 CFG = lambda: V("configuration")
 

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Inbound message type",
+  "description": "D60 W1: anything other than text, a button or list reply, or a location is `unsupported`, recorded with no content.",
+  "x-silokit-version": "0.1.0",
+  "type": "string",
+  "enum": [
+    "text",
+    "reply",
+    "location",
+    "unsupported"
+  ]
+}

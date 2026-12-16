@@ -405,7 +405,7 @@ def normalise_recipient(channel, recipient):
         if len(value) > 254 or not EMAIL.match(value):
             raise RuleViolation("VALIDATION_FAILED")
         return value
-    if channel == "sms" and E164.match(value):
+    if channel in ("sms", "whatsapp") and E164.match(value):
         return value
     raise RuleViolation("VALIDATION_FAILED")
 
@@ -446,6 +446,201 @@ def retry_delay(failures):
     if failures < 1:
         raise RuleViolation("VALIDATION_FAILED")
     return None if failures >= MAX_ATTEMPTS else BACKOFF_BASE_SECONDS * 2 ** (failures - 1)
+
+
+# ---- channels (D60, rules channels.* and communications.whatsapp-*) ----
+import base64 as _b64
+from datetime import datetime as _dt, timezone as _tz
+
+WINDOW_SECONDS = 24 * 3600
+HANDLER_MAX_ATTEMPTS = 5
+HANDLER_BACKOFF_BASE_SECONDS = 30
+FLOOD_WINDOW_SECONDS = 60
+
+
+def _ch_epoch(ts):
+    return int(_dt.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_tz.utc).timestamp())
+
+
+def _ch_iso(epoch):
+    return _dt.fromtimestamp(int(epoch), _tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def meta_signature(app_secret, raw_body):
+    """X-Hub-Signature-256: sha256= and the hex HMAC-SHA256 of the raw body under the app secret."""
+    if not app_secret:
+        raise RuleViolation("WEBHOOK_REJECTED")
+    return "sha256=" + _hmac.new(app_secret.encode(), raw_body.encode(), hashlib.sha256).hexdigest()
+
+
+def twilio_signature(auth_token, url, params):
+    """X-Twilio-Signature: Base64 HMAC-SHA1 of the configured URL followed by each POST name and value, sorted by name."""
+    if not auth_token:
+        raise RuleViolation("WEBHOOK_REJECTED")
+    data = url + "".join(k + params[k] for k in sorted(params))
+    return _b64.b64encode(_hmac.new(auth_token.encode(), data.encode(), hashlib.sha1).digest()).decode()
+
+
+def verify_signature(provider, secret, header, raw_body=None, url=None, params=None):
+    """Constant-time; a missing secret or header refuses (rule channels.signature-*)."""
+    if not secret or not header:
+        raise RuleViolation("WEBHOOK_REJECTED")
+    expected = meta_signature(secret, raw_body) if provider == "meta" else twilio_signature(secret, url, params)
+    if not _hmac.compare_digest(expected.encode(), header.encode()):
+        raise RuleViolation("WEBHOOK_REJECTED")
+    return True
+
+
+def meta_handshake(verify_token, query):
+    """Meta's subscription check: answer hub.challenge only for mode subscribe and the configured token."""
+    if not verify_token or query.get("hub.mode") != "subscribe" or not query.get("hub.challenge"):
+        raise RuleViolation("WEBHOOK_REJECTED")
+    if not _hmac.compare_digest(verify_token.encode(), query.get("hub.verify_token", "").encode()):
+        raise RuleViolation("WEBHOOK_REJECTED")
+    return query["hub.challenge"]
+
+
+def normalise_sender(provider, raw):
+    """Meta sends digits without +; Twilio sends whatsapp:+E164. Both become E.164 or are refused."""
+    value = raw
+    if provider == "twilio":
+        if not value.startswith("whatsapp:"):
+            raise RuleViolation("VALIDATION_FAILED")
+        value = value[len("whatsapp:"):]
+    elif provider == "meta":
+        if not value.isdigit():
+            raise RuleViolation("VALIDATION_FAILED")
+        value = "+" + value
+    if not E164.match(value):
+        raise RuleViolation("VALIDATION_FAILED")
+    return value
+
+
+def _meta_content(m):
+    t = m.get("type")
+    if t == "text":
+        return {"type": "text", "text": m["text"]["body"]}
+    if t == "interactive":
+        i = m["interactive"]
+        r = i.get(i.get("type"), {})
+        if i.get("type") in ("button_reply", "list_reply"):
+            return {"type": "reply", "reply_id": r["id"], "title": r.get("title", "")}
+    if t == "button":
+        return {"type": "reply", "reply_id": m["button"]["payload"], "title": m["button"].get("text", "")}
+    if t == "location":
+        loc = m["location"]
+        return {"type": "location", "latitude": loc["latitude"], "longitude": loc["longitude"], "name": loc.get("name")}
+    return {"type": "unsupported", "provider_type": t if isinstance(t, str) and re.match(r"^[a-z_]{1,32}$", t) else "unknown"}
+
+
+def normalise_meta(payload, phone_number_id):
+    """Messages and failures for this connection's number; anything addressed to another number is refused."""
+    if payload.get("object") != "whatsapp_business_account":
+        raise RuleViolation("WEBHOOK_REJECTED")
+    messages, failures = [], []
+    for entry in payload.get("entry", []):
+        for change in entry.get("changes", []):
+            if change.get("field") != "messages":
+                continue
+            v = change["value"]
+            if v.get("metadata", {}).get("phone_number_id") != phone_number_id:
+                raise RuleViolation("WEBHOOK_REJECTED")
+            for m in v.get("messages", []):
+                messages.append({"provider_message_ref": m["id"], "sender": normalise_sender("meta", m["from"]),
+                                 "provider_sent_at": _ch_iso(m["timestamp"]), "content": _meta_content(m)})
+            for s in v.get("statuses", []):
+                if s.get("status") == "failed":
+                    code = str((s.get("errors") or [{}])[0].get("code", "unknown"))
+                    failures.append({"provider_message_id": s["id"], "code": code, "failed_at": _ch_iso(s["timestamp"])})
+    return {"messages": messages, "failures": failures}
+
+
+def normalise_twilio(params, number, received_at):
+    """A Twilio form post: one message or one status callback. Twilio sends no message time: received_at is used."""
+    if params.get("To") != "whatsapp:" + number:
+        raise RuleViolation("WEBHOOK_REJECTED")
+    if "MessageStatus" in params:
+        if params["MessageStatus"] in ("failed", "undelivered"):
+            return {"messages": [], "failures": [{"provider_message_id": params["MessageSid"], "code": params.get("ErrorCode") or "unknown", "failed_at": received_at}]}
+        return {"messages": [], "failures": []}
+    if int(params.get("NumMedia", "0") or 0) > 0:
+        content = {"type": "unsupported", "provider_type": "media"}
+    elif params.get("ButtonPayload"):
+        content = {"type": "reply", "reply_id": params["ButtonPayload"], "title": params.get("ButtonText", "")}
+    elif params.get("Latitude") and params.get("Longitude"):
+        content = {"type": "location", "latitude": float(params["Latitude"]), "longitude": float(params["Longitude"]), "name": params.get("Label") or None}
+    elif params.get("Body"):
+        content = {"type": "text", "text": params["Body"]}
+    else:
+        content = {"type": "unsupported", "provider_type": "unknown"}
+    return {"messages": [{"provider_message_ref": params["MessageSid"], "sender": normalise_sender("twilio", params["From"]),
+                          "provider_sent_at": received_at, "content": content}], "failures": []}
+
+
+def flood_admits(received_at, now, cap):
+    """Messages already admitted from one sender in the 60 seconds before now, now excluded."""
+    n = _ch_epoch(now)
+    return sum(1 for t in received_at if n - FLOOD_WINDOW_SECONDS < _ch_epoch(t) <= n) < cap
+
+
+def next_for_sender(messages):
+    """The one message a worker may hand on for a sender: none while one is handed_on; else the earliest open one."""
+    if any(m["status"] == "handed_on" for m in messages):
+        return None
+    open_ = [m for m in messages if m["status"] in ("received", "retrying")]
+    if not open_:
+        return None
+    return sorted(open_, key=lambda m: (m["provider_sent_at"], m["received_at"], m["inbound_id"]))[0]["inbound_id"]
+
+
+def handler_retry_delay(failures):
+    if failures < 1:
+        raise RuleViolation("VALIDATION_FAILED")
+    return None if failures >= HANDLER_MAX_ATTEMPTS else HANDLER_BACKOFF_BASE_SECONDS * 2 ** (failures - 1)
+
+
+def assertion_allowed(mode, live_money_enabled):
+    """A test connection never asserts in a Silo where live money is on."""
+    return mode == "live" or not live_money_enabled
+
+
+def window_open(last_inbound_at, now):
+    return last_inbound_at is not None and 0 <= _ch_epoch(now) - _ch_epoch(last_inbound_at) < WINDOW_SECONDS
+
+
+def whatsapp_send_allowed(content, last_inbound_at, now, templates):
+    """Free-form needs an open window; a template must be registered with that many parameters."""
+    if content["type"] == "template":
+        t = next((t for t in templates if t["name"] == content["name"] and t["language"] == content["language"]), None)
+        if t is None or t["category"] not in ("utility", "authentication") or t["parameter_count"] != len(content["parameters"]):
+            raise RuleViolation("VALIDATION_FAILED")
+        return True
+    ids = [b["id"] for b in content.get("buttons", content.get("rows", []))]
+    if len(ids) != len(set(ids)):
+        raise RuleViolation("VALIDATION_FAILED")
+    if not window_open(last_inbound_at, now):
+        raise RuleViolation("WHATSAPP_WINDOW_CLOSED")
+    return True
+
+
+def numbered_text(content):
+    """How buttons and lists are sent where the provider cannot render them (rule communications.whatsapp-fallback)."""
+    if content["type"] == "text":
+        return content["text"]
+    items = content["buttons"] if content["type"] == "buttons" else content["rows"]
+    lines = [content["body"], ""]
+    for n, item in enumerate(items, 1):
+        lines.append(f"{n}. {item['title']}" + (f" - {item['description']}" if item.get("description") else ""))
+    return "\n".join(lines)
+
+
+def numbered_reply(content, text):
+    """The id a typed number stands for, or None."""
+    items = content["buttons"] if content["type"] == "buttons" else content["rows"]
+    t = text.strip()
+    if t.isdigit() and 1 <= int(t) <= len(items):
+        return items[int(t) - 1]["id"]
+    return None
 
 
 # ---- configuration (D48, rules configuration.*) ----

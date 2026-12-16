@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Send a message",
-  "description": "Recipients are normalised by the server (rule communications.recipient): email lowercased, phone numbers E.164. Sealed with the content at once (rule communications.sealing).",
-  "x-silokit-version": "0.2.0",
+  "description": "Recipients are normalised by the server (rule communications.recipient): email lowercased, phone numbers E.164 (SMS and WhatsApp). Sealed with the content at once (rule communications.sealing).",
+  "x-silokit-version": "0.3.0",
   "type": "object",
   "properties": {
     "channel": {
@@ -50,6 +50,17 @@
           "type": "null"
         }
       ]
+    },
+    "connection_id": {
+      "description": "WhatsApp only: the connection that sends it (D60 W6).",
+      "anyOf": [
+        {
+          "$ref": "../common/id-connection.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   },
   "required": [
@@ -80,8 +91,17 @@
             "$ref": "email-content.schema.json"
           }
         }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "channel": {
+            "const": "sms"
+          }
+        }
       },
-      "else": {
+      "then": {
         "properties": {
           "recipient": {
             "type": "string",
@@ -89,6 +109,39 @@
           },
           "content": {
             "$ref": "sms-content.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "channel": {
+            "const": "whatsapp"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "recipient": {
+            "type": "string",
+            "pattern": "^\\+[1-9][0-9]{6,14}$"
+          },
+          "content": {
+            "$ref": "whatsapp-content.schema.json"
+          },
+          "connection_id": {
+            "$ref": "../common/id-connection.schema.json"
+          }
+        },
+        "required": [
+          "connection_id"
+        ]
+      },
+      "else": {
+        "properties": {
+          "connection_id": {
+            "type": "null"
           }
         }
       }

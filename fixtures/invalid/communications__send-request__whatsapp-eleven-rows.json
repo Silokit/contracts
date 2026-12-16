@@ -1,0 +1,58 @@
+{
+  "channel": "whatsapp",
+  "category": "operational",
+  "purpose": "order_update",
+  "recipient": "+27821234589",
+  "connection_id": "chn_01JW0000000000000000000001",
+  "content": {
+    "type": "list",
+    "body": "b",
+    "button_label": "Choose",
+    "rows": [
+      {
+        "id": "0",
+        "title": "t"
+      },
+      {
+        "id": "1",
+        "title": "t"
+      },
+      {
+        "id": "2",
+        "title": "t"
+      },
+      {
+        "id": "3",
+        "title": "t"
+      },
+      {
+        "id": "4",
+        "title": "t"
+      },
+      {
+        "id": "5",
+        "title": "t"
+      },
+      {
+        "id": "6",
+        "title": "t"
+      },
+      {
+        "id": "7",
+        "title": "t"
+      },
+      {
+        "id": "8",
+        "title": "t"
+      },
+      {
+        "id": "9",
+        "title": "t"
+      },
+      {
+        "id": "10",
+        "title": "t"
+      }
+    ]
+  }
+}

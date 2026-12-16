@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WhatsApp template registration",
+  "description": "A template approved by the provider, registered on a connection (D60 W7). Approval happens outside SiloKit. Category `marketing` is not accepted (D46 C1).",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "connection_id": {
+      "$ref": "../common/id-connection.schema.json"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{1,512}$"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(_[A-Z]{2})?$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "utility",
+        "authentication"
+      ]
+    },
+    "parameter_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "provider_template_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Twilio's content SID (`HX…`); null for Meta, which sends by name."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "connection_id",
+    "name",
+    "language",
+    "category",
+    "parameter_count",
+    "provider_template_ref",
+    "reason"
+  ],
+  "additionalProperties": false
+}

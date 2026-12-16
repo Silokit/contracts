@@ -34,6 +34,14 @@
       "fingerprint": "hmac-sha256:eb4d93c2e44dd352b3db7abaf88a9708d0893cdabbf77e9733f7400054952efd"
     },
     {
+      "name": "whatsapp e164",
+      "channel": "whatsapp",
+      "recipient": "+27821234589",
+      "normalised": "+27821234589",
+      "masked": "+27*******89",
+      "fingerprint": "hmac-sha256:5ec22c284b33fcc92f8a65f27fcab2c64ef1294fc11606fe9570884e12ead2d9"
+    },
+    {
       "name": "the channel is part of the fingerprint",
       "channel": "email",
       "recipient": "+27821234589@x.io",
@@ -67,7 +75,7 @@
     },
     {
       "name": "unknown channel",
-      "channel": "whatsapp",
+      "channel": "push",
       "recipient": "+27821234589",
       "error": "VALIDATION_FAILED"
     }

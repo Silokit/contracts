@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+**WhatsApp in and out (D60, amendment v12.1.27, approved).** Adoption track, front (D40; Rankini's gap G1, R5 K2).
+- New domain **`channels` 0.1.0**: `connection` (one provider number per Silo; secrets as vault references; `test`
+  or `live`), `create-connection-request`, `connection-change-request`, `provider` (`meta`, `twilio`),
+  `inbound-message` (sender masked and fingerprinted, never in clear), `inbound-type`, `inbound-status`,
+  `inbound-content` (text, reply, location, unsupported), `handoff` (what the application's handler receives,
+  with a D52 channel assertion), `settings` (flood cap, retention), `window`.
+- Common ids `chn_` (connection) and `inb_` (inbound message).
+- **`communications` 0.2.0 → 0.3.0**: channel `whatsapp`; `whatsapp-content` (text, buttons, list, template) and
+  `whatsapp-template` (registration; marketing not accepted); `send-request.connection_id` (required for WhatsApp,
+  null otherwise); `message` gains optional `connection_id`, `rendered_as` and `delivery_error`. Existing email and
+  SMS requests and records stay valid.
+- State machines: new `inbound-message` 0.1.0; `message` 0.3.0 adds `sending → given_up` on `window_closed`.
+- Error code `WHATSAPP_WINDOW_CLOSED`. Event `InboundMessageReceived` v1.
+- OpenAPI: `/channels/connections` (create, read, pause, resume, templates), `/channels/inbound/{inbound_id}`,
+  `/channels/settings`, and the unauthenticated provider webhook `/webhooks/channels/{connection_id}` (GET for
+  Meta's handshake, POST for messages and statuses).
+- Rules `channels.*` and `communications.whatsapp-*`, with references and vectors `channels.json`. The Twilio
+  vectors include Twilio's documented example and agree with Twilio's own `RequestValidator`.
+
 **Platform-only collections (D59, amendment v12.1.25, approved).** Adoption track, front (D40; Rankini's online
 onboarding fee, R4 H5). A request that was refused is now accepted; every valid intent stays valid.
 - `payment` 0.4.0 → **0.5.0**:

@@ -1,0 +1,14 @@
+{
+  "provider": "meta",
+  "provider_number_ref": "106540352242922",
+  "mode": "live",
+  "graph_api_version": "v21.0",
+  "webhook_url": "https://rankini.example/hooks/whatsapp/chn_01JW0000000000000000000001",
+  "secret_refs": {
+    "app_secret": "vault://rankini/whatsapp/app_secret",
+    "verify_token": "vault://rankini/whatsapp/verify_token",
+    "access_token": "vault://rankini/whatsapp/access_token"
+  },
+  "number": "+27100000000",
+  "reason": "Rankini's WhatsApp number"
+}

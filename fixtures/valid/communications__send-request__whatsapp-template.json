@@ -1,0 +1,15 @@
+{
+  "channel": "whatsapp",
+  "category": "transactional",
+  "purpose": "verification_code",
+  "recipient": "+27821234589",
+  "connection_id": "chn_01JW0000000000000000000001",
+  "content": {
+    "type": "template",
+    "name": "sign_in_code",
+    "language": "en",
+    "parameters": [
+      "4821"
+    ]
+  }
+}

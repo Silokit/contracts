@@ -1,0 +1,23 @@
+{
+  "channel": "whatsapp",
+  "category": "operational",
+  "purpose": "order_update",
+  "recipient": "+27821234589",
+  "connection_id": "chn_01JW0000000000000000000001",
+  "content": {
+    "type": "list",
+    "body": "Kitchens open at Park Station",
+    "button_label": "Choose",
+    "rows": [
+      {
+        "id": "v1",
+        "title": "Ma Chipo",
+        "description": "Kota R50"
+      },
+      {
+        "id": "v2",
+        "title": "Gogo's"
+      }
+    ]
+  }
+}

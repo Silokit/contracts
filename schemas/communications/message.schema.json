@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Message",
   "description": "The record of one message. Recipient and content never appear here: only the masked recipient and its keyed fingerprint (rule communications.recipient).",
-  "x-silokit-version": "0.2.0",
+  "x-silokit-version": "0.3.0",
   "type": "object",
   "properties": {
     "message_id": {
@@ -110,6 +110,54 @@
       "anyOf": [
         {
           "$ref": "../common/locale.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "connection_id": {
+      "description": "WhatsApp only (D60 W6).",
+      "anyOf": [
+        {
+          "$ref": "../common/id-connection.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rendered_as": {
+      "description": "WhatsApp only: `native`, or `numbered_text` where the provider cannot send buttons or lists (D60 W6, rule communications.whatsapp-fallback).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "native",
+        "numbered_text",
+        null
+      ]
+    },
+    "delivery_error": {
+      "description": "A failure the provider reported after accepting the message (D60 W8). Its status stays `sent`.",
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+            },
+            "failed_at": {
+              "$ref": "../common/timestamp.schema.json"
+            }
+          },
+          "required": [
+            "code",
+            "failed_at"
+          ],
+          "additionalProperties": false
         },
         {
           "type": "null"
@@ -224,6 +272,56 @@
         "properties": {
           "recipient_masked": {
             "const": "erased"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "channel": {
+            "const": "whatsapp"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "connection_id": {
+            "$ref": "../common/id-connection.schema.json"
+          }
+        },
+        "required": [
+          "connection_id"
+        ]
+      },
+      "else": {
+        "properties": {
+          "connection_id": {
+            "type": "null"
+          },
+          "rendered_as": {
+            "type": "null"
+          },
+          "delivery_error": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "not": {
+              "const": "sent"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "delivery_error": {
+            "type": "null"
           }
         }
       }

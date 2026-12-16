@@ -591,10 +591,6 @@ fixtures:
   schema: schemas/communications/send-request.schema.json
   valid: false
   rule: 'communications.marketing: not until consent exists'
-- file: invalid/communications__send-request__whatsapp.json
-  schema: schemas/communications/send-request.schema.json
-  valid: false
-  rule: 'email and SMS only'
 - file: invalid/communications__send-request__local-number.json
   schema: schemas/communications/send-request.schema.json
   valid: false
@@ -1100,3 +1096,160 @@ fixtures:
   schema: schemas/payment/supplier-payout-results.schema.json
   valid: false
   rule: 'each result is a payout or an error, never both'
+- file: valid/channels__connection__meta.json
+  schema: schemas/channels/connection.schema.json
+  valid: true
+- file: valid/channels__connection__twilio-sandbox.json
+  schema: schemas/channels/connection.schema.json
+  valid: true
+- file: invalid/channels__connection__meta-with-twilio-secrets.json
+  schema: schemas/channels/connection.schema.json
+  valid: false
+  rule: 'D60 W2: each provider has its own secrets'
+- file: invalid/channels__connection__secret-in-clear.json
+  schema: schemas/channels/connection.schema.json
+  valid: false
+  rule: 'D48: vault references only'
+- file: invalid/channels__connection__number-in-clear.json
+  schema: schemas/channels/connection.schema.json
+  valid: false
+  rule: 'rule channels.sender: numbers only masked'
+- file: valid/channels__create-connection-request__meta.json
+  schema: schemas/channels/create-connection-request.schema.json
+  valid: true
+- file: invalid/channels__create-connection-request__http.json
+  schema: schemas/channels/create-connection-request.schema.json
+  valid: false
+  rule: 'provider webhooks are HTTPS only'
+- file: invalid/channels__create-connection-request__meta-without-version.json
+  schema: schemas/channels/create-connection-request.schema.json
+  valid: false
+  rule: 'D60 W6: the Graph API version is configuration'
+- file: valid/channels__connection-change-request__pause.json
+  schema: schemas/channels/connection-change-request.schema.json
+  valid: true
+- file: valid/channels__inbound-message__received.json
+  schema: schemas/channels/inbound-message.schema.json
+  valid: true
+- file: valid/channels__inbound-message__retrying.json
+  schema: schemas/channels/inbound-message.schema.json
+  valid: true
+- file: valid/channels__inbound-message__handled.json
+  schema: schemas/channels/inbound-message.schema.json
+  valid: true
+- file: valid/channels__inbound-message__erased.json
+  schema: schemas/channels/inbound-message.schema.json
+  valid: true
+- file: invalid/channels__inbound-message__sender-in-clear.json
+  schema: schemas/channels/inbound-message.schema.json
+  valid: false
+  rule: 'rule channels.sealing: the sender never appears in a record'
+- file: invalid/channels__inbound-message__content-in-clear.json
+  schema: schemas/channels/inbound-message.schema.json
+  valid: false
+  rule: 'rule channels.sealing: content never appears in a record'
+- file: invalid/channels__inbound-message__handled-without-closed-at.json
+  schema: schemas/channels/inbound-message.schema.json
+  valid: false
+  rule: 'a closed message has closed_at'
+- file: invalid/channels__inbound-message__half-erased.json
+  schema: schemas/channels/inbound-message.schema.json
+  valid: false
+  rule: 'erasure removes the masked form too'
+- file: valid/channels__inbound-content__text.json
+  schema: schemas/channels/inbound-content.schema.json
+  valid: true
+- file: valid/channels__inbound-content__reply.json
+  schema: schemas/channels/inbound-content.schema.json
+  valid: true
+- file: valid/channels__inbound-content__location.json
+  schema: schemas/channels/inbound-content.schema.json
+  valid: true
+- file: valid/channels__inbound-content__unsupported.json
+  schema: schemas/channels/inbound-content.schema.json
+  valid: true
+- file: invalid/channels__inbound-content__unsupported-with-media.json
+  schema: schemas/channels/inbound-content.schema.json
+  valid: false
+  rule: 'D60 W1: no media in 0.1'
+- file: invalid/channels__inbound-content__latitude-out-of-range.json
+  schema: schemas/channels/inbound-content.schema.json
+  valid: false
+  rule: 'latitude is -90 to 90'
+- file: valid/channels__handoff__text.json
+  schema: schemas/channels/handoff.schema.json
+  valid: true
+- file: invalid/channels__handoff__without-assertion.json
+  schema: schemas/channels/handoff.schema.json
+  valid: false
+  rule: 'D60 W5: every hand-off carries its assertion'
+- file: valid/channels__settings__default.json
+  schema: schemas/channels/settings.schema.json
+  valid: true
+- file: invalid/channels__settings__no-cap.json
+  schema: schemas/channels/settings.schema.json
+  valid: false
+  rule: 'rule channels.flood-cap'
+- file: valid/channels__window__open.json
+  schema: schemas/channels/window.schema.json
+  valid: true
+- file: valid/communications__send-request__whatsapp-text.json
+  schema: schemas/communications/send-request.schema.json
+  valid: true
+- file: valid/communications__send-request__whatsapp-buttons.json
+  schema: schemas/communications/send-request.schema.json
+  valid: true
+- file: valid/communications__send-request__whatsapp-list.json
+  schema: schemas/communications/send-request.schema.json
+  valid: true
+- file: valid/communications__send-request__whatsapp-template.json
+  schema: schemas/communications/send-request.schema.json
+  valid: true
+- file: invalid/communications__send-request__whatsapp-without-connection.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'D60 W6: a WhatsApp message names its connection'
+- file: invalid/communications__send-request__whatsapp-sms-content.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'D60 W6: WhatsApp content has a type'
+- file: invalid/communications__send-request__whatsapp-four-buttons.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'D60 W6: at most three buttons'
+- file: invalid/communications__send-request__whatsapp-eleven-rows.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'D60 W6: at most ten rows'
+- file: invalid/communications__send-request__sms-with-connection.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'connections are WhatsApp only'
+- file: valid/communications__message__whatsapp-sent.json
+  schema: schemas/communications/message.schema.json
+  valid: true
+- file: valid/communications__message__whatsapp-failed-after-sending.json
+  schema: schemas/communications/message.schema.json
+  valid: true
+- file: valid/communications__message__whatsapp-numbered-text.json
+  schema: schemas/communications/message.schema.json
+  valid: true
+- file: invalid/communications__message__whatsapp-without-connection.json
+  schema: schemas/communications/message.schema.json
+  valid: false
+  rule: 'D60 W6'
+- file: invalid/communications__message__sms-with-delivery-error.json
+  schema: schemas/communications/message.schema.json
+  valid: false
+  rule: 'D60 W8: WhatsApp only'
+- file: invalid/communications__message__queued-with-delivery-error.json
+  schema: schemas/communications/message.schema.json
+  valid: false
+  rule: 'D60 W8: only a sent message can fail later'
+- file: valid/communications__whatsapp-template__utility.json
+  schema: schemas/communications/whatsapp-template.schema.json
+  valid: true
+- file: invalid/communications__whatsapp-template__marketing.json
+  schema: schemas/communications/whatsapp-template.schema.json
+  valid: false
+  rule: 'communications.whatsapp-template: marketing refused (D46 C1)'
