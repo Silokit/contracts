@@ -1,0 +1,13 @@
+{
+  "provider": "twilio",
+  "provider_number_ref": "+14155238886",
+  "mode": "test",
+  "graph_api_version": null,
+  "webhook_url": "https://rankini.example/webhooks/{silo_id}",
+  "secret_refs": {
+    "account_sid": "vault://rankini/whatsapp/twilio_account_sid",
+    "auth_token": "vault://rankini/whatsapp/twilio_auth_token"
+  },
+  "number": "+14155238886",
+  "reason": "Twilio's WhatsApp sandbox for development"
+}

@@ -26,9 +26,9 @@
       ]
     },
     "webhook_url": {
+      "description": "The exact public URL the provider calls. It may contain `{connection_id}` once, which the server replaces with the new connection's id before storing it (the id is not known before), so a route like /webhooks/channels/{connection_id} can be given at creation; the stored connection.webhook_url never contains it.",
       "type": "string",
-      "format": "uri",
-      "pattern": "^https://",
+      "pattern": "^https://[^\\s{}]+$|^https://[^\\s{}]*\\{connection_id\\}[^\\s{}]*$",
       "maxLength": 2048
     },
     "secret_refs": {

@@ -1117,6 +1117,17 @@ fixtures:
 - file: valid/channels__create-connection-request__meta.json
   schema: schemas/channels/create-connection-request.schema.json
   valid: true
+- file: valid/channels__create-connection-request__twilio-placeholder.json
+  schema: schemas/channels/create-connection-request.schema.json
+  valid: true
+- file: invalid/channels__create-connection-request__two-placeholders.json
+  schema: schemas/channels/create-connection-request.schema.json
+  valid: false
+  rule: 'the id is filled in once'
+- file: invalid/channels__create-connection-request__other-placeholder.json
+  schema: schemas/channels/create-connection-request.schema.json
+  valid: false
+  rule: 'only {connection_id} is filled in'
 - file: invalid/channels__create-connection-request__http.json
   schema: schemas/channels/create-connection-request.schema.json
   valid: false
