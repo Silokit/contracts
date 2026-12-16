@@ -8,7 +8,7 @@
   `passkey-grant-token`, `passkey-enrollment-token`, `passkey-registration-options`, `passkey-registration-response`,
   `passkey-assertion-request`, `passkey-assertion-options`, `passkey-assertion-response`, `passkey-grant`,
   `passkey-enrollment`, `passkey-config`. Error code `ASSURANCE_REQUIRED` (401). Hub events `PasskeyRegistered`,
-  `PasskeyRevoked`, `PasskeySuspended`. Reserved actions `auth.passkey.register` and `auth.passkey.revoke` (`step_up`).
+  `PasskeyRevoked`, `PasskeySuspended`; `SessionStarted.method` gains `code_and_passkey`. Reserved actions `auth.passkey.register` and `auth.passkey.revoke` (`step_up`).
   Rules `authentication.passkey-registration`, `-assertion`, `-enrollment`, `-config` and
   `authentication.session-assurance`, with reference functions and vectors from a software authenticator with published
   test keys (`conformance/reference/passkey_vectors.py`); the reference verifies signatures with `cryptography`

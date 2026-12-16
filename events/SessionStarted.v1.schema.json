@@ -25,7 +25,8 @@
       "type": "string",
       "enum": [
         "code",
-        "channel_assertion"
+        "channel_assertion",
+        "code_and_passkey"
       ]
     },
     "status": {

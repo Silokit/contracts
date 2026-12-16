@@ -646,6 +646,8 @@ def test_the_session_method_and_assurance_agree():
     from conftest import load as _load
     methods = _load(ROOT / "schemas/authentication/session.schema.json")["properties"]["method"]["enum"]
     assert set(methods) == set(R.SESSION_ASSURANCE)
+    started = _load(ROOT / "events/SessionStarted.v1.schema.json")["properties"]["method"]["enum"]
+    assert started == methods, "SessionStarted names every session method"
     assert set(_load(ROOT / "schemas/authentication/assurance.schema.json")["enum"]) == set(R.ASSURANCE_RANK)
 
 
