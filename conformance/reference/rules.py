@@ -1245,7 +1245,8 @@ PHONE_PROVIDER = "silokit.phone"
 # also takes a `step_up` code to the phone; removing it takes only that).
 AUTH_ACTIONS = {"auth.sign_in": ("sign_in",), "auth.recovery_email.set": ("recovery", "step_up"),
                 "auth.recovery_email.remove": ("step_up",), "auth.recovery.email": ("recovery",),
-                "auth.recovery.complete": ("recovery",)}
+                "auth.recovery.complete": ("recovery",), "auth.passkey.register": ("step_up",),
+                "auth.passkey.revoke": ("step_up",)}
 LIMIT_WINDOWS = {"per_target_hour": 3600, "per_target_day": 86400, "per_ip_minute": 60, "per_scope_minute": 60,
                  "global_minute": 60}
 CODE_POLICY_BOUNDS = {"code_length": (4, 10), "code_ttl_seconds": (60, 600), "max_attempts": (1, 5),
@@ -1320,6 +1321,8 @@ def check_binding(purpose, binding):
         raise RuleViolation("VALIDATION_FAILED")
     if action.startswith("auth.recovery.") and "resource_ref" not in binding:  # a recovery's own steps name it
         raise RuleViolation("VALIDATION_FAILED")
+    if action.startswith("auth.passkey.") and ("session_id" not in binding or (action == "auth.passkey.revoke") != ("resource_ref" in binding)):
+        raise RuleViolation("VALIDATION_FAILED")  # D65: a passkey change names its session; a revocation, its passkey
 
 
 
@@ -1730,3 +1733,284 @@ def platform_funds(custody, in_flight, send):
     if send < 0 or custody - in_flight < send:
         raise RuleViolation("INSUFFICIENT_FUNDS")
     return True
+
+
+# ---- passkeys (D65, amendment v12.1.28) ----
+# WebAuthn Level 3 §7.1 (registering a credential) and §7.2 (verifying an assertion), attestation `none`.
+# Inputs are the browser's JSON forms (RegistrationResponseJSON, AuthenticationResponseJSON): base64url, no padding.
+
+PASSKEY_ALGORITHMS = (-8, -7, -257)          # EdDSA (Ed25519), ES256 (P-256), RS256 (RSA ≥ 2048 bits)
+PASSKEY_CHALLENGE_BYTES = 32
+PASSKEY_TIMEOUT_SECONDS = 300                # a ceremony's challenge lives 5 minutes
+PASSKEY_GRANT_SECONDS = 120                  # a passkey grant lives 2 minutes, used once
+PASSKEY_FIRST_SIGN_IN_SECONDS = 600          # the first passkey: a phone sign-in under 10 minutes old
+ASSURANCE_RANK = {"single_factor": 1, "phishing_resistant": 2}
+SESSION_ASSURANCE = {"code": "single_factor", "channel_assertion": "single_factor", "code_and_passkey": "phishing_resistant"}
+_B64URL = re.compile(r"^[A-Za-z0-9_-]*$")
+_HOST = re.compile(r"^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$")
+
+
+def _unb64url(text, error="UNAUTHENTICATED"):
+    if not isinstance(text, str) or not _B64URL.match(text) or len(text) % 4 == 1:
+        raise RuleViolation(error)
+    return _b64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
+
+
+def cbor_decode(data, whole=True):
+    """The CBOR WebAuthn needs (RFC 8949): unsigned and negative integers, byte and text strings, arrays, maps,
+    false, true and null, definite lengths only. Anything else, or bytes left over when `whole`, is
+    UNAUTHENTICATED. Returns the value, or (value, bytes used) when not `whole`."""
+    def item(pos, depth):
+        if depth > 16 or pos >= len(data):
+            raise RuleViolation("UNAUTHENTICATED")
+        major, info = data[pos] >> 5, data[pos] & 31
+        pos += 1
+        if info < 24:
+            arg = info
+        elif info in (24, 25, 26, 27):
+            n = 1 << (info - 24)
+            if pos + n > len(data):
+                raise RuleViolation("UNAUTHENTICATED")
+            arg, pos = int.from_bytes(data[pos:pos + n], "big"), pos + n
+        else:
+            raise RuleViolation("UNAUTHENTICATED")  # indefinite lengths and reserved values
+        if major == 0:
+            return arg, pos
+        if major == 1:
+            return -1 - arg, pos
+        if major in (2, 3):
+            if pos + arg > len(data):
+                raise RuleViolation("UNAUTHENTICATED")
+            raw = bytes(data[pos:pos + arg])
+            if major == 3:
+                try:
+                    raw = raw.decode("utf-8")
+                except UnicodeDecodeError:
+                    raise RuleViolation("UNAUTHENTICATED")
+            return raw, pos + arg
+        if major == 4:
+            out = []
+            for _ in range(arg):
+                v, pos = item(pos, depth + 1)
+                out.append(v)
+            return out, pos
+        if major == 5:
+            out = {}
+            for _ in range(arg):
+                k, pos = item(pos, depth + 1)
+                if not isinstance(k, (int, str)) or k in out:
+                    raise RuleViolation("UNAUTHENTICATED")
+                out[k], pos = item(pos, depth + 1)
+            return out, pos
+        if major == 7 and info in (20, 21, 22):
+            return {20: False, 21: True, 22: None}[info], pos
+        raise RuleViolation("UNAUTHENTICATED")  # tags, floats, undefined
+    value, used = item(0, 0)
+    if whole:
+        if used != len(data):
+            raise RuleViolation("UNAUTHENTICATED")
+        return value
+    return value, used
+
+
+def parse_authenticator_data(data):
+    """WebAuthn §6.1: the RP id hash, the flags, the signature counter, and, with AT, the attested credential
+    data (AAGUID, credential id, COSE public key as its own bytes). Extensions (ED) are skipped over."""
+    if len(data) < 37:
+        raise RuleViolation("UNAUTHENTICATED")
+    flags = data[32]
+    out = {"rp_id_hash": data[:32], "up": bool(flags & 0x01), "uv": bool(flags & 0x04), "be": bool(flags & 0x08),
+           "bs": bool(flags & 0x10), "at": bool(flags & 0x40), "ed": bool(flags & 0x80),
+           "sign_count": int.from_bytes(data[33:37], "big"), "credential": None}
+    pos = 37
+    if out["at"]:
+        if len(data) < pos + 18:
+            raise RuleViolation("UNAUTHENTICATED")
+        length = int.from_bytes(data[pos + 16:pos + 18], "big")
+        if length == 0 or length > 1023 or len(data) < pos + 18 + length:
+            raise RuleViolation("UNAUTHENTICATED")
+        credential_id = data[pos + 18:pos + 18 + length]
+        pos += 18 + length
+        key, used = cbor_decode(data[pos:], whole=False)
+        if not isinstance(key, dict):
+            raise RuleViolation("UNAUTHENTICATED")
+        out["credential"] = {"aaguid": data[37:53], "credential_id": credential_id, "public_key": data[pos:pos + used], "key": key}
+        pos += used
+    if out["ed"]:
+        extensions, used = cbor_decode(data[pos:], whole=False)
+        if not isinstance(extensions, dict):
+            raise RuleViolation("UNAUTHENTICATED")
+        pos += used
+    if pos != len(data):
+        raise RuleViolation("UNAUTHENTICATED")
+    return out
+
+
+def check_client_data(client_data_json, ceremony, challenge, origins):
+    """§7.1 steps 7–10 and §7.2 steps 11–14: the type, the challenge (compared in constant time), an allowed origin,
+    and never a cross-origin iframe. `challenge` is the raw 32 bytes the relying party issued."""
+    try:
+        c = json.loads(client_data_json.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        raise RuleViolation("UNAUTHENTICATED")
+    if not isinstance(c, dict) or c.get("type") != ceremony:
+        raise RuleViolation("UNAUTHENTICATED")
+    if not _hmac.compare_digest(_unb64url(c.get("challenge")), challenge):
+        raise RuleViolation("UNAUTHENTICATED")
+    if c.get("origin") not in origins or c.get("crossOrigin", False) is not False:
+        raise RuleViolation("UNAUTHENTICATED")
+    return c
+
+
+def _cose_key(key, algorithm):
+    """The COSE key (RFC 9053) must match its algorithm: OKP Ed25519 for -8, EC2 P-256 for -7, RSA ≥ 2048 bits
+    for -257."""
+    if key.get(3) != algorithm or algorithm not in PASSKEY_ALGORITHMS:
+        raise RuleViolation("UNAUTHENTICATED")
+    if algorithm == -8:
+        ok = key.get(1) == 1 and key.get(-1) == 6 and isinstance(key.get(-2), bytes) and len(key[-2]) == 32
+    elif algorithm == -7:
+        ok = key.get(1) == 2 and key.get(-1) == 1 and all(isinstance(key.get(k), bytes) and len(key[k]) == 32 for k in (-2, -3))
+    else:
+        ok = key.get(1) == 3 and isinstance(key.get(-1), bytes) and isinstance(key.get(-2), bytes) and \
+            int.from_bytes(key[-1], "big").bit_length() >= 2048
+    if not ok:
+        raise RuleViolation("UNAUTHENTICATED")
+    return key
+
+
+def _verify_signature(key, algorithm, signature, message):
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import ec, ed25519, padding, rsa
+    try:
+        if algorithm == -8:
+            ed25519.Ed25519PublicKey.from_public_bytes(key[-2]).verify(signature, message)
+        elif algorithm == -7:
+            public = ec.EllipticCurvePublicNumbers(int.from_bytes(key[-2], "big"), int.from_bytes(key[-3], "big"), ec.SECP256R1()).public_key()
+            public.verify(signature, message, ec.ECDSA(hashes.SHA256()))  # ASN.1 DER, as WebAuthn §6.5.6 says
+        else:
+            public = rsa.RSAPublicNumbers(int.from_bytes(key[-2], "big"), int.from_bytes(key[-1], "big")).public_key()
+            public.verify(signature, message, padding.PKCS1v15(), hashes.SHA256())
+    except (InvalidSignature, ValueError):
+        raise RuleViolation("UNAUTHENTICATED")
+
+
+def passkey_registration(response, expected):
+    """Rule authentication.passkey-registration (§7.1). `expected`: challenge (base64url), rp_id, origins,
+    known_credential_ids (base64url, every credential this RP holds). Returns what the relying party keeps."""
+    if not isinstance(response, dict) or response.get("type") != "public-key" or response.get("id") != response.get("rawId"):
+        raise RuleViolation("UNAUTHENTICATED")
+    r = response.get("response") or {}
+    check_client_data(_unb64url(r.get("clientDataJSON")), "webauthn.create", _unb64url(expected["challenge"]), expected["origins"])
+    attestation = cbor_decode(_unb64url(r.get("attestationObject")))
+    if not isinstance(attestation, dict) or not isinstance(attestation.get("fmt"), str) or not isinstance(attestation.get("attStmt"), dict) \
+            or not isinstance(attestation.get("authData"), bytes):
+        raise RuleViolation("UNAUTHENTICATED")
+    data = parse_authenticator_data(attestation["authData"])  # attestation `none`: the statement is not evaluated
+    if not _hmac.compare_digest(data["rp_id_hash"], hashlib.sha256(expected["rp_id"].encode()).digest()):
+        raise RuleViolation("UNAUTHENTICATED")
+    if not (data["up"] and data["uv"] and data["at"]) or (data["bs"] and not data["be"]):
+        raise RuleViolation("UNAUTHENTICATED")
+    credential = data["credential"]
+    if _b64url(credential["credential_id"]) != response["id"]:
+        raise RuleViolation("UNAUTHENTICATED")
+    algorithm = credential["key"].get(3)
+    _cose_key(credential["key"], algorithm)
+    if response["id"] in expected["known_credential_ids"]:
+        raise RuleViolation("UNAUTHENTICATED")
+    transports = r.get("transports", [])
+    return {"credential_id": response["id"], "public_key": _b64url(credential["public_key"]), "algorithm": algorithm,
+            "sign_count": data["sign_count"], "backup_eligible": data["be"], "backed_up": data["bs"],
+            "transports": sorted(t for t in transports if t in ("ble", "hybrid", "internal", "nfc", "smart-card", "usb"))}
+
+
+def passkey_counter(stored, received):
+    """§6.1.1: a counter that is not higher than the stored one, both non-zero, may mean a cloned authenticator."""
+    if stored == 0 and received == 0:
+        return "ok"
+    return "ok" if received > stored else "clone_suspected"
+
+
+def passkey_assertion(response, expected):
+    """Rule authentication.passkey-assertion (§7.2). `expected`: challenge, rp_id, origins, credential
+    {credential_id, public_key, algorithm, sign_count}, user_handle (base64url) or null. Returns the new counter,
+    whether it suggests a clone, and the backup state."""
+    credential = expected["credential"]
+    if not isinstance(response, dict) or response.get("type") != "public-key" or response.get("id") != response.get("rawId") \
+            or response.get("id") != credential["credential_id"]:
+        raise RuleViolation("UNAUTHENTICATED")
+    r = response.get("response") or {}
+    client_data_json = _unb64url(r.get("clientDataJSON"))
+    check_client_data(client_data_json, "webauthn.get", _unb64url(expected["challenge"]), expected["origins"])
+    if r.get("userHandle") is not None and expected.get("user_handle") is not None and r["userHandle"] != expected["user_handle"]:
+        raise RuleViolation("UNAUTHENTICATED")
+    raw = _unb64url(r.get("authenticatorData"))
+    data = parse_authenticator_data(raw)
+    if not _hmac.compare_digest(data["rp_id_hash"], hashlib.sha256(expected["rp_id"].encode()).digest()):
+        raise RuleViolation("UNAUTHENTICATED")
+    if not (data["up"] and data["uv"]) or (data["bs"] and not data["be"]):
+        raise RuleViolation("UNAUTHENTICATED")
+    key = _cose_key(cbor_decode(_unb64url(credential["public_key"])), credential["algorithm"])
+    _verify_signature(key, credential["algorithm"], _unb64url(r.get("signature")), raw + hashlib.sha256(client_data_json).digest())
+    return {"sign_count": data["sign_count"], "counter": passkey_counter(credential["sign_count"], data["sign_count"]), "backed_up": data["bs"]}
+
+
+def passkey_addition(active_passkeys, enrollment, signed_in_seconds_ago, passkey_grant):
+    """Rule authentication.passkey-enrollment. The first passkey (none active: never had one, or lost them all)
+    needs a valid enrollment grant for this PERSON and a phone sign-in under 10 minutes old; any further one a
+    valid passkey grant. `enrollment` and `passkey_grant` are "valid", "invalid" or None. A phone code alone is
+    never enough."""
+    if active_passkeys == 0:
+        if enrollment != "valid" or signed_in_seconds_ago is None or not 0 <= signed_in_seconds_ago <= PASSKEY_FIRST_SIGN_IN_SECONDS:
+            raise RuleViolation("UNAUTHENTICATED")
+        return "enrollment"
+    if passkey_grant != "valid":
+        raise RuleViolation("UNAUTHENTICATED")
+    return "assertion"
+
+
+def session_assurance(method):
+    if method not in SESSION_ASSURANCE:
+        raise RuleViolation("VALIDATION_FAILED")
+    return SESSION_ASSURANCE[method]
+
+
+def assurance_admits(required, actual):
+    """Rule authentication.session-assurance: an audience and channel may require an assurance; a session below it
+    is ASSURANCE_REQUIRED. No requirement admits every session."""
+    if required is None:
+        return True
+    if required not in ASSURANCE_RANK or actual not in ASSURANCE_RANK:
+        raise RuleViolation("VALIDATION_FAILED")
+    if ASSURANCE_RANK[actual] < ASSURANCE_RANK[required]:
+        raise RuleViolation("ASSURANCE_REQUIRED")
+    return True
+
+
+def check_passkey_config(config, test_mode=False):
+    """Rule authentication.passkey-config, at boot: `rp_id` a lower-case host name (not an IP address); 1–10
+    origins, each https://<host>[:port] whose host is `rp_id` or ends with `.<rp_id>`; http only for localhost in
+    test mode; `rp_name` 1–64 characters; `enrollment_ttl` 3600–604800 seconds (default 86400)."""
+    if not isinstance(config, dict) or set(config) - {"rp_id", "rp_name", "origins", "enrollment_ttl"}:
+        raise RuleViolation("VALIDATION_FAILED")
+    rp_id, name, origins = config.get("rp_id"), config.get("rp_name"), config.get("origins")
+    if not isinstance(rp_id, str) or not _HOST.match(rp_id) or re.match(r"^[0-9.]+$", rp_id) or (rp_id == "localhost" and not test_mode):
+        raise RuleViolation("VALIDATION_FAILED")
+    if not isinstance(name, str) or not 1 <= len(name) <= 64:
+        raise RuleViolation("VALIDATION_FAILED")
+    ttl = config.get("enrollment_ttl", 86400)
+    if not isinstance(ttl, int) or isinstance(ttl, bool) or not 3600 <= ttl <= 604800:
+        raise RuleViolation("VALIDATION_FAILED")
+    if not isinstance(origins, list) or not 1 <= len(origins) <= 10 or len(set(origins)) != len(origins):
+        raise RuleViolation("VALIDATION_FAILED")
+    for origin in origins:
+        m = re.match(r"^(https|http)://([a-z0-9.-]+)(:[0-9]{1,5})?$", origin) if isinstance(origin, str) else None
+        if m is None:
+            raise RuleViolation("VALIDATION_FAILED")
+        scheme, host = m.group(1), m.group(2)
+        if scheme == "http" and not (test_mode and host == "localhost"):
+            raise RuleViolation("VALIDATION_FAILED")
+        if host != rp_id and not host.endswith("." + rp_id):
+            raise RuleViolation("VALIDATION_FAILED")
+    return {"rp_id": rp_id, "rp_name": name, "origins": list(origins), "enrollment_ttl": ttl}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Passkey assertion options",
+  "description": "WebAuthn L3 PublicKeyCredentialRequestOptionsJSON for `navigator.credentials.get()`: the PERSON's active passkeys, user verification required, 5 minutes.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "challenge_id": {
+      "$ref": "passkey-challenge-id.schema.json"
+    },
+    "expires_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "public_key": {
+      "type": "object",
+      "properties": {
+        "challenge": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "rpId": {
+          "type": "string"
+        },
+        "allowCredentials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "public-key"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$",
+                "maxLength": 1366
+              },
+              "transports": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "userVerification": {
+          "const": "required"
+        },
+        "timeout": {
+          "const": 300000
+        }
+      },
+      "required": [
+        "challenge",
+        "rpId",
+        "allowCredentials",
+        "userVerification",
+        "timeout"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "challenge_id",
+    "expires_at",
+    "public_key"
+  ],
+  "additionalProperties": false
+}

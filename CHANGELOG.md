@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **Passkeys (D65, amendment v12.1.28; Rankini G17).** `authentication` 0.3.0: assurance `phishing_resistant`; session
+  method `code_and_passkey` with its `passkey_id` (the schema ties method to assurance); `session-request.passkey_grant`;
+  `session-lifetime.assurance`; new schemas `passkey`, `passkey-id`, `passkey-status`, `passkey-challenge-id`,
+  `passkey-grant-token`, `passkey-enrollment-token`, `passkey-registration-options`, `passkey-registration-response`,
+  `passkey-assertion-request`, `passkey-assertion-options`, `passkey-assertion-response`, `passkey-grant`,
+  `passkey-enrollment`, `passkey-config`. Error code `ASSURANCE_REQUIRED` (401). Hub events `PasskeyRegistered`,
+  `PasskeyRevoked`, `PasskeySuspended`. Reserved actions `auth.passkey.register` and `auth.passkey.revoke` (`step_up`).
+  Rules `authentication.passkey-registration`, `-assertion`, `-enrollment`, `-config` and
+  `authentication.session-assurance`, with reference functions and vectors from a software authenticator with published
+  test keys (`conformance/reference/passkey_vectors.py`); the reference verifies signatures with `cryptography`
+  (now in `requirements-dev.txt`). framework-integration §1 point 4.
+
 **Assistant-initiated actions (D64, amendment v12.1.31, approved).** Adoption track, front (D40; Rankini G18,
 R8 N7). Every valid document stays valid.
 - `common/security-context` gains optional `initiated_via` (`direct` or `assistant`; absent means `direct`), set by

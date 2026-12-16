@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Passkey registration options",
+  "description": "WebAuthn L3 PublicKeyCredentialCreationOptionsJSON for `navigator.credentials.create()` (D65 Q2): user verification required, attestation none, 5 minutes. The user id is the PERSON's random handle; the names are the masked phone.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "challenge_id": {
+      "$ref": "passkey-challenge-id.schema.json"
+    },
+    "expires_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "public_key": {
+      "type": "object",
+      "properties": {
+        "challenge": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "rp": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "user": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "name": {
+              "type": "string"
+            },
+            "displayName": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "displayName"
+          ],
+          "additionalProperties": false
+        },
+        "pubKeyCredParams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "public-key"
+              },
+              "alg": {
+                "type": "integer",
+                "enum": [
+                  -8,
+                  -7,
+                  -257
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "alg"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "excludeCredentials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "public-key"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$",
+                "maxLength": 1366
+              },
+              "transports": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "authenticatorSelection": {
+          "type": "object",
+          "properties": {
+            "residentKey": {
+              "const": "preferred"
+            },
+            "userVerification": {
+              "const": "required"
+            }
+          },
+          "required": [
+            "residentKey",
+            "userVerification"
+          ],
+          "additionalProperties": false
+        },
+        "attestation": {
+          "const": "none"
+        },
+        "timeout": {
+          "const": 300000
+        }
+      },
+      "required": [
+        "challenge",
+        "rp",
+        "user",
+        "pubKeyCredParams",
+        "excludeCredentials",
+        "authenticatorSelection",
+        "attestation",
+        "timeout"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "challenge_id",
+    "expires_at",
+    "public_key"
+  ],
+  "additionalProperties": false
+}

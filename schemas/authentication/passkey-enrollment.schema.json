@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Passkey enrollment",
+  "description": "An operator's grant for a PERSON's first passkey (D65 Q3): `ENROLL` on `auth_passkey`, sensitive, with a reason. The token is shown once, here, to hand to the holder.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "enrollment": {
+      "$ref": "passkey-enrollment-token.schema.json"
+    },
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "expires_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "enrollment",
+    "person_id",
+    "expires_at"
+  ],
+  "additionalProperties": false
+}

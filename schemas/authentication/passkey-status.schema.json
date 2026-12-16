@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Passkey status",
+  "description": "`suspended`: an assertion's counter went back (rule authentication.passkey-assertion); it signs nothing until an operator revokes it or the holder replaces it.",
+  "x-silokit-version": "0.3.0",
+  "type": "string",
+  "enum": [
+    "active",
+    "suspended",
+    "revoked"
+  ]
+}

@@ -29,7 +29,10 @@ resolves (spec 3.3).
    method for the same user is linked with `linkAuthRef` (rule identity.auth-ref-unique).
 4. **Assurance.** `authentication_assurance` is what the application actually verified:
    `single_factor`, `multi_factor`, or `phishing_resistant`. Never more. `authenticated_at` is when the
-   user authenticated, not when the request arrived.
+   user authenticated, not when the request arrived. Through `module-auth`, a phone code alone is
+   `single_factor`; a phone code with a passkey (user verification required) is `phishing_resistant` (D65).
+   An audience and channel may require an assurance in `auth.sessions`; module-auth then refuses a session
+   below it with `ASSURANCE_REQUIRED`, and never raises a session in place: a higher assurance is a new sign-in.
 5. **Services and jobs.** Background work authenticates as a service principal (`kind: service`), never
    as a user.
 

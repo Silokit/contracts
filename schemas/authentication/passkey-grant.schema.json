@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Passkey asserted",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "grant": {
+      "$ref": "passkey-grant-token.schema.json"
+    },
+    "passkey_id": {
+      "$ref": "passkey-id.schema.json"
+    },
+    "purpose": {
+      "enum": [
+        "sign_in",
+        "step_up"
+      ]
+    },
+    "binding_digest": {
+      "$ref": "../common/sha256.schema.json"
+    },
+    "expires_at": {
+      "$ref": "../common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "grant",
+    "passkey_id",
+    "purpose",
+    "binding_digest",
+    "expires_at"
+  ],
+  "additionalProperties": false
+}

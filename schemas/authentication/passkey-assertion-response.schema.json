@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Finish a passkey assertion",
+  "description": "The browser's answer to the assertion options. Valid, it gives a passkey grant for the purpose and binding the ceremony began with.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "challenge_id": {
+      "$ref": "passkey-challenge-id.schema.json"
+    },
+    "credential": {
+      "type": "object",
+      "description": "AuthenticationResponseJSON, as `PublicKeyCredential.toJSON()` gives it.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "rawId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "type": {
+          "const": "public-key"
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "clientDataJSON": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "authenticatorData": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "signature": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "userHandle": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "clientDataJSON",
+            "authenticatorData",
+            "signature"
+          ]
+        },
+        "authenticatorAttachment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "clientExtensionResults": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "rawId",
+        "type",
+        "response"
+      ]
+    }
+  },
+  "required": [
+    "challenge_id",
+    "credential"
+  ],
+  "additionalProperties": false
+}

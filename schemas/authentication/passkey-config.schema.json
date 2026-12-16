@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Passkey configuration",
+  "description": "`auth.passkeys` (rule authentication.passkey-config): the relying party and the origins its ceremonies may come from.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "rp_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 253
+    },
+    "rp_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "origins": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https?://[a-z0-9.-]+(:[0-9]{1,5})?$"
+      },
+      "minItems": 1,
+      "maxItems": 10,
+      "uniqueItems": true
+    },
+    "enrollment_ttl": {
+      "type": "integer",
+      "minimum": 3600,
+      "maximum": 604800
+    }
+  },
+  "required": [
+    "rp_id",
+    "rp_name",
+    "origins"
+  ],
+  "additionalProperties": false
+}

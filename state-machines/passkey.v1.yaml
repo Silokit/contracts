@@ -1,0 +1,30 @@
+machine: passkey
+title: A PERSON's passkey
+version: 0.3.0
+origin: contract-author design (adoption track D38, D65)
+initial: active
+terminal:
+- revoked
+states:
+- active
+- suspended
+- revoked
+transitions:
+- from: active
+  to: suspended
+  trigger: counter_regressed
+  source: contract-author
+  guards:
+  - passkey_counter_clone_suspected
+- from: active
+  to: revoked
+  trigger: revoke
+  source: contract-author
+  guards:
+  - holder_passkey_grant_or_operator_revoke
+- from: suspended
+  to: revoked
+  trigger: revoke
+  source: contract-author
+  guards:
+  - holder_passkey_grant_or_operator_revoke

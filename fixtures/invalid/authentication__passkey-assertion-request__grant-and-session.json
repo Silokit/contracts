@@ -1,0 +1,10 @@
+{
+  "purpose": "sign_in",
+  "binding": {
+    "action": "auth.sign_in",
+    "channel": "web",
+    "audience": "admin"
+  },
+  "grant": "grt_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "session_id": "ses_01JF0000000000000000000001"
+}

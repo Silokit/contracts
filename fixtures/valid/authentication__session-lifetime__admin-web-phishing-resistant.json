@@ -1,0 +1,6 @@
+{
+  "audience": "admin",
+  "channel": "web",
+  "seconds": 28800,
+  "assurance": "phishing_resistant"
+}

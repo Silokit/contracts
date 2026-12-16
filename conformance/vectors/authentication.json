@@ -355,6 +355,53 @@
         "audience": "client"
       },
       "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "adding a passkey",
+      "purpose": "step_up",
+      "binding": {
+        "action": "auth.passkey.register",
+        "session_id": "ses_01JF0000000000000000000001"
+      },
+      "digest": "sha256:ff05d91068e72d9a8f18cc2208177cdacc9876fec919f5a72b038da7e20ab3d3"
+    },
+    {
+      "name": "revoking a passkey",
+      "purpose": "step_up",
+      "binding": {
+        "action": "auth.passkey.revoke",
+        "session_id": "ses_01JF0000000000000000000001",
+        "resource_ref": "pky_01JF0000000000000000000001"
+      },
+      "digest": "sha256:e61d0cdbba1bbe559b567f1bdd35b0194571bb9e2b9534312f4adb1b5a8b49f6"
+    },
+    {
+      "name": "adding a passkey names its session",
+      "purpose": "step_up",
+      "binding": {
+        "action": "auth.passkey.register"
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "revoking names the passkey",
+      "purpose": "step_up",
+      "binding": {
+        "action": "auth.passkey.revoke",
+        "session_id": "ses_01JF0000000000000000000001"
+      },
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "adding a passkey is a step-up, never a sign-in code",
+      "purpose": "sign_in",
+      "binding": {
+        "action": "auth.passkey.register",
+        "session_id": "ses_01JF0000000000000000000001",
+        "channel": "web",
+        "audience": "admin"
+      },
+      "error": "VALIDATION_FAILED"
     }
   ],
   "targets": [
@@ -1655,5 +1702,1322 @@
       "step_up": "valid",
       "error": "VALIDATION_FAILED"
     }
-  ]
+  ],
+  "passkeys": {
+    "description": "Rules authentication.passkey-* (D65). Responses come from passkey_vectors.py's software authenticator with published test keys; each case changes one thing a WebAuthn L3 §7.1 or §7.2 check looks at.",
+    "rp_id": "rankini.example",
+    "origin": "https://admin.rankini.example",
+    "registrations": [
+      {
+        "name": "ES256, device-bound",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJFAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXlpQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "result": {
+          "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+          "algorithm": -7,
+          "sign_count": 0,
+          "backup_eligible": false,
+          "backed_up": false,
+          "transports": [
+            "hybrid",
+            "internal"
+          ]
+        }
+      },
+      {
+        "name": "EdDSA",
+        "response": {
+          "id": "7e3t7e3t7e3t7e3t7e3t7Q",
+          "rawId": "7e3t7e3t7e3t7e3t7e3t7Q",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVhxUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJFAAAAAAAAAAAAAAAAAAAAAAAAAAAAEO3t7e3t7e3t7e3t7e3t7e2kAQEDJyAGIVggA6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "result": {
+          "credential_id": "7e3t7e3t7e3t7e3t7e3t7Q",
+          "public_key": "pAEBAycgBiFYIAOhB7_zzhC-HXDdGOdLwJln5NYwm6UNXx3chmQSVTG4",
+          "algorithm": -8,
+          "sign_count": 0,
+          "backup_eligible": false,
+          "backed_up": false,
+          "transports": [
+            "hybrid",
+            "internal"
+          ]
+        }
+      },
+      {
+        "name": "RS256, 2048 bits",
+        "response": {
+          "id": "JSUlJSUlJSUlJSUlJSUlJSUlJSU",
+          "rawId": "JSUlJSUlJSUlJSUlJSUlJSUlJSU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVkBW1BAvfMPmHGGn5BFVWWHt0ITbn7tbJC8-XOD0X5ySHSiRQAAAAAAAAAAAAAAAAAAAAAAAAAAABQlJSUlJSUlJSUlJSUlJSUlJSUlJaQBAwM5AQAgWQEAlhuOKg5TlbNYXoTmZQ6gPn7-5-QnixxsEcbq7YKEaBzC_IhmT0P_i8JAilBWbAHcKRblctlEWLwyesUh7voX8ul4omh0OWaSi1FTrC8qoBMheyqb9Ypc_DWq2XtvN12mcmVTtD1miyKbomPsQ8U9-n2oZfsm0YG-RNR3OOnwQjj8X7SWrnXGvjFHI5F0UlzrwlBTyRO4za3Jsry_hsxj7JitCs01bvoiU3MzTX9Ir5ulF9Yw7e_74-oBtvkY-7lOLt3kktYBUs8r8jr3CJhAJFRTjnpUXd6JWxNkWVLThuz8k706v6Ru2-AoGYqasUZamlzhHJGDW9M8mzoVOw9yIyFDAQAB",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "result": {
+          "credential_id": "JSUlJSUlJSUlJSUlJSUlJSUlJSU",
+          "public_key": "pAEDAzkBACBZAQCWG44qDlOVs1hehOZlDqA-fv7n5CeLHGwRxurtgoRoHML8iGZPQ_-LwkCKUFZsAdwpFuVy2URYvDJ6xSHu-hfy6XiiaHQ5ZpKLUVOsLyqgEyF7Kpv1ilz8NarZe283XaZyZVO0PWaLIpuiY-xDxT36fahl-ybRgb5E1Hc46fBCOPxftJaudca-MUcjkXRSXOvCUFPJE7jNrcmyvL-GzGPsmK0KzTVu-iJTczNNf0ivm6UX1jDt7_vj6gG2-Rj7uU4u3eSS1gFSzyvyOvcImEAkVFOOelRd3olbE2RZUtOG7PyTvTq_pG7b4CgZipqxRlqaXOEckYNb0zybOhU7D3IjIUMBAAE",
+          "algorithm": -257,
+          "sign_count": 0,
+          "backup_eligible": false,
+          "backed_up": false,
+          "transports": [
+            "hybrid",
+            "internal"
+          ]
+        }
+      },
+      {
+        "name": "a synced passkey (backup eligible and backed up)",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJdAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXlpQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "result": {
+          "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+          "algorithm": -7,
+          "sign_count": 0,
+          "backup_eligible": true,
+          "backed_up": true,
+          "transports": [
+            "hybrid",
+            "internal"
+          ]
+        }
+      },
+      {
+        "name": "a packed statement is not evaluated (attestation none)",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRmcGFja2VkZ2F0dFN0bXSiY2FsZyZjc2lnQQBoYXV0aERhdGFYpFBAvfMPmHGGn5BFVWWHt0ITbn7tbJC8-XOD0X5ySHSiRQAAAAAAAAAAAAAAAAAAAAAAAAAAACDl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5aUBAgMmIAEhWCAUMynM54aOQWknWZz2WjTzzi_9pVp-ymntiRmjlNQvDyJYIGD38aeA2KeDv7ei3WsnlugSjbvO-dPRaNuVKZcaNue5",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "result": {
+          "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+          "algorithm": -7,
+          "sign_count": 0,
+          "backup_eligible": false,
+          "backed_up": false,
+          "transports": [
+            "hybrid",
+            "internal"
+          ]
+        }
+      },
+      {
+        "name": "the type is webauthn.get",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJFAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXlpQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "another challenge",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidFZuYjZPWkctdFViMmoyeUtfblVuVER1NVFiYlJ6bGpzRGRXYjNRVnBNOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJFAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXlpQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "an origin not configured",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlLmV2aWwudGVzdCJ9",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJFAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXlpQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "a cross-origin iframe",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIiwiY3Jvc3NPcmlnaW4iOnRydWV9",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJFAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXlpQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "made for another relying party",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikmDTzD4uAd2nY1A6IL1HZOm24s_eFNXs7cIYyb71XWlNFAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXlpQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "no user verification",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJBAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXlpQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "no user presence",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJEAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXlpQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "backed up but not backup eligible",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJVAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXlpQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "ES384 is not allowed",
+        "response": {
+          "id": "ODg4ODg4ODg4ODg4ODg4ODg4ODg",
+          "rawId": "ODg4ODg4ODg4ODg4ODg4ODg4ODg",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVi5UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJFAAAAAAAAAAAAAAAAAAAAAAAAAAAAFDg4ODg4ODg4ODg4ODg4ODg4ODg4pQECAzgiIAIhWDDwxPXk8BpSh5XI_X_0blloiN4qEorvBXKwlKNq7soW6zp5MYDwTxt0dgAvoTuwEE0iWDAsDwXtnXYxxHe1ypGrAGqWc0zHSExUMaQPtKZTEQlr05znDcDTAM6Gy0rGtGHX93A",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "RSA under 2048 bits",
+        "response": {
+          "id": "EBAQEBAQEBAQEBAQEBAQEBAQEBA",
+          "rawId": "EBAQEBAQEBAQEBAQEBAQEBAQEBA",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVjaUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJFAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBAQEBAQEBAQEBAQEBAQEBAQEBAQpAEDAzkBACBYgJzVgJ9iIpr_RXSXxeY7vpjZVuODKBD_dcrRiFngTTA3MU-J4LJA1ze2vLAnh56ioc_O1JhQtjPY0atl9VwXdvJnqHiS00Rt69LzBsXLwgXQ2hbcu1T6O6XI113A_2vZkbBRYZ3rbWhRCnwBDASjlJJE6RKwrh6VhF_sGVtIAkYZIUMBAAE",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "id is not rawId",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "YW5vdGhlciBjcmVkZW50aWFs",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJFAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXlpQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "bytes after the attestation object",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJFAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXlpQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257kA",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg"
+          ]
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "a credential this relying party already holds",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoidHQyVnRNZnktT1JBNkpjWDNpczdHdXFxb0x5UFBEN3J1aVZzUnQ2UzlsOCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikUEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKJFAAAAAAAAAAAAAAAAAAAAAAAAAAAAIOXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXlpQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "transports": [
+              "internal",
+              "hybrid"
+            ]
+          }
+        },
+        "expected": {
+          "challenge": "tt2VtMfy-ORA6JcX3is7GuqqoLyPPD7ruiVsRt6S9l8",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "known_credential_ids": [
+            "qqqqqqqqqqqqqqqqqqqqqg",
+            "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU"
+          ]
+        },
+        "error": "UNAUTHENTICATED"
+      }
+    ],
+    "assertions": [
+      {
+        "name": "ES256, the counter goes up",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIFAAAACA",
+            "signature": "MEUCID0tQ323D5VUpUsfRDHQWysjU8rmIETSxmuTGWe5lvJJAiEAqTgI5or-q7Vhhn9BStvFQkfcyl63cIIJQOXubM98dzw",
+            "userHandle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+            "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "algorithm": -7,
+            "sign_count": 7
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "result": {
+          "sign_count": 8,
+          "counter": "ok",
+          "backed_up": false
+        }
+      },
+      {
+        "name": "EdDSA, a synced passkey counting 0",
+        "response": {
+          "id": "7e3t7e3t7e3t7e3t7e3t7Q",
+          "rawId": "7e3t7e3t7e3t7e3t7e3t7Q",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIdAAAAAA",
+            "signature": "vsDkP4MtEEzEUMYeJC86n5Z7y-f8MA2lMXdaHaC2DBEmv4d2XP4vVEE2aKKSSLv_yg6zpNguBceupaxvR3aXBw",
+            "userHandle": null
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "7e3t7e3t7e3t7e3t7e3t7Q",
+            "public_key": "pAEBAycgBiFYIAOhB7_zzhC-HXDdGOdLwJln5NYwm6UNXx3chmQSVTG4",
+            "algorithm": -8,
+            "sign_count": 0
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "result": {
+          "sign_count": 0,
+          "counter": "ok",
+          "backed_up": true
+        }
+      },
+      {
+        "name": "RS256",
+        "response": {
+          "id": "JSUlJSUlJSUlJSUlJSUlJSUlJSU",
+          "rawId": "JSUlJSUlJSUlJSUlJSUlJSUlJSU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIFAAAAAQ",
+            "signature": "LwN5AGeTiMQiEWYw8trvd6mJOPtMA521q7wOKg7-O2v3aWIuYgsdMBxDj5L7VLufqWiae2z55wLeCzgMrTzSQ5rqVbM4T5i2xGKKBz98VzmeqiZefNGYla3qIs8S84Eal1bjiZqU7Hw_foFoLrzW52sGiJ1PU__f_uupLCC8SlaR7fhvSqd87rzP6qvP1Ep-IEaW4ePty_rEtDcKhkmLrTuo2Uzwb9Da8NnEYiYlN-gmYFiBpCdfZMKuiD5ZpNpgpXgPBki36OXRtpPturjM-bOTK7a95-f8uS41LNYN2MW47zH9E0qu0r8H2CNZa79iXpAkG_hny6ZH4GN5fxtL3w",
+            "userHandle": null
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "JSUlJSUlJSUlJSUlJSUlJSUlJSU",
+            "public_key": "pAEDAzkBACBZAQCWG44qDlOVs1hehOZlDqA-fv7n5CeLHGwRxurtgoRoHML8iGZPQ_-LwkCKUFZsAdwpFuVy2URYvDJ6xSHu-hfy6XiiaHQ5ZpKLUVOsLyqgEyF7Kpv1ilz8NarZe283XaZyZVO0PWaLIpuiY-xDxT36fahl-ybRgb5E1Hc46fBCOPxftJaudca-MUcjkXRSXOvCUFPJE7jNrcmyvL-GzGPsmK0KzTVu-iJTczNNf0ivm6UX1jDt7_vj6gG2-Rj7uU4u3eSS1gFSzyvyOvcImEAkVFOOelRd3olbE2RZUtOG7PyTvTq_pG7b4CgZipqxRlqaXOEckYNb0zybOhU7D3IjIUMBAAE",
+            "algorithm": -257,
+            "sign_count": 0
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "result": {
+          "sign_count": 1,
+          "counter": "ok",
+          "backed_up": false
+        }
+      },
+      {
+        "name": "the counter went back: a clone?",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIFAAAAAw",
+            "signature": "MEUCIBlRxpaPUwnif_44rKjgnteuvaEPHzCsey80FZgkF627AiEA2t8LHbNe7q_ej01eGp72VtTq8_Pz6lu5xNct1a1FKvE",
+            "userHandle": null
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+            "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "algorithm": -7,
+            "sign_count": 7
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "result": {
+          "sign_count": 3,
+          "counter": "clone_suspected",
+          "backed_up": false
+        }
+      },
+      {
+        "name": "the counter did not move: a clone?",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIFAAAABw",
+            "signature": "MEQCIAXLQ_g2TWpvmsbG9_f0_o1jsfzOig8_sceM3w72G6AAAiBfB_AfkazGYuZjKTnDWZeoh-b3hNf0XJAmj3liOkYY6Q",
+            "userHandle": null
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+            "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "algorithm": -7,
+            "sign_count": 7
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "result": {
+          "sign_count": 7,
+          "counter": "clone_suspected",
+          "backed_up": false
+        }
+      },
+      {
+        "name": "a counter starting after 0",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIFAAAABQ",
+            "signature": "MEQCIHzJXlojkEb6uwf5w64Jw3yxjU9WwVhH75_WUdw_EpFyAiB1ocDGXVubY_PPD20gX8UKVkrAcUBgy9t-CfbEVGrChg",
+            "userHandle": null
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+            "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "algorithm": -7,
+            "sign_count": 0
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "result": {
+          "sign_count": 5,
+          "counter": "ok",
+          "backed_up": false
+        }
+      },
+      {
+        "name": "the signature is not over this data",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIFAAAAAQ",
+            "signature": "MEUCIQCpCs5AfmBrBxzvIP4F68IMr1ch-AUWaCWIAbwgn0u59QIgQHyG6ZqVmgqQ160SLtNbkBWiRkSlmyg-2fMIy6NYyG8",
+            "userHandle": null
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+            "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "algorithm": -7,
+            "sign_count": 0
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "signed by another key",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIFAAAAAQ",
+            "signature": "cKAFD-2Wgz16qlJJ5W8XxWf-96FbpIxNvQOLQt-xOyRWsLm-A7TY6YO7QGijoVYGwieZOLLjHT82iykYYsBpAw",
+            "userHandle": null
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+            "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "algorithm": -7,
+            "sign_count": 0
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "another credential",
+        "response": {
+          "id": "7e3t7e3t7e3t7e3t7e3t7Q",
+          "rawId": "7e3t7e3t7e3t7e3t7e3t7Q",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIFAAAAAQ",
+            "signature": "cKAFD-2Wgz16qlJJ5W8XxWf-96FbpIxNvQOLQt-xOyRWsLm-A7TY6YO7QGijoVYGwieZOLLjHT82iykYYsBpAw",
+            "userHandle": null
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+            "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "algorithm": -7,
+            "sign_count": 0
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "the type is webauthn.create",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIFAAAAAQ",
+            "signature": "MEUCIGtC5ew7rrRqzp9PSdiYR3ikqf112OQps4Vqjc7vBVk-AiEAqcV9nwsxdk7vJVRDJ1hnaP_-weh4eS_rNAzxH0GqSRg",
+            "userHandle": null
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+            "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "algorithm": -7,
+            "sign_count": 0
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "another challenge",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiZ1pxQ2UzS2N5LTNSdWdoclhrQTNZNjlHLUJyeFlrRU9wd19sMDFvUmR5MCIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIFAAAAAQ",
+            "signature": "MEYCIQD7Or62TthA7VNQCaw4zo9hbnDG5qX7lF4t8-dY0ueM9QIhAIh6g6gse7APbiFE-mVfZZ2fUbyLdqau9aikyRJy3dJf",
+            "userHandle": null
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+            "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "algorithm": -7,
+            "sign_count": 0
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "an origin not configured",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vcmFua2luaS5leGFtcGxlLmV2aWwudGVzdCJ9",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIFAAAAAQ",
+            "signature": "MEUCIQCk0_d3y7wLlTDC8GU0QmON6QTAkmtsx64bMz-yaw2eJgIgNXBLtzHJ7GF77-iDa80R_hboOInpgyQbsfy3L54y_iU",
+            "userHandle": null
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+            "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "algorithm": -7,
+            "sign_count": 0
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "for another relying party",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "mDTzD4uAd2nY1A6IL1HZOm24s_eFNXs7cIYyb71XWlMFAAAAAQ",
+            "signature": "MEYCIQChUZ8VPfmdIvSDU6MoHAoKzlfy8fD1I22et3qFIUncBAIhAMzmVrZFH__ZgrdGF1VCpI0G2n8el-60pr7ejBome4tA",
+            "userHandle": null
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+            "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "algorithm": -7,
+            "sign_count": 0
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "no user verification",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIBAAAAAQ",
+            "signature": "MEYCIQCtAxpP0pya54VR5qK_7ZFgEGosDCNX-96KkxhjFzFuhQIhAPPYy_E0NYVXXZOKhn5r8nsXjgI6WWqMEJm0q0OiJkpF",
+            "userHandle": null
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+            "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "algorithm": -7,
+            "sign_count": 0
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "another PERSON's user handle",
+        "response": {
+          "id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "rawId": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+          "type": "public-key",
+          "response": {
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjc3QkEwYUIxS0ZWaVNKZVU5M00zaVVLVmZNWXhMTHNnbXh2akJ5S3g0QSIsIm9yaWdpbiI6Imh0dHBzOi8vYWRtaW4ucmFua2luaS5leGFtcGxlIn0",
+            "authenticatorData": "UEC98w-YcYafkEVVZYe3QhNufu1skLz5c4PRfnJIdKIFAAAAAQ",
+            "signature": "MEQCICSlcS-NcrAaZ0fiHZsyy6lSqTiBCGsyLREh64DZFQjmAiBBMpgcjQ70eqp0qOqvCIOn4cNlq-07bjb45sgtsKY_Qg",
+            "userHandle": "c29tZW9uZSBlbHNl"
+          }
+        },
+        "expected": {
+          "challenge": "n77BA0aB1KFViSJeU93M3iUKVfMYxLLsgmxvjByKx4A",
+          "rp_id": "rankini.example",
+          "origins": [
+            "https://admin.rankini.example"
+          ],
+          "credential": {
+            "credential_id": "5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eXl5eU",
+            "public_key": "pQECAyYgASFYIBQzKcznho5BaSdZnPZaNPPOL_2lWn7Kae2JGaOU1C8PIlggYPfxp4DYp4O_t6LdayeW6BKNu87509Fo25Uplxo257k",
+            "algorithm": -7,
+            "sign_count": 0
+          },
+          "user_handle": "rP1qd30KwStfrR23OAbS8lDzGRE2aPXSi63zA1wQCaQ"
+        },
+        "error": "UNAUTHENTICATED"
+      }
+    ],
+    "counters": [
+      {
+        "name": "both zero: a synced passkey",
+        "stored": 0,
+        "received": 0,
+        "outcome": "ok"
+      },
+      {
+        "name": "up from zero",
+        "stored": 0,
+        "received": 1,
+        "outcome": "ok"
+      },
+      {
+        "name": "up",
+        "stored": 41,
+        "received": 42,
+        "outcome": "ok"
+      },
+      {
+        "name": "equal and non-zero",
+        "stored": 42,
+        "received": 42,
+        "outcome": "clone_suspected"
+      },
+      {
+        "name": "back to zero",
+        "stored": 42,
+        "received": 0,
+        "outcome": "clone_suspected"
+      },
+      {
+        "name": "lower",
+        "stored": 42,
+        "received": 7,
+        "outcome": "clone_suspected"
+      }
+    ],
+    "additions": [
+      {
+        "name": "the first: enrollment grant and a fresh sign-in",
+        "active_passkeys": 0,
+        "enrollment": "valid",
+        "signed_in_seconds_ago": 120,
+        "passkey_grant": null,
+        "result": "enrollment"
+      },
+      {
+        "name": "the first: a phone code alone",
+        "active_passkeys": 0,
+        "enrollment": null,
+        "signed_in_seconds_ago": 5,
+        "passkey_grant": null,
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "the first: a spent or expired enrollment grant",
+        "active_passkeys": 0,
+        "enrollment": "invalid",
+        "signed_in_seconds_ago": 5,
+        "passkey_grant": null,
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "the first: sign-in 10 minutes old",
+        "active_passkeys": 0,
+        "enrollment": "valid",
+        "signed_in_seconds_ago": 600,
+        "passkey_grant": null,
+        "result": "enrollment"
+      },
+      {
+        "name": "the first: sign-in older than 10 minutes",
+        "active_passkeys": 0,
+        "enrollment": "valid",
+        "signed_in_seconds_ago": 601,
+        "passkey_grant": null,
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "the first: a passkey grant cannot exist",
+        "active_passkeys": 0,
+        "enrollment": null,
+        "signed_in_seconds_ago": 5,
+        "passkey_grant": "valid",
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "another: a fresh passkey assertion",
+        "active_passkeys": 1,
+        "enrollment": null,
+        "signed_in_seconds_ago": 5000,
+        "passkey_grant": "valid",
+        "result": "assertion"
+      },
+      {
+        "name": "another: an enrollment grant is not enough",
+        "active_passkeys": 2,
+        "enrollment": "valid",
+        "signed_in_seconds_ago": 5,
+        "passkey_grant": null,
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "another: a spent passkey grant",
+        "active_passkeys": 1,
+        "enrollment": null,
+        "signed_in_seconds_ago": 5,
+        "passkey_grant": "invalid",
+        "error": "UNAUTHENTICATED"
+      },
+      {
+        "name": "lost them all: a new enrollment grant",
+        "active_passkeys": 0,
+        "enrollment": "valid",
+        "signed_in_seconds_ago": 30,
+        "passkey_grant": null,
+        "result": "enrollment"
+      }
+    ],
+    "assurance": [
+      {
+        "name": "no requirement",
+        "required": null,
+        "method": "code",
+        "admits": true
+      },
+      {
+        "name": "phishing resistant required, code only",
+        "required": "phishing_resistant",
+        "method": "code",
+        "error": "ASSURANCE_REQUIRED"
+      },
+      {
+        "name": "phishing resistant required, a channel assertion",
+        "required": "phishing_resistant",
+        "method": "channel_assertion",
+        "error": "ASSURANCE_REQUIRED"
+      },
+      {
+        "name": "phishing resistant required, code and passkey",
+        "required": "phishing_resistant",
+        "method": "code_and_passkey",
+        "admits": true
+      },
+      {
+        "name": "single factor required, code and passkey",
+        "required": "single_factor",
+        "method": "code_and_passkey",
+        "admits": true
+      }
+    ],
+    "configs": [
+      {
+        "name": "Rankini's portal",
+        "test_mode": false,
+        "config": {
+          "rp_id": "rankini.co.za",
+          "rp_name": "Rankini",
+          "origins": [
+            "https://admin.rankini.co.za"
+          ]
+        },
+        "result": {
+          "rp_id": "rankini.co.za",
+          "rp_name": "Rankini",
+          "origins": [
+            "https://admin.rankini.co.za"
+          ],
+          "enrollment_ttl": 86400
+        }
+      },
+      {
+        "name": "the RP id itself, with a port",
+        "test_mode": false,
+        "config": {
+          "rp_id": "rankini.co.za",
+          "rp_name": "Rankini",
+          "origins": [
+            "https://rankini.co.za:8443"
+          ],
+          "enrollment_ttl": 3600
+        },
+        "result": {
+          "rp_id": "rankini.co.za",
+          "rp_name": "Rankini",
+          "origins": [
+            "https://rankini.co.za:8443"
+          ],
+          "enrollment_ttl": 3600
+        }
+      },
+      {
+        "name": "an origin under another domain",
+        "test_mode": false,
+        "config": {
+          "rp_id": "rankini.co.za",
+          "rp_name": "Rankini",
+          "origins": [
+            "https://rankini.co.za.evil.test"
+          ]
+        },
+        "error": "VALIDATION_FAILED"
+      },
+      {
+        "name": "a look-alike suffix",
+        "test_mode": false,
+        "config": {
+          "rp_id": "rankini.co.za",
+          "rp_name": "Rankini",
+          "origins": [
+            "https://notrankini.co.za"
+          ]
+        },
+        "error": "VALIDATION_FAILED"
+      },
+      {
+        "name": "http outside test mode",
+        "test_mode": false,
+        "config": {
+          "rp_id": "rankini.co.za",
+          "rp_name": "Rankini",
+          "origins": [
+            "http://admin.rankini.co.za"
+          ]
+        },
+        "error": "VALIDATION_FAILED"
+      },
+      {
+        "name": "localhost in test mode",
+        "test_mode": true,
+        "config": {
+          "rp_id": "localhost",
+          "rp_name": "Rankini (test)",
+          "origins": [
+            "http://localhost:8000"
+          ]
+        },
+        "result": {
+          "rp_id": "localhost",
+          "rp_name": "Rankini (test)",
+          "origins": [
+            "http://localhost:8000"
+          ],
+          "enrollment_ttl": 86400
+        }
+      },
+      {
+        "name": "localhost outside test mode",
+        "test_mode": false,
+        "config": {
+          "rp_id": "localhost",
+          "rp_name": "Rankini",
+          "origins": [
+            "http://localhost:8000"
+          ]
+        },
+        "error": "VALIDATION_FAILED"
+      },
+      {
+        "name": "http for another host in test mode",
+        "test_mode": true,
+        "config": {
+          "rp_id": "rankini.co.za",
+          "rp_name": "Rankini",
+          "origins": [
+            "http://admin.rankini.co.za"
+          ]
+        },
+        "error": "VALIDATION_FAILED"
+      },
+      {
+        "name": "an IP address",
+        "test_mode": false,
+        "config": {
+          "rp_id": "10.0.0.1",
+          "rp_name": "Rankini",
+          "origins": [
+            "https://10.0.0.1"
+          ]
+        },
+        "error": "VALIDATION_FAILED"
+      },
+      {
+        "name": "no origins",
+        "test_mode": false,
+        "config": {
+          "rp_id": "rankini.co.za",
+          "rp_name": "Rankini",
+          "origins": []
+        },
+        "error": "VALIDATION_FAILED"
+      },
+      {
+        "name": "an enrollment grant living a month",
+        "test_mode": false,
+        "config": {
+          "rp_id": "rankini.co.za",
+          "rp_name": "Rankini",
+          "origins": [
+            "https://admin.rankini.co.za"
+          ],
+          "enrollment_ttl": 2592000
+        },
+        "error": "VALIDATION_FAILED"
+      }
+    ]
+  }
 }

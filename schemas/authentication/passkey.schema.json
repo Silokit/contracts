@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Passkey",
+  "description": "A PERSON's passkey (D65 Q1). The credential id, public key, counter and user handle are never in an answer.",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "passkey_id": {
+      "$ref": "passkey-id.schema.json"
+    },
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "rp_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 253
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "algorithm": {
+      "type": "integer",
+      "enum": [
+        -8,
+        -7,
+        -257
+      ]
+    },
+    "backup_eligible": {
+      "type": "boolean"
+    },
+    "backed_up": {
+      "type": "boolean"
+    },
+    "transports": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ble",
+          "hybrid",
+          "internal",
+          "nfc",
+          "smart-card",
+          "usb"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "status": {
+      "$ref": "passkey-status.schema.json"
+    },
+    "status_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "clone_suspected",
+            "revoked_by_holder",
+            "revoked_by_operator"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "last_used_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "passkey_id",
+    "person_id",
+    "rp_id",
+    "name",
+    "algorithm",
+    "backup_eligible",
+    "backed_up",
+    "transports",
+    "status",
+    "status_reason",
+    "created_at",
+    "last_used_at"
+  ],
+  "additionalProperties": false
+}

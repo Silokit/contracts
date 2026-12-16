@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Session lifetime",
-  "description": "How long a session lives without sign-in, per audience and channel. Setting `auth.session.<audience>.<channel>`.",
-  "x-silokit-version": "0.2.0",
+  "description": "How long a session lives without sign-in, per audience and channel, and the assurance it needs. Setting `auth.session.<audience>.<channel>`.",
+  "x-silokit-version": "0.3.0",
   "type": "object",
   "properties": {
     "audience": {
@@ -15,6 +15,10 @@
       "type": "integer",
       "minimum": 300,
       "maximum": 7776000
+    },
+    "assurance": {
+      "description": "The least assurance a session for this audience and channel must have; below it, `ASSURANCE_REQUIRED` (D65). Absent: any.",
+      "$ref": "assurance.schema.json"
     }
   },
   "required": [

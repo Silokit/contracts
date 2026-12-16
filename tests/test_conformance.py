@@ -584,6 +584,71 @@ def test_auth_codes_grants_and_tokens_never_appear_in_events():
             assert not [p for p in props for pat in never if re.search(pat, p)], e["type"]
 
 
+# ---- passkeys (D65) ----
+PK = AV["passkeys"]
+
+@pytest.mark.parametrize("c", PK["registrations"], ids=name)
+def test_passkey_registration(c):
+    out = _outcome(c, lambda: R.passkey_registration(c["response"], c["expected"]))
+    assert "error" in c or out == c["result"]
+
+@pytest.mark.parametrize("c", PK["assertions"], ids=name)
+def test_passkey_assertion(c):
+    out = _outcome(c, lambda: R.passkey_assertion(c["response"], c["expected"]))
+    assert "error" in c or out == c["result"]
+
+def test_passkey_responses_match_the_browser_json_schemas():
+    from conftest import validator
+    reg = validator(ROOT / "schemas/authentication/passkey-registration-response.schema.json")
+    get = validator(ROOT / "schemas/authentication/passkey-assertion-response.schema.json")
+    for c in PK["registrations"]:
+        assert reg.is_valid({"challenge_id": "pkc_01JF0000000000000000000001", "session_id": "ses_01JF0000000000000000000001", "name": "Work laptop",
+                             "credential": c["response"], "enrollment": "pke_" + "A" * 43}), c["name"]
+    for c in PK["assertions"]:
+        assert get.is_valid({"challenge_id": "pkc_01JF0000000000000000000001", "credential": c["response"]}), c["name"]
+
+def test_a_registered_passkey_verifies_its_own_assertion():
+    """What registration keeps is exactly what assertion needs: the stored key and counter round-trip."""
+    stored = next(c for c in PK["assertions"] if c["name"].startswith("ES256"))["expected"]["credential"]
+    kept = next(c for c in PK["registrations"] if c["name"].startswith("ES256"))["result"]
+    assert (kept["credential_id"], kept["public_key"], kept["algorithm"]) == (stored["credential_id"], stored["public_key"], stored["algorithm"])
+
+@pytest.mark.parametrize("c", PK["counters"], ids=name)
+def test_passkey_counter(c):
+    assert R.passkey_counter(c["stored"], c["received"]) == c["outcome"]
+
+@pytest.mark.parametrize("c", PK["additions"], ids=name)
+def test_passkey_addition(c):
+    out = _outcome(c, lambda: R.passkey_addition(c["active_passkeys"], c["enrollment"], c["signed_in_seconds_ago"], c["passkey_grant"]))
+    assert "error" in c or out == c["result"]
+
+@pytest.mark.parametrize("c", PK["assurance"], ids=name)
+def test_session_assurance(c):
+    _outcome(c, lambda: R.assurance_admits(c["required"], R.session_assurance(c["method"])))
+
+@pytest.mark.parametrize("c", PK["configs"], ids=name)
+def test_passkey_config(c):
+    from conftest import validator
+    out = _outcome(c, lambda: R.check_passkey_config(c["config"], c["test_mode"]))
+    assert "error" in c or out == c["result"]
+    if "error" not in c:
+        assert validator(ROOT / "schemas/authentication/passkey-config.schema.json").is_valid(c["config"])
+
+def test_passkey_answers_carry_no_key_material():
+    from conftest import load as _load
+    shown = set(_load(ROOT / "schemas/authentication/passkey.schema.json")["properties"])
+    assert not shown & {"credential_id", "public_key", "sign_count", "user_handle"}
+    for event in ("PasskeyRegistered", "PasskeyRevoked", "PasskeySuspended"):
+        props = set(_load(ROOT / f"events/{event}.v1.schema.json")["properties"])
+        assert not props & {"credential_id", "public_key", "sign_count", "user_handle", "grant", "enrollment"}, event
+
+def test_the_session_method_and_assurance_agree():
+    from conftest import load as _load
+    methods = _load(ROOT / "schemas/authentication/session.schema.json")["properties"]["method"]["enum"]
+    assert set(methods) == set(R.SESSION_ASSURANCE)
+    assert set(_load(ROOT / "schemas/authentication/assurance.schema.json")["enum"]) == set(R.ASSURANCE_RANK)
+
+
 # ---- application tables (D53) ----
 APV = V("application")
 CATALOG_TYPES = {e["type"] for e in load(ROOT / "events/catalog.yaml")["events"]}

@@ -212,6 +212,12 @@
       "description": "The PERSON named as a message's recipient cannot be reached from this Silo: no active bound phone, or neither a PERSONA here nor (WhatsApp) a message to this connection. One code for every reason (D62, rule communications.person)."
     },
     {
+      "code": "ASSURANCE_REQUIRED",
+      "http_status": 401,
+      "retryable": false,
+      "description": "The session would be below the assurance its audience and channel require (`auth.sessions`), e.g. `phishing_resistant` without a passkey (D65, rule authentication.session-assurance). Sign in again with the factor it needs."
+    },
+    {
       "code": "INTERNAL_ERROR",
       "http_status": 500,
       "retryable": false,

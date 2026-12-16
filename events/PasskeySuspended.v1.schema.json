@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PasskeySuspended v1 data",
+  "x-silokit-version": "0.3.0",
+  "x-silokit-origin": "contract-author",
+  "description": "An assertion's signature counter went back: the passkey may have been cloned and signs nothing more (D65 Q2).",
+  "type": "object",
+  "properties": {
+    "person_id": {
+      "$ref": "../schemas/common/id-person.schema.json"
+    },
+    "passkey_id": {
+      "$ref": "../schemas/authentication/passkey-id.schema.json"
+    },
+    "reason": {
+      "const": "clone_suspected"
+    }
+  },
+  "required": [
+    "person_id",
+    "passkey_id",
+    "reason"
+  ],
+  "additionalProperties": false
+}

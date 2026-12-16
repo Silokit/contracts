@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PasskeyRevoked v1 data",
+  "x-silokit-version": "0.3.0",
+  "x-silokit-origin": "contract-author",
+  "description": "A passkey was revoked by its holder or an operator; the sessions it started ended (D65 Q6).",
+  "type": "object",
+  "properties": {
+    "person_id": {
+      "$ref": "../schemas/common/id-person.schema.json"
+    },
+    "passkey_id": {
+      "$ref": "../schemas/authentication/passkey-id.schema.json"
+    },
+    "reason": {
+      "enum": [
+        "revoked_by_holder",
+        "revoked_by_operator"
+      ]
+    },
+    "sessions_revoked": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "person_id",
+    "passkey_id",
+    "reason",
+    "sessions_revoked"
+  ],
+  "additionalProperties": false
+}

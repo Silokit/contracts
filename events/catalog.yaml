@@ -222,6 +222,24 @@ events:
   scope: hub
   schema: PhoneBindingMoved.v1.schema.json
   name_origin: contract-author
+- type: PasskeyRegistered
+  version: 1
+  domain: authentication
+  scope: hub
+  schema: PasskeyRegistered.v1.schema.json
+  name_origin: contract-author
+- type: PasskeyRevoked
+  version: 1
+  domain: authentication
+  scope: hub
+  schema: PasskeyRevoked.v1.schema.json
+  name_origin: contract-author
+- type: PasskeySuspended
+  version: 1
+  domain: authentication
+  scope: hub
+  schema: PasskeySuspended.v1.schema.json
+  name_origin: contract-author
 - type: ChallengeIssued
   version: 1
   domain: authentication

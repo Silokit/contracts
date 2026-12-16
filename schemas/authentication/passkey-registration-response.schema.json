@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Finish a passkey registration",
+  "description": "The browser's answer to the registration options, for the session that asked. The first passkey brings an `enrollment` grant; a further one a `passkey_grant` bound `{action: auth.passkey.register, session_id}` (rule authentication.passkey-enrollment).",
+  "x-silokit-version": "0.3.0",
+  "type": "object",
+  "properties": {
+    "challenge_id": {
+      "$ref": "passkey-challenge-id.schema.json"
+    },
+    "session_id": {
+      "$ref": "session-id.schema.json"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "credential": {
+      "type": "object",
+      "description": "RegistrationResponseJSON, as `PublicKeyCredential.toJSON()` gives it.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "rawId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "type": {
+          "const": "public-key"
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "clientDataJSON": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "attestationObject": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "transports": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "clientDataJSON",
+            "attestationObject"
+          ]
+        },
+        "authenticatorAttachment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "clientExtensionResults": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "rawId",
+        "type",
+        "response"
+      ]
+    },
+    "enrollment": {
+      "$ref": "passkey-enrollment-token.schema.json"
+    },
+    "passkey_grant": {
+      "$ref": "passkey-grant-token.schema.json"
+    }
+  },
+  "required": [
+    "challenge_id",
+    "session_id",
+    "name",
+    "credential"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Passkey identifier",
+  "description": "Opaque identifier: prefix \"pky_\" followed by a ULID.",
+  "x-silokit-version": "0.3.0",
+  "type": "string",
+  "pattern": "^pky_[0-9A-HJKMNP-TV-Z]{26}$"
+}

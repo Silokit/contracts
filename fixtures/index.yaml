@@ -938,6 +938,55 @@ fixtures:
   schema: schemas/authentication/session.schema.json
   valid: false
   rule: 'code sign-in is single_factor (D52 A13)'
+- file: valid/authentication__session__code-and-passkey.json
+  schema: schemas/authentication/session.schema.json
+  valid: true
+- file: invalid/authentication__session__code-claims-phishing-resistant.json
+  schema: schemas/authentication/session.schema.json
+  valid: false
+  rule: 'a phone code alone is single_factor (D65)'
+- file: invalid/authentication__session__passkey-without-its-passkey.json
+  schema: schemas/authentication/session.schema.json
+  valid: false
+  rule: 'code_and_passkey names its passkey (D65)'
+- file: valid/authentication__passkey__synced.json
+  schema: schemas/authentication/passkey.schema.json
+  valid: true
+- file: invalid/authentication__passkey__with-public-key.json
+  schema: schemas/authentication/passkey.schema.json
+  valid: false
+  rule: 'no key material in answers (D65)'
+- file: valid/authentication__passkey-registration-options__first.json
+  schema: schemas/authentication/passkey-registration-options.schema.json
+  valid: true
+- file: invalid/authentication__passkey-registration-options__uv-preferred.json
+  schema: schemas/authentication/passkey-registration-options.schema.json
+  valid: false
+  rule: 'user verification required (D65 Q2)'
+- file: invalid/authentication__passkey-registration-options__attestation-direct.json
+  schema: schemas/authentication/passkey-registration-options.schema.json
+  valid: false
+  rule: 'attestation none (D65 Q8)'
+- file: valid/authentication__passkey-assertion-request__sign-in.json
+  schema: schemas/authentication/passkey-assertion-request.schema.json
+  valid: true
+- file: invalid/authentication__passkey-assertion-request__grant-and-session.json
+  schema: schemas/authentication/passkey-assertion-request.schema.json
+  valid: false
+  rule: 'a code grant or a session, not both'
+- file: valid/authentication__passkey-enrollment__issued.json
+  schema: schemas/authentication/passkey-enrollment.schema.json
+  valid: true
+- file: valid/authentication__session-lifetime__admin-web-phishing-resistant.json
+  schema: schemas/authentication/session-lifetime.schema.json
+  valid: true
+- file: valid/authentication__passkey-config__rankini.json
+  schema: schemas/authentication/passkey-config.schema.json
+  valid: true
+- file: invalid/authentication__passkey-config__wildcard-origin.json
+  schema: schemas/authentication/passkey-config.schema.json
+  valid: false
+  rule: 'an origin is one host (rule authentication.passkey-config)'
 - file: invalid/authentication__recovery-request__attested-without-evidence.json
   schema: schemas/authentication/recovery-request.schema.json
   valid: false

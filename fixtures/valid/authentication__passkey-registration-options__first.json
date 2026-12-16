@@ -1,0 +1,37 @@
+{
+  "challenge_id": "pkc_01JF0000000000000000000001",
+  "expires_at": "2026-12-16T10:05:00Z",
+  "public_key": {
+    "challenge": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "rp": {
+      "id": "rankini.co.za",
+      "name": "Rankini"
+    },
+    "user": {
+      "id": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "name": "+27…4567",
+      "displayName": "+27…4567"
+    },
+    "pubKeyCredParams": [
+      {
+        "type": "public-key",
+        "alg": -8
+      },
+      {
+        "type": "public-key",
+        "alg": -7
+      },
+      {
+        "type": "public-key",
+        "alg": -257
+      }
+    ],
+    "excludeCredentials": [],
+    "authenticatorSelection": {
+      "residentKey": "preferred",
+      "userVerification": "required"
+    },
+    "attestation": "none",
+    "timeout": 300000
+  }
+}

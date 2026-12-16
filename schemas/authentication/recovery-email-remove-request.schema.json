@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Remove the recovery email",
   "description": "The grant is a `step_up` grant (a code to the session's phone) bound `{action: auth.recovery_email.remove, session_id}` (rule authentication.recovery-email-change).",
-  "x-silokit-version": "0.2.0",
+  "x-silokit-version": "0.3.0",
   "type": "object",
   "properties": {
     "grant": {

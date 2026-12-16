@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Sign in with a verified code",
-  "description": "The grant is a `sign_in` grant whose binding is `{action: auth.sign_in, channel, audience}`. The first sign-in with a phone creates the PERSON and binds the phone.",
-  "x-silokit-version": "0.2.0",
+  "description": "The grant is a `sign_in` grant whose binding is `{action: auth.sign_in, channel, audience}`. The first sign-in with a phone creates the PERSON and binds the phone. With a `passkey_grant` for the same PERSON and binding (D65) the session is `code_and_passkey`, `phishing_resistant`.",
+  "x-silokit-version": "0.3.0",
   "type": "object",
   "properties": {
     "grant": {
@@ -22,6 +22,9 @@
     "ip_country": {
       "type": "string",
       "pattern": "^[A-Z]{2}$"
+    },
+    "passkey_grant": {
+      "$ref": "passkey-grant-token.schema.json"
     }
   },
   "required": [
