@@ -309,8 +309,13 @@ def atomic_attempt(existing, incoming_hash, work_succeeds):
 
 # ---- policy ----
 def evaluate_policy(rules, request):
+    # Rule policy.initiated-via (D64): `security.*` attributes come from the request's security context only; a
+    # caller-supplied attribute of that name is replaced. An absent initiated_via means "direct".
+    attributes = {k: v for k, v in request.get("attributes", {}).items() if not k.startswith("security.")}
+    attributes["security.initiated_via"] = request.get("security", {}).get("initiated_via", "direct")
+
     def holds(c):
-        actual = request.get("attributes", {}).get(c["attribute"])
+        actual = attributes.get(c["attribute"])
         if actual is None:
             return False
         op, v = c["operator"], c.get("value")

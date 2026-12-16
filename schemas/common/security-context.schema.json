@@ -44,6 +44,14 @@
         "critical",
         "unknown"
       ]
+    },
+    "initiated_via": {
+      "description": "Whether the person acted through the application's own screens or commands (`direct`) or confirmed an action the application's AI assistant proposed (`assistant`). Set by the application's integration, never from client input; absent means `direct` (D64, rule policy.initiated-via).",
+      "type": "string",
+      "enum": [
+        "direct",
+        "assistant"
+      ]
     }
   },
   "required": [

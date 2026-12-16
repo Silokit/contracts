@@ -1296,3 +1296,13 @@ fixtures:
   schema: schemas/communications/message.schema.json
   valid: false
   rule: 'communications.person: an email is never addressed to a PERSON'
+- file: valid/common__security-context__assistant.json
+  schema: schemas/common/security-context.schema.json
+  valid: true
+- file: valid/common__security-context__direct-by-absence.json
+  schema: schemas/common/security-context.schema.json
+  valid: true
+- file: invalid/common__security-context__unknown-initiated-via.json
+  schema: schemas/common/security-context.schema.json
+  valid: false
+  rule: 'policy.initiated-via: direct or assistant only'

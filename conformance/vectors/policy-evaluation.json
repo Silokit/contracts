@@ -47,6 +47,39 @@
       "resource_types": [
         "escrow"
       ]
+    },
+    {
+      "rule_id": "r4",
+      "effect": "ALLOW",
+      "roles": [
+        "operator_admin"
+      ],
+      "actions": [
+        "UPDATE"
+      ],
+      "resource_types": [
+        "payee_account"
+      ]
+    },
+    {
+      "rule_id": "r5",
+      "effect": "DENY",
+      "roles": [
+        "operator_admin"
+      ],
+      "actions": [
+        "UPDATE"
+      ],
+      "resource_types": [
+        "payee_account"
+      ],
+      "conditions": [
+        {
+          "attribute": "security.initiated_via",
+          "operator": "eq",
+          "value": "assistant"
+        }
+      ]
     }
   ],
   "cases": [
@@ -114,6 +147,54 @@
         "action": "DELETE",
         "resource_type": "order",
         "attributes": {}
+      },
+      "effect": "DENY"
+    },
+    {
+      "name": "by hand: no initiated_via means direct",
+      "request": {
+        "role": "operator_admin",
+        "action": "UPDATE",
+        "resource_type": "payee_account"
+      },
+      "effect": "ALLOW"
+    },
+    {
+      "name": "by hand: initiated_via direct",
+      "request": {
+        "role": "operator_admin",
+        "action": "UPDATE",
+        "resource_type": "payee_account",
+        "security": {
+          "initiated_via": "direct"
+        }
+      },
+      "effect": "ALLOW"
+    },
+    {
+      "name": "proposed by the assistant: denied by r5",
+      "request": {
+        "role": "operator_admin",
+        "action": "UPDATE",
+        "resource_type": "payee_account",
+        "security": {
+          "initiated_via": "assistant"
+        }
+      },
+      "effect": "DENY"
+    },
+    {
+      "name": "a caller's own security.initiated_via attribute is ignored",
+      "request": {
+        "role": "operator_admin",
+        "action": "UPDATE",
+        "resource_type": "payee_account",
+        "attributes": {
+          "security.initiated_via": "direct"
+        },
+        "security": {
+          "initiated_via": "assistant"
+        }
       },
       "effect": "DENY"
     }

@@ -1,0 +1,7 @@
+{
+  "ip": "192.0.2.10",
+  "device_id": null,
+  "authentication_assurance": "phishing_resistant",
+  "risk_level": "low",
+  "initiated_via": "assistant"
+}

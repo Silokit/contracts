@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+**Assistant-initiated actions (D64, amendment v12.1.31, approved).** Adoption track, front (D40; Rankini G18,
+R8 N7). Every valid document stays valid.
+- `common/security-context` gains optional `initiated_via` (`direct` or `assistant`; absent means `direct`), set by
+  the application's integration, never from client input.
+- Rule `policy.initiated-via`: `security.*` attributes come from the security context only, so Policy rules can test
+  `security.initiated_via`; a caller's own attribute of that name is replaced. Audit records carry the field in
+  `security_context` when it is `assistant` (earlier records and hashes unchanged).
+- Policy vectors: rules `r4`, `r5` and four cases; fixtures: security contexts with and without the field (valid),
+  an unknown value (invalid).
+
 **Send to a PERSON (D62, amendment v12.1.29, approved).** Adoption track, front (D40; Rankini R5 K6 steps 6–7).
 A request that was refused is now accepted; every valid request and record stays valid.
 - **`communications` 0.3.0 → 0.4.0**: `send-request.recipient_person_id` (SMS and WhatsApp), exactly one of it and
