@@ -593,7 +593,7 @@ def next_for_sender(messages):
     open_ = [m for m in messages if m["status"] in ("received", "retrying")]
     if not open_:
         return None
-    return sorted(open_, key=lambda m: (m["provider_sent_at"], m["received_at"], m["inbound_id"]))[0]["inbound_id"]
+    return sorted(open_, key=lambda m: (_ch_micros(m["provider_sent_at"]), _ch_micros(m["received_at"]), m["inbound_id"]))[0]["inbound_id"]
 
 
 def handler_retry_delay(failures):

@@ -1134,6 +1134,24 @@
         }
       ],
       "next": "inb_01JW0000000000000000000001"
+    },
+    {
+      "name": "by time, not by text: a whole second is earlier than its fractions",
+      "messages": [
+        {
+          "inbound_id": "inb_01JW0000000000000000000001",
+          "status": "received",
+          "provider_sent_at": "2026-12-16T08:00:00.5Z",
+          "received_at": "2026-12-16T08:00:01Z"
+        },
+        {
+          "inbound_id": "inb_01JW0000000000000000000002",
+          "status": "received",
+          "provider_sent_at": "2026-12-16T08:00:00Z",
+          "received_at": "2026-12-16T08:00:01.25Z"
+        }
+      ],
+      "next": "inb_01JW0000000000000000000002"
     }
   ],
   "handler_retries": [

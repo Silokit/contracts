@@ -23,8 +23,8 @@
 - Corrected while building (16 Dec 2026): `create-connection-request.webhook_url` may contain `{connection_id}`
   once, filled in by the server before it stores the connection (Twilio signs the exact URL, and the id is not
   known before creation); `format: uri` dropped there for the placeholder, the pattern still requires https.
-- Corrected while building (16 Dec 2026): rules `channels.flood` and `communications.whatsapp-window` compare
-  timestamps to the microsecond, as `common/timestamp` allows six decimals (the reference read whole seconds only);
+- Corrected while building (16 Dec 2026): rules `channels.flood`, `channels.sender-order` and `communications.whatsapp-window`
+  compare timestamps as times, to the microsecond (sender order compared them as text), as `common/timestamp` allows six decimals (the reference read whole seconds only);
   vectors with fractional times.
 
 **Platform-only collections (D59, amendment v12.1.25, approved).** Adoption track, front (D40; Rankini's online
