@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Payout basis",
   "description": "What a supplier payout pays for (D58 S2): the application's own business object and its purpose. One live payout per Silo, basis and payee account (rule payout.basis-once).",
-  "x-silokit-version": "0.4.0",
+  "x-silokit-version": "0.5.0",
   "type": "object",
   "properties": {
     "service_ref": {

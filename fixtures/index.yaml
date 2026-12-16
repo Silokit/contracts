@@ -1037,6 +1037,16 @@ fixtures:
 - file: valid/payment__intent__split-all-netted.json
   schema: schemas/payment/intent.schema.json
   valid: true
+- file: valid/payment__create-intent-request__platform-only.json
+  schema: schemas/payment/create-intent-request.schema.json
+  valid: true
+- file: invalid/payment__create-intent-request__service-without-split.json
+  schema: schemas/payment/create-intent-request.schema.json
+  valid: false
+  rule: a service intent names its split, empty for a platform-only collection (D59)
+- file: valid/payment__intent__platform-only.json
+  schema: schemas/payment/intent.schema.json
+  valid: true
 - file: valid/payment__refund__split-collection.json
   schema: schemas/payment/refund.schema.json
   valid: true

@@ -38,7 +38,11 @@
      "shares": [{"payee_account_id": "pya_01JV0000000000000000000001", "amount": 100, "hold": true}, {"payee_account_id": "pya_01JV0000000000000000000002", "amount": 100, "hold": true}], "error": "SPLIT_NOT_SUPPORTED"},
     {"name": "a fractional amount", "amount": 1000,
      "declaration": {"supported": true, "max_payees": 5, "hold_and_release": "api", "refund_from_settled_share": "platform_balance", "provider_account_id": "pac_test"},
-     "shares": [{"payee_account_id": "pya_01JV0000000000000000000001", "amount": 100.5, "hold": true}], "error": "VALIDATION_FAILED"}
+     "shares": [{"payee_account_id": "pya_01JV0000000000000000000001", "amount": 100.5, "hold": true}], "error": "VALIDATION_FAILED"},
+    {"name": "no shares: all of it is the platform's (D59)", "amount": 10000, "declaration": {"supported": true, "max_payees": 1, "hold_and_release": "none", "refund_from_settled_share": "platform_balance", "provider_account_id": "pac_test"},
+     "shares": [], "platform_share": 10000, "states": []},
+    {"name": "no shares, a provider without splits", "amount": 10000, "declaration": null, "shares": [], "platform_share": 10000, "states": []},
+    {"name": "no shares, no amount", "amount": 0, "declaration": null, "shares": [], "error": "VALIDATION_FAILED"}
   ],
   "netting": [
     {"name": "a refund owed is taken from the next share", "payees": {"pya_01JV0000000000000000000001": "psn_vendor_a"},
@@ -79,7 +83,11 @@
      "refund_from_settled_share": "not_supported", "error": "SPLIT_NOT_SUPPORTED"},
     {"name": "a reversed share", "refund": 100, "refunded_before": 0, "intent_amount": 7500, "platform_left": 1060,
      "shares": {"shr_a": {"status": "reversed", "left": 6440}}, "allocation": {"platform": 0, "shares": {"shr_a": 100}},
-     "refund_from_settled_share": "platform_balance", "error": "INVALID_TRANSITION"}
+     "refund_from_settled_share": "platform_balance", "error": "INVALID_TRANSITION"},
+    {"name": "a platform-only collection, refunded from the platform share", "refund": 10000, "refunded_before": 0, "intent_amount": 10000, "platform_left": 10000,
+     "shares": {}, "allocation": {"platform": 10000, "shares": {}}, "refund_from_settled_share": "not_supported", "out": {}},
+    {"name": "a platform-only collection: a share part is refused", "refund": 10000, "refunded_before": 0, "intent_amount": 10000, "platform_left": 10000,
+     "shares": {}, "allocation": {"platform": 5000, "shares": {"shr_a": 5000}}, "refund_from_settled_share": "platform_balance", "error": "VALIDATION_FAILED"}
   ],
   "overdue": [
     {"name": "within the grace days", "due_at": "2026-12-01T00:00:00Z", "grace_days": 7, "now": "2026-12-07T23:59:59Z", "overdue": false},

@@ -61,7 +61,7 @@ domains:
     status: release_candidate
     open_proposals: []
   payment:
-    version: 0.4.0
+    version: 0.5.0
     foundation_v1_required: true
     implementing_gate: 2
     status: awaiting_amendment

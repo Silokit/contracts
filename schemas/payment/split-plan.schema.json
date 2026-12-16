@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Split plan",
-  "description": "How the provider splits one collection (D56 S2): 1-10 shares, each to a verified payee account; the platform share is the rest. In an intent, `shares` is the plan as collected (after receivables were netted, rule receivable.netting) and `requested` the plan as the operator sent it.",
-  "x-silokit-version": "0.4.0",
+  "description": "How the provider splits one collection (D56 S2): 0-10 shares, each to a verified payee account; the platform share is the rest, all of it when there are none (D59). In an intent, `shares` is the plan as collected (after receivables were netted, rule receivable.netting) and `requested` the plan as the operator sent it.",
+  "x-silokit-version": "0.5.0",
   "type": "object",
   "properties": {
     "shares": {
@@ -53,8 +53,9 @@
         ],
         "additionalProperties": false
       },
-      "minItems": 1,
-      "maxItems": 10
+      "minItems": 0,
+      "maxItems": 10,
+      "description": "The shares as the operator sent them; empty for a platform-only collection (D59)."
     },
     "platform_share": {
       "$ref": "../common/money.schema.json"

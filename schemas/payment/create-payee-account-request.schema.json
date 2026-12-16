@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Create a payee account",
   "description": "Sent by the application's operator principal (D56 S7). The destination goes to the provider and is never stored in clear.",
-  "x-silokit-version": "0.4.0",
+  "x-silokit-version": "0.5.0",
   "type": "object",
   "properties": {
     "persona_id": {

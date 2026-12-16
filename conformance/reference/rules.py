@@ -1398,11 +1398,13 @@ def split_plan(amount, shares, accounts, declaration):
     """Rule split.plan. `amount`: the intent's amount in minor units. `shares`: [{payee_account_id, amount, hold}].
     `accounts`: {payee_account_id: {status, provider_account_id, persona_id}}. `declaration`: the adapter's
     split_collection (or None) with the intent's provider account under `provider_account_id`.
-    Returns the platform share and each share's first state."""
+    Returns the platform share and each share's first state. No shares: all of it is the platform's (D59)."""
+    if not isinstance(amount, int) or amount <= 0 or len(shares) > 10:
+        raise RuleViolation("VALIDATION_FAILED")
+    if not shares:  # a platform-only collection (D59): nothing is split, so any provider that collects may take it
+        return {"platform_share": amount, "states": []}
     if not declaration or not declaration.get("supported") or len(shares) > declaration["max_payees"]:
         raise RuleViolation("SPLIT_NOT_SUPPORTED")
-    if not 1 <= len(shares) <= 10 or amount <= 0:
-        raise RuleViolation("VALIDATION_FAILED")
     seen, total = set(), 0
     for s in shares:
         if not isinstance(s["amount"], int) or s["amount"] <= 0 or s["payee_account_id"] in seen:

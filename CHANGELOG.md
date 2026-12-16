@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+**Platform-only collections (D59, amendment v12.1.25, approved).** Adoption track, front (D40; Rankini's online
+onboarding fee, R4 H5). A request that was refused is now accepted; every valid intent stays valid.
+- `payment` 0.4.0 → **0.5.0**:
+  - `create-intent-request.split` and `split-plan.requested` may be empty: the platform share is then the whole
+    amount;
+  - an intent with `service_ref` now requires `split` (S4: an empty plan is always explicit). *Migration:* a
+    request with `service_ref` and no `split` was already refused by the engine; send `split: []` for a
+    platform-only collection.
+- Rule `split.plan`: no shares returns the whole amount as the platform share and skips the provider's
+  `split_collection` declaration; vectors `split.json` gain three plans and two refunds.
+- Fixtures: `create-intent-request` platform-only (valid) and service without split (invalid); `intent`
+  platform-only.
+
 **Supplier payouts by a service principal (D58, amendment v12.1.24, approved).** Adoption track T2.4, front
 (D40; Rankini's runner payouts, R3 E10).
 - `payment` 0.3.0 → **0.4.0**:

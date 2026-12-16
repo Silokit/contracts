@@ -1,0 +1,31 @@
+{
+  "payment_intent_id": "pin_01JV0000000000000000000003",
+  "silo_id": "SILO-RANKINI-ZA",
+  "order_id": null,
+  "escrow_id": null,
+  "amount": {
+    "amount": "10000",
+    "currency": "ZAR"
+  },
+  "provider": "silokit_test",
+  "provider_account_id": "pac_01JV0000000000000000000001",
+  "mode": "test",
+  "status": "verified",
+  "settlement_status": "collected",
+  "created_at": "2026-12-14T10:00:00Z",
+  "expires_at": null,
+  "provider_fee": null,
+  "service_ref": {
+    "ref_type": "rankini_onboarding",
+    "ref_id": "ONB-1004-A1"
+  },
+  "split": {
+    "shares": [],
+    "requested": [],
+    "platform_share": {
+      "amount": "10000",
+      "currency": "ZAR"
+    },
+    "netted": []
+  }
+}

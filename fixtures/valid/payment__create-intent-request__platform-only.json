@@ -1,0 +1,13 @@
+{
+  "service_ref": {
+    "ref_type": "rankini_onboarding",
+    "ref_id": "ONB-1004-A1"
+  },
+  "amount": {
+    "amount": "10000",
+    "currency": "ZAR"
+  },
+  "provider": "paystack",
+  "provider_account_id": "pac_01JV0000000000000000000001",
+  "split": []
+}

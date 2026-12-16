@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Payee account",
   "description": "A PERSONA's own account at a provider that receives split shares directly (D56 S7): a Paystack subaccount, a mobile-money merchant code. Only the provider's code and a masked display are kept; account numbers never.",
-  "x-silokit-version": "0.4.0",
+  "x-silokit-version": "0.5.0",
   "type": "object",
   "properties": {
     "payee_account_id": {
