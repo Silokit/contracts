@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+**Send to a PERSON (D62, amendment v12.1.29, approved).** Adoption track, front (D40; Rankini R5 K6 steps 6–7).
+A request that was refused is now accepted; every valid request and record stays valid.
+- **`communications` 0.3.0 → 0.4.0**: `send-request.recipient_person_id` (SMS and WhatsApp), exactly one of it and
+  `recipient`; `message.recipient_person_id` (optional, null for email). The PERSON's phone is found through
+  `module-auth` at send and again at delivery and never returned, stored or sealed.
+- Rule `communications.person`, reference `person_reachable`, vectors `communications.json` `persons`; rules
+  `communications.sealing` and `communications.erasure` cover person-addressed messages.
+- State machine `message` 0.4.0: `sending → given_up` on `recipient_unavailable` (guard `person_addressed`).
+- Error code `RECIPIENT_UNAVAILABLE` (409). Policy `SEND` on `message` gains the attribute `recipient_kind`.
+- Fixtures: send requests to a PERSON by WhatsApp and SMS (valid); address and PERSON together, neither, email to a
+  PERSON, a non-PERSON id (invalid); message records to a PERSON (valid) and an email one (invalid).
+
 **WhatsApp in and out (D60, amendment v12.1.27, approved).** Adoption track, front (D40; Rankini's gap G1, R5 K2).
 - New domain **`channels` 0.1.0**: `connection` (one provider number per Silo; secrets as vault references; `test`
   or `live`), `create-connection-request`, `connection-change-request`, `provider` (`meta`, `twilio`),

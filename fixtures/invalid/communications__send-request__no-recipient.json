@@ -1,0 +1,8 @@
+{
+  "channel": "sms",
+  "category": "operational",
+  "purpose": "order_update",
+  "content": {
+    "text": "ORD-1001 is READY"
+  }
+}

@@ -206,6 +206,12 @@
       "description": "A free-form WhatsApp message outside the 24 hours after the person's last message; only a registered template may be sent (D60 W7)."
     },
     {
+      "code": "RECIPIENT_UNAVAILABLE",
+      "http_status": 409,
+      "retryable": false,
+      "description": "The PERSON named as a message's recipient cannot be reached from this Silo: no active bound phone, or neither a PERSONA here nor (WhatsApp) a message to this connection. One code for every reason (D62, rule communications.person)."
+    },
+    {
       "code": "INTERNAL_ERROR",
       "http_status": 500,
       "retryable": false,

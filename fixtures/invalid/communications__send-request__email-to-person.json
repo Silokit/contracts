@@ -1,0 +1,10 @@
+{
+  "channel": "email",
+  "category": "transactional",
+  "purpose": "receipt",
+  "recipient_person_id": "per_01JW0000000000000000000007",
+  "content": {
+    "subject": "Receipt",
+    "text": "Thank you"
+  }
+}

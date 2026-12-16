@@ -3075,8 +3075,8 @@ paths:
       tags:
       - Communications
       operationId: sendMessage
-      summary: Queue an email or SMS in the context Silo
-      description: Seals recipient and content at once and returns; delivery happens in the worker (rules communications.queue, communications.sealing). Marketing is refused.
+      summary: Queue an email, SMS or WhatsApp message in the context Silo
+      description: Seals recipient and content at once and returns; delivery happens in the worker (rules communications.queue, communications.sealing). Marketing is refused. An SMS or WhatsApp message may name a PERSON (`recipient_person_id`) instead of an address; SiloKit finds the PERSON's bound phone at send and again at delivery and never returns it, and refuses with `RECIPIENT_UNAVAILABLE` when the PERSON cannot be reached from this Silo (D62, rule communications.person). Policy SEND on `message` carries the attributes `channel`, `category`, `purpose` and `recipient_kind` (`address` or `person`).
       x-silokit-action: SEND
       x-silokit-action-class: other
       x-silokit-gate: 4

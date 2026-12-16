@@ -168,6 +168,14 @@ def test_communications_associated_data(c):
 def test_communications_cap(c):
     assert R.cap_admits(c["admitted_at"], c["now"], c["cap"]) == c["admits"]
 
+@pytest.mark.parametrize("c", V("communications")["persons"], ids=name)
+def test_communications_person(c):
+    run = lambda: R.person_reachable(c["channel"], c["bound_phone"], c["holds_persona"], c["has_written"])
+    if "error" in c:
+        raises(c["error"], run)
+    else:
+        assert run() is True
+
 @pytest.mark.parametrize("c", V("communications")["retries"], ids=name)
 def test_communications_retry(c):
     if "error" in c:

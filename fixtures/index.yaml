@@ -1264,3 +1264,35 @@ fixtures:
   schema: schemas/communications/whatsapp-template.schema.json
   valid: false
   rule: 'communications.whatsapp-template: marketing refused (D46 C1)'
+- file: valid/communications__send-request__whatsapp-to-person.json
+  schema: schemas/communications/send-request.schema.json
+  valid: true
+- file: valid/communications__send-request__sms-to-person.json
+  schema: schemas/communications/send-request.schema.json
+  valid: true
+- file: invalid/communications__send-request__address-and-person.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'communications.person: an address or a PERSON, not both'
+- file: invalid/communications__send-request__no-recipient.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'communications.person: an address or a PERSON is required'
+- file: invalid/communications__send-request__email-to-person.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'communications.person: SMS and WhatsApp only'
+- file: invalid/communications__send-request__person-not-an-id.json
+  schema: schemas/communications/send-request.schema.json
+  valid: false
+  rule: 'communications.person: a PERSON id'
+- file: valid/communications__message__whatsapp-to-person.json
+  schema: schemas/communications/message.schema.json
+  valid: true
+- file: valid/communications__message__person-unavailable.json
+  schema: schemas/communications/message.schema.json
+  valid: true
+- file: invalid/communications__message__email-to-person.json
+  schema: schemas/communications/message.schema.json
+  valid: false
+  rule: 'communications.person: an email is never addressed to a PERSON'

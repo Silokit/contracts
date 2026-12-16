@@ -211,5 +211,79 @@
       "failures": 0,
       "error": "VALIDATION_FAILED"
     }
+  ],
+  "persons": [
+    {
+      "name": "whatsapp: a PERSONA here and a phone",
+      "channel": "whatsapp",
+      "bound_phone": true,
+      "holds_persona": true,
+      "has_written": false,
+      "reachable": true
+    },
+    {
+      "name": "whatsapp: no PERSONA, but wrote to the connection",
+      "channel": "whatsapp",
+      "bound_phone": true,
+      "holds_persona": false,
+      "has_written": true,
+      "reachable": true
+    },
+    {
+      "name": "whatsapp: both",
+      "channel": "whatsapp",
+      "bound_phone": true,
+      "holds_persona": true,
+      "has_written": true,
+      "reachable": true
+    },
+    {
+      "name": "whatsapp: neither a PERSONA nor a message",
+      "channel": "whatsapp",
+      "bound_phone": true,
+      "holds_persona": false,
+      "has_written": false,
+      "error": "RECIPIENT_UNAVAILABLE"
+    },
+    {
+      "name": "whatsapp: no bound phone, though a PERSONA here",
+      "channel": "whatsapp",
+      "bound_phone": false,
+      "holds_persona": true,
+      "has_written": true,
+      "error": "RECIPIENT_UNAVAILABLE"
+    },
+    {
+      "name": "sms: a PERSONA here and a phone",
+      "channel": "sms",
+      "bound_phone": true,
+      "holds_persona": true,
+      "has_written": false,
+      "reachable": true
+    },
+    {
+      "name": "sms: writing to a WhatsApp connection does not count",
+      "channel": "sms",
+      "bound_phone": true,
+      "holds_persona": false,
+      "has_written": true,
+      "error": "RECIPIENT_UNAVAILABLE"
+    },
+    {
+      "name": "sms: no bound phone",
+      "channel": "sms",
+      "bound_phone": false,
+      "holds_persona": true,
+      "has_written": false,
+      "error": "RECIPIENT_UNAVAILABLE"
+    },
+    {
+      "name": "email: never to a PERSON",
+      "channel": "email",
+      "bound_phone": true,
+      "holds_persona": true,
+      "has_written": true,
+      "error": "VALIDATION_FAILED"
+    }
   ]
 }

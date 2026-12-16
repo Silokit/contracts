@@ -1,0 +1,11 @@
+{
+  "channel": "whatsapp",
+  "category": "operational",
+  "purpose": "order_update",
+  "recipient_person_id": "per_01JW0000000000000000000007",
+  "connection_id": "chn_01JW0000000000000000000001",
+  "content": {
+    "type": "text",
+    "text": "ORD-1001 is READY at Ma Chipo's"
+  }
+}

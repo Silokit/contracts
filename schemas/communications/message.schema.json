@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Message",
   "description": "The record of one message. Recipient and content never appear here: only the masked recipient and its keyed fingerprint (rule communications.recipient).",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "message_id": {
@@ -28,6 +28,17 @@
     "recipient_fingerprint": {
       "type": "string",
       "pattern": "^(hmac-sha256:[0-9a-f]{64}|erased)$"
+    },
+    "recipient_person_id": {
+      "description": "The PERSON the message was addressed to (D62); null when it was sent to an address. `recipient_masked` and `recipient_fingerprint` are of the phone found when it was queued.",
+      "anyOf": [
+        {
+          "$ref": "../common/id-person.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "subject_ref": {
       "anyOf": [
@@ -321,6 +332,22 @@
       "then": {
         "properties": {
           "delivery_error": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "channel": {
+            "const": "email"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "recipient_person_id": {
             "type": "null"
           }
         }

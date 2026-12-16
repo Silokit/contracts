@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "WhatsApp content",
   "description": "Final content supplied by the application (D60 W6). Sealed in the queue; never in a record, event or log. Button and row ids are unique within the message (rule communications.whatsapp-content). Free-form types need an open window (rule communications.whatsapp-window); a template must be registered on the connection (rule communications.whatsapp-template).",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "oneOf": [
     {
       "type": "object",

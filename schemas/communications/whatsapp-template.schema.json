@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "WhatsApp template registration",
   "description": "A template approved by the provider, registered on a connection (D60 W7). Approval happens outside SiloKit. Category `marketing` is not accepted (D46 C1).",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "connection_id": {

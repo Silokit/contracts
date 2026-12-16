@@ -441,6 +441,17 @@ def cap_admits(admitted_at, now, cap):
     return sum(1 for t in admitted_at if t[:10] == day) < cap
 
 
+def person_reachable(channel, bound_phone, holds_persona, has_written):
+    """Rule communications.person (D62): a PERSON named as a recipient is reached at their active bound phone,
+    from a Silo where they hold a PERSONA or, for WhatsApp, on a connection they have written to. One code for
+    every refusal, so it says nothing about the PERSON."""
+    if channel not in ("sms", "whatsapp"):
+        raise RuleViolation("VALIDATION_FAILED")
+    if not bound_phone or not (holds_persona or (channel == "whatsapp" and has_written)):
+        raise RuleViolation("RECIPIENT_UNAVAILABLE")
+    return True
+
+
 def retry_delay(failures):
     """Seconds until the next attempt after this many failed attempts, or None: give up."""
     if failures < 1:

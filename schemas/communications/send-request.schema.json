@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Send a message",
-  "description": "Recipients are normalised by the server (rule communications.recipient): email lowercased, phone numbers E.164 (SMS and WhatsApp). Sealed with the content at once (rule communications.sealing).",
-  "x-silokit-version": "0.3.0",
+  "description": "Recipients are normalised by the server (rule communications.recipient): email lowercased, phone numbers E.164 (SMS and WhatsApp). Sealed with the content at once (rule communications.sealing). An SMS or WhatsApp message may name a PERSON instead of an address (`recipient_person_id`, D62); SiloKit finds the PERSON's bound phone and never returns it (rule communications.person).",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "channel": {
@@ -16,6 +16,10 @@
     },
     "recipient": {
       "type": "string"
+    },
+    "recipient_person_id": {
+      "description": "SMS and WhatsApp only: the PERSON to reach at their bound phone, in place of `recipient` (D62, rule communications.person).",
+      "$ref": "../common/id-person.schema.json"
     },
     "content": {
       "type": "object"
@@ -67,7 +71,6 @@
     "channel",
     "category",
     "purpose",
-    "recipient",
     "content"
   ],
   "additionalProperties": false,
@@ -90,6 +93,11 @@
           "content": {
             "$ref": "email-content.schema.json"
           }
+        },
+        "not": {
+          "required": [
+            "recipient_person_id"
+          ]
         }
       }
     },
@@ -145,6 +153,18 @@
           }
         }
       }
+    }
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "recipient"
+      ]
+    },
+    {
+      "required": [
+        "recipient_person_id"
+      ]
     }
   ]
 }
