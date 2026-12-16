@@ -458,8 +458,11 @@ HANDLER_BACKOFF_BASE_SECONDS = 30
 FLOOD_WINDOW_SECONDS = 60
 
 
-def _ch_epoch(ts):
-    return int(_dt.strptime(ts, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_tz.utc).timestamp())
+def _ch_micros(ts):
+    """A common/timestamp (whole seconds or up to six decimals, Z) as integer microseconds since the epoch."""
+    whole, _, fraction = ts[:-1].partition(".")
+    seconds = int(_dt.strptime(whole, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=_tz.utc).timestamp())
+    return seconds * 1_000_000 + int((fraction + "000000")[:6])
 
 
 def _ch_iso(epoch):
@@ -579,8 +582,8 @@ def normalise_twilio(params, number, received_at):
 
 def flood_admits(received_at, now, cap):
     """Messages already admitted from one sender in the 60 seconds before now, now excluded."""
-    n = _ch_epoch(now)
-    return sum(1 for t in received_at if n - FLOOD_WINDOW_SECONDS < _ch_epoch(t) <= n) < cap
+    n = _ch_micros(now)
+    return sum(1 for t in received_at if n - FLOOD_WINDOW_SECONDS * 1_000_000 < _ch_micros(t) <= n) < cap
 
 
 def next_for_sender(messages):
@@ -605,7 +608,7 @@ def assertion_allowed(mode, live_money_enabled):
 
 
 def window_open(last_inbound_at, now):
-    return last_inbound_at is not None and 0 <= _ch_epoch(now) - _ch_epoch(last_inbound_at) < WINDOW_SECONDS
+    return last_inbound_at is not None and 0 <= _ch_micros(now) - _ch_micros(last_inbound_at) < WINDOW_SECONDS * 1_000_000
 
 
 def whatsapp_send_allowed(content, last_inbound_at, now, templates):

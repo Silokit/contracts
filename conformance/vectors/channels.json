@@ -1017,6 +1017,25 @@
       "now": "2026-12-16T08:00:00Z",
       "cap": 30,
       "admits": true
+    },
+    {
+      "name": "fractional seconds at the minute's edge",
+      "received_at": [
+        "2026-12-16T07:59:00.000001Z",
+        "2026-12-16T07:59:00Z"
+      ],
+      "now": "2026-12-16T08:00:00.000001Z",
+      "cap": 1,
+      "admits": true
+    },
+    {
+      "name": "fractional seconds inside the minute",
+      "received_at": [
+        "2026-12-16T07:59:00.5Z"
+      ],
+      "now": "2026-12-16T08:00:00.25Z",
+      "cap": 1,
+      "admits": false
     }
   ],
   "sender_order": [
@@ -1203,6 +1222,26 @@
       },
       "last_inbound_at": "2026-12-15T08:00:00Z",
       "now": "2026-12-16T08:00:00Z",
+      "error": "WHATSAPP_WINDOW_CLOSED"
+    },
+    {
+      "name": "text a microsecond before 24 hours",
+      "content": {
+        "type": "text",
+        "text": "ORD-1001 is READY"
+      },
+      "last_inbound_at": "2026-12-15T08:00:00.000002Z",
+      "now": "2026-12-16T08:00:00.000001Z",
+      "allowed": true
+    },
+    {
+      "name": "text at exactly 24 hours, fractional",
+      "content": {
+        "type": "text",
+        "text": "ORD-1001 is READY"
+      },
+      "last_inbound_at": "2026-12-15T08:00:00.123456Z",
+      "now": "2026-12-16T08:00:00.123456Z",
       "error": "WHATSAPP_WINDOW_CLOSED"
     },
     {
