@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Connection mode",
   "description": "D60 W2: a `test` connection (a provider sandbox) never issues an assertion in a Silo where live money is enabled (rule channels.assertion).",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "string",
   "enum": [
     "test",

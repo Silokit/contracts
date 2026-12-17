@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "InboundMessageReceived v1 data",
-  "description": "Written to the outbox in the unit of work that stores the message (D60 W4). Ids, type and times only: no sender, no content.",
+  "description": "Written to the outbox in the unit of work that stores the message (D60 W4). Ids, type and times only: no sender, no content. An image is `type: image` and nothing more (D67 I8).",
   "x-silokit-version": "0.1.0",
   "x-silokit-origin": "contract-author",
   "type": "object",

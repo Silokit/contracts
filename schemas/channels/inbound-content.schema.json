@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Inbound content",
   "description": "What the person sent, as handed to the application (rule channels.normalise). Sealed while stored; erased when the message closes; never in a record, event or log.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "oneOf": [
     {
       "type": "object",
@@ -74,6 +74,47 @@
         "latitude",
         "longitude",
         "name"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "description": "D67 I2: one image as the provider claims it. The provider's media reference stays in the sealed part and is never here; the bytes come only from Channels::fetchMedia (rule channels.media-fetch).",
+      "properties": {
+        "type": {
+          "const": "image"
+        },
+        "content_type": {
+          "type": "string",
+          "enum": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "description": "The type the provider claims; fetchMedia refuses bytes of any other type (rule channels.media-sniff)."
+        },
+        "size": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Bytes, when the provider says; null otherwise (Meta's and Twilio's webhooks do not)."
+        },
+        "caption": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "type",
+        "content_type",
+        "size",
+        "caption"
       ],
       "additionalProperties": false
     },

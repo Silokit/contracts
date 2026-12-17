@@ -1,0 +1,6 @@
+{
+  "flood_cap_per_minute": 30,
+  "retention_days": 90,
+  "max_image_bytes": 2097152,
+  "reason": "Smaller photos for slow phones"
+}

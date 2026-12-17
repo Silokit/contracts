@@ -549,6 +549,9 @@ def _meta_content(m):
     if t == "location":
         loc = m["location"]
         return {"type": "location", "latitude": loc["latitude"], "longitude": loc["longitude"], "name": loc.get("name")}
+    if t == "image" and _meta_image(m.get("image")) is not None:
+        img = m["image"]
+        return {"type": "image", "content_type": img["mime_type"], "size": None, "caption": img.get("caption") or None}
     return {"type": "unsupported", "provider_type": t if isinstance(t, str) and re.match(r"^[a-z_]{1,32}$", t) else "unknown"}
 
 
@@ -565,8 +568,11 @@ def normalise_meta(payload, phone_number_id):
             if v.get("metadata", {}).get("phone_number_id") != phone_number_id:
                 raise RuleViolation("WEBHOOK_REJECTED")
             for m in v.get("messages", []):
-                messages.append({"provider_message_ref": m["id"], "sender": normalise_sender("meta", m["from"]),
-                                 "provider_sent_at": _ch_iso(m["timestamp"]), "content": _meta_content(m)})
+                message = {"provider_message_ref": m["id"], "sender": normalise_sender("meta", m["from"]),
+                           "provider_sent_at": _ch_iso(m["timestamp"]), "content": _meta_content(m)}
+                if message["content"]["type"] == "image":
+                    message["media"] = _meta_image(m["image"])
+                messages.append(message)
             for s in v.get("statuses", []):
                 if s.get("status") == "failed":
                     code = str((s.get("errors") or [{}])[0].get("code", "unknown"))
@@ -582,8 +588,11 @@ def normalise_twilio(params, number, received_at):
         if params["MessageStatus"] in ("failed", "undelivered"):
             return {"messages": [], "failures": [{"provider_message_id": params["MessageSid"], "code": params.get("ErrorCode") or "unknown", "failed_at": received_at}]}
         return {"messages": [], "failures": []}
+    media = None
     if int(params.get("NumMedia", "0") or 0) > 0:
-        content = {"type": "unsupported", "provider_type": "media"}
+        media = _twilio_image(params)
+        content = ({"type": "image", "content_type": params["MediaContentType0"], "size": None, "caption": params.get("Body") or None}
+                   if media else {"type": "unsupported", "provider_type": "media"})
     elif params.get("ButtonPayload"):
         content = {"type": "reply", "reply_id": params["ButtonPayload"], "title": params.get("ButtonText", "")}
     elif params.get("Latitude") and params.get("Longitude"):
@@ -592,8 +601,11 @@ def normalise_twilio(params, number, received_at):
         content = {"type": "text", "text": params["Body"]}
     else:
         content = {"type": "unsupported", "provider_type": "unknown"}
-    return {"messages": [{"provider_message_ref": params["MessageSid"], "sender": normalise_sender("twilio", params["From"]),
-                          "provider_sent_at": received_at, "content": content}], "failures": []}
+    message = {"provider_message_ref": params["MessageSid"], "sender": normalise_sender("twilio", params["From"]),
+               "provider_sent_at": received_at, "content": content}
+    if media:
+        message["media"] = media
+    return {"messages": [message], "failures": []}
 
 
 def flood_admits(received_at, now, cap):
@@ -660,6 +672,109 @@ def numbered_reply(content, text):
     if t.isdigit() and 1 <= int(t) <= len(items):
         return items[int(t) - 1]["id"]
     return None
+
+
+# ---- channels media in (D67, rules channels.normalise, channels.media-fetch and channels.media-sniff) ----
+IMAGE_TYPES = ("image/jpeg", "image/png", "image/webp")
+MAX_IMAGE_BYTES_DEFAULT = 5 * 1024 * 1024
+MAX_IMAGE_BYTES_RANGE = (1024, 16 * 1024 * 1024)
+MEDIA_MAX_REDIRECTS = 3
+MEDIA_TIMEOUT_SECONDS = 15
+# Exact hosts, or a leading dot for any host under that domain. To be confirmed against each provider when built.
+MEDIA_HOSTS = {"meta": ("graph.facebook.com", "lookaside.fbsbx.com"), "twilio": ("api.twilio.com", ".twiliocdn.com")}
+MEDIA_FETCH_STATUSES = ("handed_on",)
+_TWILIO_MEDIA_URL = re.compile(r"^https://api\.twilio\.com/2010-04-01/Accounts/(AC[0-9a-f]{32})/Messages/([A-Z]{2}[0-9a-f]{32})/Media/(ME[0-9a-f]{32})$")
+
+
+def _meta_image(img):
+    """The sealed part of a Meta image: its media id and Meta's SHA-256 as lowercase hex (Meta may send Base64), or None."""
+    if not isinstance(img, dict) or img.get("mime_type") not in IMAGE_TYPES:
+        return None
+    ref = img.get("id")
+    if not isinstance(ref, str) or not re.match(r"^[0-9]{1,32}$", ref):
+        return None
+    digest = img.get("sha256")
+    if digest is None:
+        return {"ref": ref, "sha256": None}
+    if isinstance(digest, str) and re.match(r"^[0-9a-fA-F]{64}$", digest):
+        return {"ref": ref, "sha256": digest.lower()}
+    try:
+        raw = _b64.b64decode(digest, validate=True)
+    except (ValueError, TypeError):
+        return None
+    return {"ref": ref, "sha256": raw.hex()} if len(raw) == 32 else None
+
+
+def _twilio_image(params):
+    """The sealed part of a Twilio image: its media URL, which must be this account's and this message's, or None."""
+    if params.get("NumMedia") != "1" or params.get("MediaContentType0") not in IMAGE_TYPES:
+        return None
+    m = _TWILIO_MEDIA_URL.match(params.get("MediaUrl0", ""))
+    if not m or m.group(1) != params.get("AccountSid") or m.group(2) != params.get("MessageSid"):
+        return None
+    return {"ref": params["MediaUrl0"], "sha256": None}
+
+
+def check_max_image_bytes(value):
+    lo, hi = MAX_IMAGE_BYTES_RANGE
+    if isinstance(value, bool) or not isinstance(value, int) or not lo <= value <= hi:
+        raise RuleViolation("VALIDATION_FAILED")
+    return True
+
+
+def media_fetch_allowed(caller_is_handler, content_type, status, ref_present):
+    """fetchMedia: Policy FETCH_MEDIA on inbound_message, by the handler's principal, for an image, while handed on."""
+    if not caller_is_handler:
+        raise RuleViolation("POLICY_DENIED")
+    if content_type != "image":
+        raise RuleViolation("VALIDATION_FAILED")
+    if status not in MEDIA_FETCH_STATUSES or not ref_present:
+        raise RuleViolation("MEDIA_UNAVAILABLE")
+    return True
+
+
+def media_url_allowed(provider, url):
+    """https only, port 443, no user info, and a host on the provider's list."""
+    from urllib.parse import urlsplit
+    try:
+        u = urlsplit(url)
+        port = u.port
+    except ValueError:
+        return False
+    if u.scheme != "https" or u.username is not None or u.password is not None or port not in (None, 443) or not u.hostname:
+        return False
+    host = u.hostname.lower().rstrip(".")
+    return any(host == h if not h.startswith(".") else host.endswith(h) and len(host) > len(h) for h in MEDIA_HOSTS[provider])
+
+
+def media_redirects_allowed(provider, chain):
+    """The first URL and each redirect it leads to; at most three redirects, each on the same list."""
+    if len(chain) - 1 > MEDIA_MAX_REDIRECTS or not all(media_url_allowed(provider, u) for u in chain):
+        raise RuleViolation("MEDIA_REFUSED")
+    return True
+
+
+def sniff_image(head):
+    """The image type the first bytes show, or None. JPEG FF D8 FF; PNG's 8-byte signature; WebP RIFF....WEBP."""
+    if head[:3] == b"\xff\xd8\xff":
+        return "image/jpeg"
+    if head[:8] == b"\x89PNG\r\n\x1a\n":
+        return "image/png"
+    if len(head) >= 12 and head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
+def media_check(claimed, head, size, cap, sha256, expected_sha256=None):
+    """After reading in full: the sniffed type must be the claimed one, the size within the cap, and Meta's hash equal."""
+    if size < 1 or size > cap:
+        raise RuleViolation("MEDIA_REFUSED")
+    sniffed = sniff_image(head)
+    if sniffed is None or sniffed != claimed:
+        raise RuleViolation("MEDIA_REFUSED")
+    if expected_sha256 is not None and not _hmac.compare_digest(expected_sha256, sha256):
+        raise RuleViolation("MEDIA_REFUSED")
+    return {"content_type": sniffed, "size": size, "sha256": sha256}
 
 
 # ---- configuration (D48, rules configuration.*) ----

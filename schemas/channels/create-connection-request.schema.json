@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Create a connection",
   "description": "One provider number in the context Silo (D60 W2). `number` is normalised to E.164 and masked by the server; `webhook_url` is the exact public URL the provider calls, used for Twilio's signature (rule channels.signature-twilio).",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "provider": {

@@ -1,0 +1,20 @@
+{
+  "inbound_id": "inb_01JW0000000000000000000001",
+  "connection_id": "chn_01JW0000000000000000000001",
+  "silo_id": "SILO-RANKINI-PLATFORM",
+  "mode": "live",
+  "content": {
+    "type": "image",
+    "content_type": "image/jpeg",
+    "size": null,
+    "caption": "PACKED ORD-1001"
+  },
+  "assertion": {
+    "channel": "whatsapp",
+    "phone": "+27821234589",
+    "asserted_at": "2026-12-16T08:00:02Z",
+    "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA1"
+  },
+  "provider_sent_at": "2026-12-16T08:00:00Z",
+  "attempt": 1
+}

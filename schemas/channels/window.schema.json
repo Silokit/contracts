@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Customer service window",
   "description": "The time of a sender's last inbound message on a connection, nothing else (D60 W7, rule communications.whatsapp-window).",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "connection_id": {

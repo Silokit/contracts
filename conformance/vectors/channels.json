@@ -521,7 +521,7 @@
       }
     },
     {
-      "name": "image is unsupported",
+      "name": "image with a caption and a Base64 hash",
       "phone_number_id": "106540352242922",
       "payload": {
         "object": "whatsapp_business_account",
@@ -552,8 +552,10 @@
                       "timestamp": "1797408000",
                       "type": "image",
                       "image": {
-                        "id": "1479537139650973",
-                        "mime_type": "image/jpeg"
+                        "caption": "CASH RECEIVED ORD-1001",
+                        "mime_type": "image/jpeg",
+                        "sha256": "SGL0R/LH8nL6L0qvidrbOxrAkQW9WGT40aDJRSuwoiY=",
+                        "id": "1479537139650973"
                       }
                     }
                   ]
@@ -570,8 +572,377 @@
             "sender": "+27821234589",
             "provider_sent_at": "2026-12-16T08:00:00Z",
             "content": {
+              "type": "image",
+              "content_type": "image/jpeg",
+              "size": null,
+              "caption": "CASH RECEIVED ORD-1001"
+            },
+            "media": {
+              "ref": "1479537139650973",
+              "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "image without a caption, hex hash",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "messages": [
+                    {
+                      "from": "27821234589",
+                      "id": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzB1",
+                      "timestamp": "1797408000",
+                      "type": "image",
+                      "image": {
+                        "mime_type": "image/webp",
+                        "sha256": "4862F447F2C7F272FA2F4AAF89DADB3B1AC09105BD5864F8D1A0C9452BB0A226",
+                        "id": "1479537139650974"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzB1",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "image",
+              "content_type": "image/webp",
+              "size": null,
+              "caption": null
+            },
+            "media": {
+              "ref": "1479537139650974",
+              "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "image without a hash",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "messages": [
+                    {
+                      "from": "27821234589",
+                      "id": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzB2",
+                      "timestamp": "1797408000",
+                      "type": "image",
+                      "image": {
+                        "mime_type": "image/png",
+                        "id": "1479537139650975"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzB2",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "image",
+              "content_type": "image/png",
+              "size": null,
+              "caption": null
+            },
+            "media": {
+              "ref": "1479537139650975",
+              "sha256": null
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "a GIF image is unsupported",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "messages": [
+                    {
+                      "from": "27821234589",
+                      "id": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzB3",
+                      "timestamp": "1797408000",
+                      "type": "image",
+                      "image": {
+                        "mime_type": "image/gif",
+                        "id": "1479537139650976"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzB3",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
               "type": "unsupported",
               "provider_type": "image"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "an image whose id is not a media id is unsupported",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "messages": [
+                    {
+                      "from": "27821234589",
+                      "id": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzB4",
+                      "timestamp": "1797408000",
+                      "type": "image",
+                      "image": {
+                        "mime_type": "image/jpeg",
+                        "id": "https://evil.example/x.jpg"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzB4",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "unsupported",
+              "provider_type": "image"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "an image with a malformed hash is unsupported",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "messages": [
+                    {
+                      "from": "27821234589",
+                      "id": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzB5",
+                      "timestamp": "1797408000",
+                      "type": "image",
+                      "image": {
+                        "mime_type": "image/jpeg",
+                        "sha256": "not-a-hash",
+                        "id": "1479537139650977"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzB5",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "unsupported",
+              "provider_type": "image"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "a sticker is unsupported",
+      "phone_number_id": "106540352242922",
+      "payload": {
+        "object": "whatsapp_business_account",
+        "entry": [
+          {
+            "id": "102290129340398",
+            "changes": [
+              {
+                "field": "messages",
+                "value": {
+                  "messaging_product": "whatsapp",
+                  "metadata": {
+                    "display_phone_number": "27100000000",
+                    "phone_number_id": "106540352242922"
+                  },
+                  "contacts": [
+                    {
+                      "profile": {
+                        "name": "Chipo"
+                      },
+                      "wa_id": "27821234589"
+                    }
+                  ],
+                  "messages": [
+                    {
+                      "from": "27821234589",
+                      "id": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzB6",
+                      "timestamp": "1797408000",
+                      "type": "sticker",
+                      "sticker": {
+                        "mime_type": "image/webp",
+                        "id": "1479537139650978",
+                        "animated": false
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzB6",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "unsupported",
+              "provider_type": "sticker"
             }
           }
         ],
@@ -819,7 +1190,7 @@
       }
     },
     {
-      "name": "media",
+      "name": "image with a caption",
       "number": "+14155238886",
       "received_at": "2026-12-16T08:00:00Z",
       "params": {
@@ -828,7 +1199,168 @@
         "From": "whatsapp:+27821234589",
         "To": "whatsapp:+14155238886",
         "NumMedia": "1",
-        "Body": ""
+        "Body": "PACKED ORD-1001",
+        "MediaContentType0": "image/jpeg",
+        "MediaUrl0": "https://api.twilio.com/2010-04-01/Accounts/AC00000000000000000000000000000000/Messages/SM11111111111111111111111111111111/Media/MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "SM11111111111111111111111111111111",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "image",
+              "content_type": "image/jpeg",
+              "size": null,
+              "caption": "PACKED ORD-1001"
+            },
+            "media": {
+              "ref": "https://api.twilio.com/2010-04-01/Accounts/AC00000000000000000000000000000000/Messages/SM11111111111111111111111111111111/Media/MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "sha256": null
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "image without a caption",
+      "number": "+14155238886",
+      "received_at": "2026-12-16T08:00:00Z",
+      "params": {
+        "MessageSid": "SM11111111111111111111111111111111",
+        "AccountSid": "AC00000000000000000000000000000000",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "NumMedia": "1",
+        "Body": "",
+        "MediaContentType0": "image/png",
+        "MediaUrl0": "https://api.twilio.com/2010-04-01/Accounts/AC00000000000000000000000000000000/Messages/SM11111111111111111111111111111111/Media/MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "SM11111111111111111111111111111111",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "image",
+              "content_type": "image/png",
+              "size": null,
+              "caption": null
+            },
+            "media": {
+              "ref": "https://api.twilio.com/2010-04-01/Accounts/AC00000000000000000000000000000000/Messages/SM11111111111111111111111111111111/Media/MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "sha256": null
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "two attachments are unsupported",
+      "number": "+14155238886",
+      "received_at": "2026-12-16T08:00:00Z",
+      "params": {
+        "MessageSid": "SM11111111111111111111111111111111",
+        "AccountSid": "AC00000000000000000000000000000000",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "NumMedia": "2",
+        "Body": "",
+        "MediaContentType0": "image/jpeg",
+        "MediaUrl0": "https://api.twilio.com/2010-04-01/Accounts/AC00000000000000000000000000000000/Messages/SM11111111111111111111111111111111/Media/MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "MediaContentType1": "image/jpeg",
+        "MediaUrl1": "https://api.twilio.com/2010-04-01/Accounts/AC00000000000000000000000000000000/Messages/SM11111111111111111111111111111111/Media/MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "SM11111111111111111111111111111111",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "unsupported",
+              "provider_type": "media"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "a PDF is unsupported",
+      "number": "+14155238886",
+      "received_at": "2026-12-16T08:00:00Z",
+      "params": {
+        "MessageSid": "SM11111111111111111111111111111111",
+        "AccountSid": "AC00000000000000000000000000000000",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "NumMedia": "1",
+        "Body": "",
+        "MediaContentType0": "application/pdf",
+        "MediaUrl0": "https://api.twilio.com/2010-04-01/Accounts/AC00000000000000000000000000000000/Messages/SM11111111111111111111111111111111/Media/MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "SM11111111111111111111111111111111",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "unsupported",
+              "provider_type": "media"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "a media URL elsewhere is unsupported",
+      "number": "+14155238886",
+      "received_at": "2026-12-16T08:00:00Z",
+      "params": {
+        "MessageSid": "SM11111111111111111111111111111111",
+        "AccountSid": "AC00000000000000000000000000000000",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "NumMedia": "1",
+        "Body": "",
+        "MediaContentType0": "image/jpeg",
+        "MediaUrl0": "https://evil.example/2010-04-01/Accounts/x.jpg"
+      },
+      "normalised": {
+        "messages": [
+          {
+            "provider_message_ref": "SM11111111111111111111111111111111",
+            "sender": "+27821234589",
+            "provider_sent_at": "2026-12-16T08:00:00Z",
+            "content": {
+              "type": "unsupported",
+              "provider_type": "media"
+            }
+          }
+        ],
+        "failures": []
+      }
+    },
+    {
+      "name": "another message's media URL is unsupported",
+      "number": "+14155238886",
+      "received_at": "2026-12-16T08:00:00Z",
+      "params": {
+        "MessageSid": "SM11111111111111111111111111111111",
+        "AccountSid": "AC00000000000000000000000000000000",
+        "From": "whatsapp:+27821234589",
+        "To": "whatsapp:+14155238886",
+        "NumMedia": "1",
+        "Body": "",
+        "MediaContentType0": "image/jpeg",
+        "MediaUrl0": "https://api.twilio.com/2010-04-01/Accounts/AC00000000000000000000000000000000/Messages/MMbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/Media/MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
       },
       "normalised": {
         "messages": [
@@ -1514,6 +2046,370 @@
       },
       "reply": "one",
       "reply_id": null
+    }
+  ],
+  "media_fetches": [
+    {
+      "name": "the handler, an image, handed on",
+      "caller_is_handler": true,
+      "content_type": "image",
+      "status": "handed_on",
+      "ref_present": true,
+      "allowed": true
+    },
+    {
+      "name": "not the handler's principal",
+      "caller_is_handler": false,
+      "content_type": "image",
+      "status": "handed_on",
+      "ref_present": true,
+      "error": "POLICY_DENIED"
+    },
+    {
+      "name": "not an image",
+      "caller_is_handler": true,
+      "content_type": "text",
+      "status": "handed_on",
+      "ref_present": true,
+      "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "waiting, not being handed on",
+      "caller_is_handler": true,
+      "content_type": "image",
+      "status": "received",
+      "ref_present": true,
+      "error": "MEDIA_UNAVAILABLE"
+    },
+    {
+      "name": "between retries",
+      "caller_is_handler": true,
+      "content_type": "image",
+      "status": "retrying",
+      "ref_present": true,
+      "error": "MEDIA_UNAVAILABLE"
+    },
+    {
+      "name": "closed handled",
+      "caller_is_handler": true,
+      "content_type": "image",
+      "status": "handled",
+      "ref_present": false,
+      "error": "MEDIA_UNAVAILABLE"
+    },
+    {
+      "name": "closed failed",
+      "caller_is_handler": true,
+      "content_type": "image",
+      "status": "failed",
+      "ref_present": false,
+      "error": "MEDIA_UNAVAILABLE"
+    },
+    {
+      "name": "reference already erased",
+      "caller_is_handler": true,
+      "content_type": "image",
+      "status": "handed_on",
+      "ref_present": false,
+      "error": "MEDIA_UNAVAILABLE"
+    }
+  ],
+  "media_hosts": [
+    {
+      "name": "Meta Graph API",
+      "provider": "meta",
+      "url": "https://graph.facebook.com/v21.0/1479537139650973",
+      "allowed": true
+    },
+    {
+      "name": "Meta media host",
+      "provider": "meta",
+      "url": "https://lookaside.fbsbx.com/whatsapp_business/attachments/?mid=1",
+      "allowed": true
+    },
+    {
+      "name": "Twilio API",
+      "provider": "twilio",
+      "url": "https://api.twilio.com/2010-04-01/Accounts/AC00000000000000000000000000000000/Messages/SM11111111111111111111111111111111/Media/MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "allowed": true
+    },
+    {
+      "name": "Twilio media host",
+      "provider": "twilio",
+      "url": "https://media.twiliocdn.com/AC00/abc",
+      "allowed": true
+    },
+    {
+      "name": "plain http",
+      "provider": "meta",
+      "url": "http://graph.facebook.com/v21.0/1",
+      "allowed": false
+    },
+    {
+      "name": "another port",
+      "provider": "meta",
+      "url": "https://graph.facebook.com:8443/v21.0/1",
+      "allowed": false
+    },
+    {
+      "name": "user info",
+      "provider": "twilio",
+      "url": "https://user@api.twilio.com/x",
+      "allowed": false
+    },
+    {
+      "name": "look-alike suffix",
+      "provider": "twilio",
+      "url": "https://twiliocdn.com.evil.example/x",
+      "allowed": false
+    },
+    {
+      "name": "the bare domain of a suffix",
+      "provider": "twilio",
+      "url": "https://twiliocdn.com/x",
+      "allowed": false
+    },
+    {
+      "name": "the other provider's host",
+      "provider": "meta",
+      "url": "https://api.twilio.com/x",
+      "allowed": false
+    },
+    {
+      "name": "an address",
+      "provider": "meta",
+      "url": "https://169.254.169.254/latest",
+      "allowed": false
+    }
+  ],
+  "media_redirects": [
+    {
+      "name": "no redirect",
+      "provider": "meta",
+      "chain": [
+        "https://lookaside.fbsbx.com/x"
+      ],
+      "allowed": true
+    },
+    {
+      "name": "three redirects",
+      "provider": "meta",
+      "chain": [
+        "https://lookaside.fbsbx.com/x",
+        "https://lookaside.fbsbx.com/x1",
+        "https://lookaside.fbsbx.com/x2",
+        "https://lookaside.fbsbx.com/x3"
+      ],
+      "allowed": true
+    },
+    {
+      "name": "four redirects",
+      "provider": "meta",
+      "chain": [
+        "https://lookaside.fbsbx.com/x",
+        "https://lookaside.fbsbx.com/x1",
+        "https://lookaside.fbsbx.com/x2",
+        "https://lookaside.fbsbx.com/x3",
+        "https://lookaside.fbsbx.com/x4"
+      ],
+      "error": "MEDIA_REFUSED"
+    },
+    {
+      "name": "a redirect off the list",
+      "provider": "twilio",
+      "chain": [
+        "https://api.twilio.com/2010-04-01/Accounts/AC00000000000000000000000000000000/Messages/SM11111111111111111111111111111111/Media/MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "https://evil.example/x"
+      ],
+      "error": "MEDIA_REFUSED"
+    },
+    {
+      "name": "a redirect to http",
+      "provider": "twilio",
+      "chain": [
+        "https://api.twilio.com/2010-04-01/Accounts/AC00000000000000000000000000000000/Messages/SM11111111111111111111111111111111/Media/MEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "http://media.twiliocdn.com/x"
+      ],
+      "error": "MEDIA_REFUSED"
+    }
+  ],
+  "media_checks": [
+    {
+      "name": "JPEG",
+      "claimed": "image/jpeg",
+      "head_hex": "ffd8ffe000104a464946000101",
+      "size": 48213,
+      "cap": 5242880,
+      "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "expected_sha256": null,
+      "result": {
+        "content_type": "image/jpeg",
+        "size": 48213,
+        "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226"
+      }
+    },
+    {
+      "name": "PNG",
+      "claimed": "image/png",
+      "head_hex": "89504e470d0a1a0a0000000d49484452",
+      "size": 1024,
+      "cap": 5242880,
+      "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "expected_sha256": null,
+      "result": {
+        "content_type": "image/png",
+        "size": 1024,
+        "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226"
+      }
+    },
+    {
+      "name": "WebP",
+      "claimed": "image/webp",
+      "head_hex": "524946462400000057454250565038",
+      "size": 90000,
+      "cap": 5242880,
+      "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "expected_sha256": null,
+      "result": {
+        "content_type": "image/webp",
+        "size": 90000,
+        "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226"
+      }
+    },
+    {
+      "name": "at the cap",
+      "claimed": "image/jpeg",
+      "head_hex": "ffd8ffe000104a464946000101",
+      "size": 5242880,
+      "cap": 5242880,
+      "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "expected_sha256": null,
+      "result": {
+        "content_type": "image/jpeg",
+        "size": 5242880,
+        "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226"
+      }
+    },
+    {
+      "name": "one byte over the cap",
+      "claimed": "image/jpeg",
+      "head_hex": "ffd8ffe000104a464946000101",
+      "size": 5242881,
+      "cap": 5242880,
+      "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "expected_sha256": null,
+      "error": "MEDIA_REFUSED"
+    },
+    {
+      "name": "a lower Silo cap",
+      "claimed": "image/jpeg",
+      "head_hex": "ffd8ffe000104a464946000101",
+      "size": 1025,
+      "cap": 1024,
+      "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "expected_sha256": null,
+      "error": "MEDIA_REFUSED"
+    },
+    {
+      "name": "empty",
+      "claimed": "image/jpeg",
+      "head_hex": "",
+      "size": 0,
+      "cap": 5242880,
+      "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "expected_sha256": null,
+      "error": "MEDIA_REFUSED"
+    },
+    {
+      "name": "claimed JPEG, bytes PNG",
+      "claimed": "image/jpeg",
+      "head_hex": "89504e470d0a1a0a0000000d49484452",
+      "size": 4000,
+      "cap": 5242880,
+      "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "expected_sha256": null,
+      "error": "MEDIA_REFUSED"
+    },
+    {
+      "name": "claimed WebP, RIFF but not WEBP",
+      "claimed": "image/webp",
+      "head_hex": "52494646240000005741564566",
+      "size": 4000,
+      "cap": 5242880,
+      "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "expected_sha256": null,
+      "error": "MEDIA_REFUSED"
+    },
+    {
+      "name": "a GIF",
+      "claimed": "image/jpeg",
+      "head_hex": "474946383961",
+      "size": 4000,
+      "cap": 5242880,
+      "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "expected_sha256": null,
+      "error": "MEDIA_REFUSED"
+    },
+    {
+      "name": "HTML",
+      "claimed": "image/png",
+      "head_hex": "3c21444f43545950452068746d6c3e",
+      "size": 4000,
+      "cap": 5242880,
+      "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "expected_sha256": null,
+      "error": "MEDIA_REFUSED"
+    },
+    {
+      "name": "Meta's hash matches",
+      "claimed": "image/jpeg",
+      "head_hex": "ffd8ffe000104a464946000101",
+      "size": 48213,
+      "cap": 5242880,
+      "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "expected_sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "result": {
+        "content_type": "image/jpeg",
+        "size": 48213,
+        "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226"
+      }
+    },
+    {
+      "name": "Meta's hash differs",
+      "claimed": "image/jpeg",
+      "head_hex": "ffd8ffe000104a464946000101",
+      "size": 48213,
+      "cap": 5242880,
+      "sha256": "4862f447f2c7f272fa2f4aaf89dadb3b1ac09105bd5864f8d1a0c9452bb0a226",
+      "expected_sha256": "d9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa",
+      "error": "MEDIA_REFUSED"
+    }
+  ],
+  "media_settings": [
+    {
+      "name": "default",
+      "max_image_bytes": 5242880,
+      "valid": true
+    },
+    {
+      "name": "lowest",
+      "max_image_bytes": 1024,
+      "valid": true
+    },
+    {
+      "name": "highest",
+      "max_image_bytes": 16777216,
+      "valid": true
+    },
+    {
+      "name": "below",
+      "max_image_bytes": 1023,
+      "valid": false
+    },
+    {
+      "name": "above",
+      "max_image_bytes": 16777217,
+      "valid": false
     }
   ]
 }

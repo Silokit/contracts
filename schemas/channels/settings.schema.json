@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Channel settings",
-  "description": "A Silo's flood cap per sender (default 30 a minute, rule channels.flood-cap) and how long closed records are kept (default 90 days, D60 W9).",
-  "x-silokit-version": "0.1.0",
+  "description": "A Silo's flood cap per sender (default 30 a minute, rule channels.flood-cap), how long closed records are kept (default 90 days, D60 W9) and the largest image fetched (default 5 MiB, D67 I4, rule channels.media-sniff).",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "flood_cap_per_minute": {
@@ -14,6 +14,13 @@
       "type": "integer",
       "minimum": 1,
       "maximum": 3650
+    },
+    "max_image_bytes": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 16777216,
+      "default": 5242880,
+      "description": "Absent means the default, 5 MiB."
     },
     "reason": {
       "type": "string",

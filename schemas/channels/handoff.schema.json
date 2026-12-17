@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Inbound hand-off",
   "description": "What the application's inbound handler receives for one message (D60 W5): the content, the sender's phone in clear, and a channel assertion for module-auth. Never stored, logged or emitted.",
-  "x-silokit-version": "0.1.0",
+  "x-silokit-version": "0.2.0",
   "type": "object",
   "properties": {
     "inbound_id": {

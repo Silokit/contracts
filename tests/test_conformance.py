@@ -770,3 +770,51 @@ def test_phone_match_defaults_are_within_the_limits_schema():
         assert limits[k]["minimum"] <= v <= limits[k]["maximum"]
     assert set(PM["defaults"]) == set(R.PHONE_MATCH_LIMITS)
 
+
+
+# ---- images in over WhatsApp (D67) ----
+@pytest.mark.parametrize("c", V("channels")["media_fetches"], ids=name)
+def test_channels_media_fetch(c):
+    assert _outcome(c, lambda: R.media_fetch_allowed(c["caller_is_handler"], c["content_type"], c["status"], c["ref_present"])) == c.get("allowed")
+
+@pytest.mark.parametrize("c", V("channels")["media_hosts"], ids=name)
+def test_channels_media_host(c):
+    assert R.media_url_allowed(c["provider"], c["url"]) is c["allowed"]
+
+@pytest.mark.parametrize("c", V("channels")["media_redirects"], ids=name)
+def test_channels_media_redirects(c):
+    assert _outcome(c, lambda: R.media_redirects_allowed(c["provider"], c["chain"])) == c.get("allowed")
+
+@pytest.mark.parametrize("c", V("channels")["media_checks"], ids=name)
+def test_channels_media_check(c):
+    from conftest import validator
+    run = lambda: R.media_check(c["claimed"], bytes.fromhex(c["head_hex"]), c["size"], c["cap"], c["sha256"], c["expected_sha256"])
+    out = _outcome(c, run)
+    assert out == c.get("result")
+    if out:
+        assert validator(ROOT / "schemas/channels/inbound-media.schema.json").is_valid({"inbound_id": "inb_01JW0000000000000000000001", **out})
+
+@pytest.mark.parametrize("c", V("channels")["media_settings"], ids=name)
+def test_channels_media_setting(c):
+    from conftest import validator
+    if c["valid"]:
+        assert R.check_max_image_bytes(c["max_image_bytes"]) is True
+    else:
+        raises("VALIDATION_FAILED", lambda: R.check_max_image_bytes(c["max_image_bytes"]))
+    doc = {"flood_cap_per_minute": 30, "retention_days": 90, "max_image_bytes": c["max_image_bytes"], "reason": "r"}
+    assert validator(ROOT / "schemas/channels/settings.schema.json").is_valid(doc) == c["valid"]
+
+def test_channels_media_defaults():
+    from conftest import load as _load
+    prop = _load(ROOT / "schemas/channels/settings.schema.json")["properties"]["max_image_bytes"]
+    assert (prop["minimum"], prop["maximum"]) == R.MAX_IMAGE_BYTES_RANGE
+    assert prop["default"] == R.MAX_IMAGE_BYTES_DEFAULT
+    assert tuple(_load(ROOT / "schemas/channels/inbound-media.schema.json")["properties"]["content_type"]["enum"]) == R.IMAGE_TYPES
+
+def test_channels_media_reference_never_reaches_the_handoff():
+    """The sealed media part stays beside the content: the hand-off content never carries the provider's reference."""
+    for c in CH()["meta_payloads"] + CH()["twilio_posts"]:
+        for m in c.get("normalised", {}).get("messages", []):
+            assert ("media" in m) == (m["content"]["type"] == "image"), c["name"]
+            if "media" in m:
+                assert m["media"]["ref"] not in json.dumps(m["content"]), c["name"]

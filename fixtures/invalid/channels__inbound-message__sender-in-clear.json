@@ -13,5 +13,6 @@
   "received_at": "2026-12-16T08:00:01Z",
   "next_attempt_at": null,
   "closed_at": null,
-  "sender": "+27821234589"
+  "sender": "+27821234589",
+  "media_cleanup": "none"
 }

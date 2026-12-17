@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Inbound media",
+  "description": "What Channels::fetchMedia returns besides the stream (D67 I3): the sniffed type, the size read and the SHA-256 of the bytes as the provider served them, unchanged (I5). Never the provider's reference.",
+  "x-silokit-version": "0.2.0",
+  "type": "object",
+  "properties": {
+    "inbound_id": {
+      "$ref": "../common/id-inbound-message.schema.json"
+    },
+    "content_type": {
+      "type": "string",
+      "enum": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ]
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16777216
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "inbound_id",
+    "content_type",
+    "size",
+    "sha256"
+  ],
+  "additionalProperties": false
+}

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Images in over WhatsApp (D67, amendment v12.1.33; Rankini R5 K10).** `channels` 0.2.0: `inbound-type` and
+  `inbound-content` gain `image` (claimed type JPEG, PNG or WebP, size or null, caption or null; never the provider's
+  reference); new schema `inbound-media` (sniffed type, size, SHA-256); `settings.max_image_bytes` (1 KiB–16 MiB,
+  default 5 MiB); `inbound-message.media_cleanup` (`none`, `pending`, `done`; Twilio images only). Error codes
+  `MEDIA_UNAVAILABLE` (409) and `MEDIA_REFUSED` (422). Rule `channels.normalise` parses Meta's `image` and one Twilio
+  image; new rules `channels.media-fetch` (`media_fetch_allowed`, `media_url_allowed`, `media_redirects_allowed`) and
+  `channels.media-sniff` (`sniff_image`, `media_check`, `check_max_image_bytes`) with vectors. Policy `FETCH_MEDIA` on
+  `inbound_message`. `InboundMessageReceived.v1` carries `type: image` only.
+
 - **Phone match (D66, amendment v12.1.32; Rankini R5 K13).** `authentication` 0.4.0: schemas `phone-match-request`
   (E.164 phone, 1–1,000 distinct candidate PERSON ids, application purpose, optional asker) and `phone-match`
   (`matched_person_id` or null); rule `authentication.phone-match` (`check_phone_match`, `phone_match_limit`,

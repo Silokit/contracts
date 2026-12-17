@@ -1243,6 +1243,59 @@ fixtures:
   schema: schemas/channels/handoff.schema.json
   valid: false
   rule: 'D60 W5: every hand-off carries its assertion'
+- file: valid/channels__inbound-content__image-with-caption.json
+  schema: schemas/channels/inbound-content.schema.json
+  valid: true
+- file: valid/channels__inbound-content__image.json
+  schema: schemas/channels/inbound-content.schema.json
+  valid: true
+- file: invalid/channels__inbound-content__image-with-media-ref.json
+  schema: schemas/channels/inbound-content.schema.json
+  valid: false
+  rule: 'D67 I2: the provider''s media reference stays sealed'
+- file: invalid/channels__inbound-content__image-gif.json
+  schema: schemas/channels/inbound-content.schema.json
+  valid: false
+  rule: 'D67 I1: JPEG, PNG and WebP only'
+- file: invalid/channels__inbound-content__image-empty-caption.json
+  schema: schemas/channels/inbound-content.schema.json
+  valid: false
+  rule: 'D67 I2: no caption is null'
+- file: valid/channels__handoff__image.json
+  schema: schemas/channels/handoff.schema.json
+  valid: true
+- file: valid/channels__inbound-media__jpeg.json
+  schema: schemas/channels/inbound-media.schema.json
+  valid: true
+- file: invalid/channels__inbound-media__with-provider-url.json
+  schema: schemas/channels/inbound-media.schema.json
+  valid: false
+  rule: 'D67 I3: never the provider''s reference'
+- file: invalid/channels__inbound-media__over-the-largest-cap.json
+  schema: schemas/channels/inbound-media.schema.json
+  valid: false
+  rule: 'rule channels.media-sniff'
+- file: valid/channels__inbound-message__twilio-image-cleanup-pending.json
+  schema: schemas/channels/inbound-message.schema.json
+  valid: true
+- file: valid/channels__inbound-message__twilio-image-cleaned.json
+  schema: schemas/channels/inbound-message.schema.json
+  valid: true
+- file: invalid/channels__inbound-message__meta-image-cleanup.json
+  schema: schemas/channels/inbound-message.schema.json
+  valid: false
+  rule: 'D67 I7: Meta''s images expire; nothing to delete'
+- file: invalid/channels__inbound-message__text-cleanup.json
+  schema: schemas/channels/inbound-message.schema.json
+  valid: false
+  rule: 'D67 I7: only images have media'
+- file: valid/channels__settings__image-cap.json
+  schema: schemas/channels/settings.schema.json
+  valid: true
+- file: invalid/channels__settings__image-cap-too-small.json
+  schema: schemas/channels/settings.schema.json
+  valid: false
+  rule: 'rule channels.media-sniff'
 - file: valid/channels__settings__default.json
   schema: schemas/channels/settings.schema.json
   valid: true

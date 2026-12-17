@@ -12,5 +12,6 @@
   "provider_sent_at": "2026-12-16T08:00:00Z",
   "received_at": "2026-12-16T08:00:01Z",
   "next_attempt_at": null,
-  "closed_at": "2026-12-16T08:00:02Z"
+  "closed_at": "2026-12-16T08:00:02Z",
+  "media_cleanup": "none"
 }

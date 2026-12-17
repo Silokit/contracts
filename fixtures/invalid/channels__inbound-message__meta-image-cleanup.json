@@ -1,0 +1,17 @@
+{
+  "inbound_id": "inb_01JW0000000000000000000001",
+  "connection_id": "chn_01JW0000000000000000000001",
+  "silo_id": "SILO-RANKINI-PLATFORM",
+  "provider": "meta",
+  "provider_message_ref": "wamid.HBgLMjc4MjEyMzQ1ODkVAgASGBQzA1",
+  "sender_masked": "+27*******89",
+  "sender_fingerprint": "hmac-sha256:cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+  "type": "image",
+  "status": "handled",
+  "attempts": 1,
+  "provider_sent_at": "2026-12-16T08:00:00Z",
+  "received_at": "2026-12-16T08:00:01Z",
+  "next_attempt_at": null,
+  "closed_at": "2026-12-16T08:00:02Z",
+  "media_cleanup": "pending"
+}

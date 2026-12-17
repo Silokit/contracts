@@ -164,6 +164,18 @@
       "description": "Webhook could not be accepted. Deliberately gives no detail."
     },
     {
+      "code": "MEDIA_UNAVAILABLE",
+      "http_status": 409,
+      "retryable": false,
+      "description": "The message's media cannot be fetched: the message is not being handed on, it is closed and its reference erased, or the provider no longer has the media (D67)."
+    },
+    {
+      "code": "MEDIA_REFUSED",
+      "http_status": 422,
+      "retryable": false,
+      "description": "The provider's media failed SiloKit's checks: a host or redirect off the provider's list, too large, not the image type claimed, or a hash that does not match (D67)."
+    },
+    {
       "code": "STORAGE_UNAVAILABLE",
       "http_status": 503,
       "retryable": true,
