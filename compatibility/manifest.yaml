@@ -6,7 +6,7 @@ common:
   version: 1.0.0-rc.1
 domains:
   identity:
-    version: 1.0.0-rc.3
+    version: 1.0.0-rc.4
     foundation_v1_required: true
     implementing_gate: 1
     status: release_candidate
@@ -18,7 +18,7 @@ domains:
     status: release_candidate
     open_proposals: []
   module:
-    version: 1.0.0-rc.2
+    version: 1.0.0-rc.3
     foundation_v1_required: true
     implementing_gate: 1
     status: release_candidate

@@ -218,6 +218,12 @@
       "description": "The session would be below the assurance its audience and channel require (`auth.sessions`), e.g. `phishing_resistant` without a passkey (D65, rule authentication.session-assurance). Sign in again with the factor it needs."
     },
     {
+      "code": "ERASURE_UNAVAILABLE",
+      "http_status": 503,
+      "retryable": false,
+      "description": "An installed module declares personal data but registers no PersonEraser, so a PERSON's erasure could not be complete (D68, rule identity.erasure). Nothing was written."
+    },
+    {
       "code": "INTERNAL_ERROR",
       "http_status": 500,
       "retryable": false,

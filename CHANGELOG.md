@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Erasing a PERSON (D68, amendment v12.1.34; adoption track T1.5).** `identity` 1.0.0-rc.4: `erasure.tombstones`
+  (the Hub's and one per Silo, each with scope and `applied_at`); schemas `erasure-report` (counts per kind, never
+  personal data) and `person-legal-hold`; Hub events `PersonErasureOrdered` and `PersonErased`; error
+  `ERASURE_UNAVAILABLE` (503). `module` 1.0.0-rc.3: the manifest's `personal_data`. Rule `identity.erasure` gains
+  the order and apply steps, the guards and the overdue signal (`person_erasure_order`, `erasure_status`,
+  `erasure_overdue`) with vectors.
+
 - **Phone match (D66, amendment v12.1.32; Rankini R5 K13).** `authentication` 0.4.0: schemas `phone-match-request`
   (E.164 phone, 1–1,000 distinct candidate PERSON ids, application purpose, optional asker) and `phone-match`
   (`matched_person_id` or null); rule `authentication.phone-match` (`check_phone_match`, `phone_match_limit`,

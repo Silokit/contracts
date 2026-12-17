@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PERSON legal hold",
+  "description": "A legal hold on one PERSON (D68 E4): while unreleased, the PERSON's erasure is refused (guard no_legal_holds). Placed and released by the operator (Policy HOLD and RELEASE_HOLD on person, sensitive), audited in the Hub.",
+  "x-silokit-version": "1.0.0-rc.4",
+  "type": "object",
+  "properties": {
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "hold_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "placed_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "released_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "person_id",
+    "hold_ref",
+    "placed_at",
+    "released_at"
+  ],
+  "additionalProperties": false
+}

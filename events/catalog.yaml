@@ -131,6 +131,20 @@ events:
   schema: SiloDeletionOrdered.v1.schema.json
   name_origin: contract-author
   amendment: F5
+- type: PersonErasureOrdered
+  version: 1
+  domain: identity
+  scope: hub
+  schema: PersonErasureOrdered.v1.schema.json
+  name_origin: contract-author
+  amendment: D68
+- type: PersonErased
+  version: 1
+  domain: identity
+  scope: hub
+  schema: PersonErased.v1.schema.json
+  name_origin: contract-author
+  amendment: D68
 - type: MembershipRevoked
   version: 1
   domain: persona

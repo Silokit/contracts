@@ -2069,3 +2069,54 @@ def phone_match(phone, candidates, bindings, personas):
             return b["person_id"]
     return None
 
+
+
+# ---------------------------------------------------------------- identity.erasure (D68)
+
+ERASURE_GUARDS = ("person_not_erased", "no_unsettled_funds", "no_open_disputes", "no_legal_holds", "retention_plan")
+ERASURE_FUNDS = ("wallet_minor", "open_escrows", "unsettled_shares", "payouts_in_flight", "open_receivables")
+ERASURE_OVERDUE_SECONDS = 86400
+ERASURE_OVERDUE_SIGNAL = "identity.erasure_overdue"
+
+
+def persona_has_unsettled_funds(position):
+    """Rule identity.erasure, funds for one PERSONA in one Silo: a non-zero wallet balance, an escrow they are party to
+    that is not final, a split share to their payee account not settled, reversed or cancelled, a supplier payout or
+    withdrawal in flight, or a receivable they owe still open."""
+    return any(position[k] != 0 for k in ERASURE_FUNDS)
+
+
+def person_erasure_order(case):
+    """Rule identity.erasure, the order (D68 E1, E2, E4, E5). Refusals, in this order: ERASURE_UNAVAILABLE when an
+    installed module declares personal data and registers no eraser; FINANCIAL_ENFORCEMENT_UNAVAILABLE when a money
+    module is installed and no financial position answers; INVALID_TRANSITION naming the first failed guard of
+    ERASURE_GUARDS. Every PERSONA counts, whatever its status, and a Silo's own legal hold counts for the PERSON's
+    PERSONAs there. Otherwise the tombstones: the Hub's first, then one per Silo where the PERSON holds or held a
+    PERSONA, by Silo id, none applied."""
+    if any(m["personal_data"] and not m["eraser"] for m in case["modules"]):
+        return {"error": "ERASURE_UNAVAILABLE", "guard": None}
+    if case["money_module_installed"] and not case["financial_position"]:
+        return {"error": "FINANCIAL_ENFORCEMENT_UNAVAILABLE", "guard": None}
+    silos = [s for s in case["silos"] if s["personas"]]
+    personas = [p for s in silos for p in s["personas"]]
+    checks = {
+        "person_not_erased": case["person_status"] != "erased",
+        "no_unsettled_funds": not any(persona_has_unsettled_funds(p["position"]) for p in personas),
+        "no_open_disputes": not any(p["open_disputes"] > 0 for p in personas),
+        "no_legal_holds": not any(h["released_at"] is None for h in case["person_holds"]) and not any(s["legal_hold"] for s in silos),
+        "retention_plan": case["retention_plan_ref"].strip() != "",
+    }
+    for guard in ERASURE_GUARDS:
+        if not checks[guard]:
+            return {"error": "INVALID_TRANSITION", "guard": guard}
+    return {"tombstones": [{"scope": "hub", "silo_id": None}] + [{"scope": "silo", "silo_id": s} for s in sorted({s["silo_id"] for s in silos})]}
+
+
+def erasure_status(tombstones):
+    """Rule identity.erasure, the status: `applied` once every tombstone is applied, else `ordered`."""
+    return "applied" if all(t["applied_at"] is not None for t in tombstones) else "ordered"
+
+
+def erasure_overdue(ordered_at_epoch, now_epoch, status):
+    """Rule identity.erasure: an erasure still `ordered` 24 hours after its order signals ERASURE_OVERDUE_SIGNAL."""
+    return status == "ordered" and now_epoch - ordered_at_epoch >= ERASURE_OVERDUE_SECONDS

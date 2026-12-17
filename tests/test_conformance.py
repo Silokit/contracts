@@ -770,3 +770,38 @@ def test_phone_match_defaults_are_within_the_limits_schema():
         assert limits[k]["minimum"] <= v <= limits[k]["maximum"]
     assert set(PM["defaults"]) == set(R.PHONE_MATCH_LIMITS)
 
+
+
+# ---------------------------------------------------------------- identity.erasure (D68)
+IV = V("identity")
+
+@pytest.mark.parametrize("c", IV["erasure_orders"], ids=name)
+def test_person_erasure_order(c):
+    assert R.person_erasure_order(c) == c["result"]
+    if "tombstones" in c["result"]:
+        from conftest import validator
+        tombstones = [dict(t, tombstone_id="tmb_01JFVR8Z" + "0" * 13 + "%04dE" % i, applied_at=None) for i, t in enumerate(c["result"]["tombstones"])]
+        doc = {"person_id": "per_01JFVR8Z00000000000000001E", "status": "ordered", "tombstone_ids": [t["tombstone_id"] for t in tombstones],
+               "tombstones": tombstones, "retention_plan_ref": c["retention_plan_ref"], "ordered_at": "2026-12-17T10:00:00Z", "applied_at": None}
+        assert validator(ROOT / "schemas/identity/erasure.schema.json").is_valid(doc)
+
+@pytest.mark.parametrize("c", IV["erasure_statuses"], ids=name)
+def test_erasure_status(c):
+    assert R.erasure_status(c["tombstones"]) == c["result"]
+
+@pytest.mark.parametrize("c", IV["erasure_overdue"], ids=name)
+def test_erasure_overdue(c):
+    assert R.erasure_overdue(c["ordered_at"], c["now"], c["status"]) == c["result"]
+
+def test_every_erasure_guard_and_funds_case_has_a_vector():
+    refused = {c["result"].get("guard") for c in IV["erasure_orders"]}
+    assert set(R.ERASURE_GUARDS) <= refused
+    funds = {k for c in IV["erasure_orders"] if c["result"].get("guard") == "no_unsettled_funds"
+             for s in c["silos"] for p in s["personas"] for k, v in p["position"].items() if v}
+    assert funds == set(R.ERASURE_FUNDS)
+
+def test_erasure_events_and_error():
+    catalog = {e["type"]: e for e in load(ROOT / "events/catalog.yaml")["events"]}
+    for event in ("PersonErasureOrdered", "PersonErased"):
+        assert catalog[event]["scope"] == "hub" and catalog[event]["domain"] == "identity"
+    assert "ERASURE_UNAVAILABLE" in load(ROOT / "schemas/common/error-code.schema.json")["enum"]

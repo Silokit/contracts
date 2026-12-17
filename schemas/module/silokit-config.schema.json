@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "silokit.yaml application configuration",
   "description": "real_money cannot be switched on by application configuration. Enablement is a separate signed record (security/real-money-enablement).",
-  "x-silokit-version": "1.0.0-rc.2",
+  "x-silokit-version": "1.0.0-rc.3",
   "x-silokit-proposals": [
     "F6"
   ],
