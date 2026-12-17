@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Finish a passkey assertion",
   "description": "The browser's answer to the assertion options. Valid, it gives a passkey grant for the purpose and binding the ceremony began with.",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "challenge_id": {

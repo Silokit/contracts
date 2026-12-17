@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Passkey",
   "description": "A PERSON's passkey (D65 Q1). The credential id, public key, counter and user handle are never in an answer.",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "passkey_id": {

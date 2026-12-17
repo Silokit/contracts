@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phone match",
+  "description": "The candidate whose active binding is the phone and who holds a PERSONA in the caller's Silo, or null (D66).",
+  "x-silokit-version": "0.4.0",
+  "type": "object",
+  "properties": {
+    "matched_person_id": {
+      "oneOf": [
+        {
+          "$ref": "../common/id-person.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "matched_person_id"
+  ],
+  "additionalProperties": false
+}

@@ -1355,3 +1355,17 @@ fixtures:
   schema: schemas/common/security-context.schema.json
   valid: false
   rule: 'policy.initiated-via: direct or assistant only'
+- file: valid/authentication__phone-match-request__marshal-check.json
+  schema: schemas/authentication/phone-match-request.schema.json
+  valid: true
+- file: invalid/authentication__phone-match-request__builtin-purpose.json
+  schema: schemas/authentication/phone-match-request.schema.json
+  valid: false
+  rule: 'an application purpose only (rule authentication.phone-match)'
+- file: valid/authentication__phone-match__none.json
+  schema: schemas/authentication/phone-match.schema.json
+  valid: true
+- file: invalid/authentication__phone-match__phone-returned.json
+  schema: schemas/authentication/phone-match.schema.json
+  valid: false
+  rule: 'the phone is never returned (D66)'

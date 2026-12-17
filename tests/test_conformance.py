@@ -736,3 +736,37 @@ def test_payout_platform_funds(c):
         raises(c["error"], run)
     else:
         assert run() is True
+
+
+# ---- phone match (D66) ----
+PM = AV["phone_matches"]
+
+@pytest.mark.parametrize("c", PM["requests"], ids=name)
+def test_phone_match_request(c):
+    from conftest import validator
+    schema = validator(ROOT / "schemas/authentication/phone-match-request.schema.json")
+    if c["valid"]:
+        R.check_phone_match(c["request"])
+    else:
+        raises("VALIDATION_FAILED", lambda: R.check_phone_match(c["request"]))
+    assert schema.is_valid(c["request"]) == c["valid"]
+
+@pytest.mark.parametrize("c", PM["limits"], ids=name)
+def test_phone_match_limit(c):
+    assert R.phone_match_limit(c["counts"], PM["defaults"], c["has_asker"]) == c["result"]
+
+@pytest.mark.parametrize("c", PM["answers"], ids=name)
+def test_phone_match_answer(c):
+    from conftest import validator
+    out = R.phone_match(c["phone"], c["candidates"], PM["bindings"], PM["personas"])
+    assert out == c["result"]
+    assert validator(ROOT / "schemas/authentication/phone-match.schema.json").is_valid({"matched_person_id": out})
+
+def test_phone_match_defaults_are_within_the_limits_schema():
+    from conftest import validator
+    from conftest import load as _load
+    limits = _load(ROOT / "schemas/authentication/limits.schema.json")["properties"]
+    for k, v in PM["defaults"].items():
+        assert limits[k]["minimum"] <= v <= limits[k]["maximum"]
+    assert set(PM["defaults"]) == set(R.PHONE_MATCH_LIMITS)
+

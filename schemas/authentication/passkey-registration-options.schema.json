@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Passkey registration options",
   "description": "WebAuthn L3 PublicKeyCredentialCreationOptionsJSON for `navigator.credentials.create()` (D65 Q2): user verification required, attestation none, 5 minutes. The user id is the PERSON's random handle; the names are the masked phone.",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "challenge_id": {

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Passkey ceremony identifier",
   "description": "One registration or assertion ceremony: prefix \"pkc_\" followed by a ULID. Its 32-byte challenge is stored hashed and used once.",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "type": "string",
   "pattern": "^pkc_[0-9A-HJKMNP-TV-Z]{26}$"
 }

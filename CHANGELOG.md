@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Phone match (D66, amendment v12.1.32; Rankini R5 K13).** `authentication` 0.4.0: schemas `phone-match-request`
+  (E.164 phone, 1–1,000 distinct candidate PERSON ids, application purpose, optional asker) and `phone-match`
+  (`matched_person_id` or null); rule `authentication.phone-match` (`check_phone_match`, `phone_match_limit`,
+  `phone_match`) with vectors; `auth.limits` gains `phone_match_per_asker_hour` (20), `phone_match_per_phone_hour`
+  (30) and `phone_match_per_silo_hour` (2,000), hourly windows in `LIMIT_WINDOWS`. Policy `MATCH_PHONE` on `auth_phone`.
+
 - **Passkeys (D65, amendment v12.1.28; Rankini G17).** `authentication` 0.3.0: assurance `phishing_resistant`; session
   method `code_and_passkey` with its `passkey_id` (the schema ties method to assurance); `session-request.passkey_grant`;
   `session-lifetime.assurance`; new schemas `passkey`, `passkey-id`, `passkey-status`, `passkey-challenge-id`,

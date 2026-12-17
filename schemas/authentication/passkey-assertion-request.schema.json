@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Begin a passkey assertion",
   "description": "Whose passkeys, and what the grant will be for. `sign_in`: the PERSON behind an unconsumed `sign_in` code grant, bound `{action: auth.sign_in, channel, audience}`. `step_up`: the PERSON of an active session, bound `{action: auth.passkey.register | auth.passkey.revoke, session_id[, resource_ref]}`.",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "purpose": {

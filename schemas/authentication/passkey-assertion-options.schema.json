@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Passkey assertion options",
   "description": "WebAuthn L3 PublicKeyCredentialRequestOptionsJSON for `navigator.credentials.get()`: the PERSON's active passkeys, user verification required, 5 minutes.",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "challenge_id": {

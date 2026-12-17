@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Issue limits",
-  "description": "Challenges admitted per window (rule authentication.challenge-limits). Settings `auth.limits.<name>`.",
-  "x-silokit-version": "0.3.0",
+  "description": "Challenges admitted per window (rule authentication.challenge-limits) and phone matches per hour (rule authentication.phone-match, D66). Settings `auth.limits.<name>`.",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "per_target_hour": {
@@ -34,6 +34,21 @@
       "type": "integer",
       "minimum": 1,
       "maximum": 20
+    },
+    "phone_match_per_asker_hour": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "phone_match_per_phone_hour": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "phone_match_per_silo_hour": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 100000
     }
   },
   "required": [
@@ -42,7 +57,10 @@
     "per_ip_minute",
     "per_scope_minute",
     "global_minute",
-    "persons_per_device"
+    "persons_per_device",
+    "phone_match_per_asker_hour",
+    "phone_match_per_phone_hour",
+    "phone_match_per_silo_hour"
   ],
   "additionalProperties": false
 }

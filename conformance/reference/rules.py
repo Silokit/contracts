@@ -1248,7 +1248,8 @@ AUTH_ACTIONS = {"auth.sign_in": ("sign_in",), "auth.recovery_email.set": ("recov
                 "auth.recovery.complete": ("recovery",), "auth.passkey.register": ("step_up",),
                 "auth.passkey.revoke": ("step_up",)}
 LIMIT_WINDOWS = {"per_target_hour": 3600, "per_target_day": 86400, "per_ip_minute": 60, "per_scope_minute": 60,
-                 "global_minute": 60}
+                 "global_minute": 60, "phone_match_per_asker_hour": 3600, "phone_match_per_phone_hour": 3600,
+                 "phone_match_per_silo_hour": 3600}
 CODE_POLICY_BOUNDS = {"code_length": (4, 10), "code_ttl_seconds": (60, 600), "max_attempts": (1, 5),
                       "failed_block_seconds": (60, 86400), "lock_after_failed_challenges": (1, 20),
                       "lock_window_seconds": (60, 86400), "lock_seconds": (60, 86400), "grant_ttl_seconds": (30, 600),
@@ -2014,3 +2015,57 @@ def check_passkey_config(config, test_mode=False):
         if host != rp_id and not host.endswith("." + rp_id):
             raise RuleViolation("VALIDATION_FAILED")
     return {"rp_id": rp_id, "rp_name": name, "origins": list(origins), "enrollment_ttl": ttl}
+
+
+# ---- Phone match (D66, amendment v12.1.32) ----
+
+PHONE_MATCH_LIMITS = ("phone_match_per_asker_hour", "phone_match_per_phone_hour", "phone_match_per_silo_hour")
+PHONE_MATCH_MAX_CANDIDATES = 1000
+PHONE_MATCH_RETENTION_SECONDS = 172800
+PHONE_MATCH_SIGNAL = "auth.phone_match_burst"
+_PERSON_ID = re.compile(r"^per_[0-9A-HJKMNP-TV-Z]{26}$")
+_APP_PURPOSE = re.compile(r"^[a-z][a-z0-9_]{0,31}:[a-z][a-z0-9_]{0,47}$")
+
+
+def check_phone_match(request):
+    """Rule authentication.phone-match, the request: an E.164 phone, 1-1,000 distinct PERSON ids (the candidates), an
+    application purpose `<application>:<name>`, and optionally the asking PERSON."""
+    if not isinstance(request, dict) or set(request) - {"phone", "candidates", "purpose", "asker_person_id"} \
+            or not {"phone", "candidates", "purpose"} <= set(request):
+        raise RuleViolation("VALIDATION_FAILED")
+    phone, candidates, purpose = request["phone"], request["candidates"], request["purpose"]
+    if not isinstance(phone, str) or not E164.match(phone):
+        raise RuleViolation("VALIDATION_FAILED")
+    if not isinstance(candidates, list) or not 1 <= len(candidates) <= PHONE_MATCH_MAX_CANDIDATES \
+            or not all(isinstance(c, str) and _PERSON_ID.match(c) for c in candidates) or len(set(candidates)) != len(candidates):
+        raise RuleViolation("VALIDATION_FAILED")
+    if not isinstance(purpose, str) or not _APP_PURPOSE.match(purpose):
+        raise RuleViolation("VALIDATION_FAILED")
+    asker = request.get("asker_person_id")
+    if asker is not None and (not isinstance(asker, str) or not _PERSON_ID.match(asker)):
+        raise RuleViolation("VALIDATION_FAILED")
+    return {"phone": phone, "candidates": list(candidates), "purpose": purpose, "asker_person_id": asker}
+
+
+def phone_match_limit(counts, limits, has_asker):
+    """Rule authentication.phone-match, the limits: the first limit already reached by the matches admitted in the
+    last hour (per asker when one is named, per phone fingerprint in the Silo, per Silo), or None. Any is RATE_LIMITED;
+    the Silo's also signals `auth.phone_match_burst`. A refused match is not counted."""
+    for name, key in (("phone_match_per_asker_hour", "asker"), ("phone_match_per_phone_hour", "phone"),
+                      ("phone_match_per_silo_hour", "silo")):
+        if key == "asker" and not has_asker:
+            continue
+        if counts[key] >= limits[name]:
+            return name
+    return None
+
+
+def phone_match(phone, candidates, bindings, personas):
+    """Rule authentication.phone-match, the answer: the candidate whose *active* binding is this phone and who holds
+    a PERSONA (not erased) in the caller's Silo, else None. A phone bound to anyone else, pending, retired or unknown
+    gives None alike."""
+    for b in bindings:
+        if b["status"] == "active" and b["phone"] == phone and b["person_id"] in candidates and b["person_id"] in personas:
+            return b["person_id"]
+    return None
+

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Finish a passkey registration",
   "description": "The browser's answer to the registration options, for the session that asked. The first passkey brings an `enrollment` grant; a further one a `passkey_grant` bound `{action: auth.passkey.register, session_id}` (rule authentication.passkey-enrollment).",
-  "x-silokit-version": "0.3.0",
+  "x-silokit-version": "0.4.0",
   "type": "object",
   "properties": {
     "challenge_id": {
