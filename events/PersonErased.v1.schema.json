@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PersonErased v1 data",
+  "x-silokit-version": "0.1.0",
+  "x-silokit-origin": "contract-author",
+  "x-silokit-amendments": [
+    "D68"
+  ],
+  "type": "object",
+  "properties": {
+    "person_id": {
+      "$ref": "../schemas/common/id-person.schema.json"
+    },
+    "applied_at": {
+      "$ref": "../schemas/common/timestamp.schema.json"
+    }
+  },
+  "required": [
+    "person_id",
+    "applied_at"
+  ],
+  "additionalProperties": false
+}

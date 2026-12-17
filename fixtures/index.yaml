@@ -440,6 +440,16 @@ fixtures:
   schema: schemas/identity/erasure-request.schema.json
   valid: false
   rule: erasure needs a retention plan
+- file: valid/identity__erasure-report__auth.json
+  schema: schemas/identity/erasure-report.schema.json
+  valid: true
+- file: invalid/identity__erasure-report__personal-data.json
+  schema: schemas/identity/erasure-report.schema.json
+  valid: false
+  rule: an erasure report carries counts, never personal data
+- file: valid/identity__person-legal-hold__open.json
+  schema: schemas/identity/person-legal-hold.schema.json
+  valid: true
 - file: valid/payment__provider-adapter-declaration__paystack-test.json
   schema: schemas/payment/provider-adapter-declaration.schema.json
   valid: true

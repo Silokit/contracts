@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "PERSON erasure",
-  "description": "The tombstones an erasure ordered, one per Silo where the PERSON held a PERSONA, plus the Hub. The erasure is applied when every tombstone is applied.",
-  "x-silokit-version": "1.0.0-rc.3",
+  "description": "The tombstones an erasure ordered: one in the Hub and one per Silo where the PERSON holds or held a PERSONA (rule identity.erasure, D68). The PERSON is erased and its PERSONAs revoked at order; the erasure is applied when every tombstone is applied. One erasure per PERSON.",
+  "x-silokit-version": "1.0.0-rc.4",
   "type": "object",
   "properties": {
     "person_id": {
@@ -37,6 +37,73 @@
           "type": "null"
         }
       ]
+    },
+    "tombstones": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "tombstone_id": {
+            "$ref": "../common/id-tombstone.schema.json"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "hub",
+              "silo"
+            ]
+          },
+          "silo_id": {
+            "anyOf": [
+              {
+                "$ref": "../common/id-silo.schema.json"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "applied_at": {
+            "anyOf": [
+              {
+                "$ref": "../common/timestamp.schema.json"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "tombstone_id",
+          "scope",
+          "silo_id",
+          "applied_at"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "scope": {
+              "const": "hub"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "silo_id": {
+              "type": "null"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "silo_id": {
+              "$ref": "../common/id-silo.schema.json"
+            }
+          }
+        }
+      }
     }
   },
   "required": [
@@ -45,7 +112,8 @@
     "tombstone_ids",
     "retention_plan_ref",
     "ordered_at",
-    "applied_at"
+    "applied_at",
+    "tombstones"
   ],
   "additionalProperties": false
 }

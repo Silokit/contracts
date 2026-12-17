@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Module manifest",
-  "x-silokit-version": "1.0.0-rc.2",
+  "x-silokit-version": "1.0.0-rc.3",
   "type": "object",
   "properties": {
     "name": {
@@ -144,6 +144,10 @@
         "in_process_trusted",
         "separate_process"
       ]
+    },
+    "personal_data": {
+      "type": "boolean",
+      "description": "The module keeps personal data and registers a PersonEraser (D68 E2). An installed module declaring true without an eraser makes PERSON erasure refuse with ERASURE_UNAVAILABLE. Absent means false."
     }
   },
   "required": [

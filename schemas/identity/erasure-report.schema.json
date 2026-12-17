@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PERSON erasure report",
+  "description": "What one eraser did for one tombstone (D68 E2). Counts only, never personal data; recorded in the audit record of the tombstone's application.",
+  "x-silokit-version": "1.0.0-rc.4",
+  "type": "object",
+  "properties": {
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "tombstone_id": {
+      "$ref": "../common/id-tombstone.schema.json"
+    },
+    "eraser": {
+      "type": "string",
+      "pattern": "^(module:[a-z][a-z0-9-]{0,63}|app:[a-z][a-z0-9_]{0,31})$"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "hub",
+        "silo"
+      ]
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "erased": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "de_identified": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "retained": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "kind",
+          "erased",
+          "de_identified",
+          "retained"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "person_id",
+    "tombstone_id",
+    "eraser",
+    "scope",
+    "records"
+  ],
+  "additionalProperties": false
+}
