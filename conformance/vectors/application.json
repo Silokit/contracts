@@ -1,5 +1,5 @@
 {
-  "description": "Rules application.* (D53, amendment v12.1.20): application ids, the application rules on a migration's text (beyond Core's additive rules), the tables check after a migration, and application events. Reasons are `reason:object`, sorted; an empty list conforms.",
+  "description": "Rules application.* (D53, amendment v12.1.20): application ids, the application rules on a migration's text (beyond Core's additive rules), the tables check after a migration, and application events. Reasons are `reason:object`, sorted; an empty list conforms. `keep_changes` and `expiry_deletes`: rule application.append-only's expiry (D70, amendment v12.1.35); periods in seconds.",
   "ids": [
     {
       "name": "plain",
@@ -214,6 +214,20 @@
       "id": "silokit",
       "sql": "CREATE TABLE silokit_x (silo_id text);",
       "error": "VALIDATION_FAILED"
+    },
+    {
+      "name": "expiring append-only own table",
+      "id": "rankini",
+      "sql": "SELECT silokit_append_only('rankini_api_audit_logs');\nSELECT silokit_append_only_expires('rankini_api_audit_logs', 'at', interval '90 days');",
+      "violations": []
+    },
+    {
+      "name": "expiring another's table",
+      "id": "rankini",
+      "sql": "SELECT silokit_append_only_expires('silokit_audit_records', 'at', interval '90 days');",
+      "violations": [
+        "outside:silokit_audit_records"
+      ]
     }
   ],
   "tables": [
@@ -315,6 +329,100 @@
       "event_type": "order.handed_over",
       "producer": "app:rankini",
       "valid": false
+    }
+  ],
+  "keep_changes": [
+    {
+      "name": "first mark, 90 days",
+      "old": null,
+      "new": 7776000,
+      "valid": true
+    },
+    {
+      "name": "exactly 7 days",
+      "old": null,
+      "new": 604800,
+      "valid": true
+    },
+    {
+      "name": "under 7 days",
+      "old": null,
+      "new": 604799,
+      "valid": false
+    },
+    {
+      "name": "lengthened",
+      "old": 7776000,
+      "new": 15552000,
+      "valid": true
+    },
+    {
+      "name": "the same again",
+      "old": 7776000,
+      "new": 7776000,
+      "valid": true
+    },
+    {
+      "name": "shortened",
+      "old": 7776000,
+      "new": 2592000,
+      "valid": false
+    }
+  ],
+  "expiry_deletes": [
+    {
+      "name": "old row, marked, Core expiring it",
+      "marked": true,
+      "expiring": "rankini_api_audit_logs",
+      "table": "rankini_api_audit_logs",
+      "row_age": 7862400,
+      "keep": 7776000,
+      "allowed": true
+    },
+    {
+      "name": "row exactly at the period",
+      "marked": true,
+      "expiring": "rankini_api_audit_logs",
+      "table": "rankini_api_audit_logs",
+      "row_age": 7776000,
+      "keep": 7776000,
+      "allowed": false
+    },
+    {
+      "name": "young row",
+      "marked": true,
+      "expiring": "rankini_api_audit_logs",
+      "table": "rankini_api_audit_logs",
+      "row_age": 86400,
+      "keep": 7776000,
+      "allowed": false
+    },
+    {
+      "name": "not Core's expiry",
+      "marked": true,
+      "expiring": null,
+      "table": "rankini_api_audit_logs",
+      "row_age": 31536000,
+      "keep": 7776000,
+      "allowed": false
+    },
+    {
+      "name": "Core expiring another table",
+      "marked": true,
+      "expiring": "rankini_other",
+      "table": "rankini_api_audit_logs",
+      "row_age": 31536000,
+      "keep": 7776000,
+      "allowed": false
+    },
+    {
+      "name": "table not marked",
+      "marked": false,
+      "expiring": "rankini_order_events",
+      "table": "rankini_order_events",
+      "row_age": 31536000,
+      "keep": null,
+      "allowed": false
     }
   ]
 }

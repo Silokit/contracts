@@ -108,7 +108,7 @@ databases, beside SiloKit's, in the same transactions (spec 3.2).
    - They are add-only, as every SiloKit migration is.
    - Every object they create starts with `<id>_`.
    - They name nothing outside that prefix, other than `silokit_current_silo()`, `silokit_protect_table()`
-     and `silokit_append_only()` on the application's own tables.
+     `silokit_append_only()` and `silokit_append_only_expires()` (D70) on the application's own tables.
    - They never set the Silo, grant or revoke, or create schemas, extensions or roles.
    - Every table they leave has `silo_id` and Core's forced Silo isolation (`silokit_protect_table`).
    There are no application migrations in the Hub; data that spans Silos goes in a `platform` Silo.
@@ -119,7 +119,10 @@ databases, beside SiloKit's, in the same transactions (spec 3.2).
    - Policy is read in the transaction;
    - audit records and outbox events commit or roll back with the rows.
 4. **Append-only.** A table that must never change after insert calls `silokit_append_only()`, which refuses
-   UPDATE, DELETE and TRUNCATE whatever the grants (rule application.append-only).
+   UPDATE, DELETE and TRUNCATE whatever the grants (rule application.append-only). An operational log can
+   also call `silokit_append_only_expires(table, at_column, keep)` (D70): rows older than `keep` (at least 7
+   days, never shortened) may then be deleted, but only by Core's `AppendOnlyExpiry`. That port checks Policy
+   `EXPIRE` and the Silo's legal holds first, and audits the count. Evidence tables are never marked.
 5. **Policy and audit.** The application authorizes its operations through the unit of work, on resource
    types that start with `<id>_`, and records audit for them itself. Core does not audit application SQL.
 6. **Events.** The application's events go through the transaction's outbox with `producer: app:<id>` and

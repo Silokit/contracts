@@ -676,6 +676,18 @@ def test_application_events(c):
     run = lambda: R.check_application_event(c["id"], c["event_type"], c["producer"], CATALOG_TYPES)
     run() if c["valid"] else raises("VALIDATION_FAILED", run)
 
+@pytest.mark.parametrize("c", APV["keep_changes"], ids=name)
+def test_append_only_keep_change(c):
+    run = lambda: R.append_only_keep_change(c["old"], c["new"])
+    if c["valid"]:
+        assert run() == c["new"]
+    else:
+        raises("VALIDATION_FAILED", run)
+
+@pytest.mark.parametrize("c", APV["expiry_deletes"], ids=name)
+def test_append_only_delete_allowed(c):
+    assert R.append_only_delete_allowed(c["marked"], c["expiring"], c["table"], c["row_age"], c["keep"]) is c["allowed"]
+
 def test_reserved_application_ids_cover_every_module_with_tables():
     # A module's table prefix can never be an application's: every Silo or Hub migration's tables start with a reserved name.
     import pathlib

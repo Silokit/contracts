@@ -1634,7 +1634,8 @@ RESERVED_APPLICATION_IDS = frozenset([
     "platform", "security", "storage", "workflow",
 ])
 # Core functions an application migration may call; their table argument must still be its own.
-APPLICATION_CORE_FUNCTIONS = frozenset(["silokit_current_silo", "silokit_protect_table", "silokit_append_only"])
+APPLICATION_CORE_FUNCTIONS = frozenset(["silokit_current_silo", "silokit_protect_table", "silokit_append_only",
+                                        "silokit_append_only_expires"])
 
 _APP_NAME = r'((?:"[^"]+"|[A-Za-z_][\w$]*)(?:\.(?:"[^"]+"|[A-Za-z_][\w$]*))*)'
 _APP_CREATE = re.compile(r"\bCREATE\s+(?:OR\s+REPLACE\s+)?(?:UNIQUE\s+)?(?:TEMP(?:ORARY)?\s+)?"
@@ -1646,7 +1647,7 @@ _APP_REFERENCE = re.compile(r"(?=\b(ALTER\s+(?:TABLE|SEQUENCE|TYPE|FUNCTION|INDE
 _APP_KEYWORDS = {"DELETE", "UPDATE", "INSERT", "CONFLICT", "COMMIT", "TABLE", "ONLY", "EACH", "LATERAL", "SELECT", "ROW", "STATEMENT",
                  "CASCADE", "SET", "TRUNCATE", "IF", "COLUMN", "SEQUENCE", "TYPE", "FUNCTION", "ALL", "NOT", "ON", "NULL", "RESTRICT",
                  "NO", "ACTION", "DEFAULT", "VALUES", "SCHEMA", "INDEX", "VIEW"}
-_APP_CORE_CALL = re.compile(r"\b(silokit_protect_table|silokit_append_only)\s*\(\s*'([^']*)'", re.I)
+_APP_CORE_CALL = re.compile(r"\b(silokit_protect_table|silokit_append_only_expires|silokit_append_only)\s*\(\s*'([^']*)'", re.I)
 _APP_GRANT = re.compile(r"^\s*(GRANT|REVOKE)\b", re.I | re.M)
 _APP_SILOKIT_CALL = re.compile(r"\b(silokit_\w+)\s*\(", re.I)
 _APP_SILO_SETTING = re.compile(r"\bset_config\s*\(\s*'silokit\.|\bSET\s+(?:LOCAL\s+|SESSION\s+)?silokit\.|\bRESET\s+silokit\.", re.I)
@@ -1701,6 +1702,27 @@ def application_statement_violations(app_id, sql):
     if _APP_GRANT.search(text):
         found.add("grant")
     return sorted(found)
+
+
+# Rule application.append-only, expiry (D70, amendment v12.1.35).
+APPEND_ONLY_MIN_KEEP = 7 * 86400
+
+
+def append_only_keep_change(old_keep, new_keep):
+    """`silokit_append_only_expires` on a table: `keep` (seconds) is at least 7 days, and a table already marked
+    may only lengthen it (`old_keep` None when not yet marked). Returns the period kept; else VALIDATION_FAILED."""
+    if not isinstance(new_keep, int) or isinstance(new_keep, bool) or new_keep < APPEND_ONLY_MIN_KEEP:
+        raise RuleViolation("VALIDATION_FAILED")
+    if old_keep is not None and new_keep < old_keep:
+        raise RuleViolation("VALIDATION_FAILED")
+    return new_keep
+
+
+def append_only_delete_allowed(table_marked, expiring_table, table, row_age, keep):
+    """The append-only guard on DELETE: only a row of a marked table, while Core's `AppendOnlyExpiry` has set
+    `silokit.expiring` to that table for the transaction, and older than `keep` seconds. UPDATE and TRUNCATE
+    are always refused."""
+    return bool(table_marked) and expiring_table == table and keep is not None and row_age > keep
 
 
 def application_table_violations(app_id, tables):
