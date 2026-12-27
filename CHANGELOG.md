@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Phones erased last (D68, settled while building).** Amendment v12.1.34 §5: at the Hub step module-auth
+  retires a PERSON's phone bindings and keeps them, with the recovery email, until a final Hub step (eraser scope
+  `hub_final`) that runs once every tombstone is applied. Silo erasers are given the PERSON's addresses so that they
+  can match data kept only by fingerprint. No schema changes.
+
 - **Images in over WhatsApp (D67, amendment v12.1.33; Rankini R5 K10).** `channels` 0.2.0: `inbound-type` and
   `inbound-content` gain `image` (claimed type JPEG, PNG or WebP, size or null, caption or null; never the provider's
   reference); new schema `inbound-media` (sniffed type, size, SHA-256); `settings.max_image_bytes` (1 KiB–16 MiB,
