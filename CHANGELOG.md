@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Append-only tables whose old rows expire (D70, amendment v12.1.35; PROPOSED; Rankini R13 V4).** An application
+  table that is `silokit_append_only` can be marked to expire rows older than a fixed period (at least 7 days, never
+  shortened). Only Core's `AppendOnlyExpiry` deletes them, behind Policy `EXPIRE`, a Silo legal-hold check and an
+  audit record. SiloKit's own append-only records are unchanged. Nothing is built until the BDFL decides.
+
 - **Phones erased last (D68, settled while building).** Amendment v12.1.34 §5: at the Hub step module-auth
   retires a PERSON's phone bindings and keeps them, with the recovery email, until a final Hub step (eraser scope
   `hub_final`) that runs once every tombstone is applied. Silo erasers are given the PERSON's addresses so that they
