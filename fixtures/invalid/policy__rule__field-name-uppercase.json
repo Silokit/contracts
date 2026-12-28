@@ -1,0 +1,16 @@
+{
+  "rule_id": "bad-field",
+  "effect": "ALLOW",
+  "roles": [
+    "app"
+  ],
+  "actions": [
+    "READ"
+  ],
+  "resource_types": [
+    "parcel"
+  ],
+  "fields": [
+    "Contents"
+  ]
+}

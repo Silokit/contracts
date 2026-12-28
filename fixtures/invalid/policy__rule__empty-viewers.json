@@ -1,0 +1,14 @@
+{
+  "rule_id": "bad-viewers",
+  "effect": "ALLOW",
+  "roles": [
+    "app"
+  ],
+  "actions": [
+    "READ"
+  ],
+  "resource_types": [
+    "parcel"
+  ],
+  "viewers": []
+}

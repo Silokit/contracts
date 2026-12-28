@@ -80,6 +80,201 @@
           "value": "assistant"
         }
       ]
+    },
+    {
+      "rule_id": "p1",
+      "effect": "ALLOW",
+      "actions": [
+        "READ"
+      ],
+      "roles": [
+        "app"
+      ],
+      "resource_types": [
+        "parcel"
+      ]
+    },
+    {
+      "rule_id": "p2",
+      "effect": "ALLOW",
+      "actions": [
+        "READ"
+      ],
+      "viewers": [
+        "sender",
+        "payer"
+      ],
+      "fields": [
+        "label",
+        "contents",
+        "value",
+        "receiver_name"
+      ],
+      "roles": [
+        "app"
+      ],
+      "resource_types": [
+        "parcel"
+      ]
+    },
+    {
+      "rule_id": "p3",
+      "effect": "ALLOW",
+      "actions": [
+        "READ"
+      ],
+      "viewers": [
+        "runner"
+      ],
+      "fields": [
+        "label",
+        "receiver_name"
+      ],
+      "roles": [
+        "app"
+      ],
+      "resource_types": [
+        "parcel"
+      ]
+    },
+    {
+      "rule_id": "p4",
+      "effect": "ALLOW",
+      "actions": [
+        "READ"
+      ],
+      "viewers": [
+        "runner"
+      ],
+      "fields": [
+        "code"
+      ],
+      "conditions": [
+        {
+          "attribute": "holds_handover",
+          "operator": "is_true"
+        }
+      ],
+      "roles": [
+        "app"
+      ],
+      "resource_types": [
+        "parcel"
+      ]
+    },
+    {
+      "rule_id": "p5",
+      "effect": "DENY",
+      "actions": [
+        "READ"
+      ],
+      "viewers": [
+        "sender"
+      ],
+      "fields": [
+        "value"
+      ],
+      "conditions": [
+        {
+          "attribute": "is_payer",
+          "operator": "is_false"
+        }
+      ],
+      "roles": [
+        "app"
+      ],
+      "resource_types": [
+        "parcel"
+      ]
+    },
+    {
+      "rule_id": "p6",
+      "effect": "ALLOW",
+      "actions": [
+        "READ"
+      ],
+      "viewers": [
+        "marshal"
+      ],
+      "roles": [
+        "app"
+      ],
+      "resource_types": [
+        "parcel"
+      ]
+    },
+    {
+      "rule_id": "p7",
+      "effect": "DENY",
+      "actions": [
+        "READ"
+      ],
+      "viewers": [
+        "marshal"
+      ],
+      "fields": [
+        "code"
+      ],
+      "roles": [
+        "app"
+      ],
+      "resource_types": [
+        "parcel"
+      ]
+    },
+    {
+      "rule_id": "p8",
+      "effect": "ALLOW",
+      "actions": [
+        "READ"
+      ],
+      "viewers": [
+        "auditor"
+      ],
+      "fields": [
+        "value"
+      ],
+      "roles": [
+        "app"
+      ],
+      "resource_types": [
+        "parcel"
+      ]
+    },
+    {
+      "rule_id": "p9",
+      "effect": "DENY",
+      "actions": [
+        "READ"
+      ],
+      "viewers": [
+        "auditor"
+      ],
+      "fields": [
+        "value"
+      ],
+      "roles": [
+        "app"
+      ],
+      "resource_types": [
+        "parcel"
+      ]
+    },
+    {
+      "rule_id": "p10",
+      "effect": "ALLOW",
+      "actions": [
+        "UPDATE"
+      ],
+      "viewers": [
+        "runner"
+      ],
+      "roles": [
+        "app"
+      ],
+      "resource_types": [
+        "parcel"
+      ]
     }
   ],
   "cases": [
@@ -197,6 +392,344 @@
         }
       },
       "effect": "DENY"
+    },
+    {
+      "name": "D71: no viewer is the application's own processing: every field",
+      "request": {
+        "role": "app",
+        "action": "READ",
+        "resource_type": "parcel",
+        "attributes": {}
+      },
+      "effect": "ALLOW",
+      "fields": null,
+      "withheld": []
+    },
+    {
+      "name": "D71: a runner sees only the runner rule's fields",
+      "request": {
+        "role": "app",
+        "action": "READ",
+        "resource_type": "parcel",
+        "attributes": {},
+        "viewer": {
+          "relation": "runner"
+        }
+      },
+      "effect": "ALLOW",
+      "fields": [
+        "label",
+        "receiver_name"
+      ],
+      "withheld": []
+    },
+    {
+      "name": "D71: matching ALLOW rules disclose the union of their fields",
+      "request": {
+        "role": "app",
+        "action": "READ",
+        "resource_type": "parcel",
+        "attributes": {
+          "holds_handover": true
+        },
+        "viewer": {
+          "relation": "runner"
+        }
+      },
+      "effect": "ALLOW",
+      "fields": [
+        "code",
+        "label",
+        "receiver_name"
+      ],
+      "withheld": []
+    },
+    {
+      "name": "D71: a caller's own viewer.relation attribute is dropped",
+      "request": {
+        "role": "app",
+        "action": "READ",
+        "resource_type": "parcel",
+        "attributes": {
+          "viewer.relation": "marshal"
+        },
+        "viewer": {
+          "relation": "runner"
+        }
+      },
+      "effect": "ALLOW",
+      "fields": [
+        "label",
+        "receiver_name"
+      ],
+      "withheld": []
+    },
+    {
+      "name": "D71: without a viewer, a viewer.relation attribute can't reach a viewer rule",
+      "request": {
+        "role": "app",
+        "action": "READ",
+        "resource_type": "parcel",
+        "attributes": {
+          "viewer.relation": "runner"
+        }
+      },
+      "effect": "ALLOW",
+      "fields": null,
+      "withheld": []
+    },
+    {
+      "name": "D71: a DENY rule with fields withholds them from listed fields",
+      "request": {
+        "role": "app",
+        "action": "READ",
+        "resource_type": "parcel",
+        "attributes": {
+          "is_payer": false
+        },
+        "viewer": {
+          "relation": "sender"
+        }
+      },
+      "effect": "ALLOW",
+      "fields": [
+        "contents",
+        "label",
+        "receiver_name"
+      ],
+      "withheld": []
+    },
+    {
+      "name": "D71: the payer sees the value",
+      "request": {
+        "role": "app",
+        "action": "READ",
+        "resource_type": "parcel",
+        "attributes": {
+          "is_payer": true
+        },
+        "viewer": {
+          "relation": "sender"
+        }
+      },
+      "effect": "ALLOW",
+      "fields": [
+        "contents",
+        "label",
+        "receiver_name",
+        "value"
+      ],
+      "withheld": []
+    },
+    {
+      "name": "D71: a DENY rule with fields withholds them from every field",
+      "request": {
+        "role": "app",
+        "action": "READ",
+        "resource_type": "parcel",
+        "attributes": {},
+        "viewer": {
+          "relation": "marshal"
+        }
+      },
+      "effect": "ALLOW",
+      "fields": null,
+      "withheld": [
+        "code"
+      ]
+    },
+    {
+      "name": "D71: nothing left to disclose is a denial",
+      "request": {
+        "role": "app",
+        "action": "READ",
+        "resource_type": "parcel",
+        "attributes": {},
+        "viewer": {
+          "relation": "auditor"
+        }
+      },
+      "effect": "DENY",
+      "reason": "no_fields_disclosed"
+    },
+    {
+      "name": "D71: a viewer no rule names is denied",
+      "request": {
+        "role": "app",
+        "action": "READ",
+        "resource_type": "parcel",
+        "attributes": {},
+        "viewer": {
+          "relation": "stranger"
+        }
+      },
+      "effect": "DENY",
+      "reason": "no_matching_allow"
+    },
+    {
+      "name": "D71: a request that does not read discloses every field",
+      "request": {
+        "role": "app",
+        "action": "UPDATE",
+        "resource_type": "parcel",
+        "attributes": {},
+        "viewer": {
+          "relation": "runner"
+        }
+      },
+      "effect": "ALLOW",
+      "fields": null,
+      "withheld": []
+    },
+    {
+      "name": "D71: a rule with viewers matches no request without one",
+      "request": {
+        "role": "app",
+        "action": "UPDATE",
+        "resource_type": "parcel",
+        "attributes": {}
+      },
+      "effect": "DENY",
+      "reason": "no_matching_allow"
+    }
+  ],
+  "disclosures": [
+    {
+      "name": "withheld fields are removed, not blanked",
+      "case": "D71: a runner sees only the runner rule's fields",
+      "record": {
+        "label": "Parcel, Medium",
+        "contents": "Two shirts",
+        "value": 50000,
+        "receiver_name": "Rudo Moyo",
+        "code": "4821"
+      },
+      "result": {
+        "label": "Parcel, Medium",
+        "receiver_name": "Rudo Moyo"
+      }
+    },
+    {
+      "name": "every field but the withheld",
+      "case": "D71: a DENY rule with fields withholds them from every field",
+      "record": {
+        "label": "Parcel, Medium",
+        "contents": "Two shirts",
+        "value": 50000,
+        "receiver_name": "Rudo Moyo",
+        "code": "4821"
+      },
+      "result": {
+        "label": "Parcel, Medium",
+        "contents": "Two shirts",
+        "value": 50000,
+        "receiver_name": "Rudo Moyo"
+      }
+    },
+    {
+      "name": "a required withheld field refuses and discloses nothing",
+      "case": "D71: a runner sees only the runner rule's fields",
+      "record": {
+        "label": "Parcel, Medium",
+        "contents": "Two shirts",
+        "value": 50000,
+        "receiver_name": "Rudo Moyo",
+        "code": "4821"
+      },
+      "required": [
+        "value"
+      ],
+      "error": "FIELD_WITHHELD"
+    },
+    {
+      "name": "a required disclosed field passes",
+      "case": "D71: a runner sees only the runner rule's fields",
+      "record": {
+        "label": "Parcel, Medium",
+        "contents": "Two shirts",
+        "value": 50000,
+        "receiver_name": "Rudo Moyo",
+        "code": "4821"
+      },
+      "required": [
+        "receiver_name"
+      ],
+      "result": {
+        "label": "Parcel, Medium",
+        "receiver_name": "Rudo Moyo"
+      }
+    },
+    {
+      "name": "a denial discloses nothing",
+      "case": "D71: a viewer no rule names is denied",
+      "record": {
+        "label": "Parcel, Medium",
+        "contents": "Two shirts",
+        "value": 50000,
+        "receiver_name": "Rudo Moyo",
+        "code": "4821"
+      },
+      "error": "POLICY_DENIED"
+    }
+  ],
+  "rule_validity": [
+    {
+      "name": "fields on a READ rule",
+      "rule": {
+        "rule_id": "v1",
+        "effect": "ALLOW",
+        "roles": [
+          "app"
+        ],
+        "actions": [
+          "READ"
+        ],
+        "resource_types": [
+          "parcel"
+        ],
+        "fields": [
+          "label"
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "fields on a rule that also updates",
+      "rule": {
+        "rule_id": "v2",
+        "effect": "ALLOW",
+        "roles": [
+          "app"
+        ],
+        "actions": [
+          "READ",
+          "UPDATE"
+        ],
+        "resource_types": [
+          "parcel"
+        ],
+        "fields": [
+          "label"
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "no fields: any action",
+      "rule": {
+        "rule_id": "v3",
+        "effect": "DENY",
+        "roles": [
+          "app"
+        ],
+        "actions": [
+          "UPDATE"
+        ],
+        "resource_types": [
+          "parcel"
+        ]
+      },
+      "valid": true
     }
   ]
 }

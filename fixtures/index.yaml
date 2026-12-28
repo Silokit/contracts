@@ -67,6 +67,20 @@ fixtures:
   schema: schemas/policy/decision.schema.json
   valid: false
   rule: deny by default
+- file: valid/policy__decision__fields-disclosed.json
+  schema: schemas/policy/decision.schema.json
+  valid: true
+- file: valid/policy__rule__runner-fields.json
+  schema: schemas/policy/rule.schema.json
+  valid: true
+- file: invalid/policy__rule__field-name-uppercase.json
+  schema: schemas/policy/rule.schema.json
+  valid: false
+  rule: 'policy.field-disclosure: field names are lower snake case'
+- file: invalid/policy__rule__empty-viewers.json
+  schema: schemas/policy/rule.schema.json
+  valid: false
+  rule: 'policy.field-disclosure: viewers names at least one relation'
 - file: valid/policy__service-principal__worker.json
   schema: schemas/policy/service-principal.schema.json
   valid: true

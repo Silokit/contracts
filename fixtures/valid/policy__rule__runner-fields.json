@@ -1,0 +1,21 @@
+{
+  "rule_id": "rankini-parcel-pickup-runner",
+  "effect": "ALLOW",
+  "roles": [
+    "app"
+  ],
+  "actions": [
+    "READ"
+  ],
+  "resource_types": [
+    "rankini_parcel"
+  ],
+  "viewers": [
+    "pickup_runner"
+  ],
+  "fields": [
+    "label",
+    "receiver_name",
+    "bus"
+  ]
+}

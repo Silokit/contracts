@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Policy rule",
   "description": "One rule of a Policy document. A rule without roles or service principals matches nobody. All conditions must hold.",
-  "x-silokit-version": "1.0.0-rc.2",
+  "x-silokit-version": "1.0.0-rc.3",
   "type": "object",
   "properties": {
     "rule_id": {
@@ -69,6 +69,26 @@
         ],
         "additionalProperties": false
       }
+    },
+    "fields": {
+      "description": "D71, rule policy.field-disclosure. On ALLOW: the fields this rule discloses (absent: every field). On DENY: the fields it withholds (absent: the whole request is denied).",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "viewers": {
+      "description": "D71: the viewer relations this rule applies to. A rule with viewers matches only a request whose viewer's relation is listed; a rule without matches only a request without a viewer.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{1,31}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
     }
   },
   "required": [

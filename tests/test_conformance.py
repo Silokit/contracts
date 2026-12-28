@@ -90,6 +90,27 @@ def test_idempotency_atomic(c):
 @pytest.mark.parametrize("c", V("policy-evaluation")["cases"], ids=name)
 def test_policy(c):
     assert R.evaluate_policy(V("policy-evaluation")["rules"], c["request"]) == c["effect"]
+    d = R.decide_policy(V("policy-evaluation")["rules"], c["request"])
+    for k in ("fields", "withheld", "reason"):  # D71, rule policy.field-disclosure
+        if k in c:
+            assert d[k] == c[k], k
+
+
+@pytest.mark.parametrize("c", V("policy-evaluation")["disclosures"], ids=name)
+def test_policy_disclosure(c):
+    case = next(x for x in V("policy-evaluation")["cases"] if x["name"] == c["case"])
+    decision = R.decide_policy(V("policy-evaluation")["rules"], case["request"])
+    run = lambda: R.disclose(decision, c["record"], c.get("required", ()))
+    if "error" in c:
+        raises(c["error"], run)
+    else:
+        assert run() == c["result"]
+
+
+@pytest.mark.parametrize("c", V("policy-evaluation")["rule_validity"], ids=name)
+def test_policy_rule_validity(c):
+    assert R.policy_rule_valid(c["rule"]) == c["valid"]
+    assert all(R.policy_rule_valid(r) for r in V("policy-evaluation")["rules"])
 
 @pytest.mark.parametrize("c", V("audit-chain")["cases"], ids=name)
 def test_audit_chain(c):

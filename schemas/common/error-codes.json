@@ -20,6 +20,12 @@
       "description": "Denied by Policy. Also used when Policy is missing."
     },
     {
+      "code": "FIELD_WITHHELD",
+      "http_status": 403,
+      "retryable": false,
+      "description": "The caller needs a field that Policy withholds from this viewer (D71, rule policy.field-disclosure). Nothing was disclosed."
+    },
+    {
       "code": "PERSONA_INVALID",
       "http_status": 403,
       "retryable": false,

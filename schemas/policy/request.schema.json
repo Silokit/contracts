@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Policy evaluation request",
-  "x-silokit-version": "1.0.0-rc.2",
+  "x-silokit-version": "1.0.0-rc.3",
   "type": "object",
   "properties": {
     "subject": {
@@ -38,6 +38,23 @@
         "time",
         "security",
         "business_state"
+      ],
+      "additionalProperties": false
+    },
+    "viewer": {
+      "description": "D71: who the data will be shown to, as the application names them. Absent: the application's own processing.",
+      "type": "object",
+      "properties": {
+        "relation": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,31}$"
+        },
+        "person_id": {
+          "$ref": "../common/id-person.schema.json"
+        }
+      },
+      "required": [
+        "relation"
       ],
       "additionalProperties": false
     }

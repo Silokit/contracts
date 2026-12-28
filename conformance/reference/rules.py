@@ -308,11 +308,19 @@ def atomic_attempt(existing, incoming_hash, work_succeeds):
 
 
 # ---- policy ----
-def evaluate_policy(rules, request):
-    # Rule policy.initiated-via (D64): `security.*` attributes come from the request's security context only; a
-    # caller-supplied attribute of that name is replaced. An absent initiated_via means "direct".
-    attributes = {k: v for k, v in request.get("attributes", {}).items() if not k.startswith("security.")}
+def policy_rule_valid(rule):
+    """D71: a rule with `fields` may only list READ, so a decision on anything else always discloses every field."""
+    return "fields" not in rule or rule["actions"] == ["READ"]
+
+
+def decide_policy(rules, request):
+    """Rules policy.initiated-via (D64) and policy.field-disclosure (D71). Returns effect, fields and reason."""
+    # `security.*` and `viewer.*` attributes come from the request only; a caller's own attributes of those names are dropped.
+    attributes = {k: v for k, v in request.get("attributes", {}).items() if not k.startswith(("security.", "viewer."))}
     attributes["security.initiated_via"] = request.get("security", {}).get("initiated_via", "direct")
+    viewer = request.get("viewer")
+    if viewer is not None:
+        attributes["viewer.relation"] = viewer["relation"]
 
     def holds(c):
         actual = attributes.get(c["attribute"])
@@ -326,11 +334,38 @@ def evaluate_policy(rules, request):
     def matches(r):
         who = (request.get("role") in r.get("roles", [])
                or request.get("service_principal_id") in r.get("service_principal_ids", []) and request.get("service_principal_id") is not None)
-        return (who and request["action"] in r["actions"] and request["resource_type"] in r["resource_types"]
+        # D71: a rule with viewers matches only a request whose viewer's relation is listed; one without, only a request without a viewer.
+        seen = (viewer is not None and viewer["relation"] in r["viewers"]) if "viewers" in r else viewer is None
+        return (who and seen and request["action"] in r["actions"] and request["resource_type"] in r["resource_types"]
                 and all(holds(c) for c in r.get("conditions", [])))
 
-    effects = {r["effect"] for r in rules if matches(r)}
-    return "ALLOW" if effects == {"ALLOW"} else "DENY"
+    matched = [r for r in rules if matches(r)]
+    if any(r["effect"] == "DENY" and "fields" not in r for r in matched):
+        return {"effect": "DENY", "fields": None, "withheld": [], "reason": "deny_rule_matched"}
+    allows = [r for r in matched if r["effect"] == "ALLOW"]
+    if not allows:
+        return {"effect": "DENY", "fields": None, "withheld": [], "reason": "no_matching_allow"}
+    withheld = sorted({f for r in matched if r["effect"] == "DENY" for f in r["fields"]})
+    if any("fields" not in r for r in allows):
+        return {"effect": "ALLOW", "fields": None, "withheld": withheld, "reason": "allow_rule_matched"}
+    disclosed = sorted({f for r in allows for f in r["fields"]} - set(withheld))
+    if not disclosed:
+        return {"effect": "DENY", "fields": None, "withheld": [], "reason": "no_fields_disclosed"}
+    return {"effect": "ALLOW", "fields": disclosed, "withheld": [], "reason": "allow_rule_matched"}
+
+
+def evaluate_policy(rules, request):
+    return decide_policy(rules, request)["effect"]
+
+
+def disclose(decision, record, required=()):
+    """D71 Disclosure: withheld fields are removed, never blanked; a required withheld field refuses with FIELD_WITHHELD."""
+    if decision["effect"] != "ALLOW":
+        raise RuleViolation("POLICY_DENIED")
+    shown = lambda f: (decision["fields"] is None or f in decision["fields"]) and f not in decision["withheld"]
+    if not all(shown(f) for f in required):
+        raise RuleViolation("FIELD_WITHHELD")
+    return {k: v for k, v in record.items() if shown(k)}
 
 
 # ---- storage (D44, rules storage.*) ----

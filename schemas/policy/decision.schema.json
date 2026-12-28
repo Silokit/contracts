@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Policy decision",
   "description": "Deny by default. An ALLOW without a policy version is invalid.",
-  "x-silokit-version": "1.0.0-rc.2",
+  "x-silokit-version": "1.0.0-rc.3",
   "type": "object",
   "properties": {
     "decision_id": {
@@ -37,6 +37,31 @@
     },
     "context": {
       "type": "object"
+    },
+    "fields": {
+      "description": "D71: null discloses every field not withheld; otherwise only these. Null for a DENY.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "uniqueItems": true
+        }
+      ]
+    },
+    "withheld": {
+      "description": "D71: fields a matching DENY rule withholds, removed whatever `fields` says. Empty when nothing is withheld.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      },
+      "uniqueItems": true
     }
   },
   "required": [

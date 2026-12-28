@@ -2,11 +2,11 @@
 
 ## Unreleased
 
-- **Field disclosure by viewer (D71, amendment v12.1.36; PROPOSED; Rankini R19 PO2, gap G10).** A Policy rule may
-  list the `fields` it discloses (ALLOW) or withholds (DENY), and the `viewers` it applies to. A request may name its
-  `viewer`, the relation the application says the person has to the record. A decision returns the disclosed fields,
-  and Core's `Disclosure` removes the rest or refuses with `FIELD_WITHHELD`. It is additive, so installed policies
-  mean what they meant. Nothing is built until the BDFL decides.
+- **Field disclosure by viewer (D71, amendment v12.1.36; Rankini R19 PO2, gap G10).** `policy` 1.0.0-rc.3: a rule may
+  list `fields` (READ only), which it discloses on ALLOW or withholds on DENY, and `viewers`, the relations it applies
+  to. A request may name its `viewer` (`relation`, `person_id`). A decision gives `fields` (`null`: all) and
+  `withheld`. Rule `policy.field-disclosure` comes with vectors (`cases`, `disclosures`, `rule_validity`) and fixtures.
+  New error `FIELD_WITHHELD` (403). It is additive: installed policies and requests without a viewer mean what they meant.
 
 - **Append-only tables whose old rows expire (D70, amendment v12.1.35; Rankini R13 V4).** An application
   table that is `silokit_append_only` can be marked to expire rows older than a fixed period (at least 7 days, never
