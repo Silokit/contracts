@@ -1,0 +1,9 @@
+{
+  "ip": null,
+  "device_id": null,
+  "authentication_assurance": "multi_factor",
+  "risk_level": "low",
+  "initiated_via": "agent",
+  "agent_client_id": "agc_01JX0000000000000000000001",
+  "delegation_id": "dlg_01JX0000000000000000000001"
+}

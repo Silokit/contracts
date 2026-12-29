@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 from datetime import datetime
+from pathlib import Path
 from collections import defaultdict
 
 
@@ -313,11 +314,74 @@ def policy_rule_valid(rule):
     return "fields" not in rule or rule["actions"] == ["READ"]
 
 
+# ---- agents acting for a person (D73) ----
+NEVER_DELEGABLE = json.loads((Path(__file__).resolve().parents[2] / "security/never-delegable.json").read_text(encoding="utf-8"))
+DELEGATION_MAX_SECONDS = 30 * 24 * 3600
+
+
+def never_delegable(action, resource_type):
+    """D73 AG5: refused to every agent, SiloKit-wide, whatever the application's scopes say."""
+    if {"action": action, "resource_type": resource_type} in NEVER_DELEGABLE["allowed"]:
+        return False
+    return action in NEVER_DELEGABLE["actions"] or resource_type in NEVER_DELEGABLE["resource_types"]
+
+
+def delegation_scope_valid(scope):
+    """D73 AG4/AG5: an application may not declare a scope covering a never-delegable action (rule authentication.delegation)."""
+    return not any(never_delegable(c["action"], c["resource_type"]) for c in scope["covers"])
+
+
+def delegation_window_valid(created_at, expires_at):
+    """D73 AG3: a delegation lasts at most 30 days, and ends after it starts."""
+    span = (_ts(expires_at) - _ts(created_at)).total_seconds()
+    return 0 < span <= DELEGATION_MAX_SECONDS
+
+
+def delegation_active(delegation, client_status, now):
+    """D73 AG3/AG7: resolved live on every request: not revoked, not expired, its client not blocked."""
+    return delegation["revoked_at"] is None and _ts(now) < _ts(delegation["expires_at"]) and client_status != "blocked"
+
+
+def tool_registration_valid(tool, scopes):
+    """D73 MC1 (rule mcp.tool-registration): never-delegable actions are refused when registered; a tool with a scope needs a
+    declared scope covering its action; a public tool (scope null) only reads."""
+    if never_delegable(tool["action"], tool["resource_type"]):
+        return False
+    if tool["scope"] is None:
+        return tool["effect"] == "read"
+    declared = {s["scope"]: s for s in scopes}
+    pair = {"action": tool["action"], "resource_type": tool["resource_type"]}
+    return tool["scope"] in declared and pair in declared[tool["scope"]]["covers"]
+
+
+def policy_refusal_code(decision):
+    """D73 AG4: outside the granted scopes refuses with SCOPE_NOT_GRANTED; every other denial is POLICY_DENIED."""
+    if decision["effect"] == "ALLOW":
+        return None
+    return "SCOPE_NOT_GRANTED" if decision["reason"] == "scope_not_granted" else "POLICY_DENIED"
+
+
+def _ts(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
 def decide_policy(rules, request):
-    """Rules policy.initiated-via (D64) and policy.field-disclosure (D71). Returns effect, fields and reason."""
-    # `security.*` and `viewer.*` attributes come from the request only; a caller's own attributes of those names are dropped.
-    attributes = {k: v for k, v in request.get("attributes", {}).items() if not k.startswith(("security.", "viewer."))}
-    attributes["security.initiated_via"] = request.get("security", {}).get("initiated_via", "direct")
+    """Rules policy.initiated-via (D64, D73), policy.agent-client (D73) and policy.field-disclosure (D71). Returns effect, fields and reason."""
+    # `security.*`, `viewer.*` and `agent.*` attributes come from the request only; a caller's own attributes of those names are dropped.
+    attributes = {k: v for k, v in request.get("attributes", {}).items() if not k.startswith(("security.", "viewer.", "agent."))}
+    via = request.get("security", {}).get("initiated_via", "direct")
+    attributes["security.initiated_via"] = via
+    if via == "agent":  # D73: before any rule, Core's own checks on the delegation
+        d = request.get("delegation")
+        if d is None:
+            return {"effect": "DENY", "fields": None, "withheld": [], "reason": "delegation_missing"}
+        if d["client_status"] == "blocked":
+            return {"effect": "DENY", "fields": None, "withheld": [], "reason": "agent_client_blocked"}
+        if never_delegable(request["action"], request["resource_type"]):
+            return {"effect": "DENY", "fields": None, "withheld": [], "reason": "never_delegable"}
+        if {"action": request["action"], "resource_type": request["resource_type"]} not in d["covers"]:
+            return {"effect": "DENY", "fields": None, "withheld": [], "reason": "scope_not_granted"}
+        attributes["agent.client_status"] = d["client_status"]
     viewer = request.get("viewer")
     if viewer is not None:
         attributes["viewer.relation"] = viewer["relation"]
@@ -1917,7 +1981,7 @@ PASSKEY_CHALLENGE_BYTES = 32
 PASSKEY_TIMEOUT_SECONDS = 300                # a ceremony's challenge lives 5 minutes
 PASSKEY_GRANT_SECONDS = 120                  # a passkey grant lives 2 minutes, used once
 PASSKEY_FIRST_SIGN_IN_SECONDS = 600          # the first passkey: a phone sign-in under 10 minutes old
-ASSURANCE_RANK = {"single_factor": 1, "phishing_resistant": 2}
+ASSURANCE_RANK = {"delegated": 0, "single_factor": 1, "phishing_resistant": 2}  # D73 AG6: an agent never meets a step-up
 SESSION_ASSURANCE = {"code": "single_factor", "channel_assertion": "single_factor", "code_and_passkey": "phishing_resistant"}
 _B64URL = re.compile(r"^[A-Za-z0-9_-]*$")
 _HOST = re.compile(r"^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$")

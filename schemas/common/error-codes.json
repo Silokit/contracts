@@ -246,6 +246,12 @@
       "http_status": 500,
       "retryable": false,
       "description": "Unexpected error. Money operations must verify state before retrying."
+    },
+    {
+      "code": "SCOPE_NOT_GRANTED",
+      "http_status": 403,
+      "retryable": false,
+      "description": "An agent acting for a person asked for something outside the scopes the person granted it (D73 AG4). The error names the scope it needs."
     }
   ]
 }

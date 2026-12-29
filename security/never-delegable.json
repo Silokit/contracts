@@ -1,0 +1,62 @@
+{
+  "version": "0.1.0",
+  "decision": "D73 AG5",
+  "applies_to": "every request with security.initiated_via `agent`, whatever scopes an application declares",
+  "resource_types": [
+    "payment_intent",
+    "payment_transaction",
+    "payout",
+    "refund",
+    "escrow",
+    "escrow_leg",
+    "ledger",
+    "journal",
+    "wallet",
+    "fee_rule",
+    "fee_entitlement",
+    "fee_collection",
+    "receivable",
+    "reversal_receivable",
+    "payee_account",
+    "provider_account",
+    "session",
+    "device",
+    "passkey",
+    "phone_binding",
+    "recovery",
+    "recovery_email",
+    "delegation",
+    "agent_client",
+    "consent",
+    "erasure",
+    "policy",
+    "change",
+    "deployment",
+    "module",
+    "freeze",
+    "silo"
+  ],
+  "actions": [
+    "PAY",
+    "CAPTURE",
+    "REFUND",
+    "RELEASE",
+    "PAYOUT",
+    "SETTLE",
+    "CONFIRM_PAYMENT",
+    "RECORD_CASH",
+    "ERASE",
+    "AUTHORIZE",
+    "DEPLOY",
+    "INSTALL_MODULE",
+    "FREEZE",
+    "UNFREEZE"
+  ],
+  "allowed": [
+    {
+      "resource_type": "consent",
+      "action": "WITHDRAW"
+    }
+  ],
+  "note": "An application's own money records (cash at a stall, for example) are refused by their actions, or must not be covered by any scope it declares."
+}

@@ -1,0 +1,49 @@
+{
+  "subject": {
+    "kind": "persona",
+    "person_id": "per_01JX0000000000000000000001",
+    "persona_id": "psn_01JX0000000000000000000001",
+    "silo_id": "SILO-RANKINI-ZA",
+    "role": "client",
+    "attributes": {}
+  },
+  "resource": {
+    "type": "order",
+    "id": "ord_01JX0000000000000000000001",
+    "scope": {
+      "type": "silo",
+      "silo_id": "SILO-RANKINI-ZA"
+    },
+    "owner_persona_id": "psn_01JX0000000000000000000001"
+  },
+  "action": "READ",
+  "context": {
+    "request_id": "req_01JX0000000000000000000001",
+    "correlation_id": "cor_01JX0000000000000000000001",
+    "time": "2026-12-29T10:00:00Z",
+    "security": {
+      "ip": null,
+      "device_id": null,
+      "authentication_assurance": "delegated",
+      "risk_level": "low",
+      "initiated_via": "agent",
+      "agent_client_id": "agc_01JX0000000000000000000001",
+      "delegation_id": "dlg_01JX0000000000000000000001"
+    },
+    "business_state": {}
+  },
+  "delegation": {
+    "agent_client_id": "agc_01JX0000000000000000000001",
+    "delegation_id": "dlg_01JX0000000000000000000001",
+    "client_status": "verified",
+    "scopes": [
+      "rankini:orders"
+    ],
+    "covers": [
+      {
+        "action": "READ",
+        "resource_type": "order"
+      }
+    ]
+  }
+}

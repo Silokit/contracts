@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Why a delegation ended",
+  "x-silokit-version": "0.5.0",
+  "description": "D73 AG7: the person revoked it, the Admin blocked its client, or the PERSON was erased. Expiry is `expires_at`, not a revocation.",
+  "type": "string",
+  "enum": [
+    "person_revoked",
+    "client_blocked",
+    "person_erased"
+  ]
+}

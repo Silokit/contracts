@@ -49,7 +49,7 @@ domains:
     open_proposals:
     - F4
   policy:
-    version: 1.0.0-rc.3
+    version: 1.0.0-rc.4
     foundation_v1_required: true
     implementing_gate: 1
     status: release_candidate
@@ -161,8 +161,14 @@ domains:
     status: preliminary
     open_proposals: []
   authentication:
-    version: 0.4.0
+    version: 0.5.0
     foundation_v1_required: false
     implementing_gate: 4
+    status: preliminary
+    open_proposals: []
+  mcp:
+    version: 0.1.0
+    foundation_v1_required: false
+    implementing_gate: 5
     status: preliminary
     open_proposals: []

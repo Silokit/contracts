@@ -1,0 +1,14 @@
+{
+  "scope": "rankini:orders",
+  "consent_text": "See your orders and make food orders for you to pay",
+  "covers": [
+    {
+      "action": "READ",
+      "resource_type": "order"
+    },
+    {
+      "action": "CREATE",
+      "resource_type": "order"
+    }
+  ]
+}

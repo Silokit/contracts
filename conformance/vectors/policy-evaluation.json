@@ -275,6 +275,41 @@
       "resource_types": [
         "parcel"
       ]
+    },
+    {
+      "rule_id": "a1",
+      "effect": "ALLOW",
+      "roles": [
+        "client"
+      ],
+      "actions": [
+        "READ",
+        "CREATE",
+        "REFUND"
+      ],
+      "resource_types": [
+        "order"
+      ]
+    },
+    {
+      "rule_id": "a2",
+      "effect": "DENY",
+      "roles": [
+        "client"
+      ],
+      "actions": [
+        "CREATE"
+      ],
+      "resource_types": [
+        "order"
+      ],
+      "conditions": [
+        {
+          "attribute": "agent.client_status",
+          "operator": "eq",
+          "value": "unverified"
+        }
+      ]
     }
   ],
   "cases": [
@@ -591,6 +626,216 @@
       },
       "effect": "DENY",
       "reason": "no_matching_allow"
+    },
+    {
+      "name": "D73: an agent reads what its delegation covers",
+      "request": {
+        "role": "client",
+        "action": "READ",
+        "resource_type": "order",
+        "attributes": {},
+        "security": {
+          "initiated_via": "agent"
+        },
+        "delegation": {
+          "agent_client_id": "agc_01JX0000000000000000000001",
+          "delegation_id": "dlg_01JX0000000000000000000001",
+          "client_status": "verified",
+          "scopes": [
+            "rankini:orders.read"
+          ],
+          "covers": [
+            {
+              "action": "READ",
+              "resource_type": "order"
+            },
+            {
+              "action": "CREATE",
+              "resource_type": "order"
+            },
+            {
+              "action": "REFUND",
+              "resource_type": "order"
+            }
+          ]
+        }
+      },
+      "effect": "ALLOW",
+      "reason": "allow_rule_matched"
+    },
+    {
+      "name": "D73: outside the granted scopes",
+      "request": {
+        "role": "client",
+        "action": "CREATE",
+        "resource_type": "order",
+        "attributes": {},
+        "security": {
+          "initiated_via": "agent"
+        },
+        "delegation": {
+          "agent_client_id": "agc_01JX0000000000000000000001",
+          "delegation_id": "dlg_01JX0000000000000000000001",
+          "client_status": "verified",
+          "scopes": [
+            "rankini:orders.read"
+          ],
+          "covers": [
+            {
+              "action": "READ",
+              "resource_type": "order"
+            }
+          ]
+        }
+      },
+      "effect": "DENY",
+      "reason": "scope_not_granted"
+    },
+    {
+      "name": "D73: never delegable, even when a scope covers it and a rule allows it",
+      "request": {
+        "role": "client",
+        "action": "REFUND",
+        "resource_type": "order",
+        "attributes": {},
+        "security": {
+          "initiated_via": "agent"
+        },
+        "delegation": {
+          "agent_client_id": "agc_01JX0000000000000000000001",
+          "delegation_id": "dlg_01JX0000000000000000000001",
+          "client_status": "verified",
+          "scopes": [
+            "rankini:orders.read"
+          ],
+          "covers": [
+            {
+              "action": "READ",
+              "resource_type": "order"
+            },
+            {
+              "action": "CREATE",
+              "resource_type": "order"
+            },
+            {
+              "action": "REFUND",
+              "resource_type": "order"
+            }
+          ]
+        }
+      },
+      "effect": "DENY",
+      "reason": "never_delegable"
+    },
+    {
+      "name": "D73: a blocked client's delegation ends at once",
+      "request": {
+        "role": "client",
+        "action": "READ",
+        "resource_type": "order",
+        "attributes": {},
+        "security": {
+          "initiated_via": "agent"
+        },
+        "delegation": {
+          "agent_client_id": "agc_01JX0000000000000000000001",
+          "delegation_id": "dlg_01JX0000000000000000000001",
+          "client_status": "blocked",
+          "scopes": [
+            "rankini:orders.read"
+          ],
+          "covers": [
+            {
+              "action": "READ",
+              "resource_type": "order"
+            },
+            {
+              "action": "CREATE",
+              "resource_type": "order"
+            },
+            {
+              "action": "REFUND",
+              "resource_type": "order"
+            }
+          ]
+        }
+      },
+      "effect": "DENY",
+      "reason": "agent_client_blocked"
+    },
+    {
+      "name": "D73: an agent request without its delegation",
+      "request": {
+        "role": "client",
+        "action": "READ",
+        "resource_type": "order",
+        "attributes": {},
+        "security": {
+          "initiated_via": "agent"
+        }
+      },
+      "effect": "DENY",
+      "reason": "delegation_missing"
+    },
+    {
+      "name": "D73: rules may test the client's status",
+      "request": {
+        "role": "client",
+        "action": "CREATE",
+        "resource_type": "order",
+        "attributes": {},
+        "security": {
+          "initiated_via": "agent"
+        },
+        "delegation": {
+          "agent_client_id": "agc_01JX0000000000000000000001",
+          "delegation_id": "dlg_01JX0000000000000000000001",
+          "client_status": "unverified",
+          "scopes": [
+            "rankini:orders.read"
+          ],
+          "covers": [
+            {
+              "action": "READ",
+              "resource_type": "order"
+            },
+            {
+              "action": "CREATE",
+              "resource_type": "order"
+            },
+            {
+              "action": "REFUND",
+              "resource_type": "order"
+            }
+          ]
+        }
+      },
+      "effect": "DENY",
+      "reason": "deny_rule_matched"
+    },
+    {
+      "name": "D73: a caller cannot send agent.* attributes",
+      "request": {
+        "role": "client",
+        "action": "CREATE",
+        "resource_type": "order",
+        "attributes": {
+          "agent.client_status": "unverified"
+        }
+      },
+      "effect": "ALLOW",
+      "reason": "allow_rule_matched"
+    },
+    {
+      "name": "D73: the person themselves may refund under the same rules",
+      "request": {
+        "role": "client",
+        "action": "REFUND",
+        "resource_type": "order",
+        "attributes": {}
+      },
+      "effect": "ALLOW",
+      "reason": "allow_rule_matched"
     }
   ],
   "disclosures": [

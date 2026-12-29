@@ -1,0 +1,23 @@
+{
+  "name": "vendors",
+  "title": "Stalls open at a rank",
+  "description": "The food stalls open now at a rank, with their menus.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "rank": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "rank"
+    ]
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "action": "READ",
+  "resource_type": "vendor",
+  "scope": null,
+  "effect": "read"
+}

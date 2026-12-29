@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Access token claims",
-  "description": "No roles, PERSONAs or Silo: Core resolves those live on every request (D52 A8).",
-  "x-silokit-version": "0.4.0",
+  "description": "No roles, PERSONAs or Silo: Core resolves those live on every request (D52 A8). A token for audience `agent` acts for the person under a delegation (D73 AG3): it carries `act` and `scp`, its channel is `agent`, and Core resolves the delegation live too.",
+  "x-silokit-version": "0.5.0",
   "type": "object",
   "properties": {
     "iss": {
@@ -44,6 +44,32 @@
     "exp": {
       "type": "integer",
       "minimum": 0
+    },
+    "act": {
+      "description": "D73 AG3: who acts for `sub` (the RFC 8693 actor claim).",
+      "type": "object",
+      "properties": {
+        "client": {
+          "$ref": "../common/id-agent-client.schema.json"
+        },
+        "dlg": {
+          "$ref": "../common/id-delegation.schema.json"
+        }
+      },
+      "required": [
+        "client",
+        "dlg"
+      ],
+      "additionalProperties": false
+    },
+    "scp": {
+      "description": "D73 AG4: the scopes the delegation grants.",
+      "type": "array",
+      "items": {
+        "$ref": "scope-name.schema.json"
+      },
+      "minItems": 1,
+      "uniqueItems": true
     }
   },
   "required": [
@@ -59,5 +85,61 @@
     "iat",
     "exp"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "aud": {
+            "const": "agent"
+          }
+        },
+        "required": [
+          "aud"
+        ]
+      },
+      "then": {
+        "required": [
+          "act",
+          "scp"
+        ],
+        "properties": {
+          "chn": {
+            "const": "agent"
+          },
+          "amr": {
+            "const": "delegated"
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "act"
+              ]
+            },
+            {
+              "required": [
+                "scp"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "chn": {
+            "not": {
+              "const": "agent"
+            }
+          },
+          "amr": {
+            "not": {
+              "const": "delegated"
+            }
+          }
+        }
+      }
+    }
+  ]
 }

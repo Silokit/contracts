@@ -1,0 +1,12 @@
+{
+  "response_type": "code",
+  "client_id": "agc_01JX0000000000000000000001",
+  "redirect_uri": "https://planner.example/callback",
+  "scope": [
+    "rankini:orders"
+  ],
+  "state": "c2F0ZS1zdGF0ZS1zdGF0ZQ",
+  "code_challenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+  "code_challenge_method": "plain",
+  "resource": "https://rankini.example/mcp"
+}

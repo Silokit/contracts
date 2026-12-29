@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Delegation scope",
+  "x-silokit-version": "0.5.0",
+  "description": "D73 AG4: a scope an application declares: the Policy actions it covers and the sentence its consent page shows. A scope covering a never-delegable action (AG5) is refused when it is declared (rule authentication.delegation).",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "$ref": "scope-name.schema.json"
+    },
+    "consent_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "covers": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "$ref": "../policy/action.schema.json"
+          },
+          "resource_type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          }
+        },
+        "required": [
+          "action",
+          "resource_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "scope",
+    "consent_text",
+    "covers"
+  ],
+  "additionalProperties": false
+}

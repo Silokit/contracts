@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Policy evaluation request",
-  "x-silokit-version": "1.0.0-rc.3",
+  "x-silokit-version": "1.0.0-rc.4",
   "type": "object",
   "properties": {
     "subject": {
@@ -57,6 +57,57 @@
         "relation"
       ],
       "additionalProperties": false
+    },
+    "delegation": {
+      "description": "D73 AG4–AG6: present when `context.security.initiated_via` is `agent`, resolved by Core from the live delegation, never from the caller.",
+      "type": "object",
+      "properties": {
+        "agent_client_id": {
+          "$ref": "../common/id-agent-client.schema.json"
+        },
+        "delegation_id": {
+          "$ref": "../common/id-delegation.schema.json"
+        },
+        "client_status": {
+          "$ref": "../authentication/agent-client-status.schema.json"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "$ref": "../authentication/scope-name.schema.json"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "covers": {
+          "description": "The (action, resource_type) pairs the granted scopes cover.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "$ref": "action.schema.json"
+              },
+              "resource_type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "resource_type"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "agent_client_id",
+        "delegation_id",
+        "client_status",
+        "scopes",
+        "covers"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -65,5 +116,39 @@
     "action",
     "context"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "context": {
+            "properties": {
+              "security": {
+                "properties": {
+                  "initiated_via": {
+                    "const": "agent"
+                  }
+                },
+                "required": [
+                  "initiated_via"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "delegation"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "delegation"
+          ]
+        }
+      }
+    }
+  ]
 }

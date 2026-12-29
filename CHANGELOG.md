@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+- **Agents acting for a person, and MCP (D73, amendment v12.1.38; Rankini R20 DS2/DS3, gaps G4 and G7).**
+  - `authentication` 0.5.0, delegation (AG1–AG8):
+    - new schemas: `agent-client`, `agent-client-status`, `agent-client-registration-request` (RFC 7591, public
+      clients), `authorization-request` (OAuth 2.1, PKCE S256), `delegation` (at most 30 days, live),
+      `delegation-scope`, `delegation-revoke-reason` and `scope-name`;
+    - `access-claims` for audience `agent` carry `act` (RFC 8693) and `scp`, with channel `agent`;
+    - assurance `delegated`.
+  - `common`:
+    - `security-context.initiated_via` gains `agent`, with `agent_client_id` and `delegation_id` (required then,
+      forbidden otherwise) and assurance `delegated`;
+    - new ids `agc_` and `dlg_`.
+  - `policy` 1.0.0-rc.4: a request with `initiated_via: agent` carries the `delegation` Core resolves (client status,
+    scopes, what they cover).
+  - New domain `mcp` 0.1.0: `tool` (action, resource type, scope, `read` or `write`; a write tool takes `request_id`).
+  - `security/never-delegable.json` (AG5): money, sign-in and recovery, delegations, granting consent, erasure, admin.
+  - New rules, with vectors `agents.json` and new `policy-evaluation` cases:
+    - `policy.agent-client`: Core's checks before any rule;
+    - `authentication.delegation`;
+    - `mcp.tool-registration`.
+  - `policy.initiated-via` gains `agent`. New error `SCOPE_NOT_GRANTED` (403). It is additive: requests without an
+    agent mean what they meant.
+
 - **Field disclosure by viewer (D71, amendment v12.1.36; Rankini R19 PO2, gap G10).** `policy` 1.0.0-rc.3: a rule may
   list `fields` (READ only), which it discloses on ALLOW or withholds on DENY, and `viewers`, the relations it applies
   to. A request may name its `viewer` (`relation`, `person_id`). A decision gives `fields` (`null`: all) and

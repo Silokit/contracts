@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent client",
+  "x-silokit-version": "0.5.0",
+  "description": "D73 AG1: an outside AI agent registered with the installation. Never a PERSON, PERSONA or service principal.",
+  "type": "object",
+  "properties": {
+    "agent_client_id": {
+      "$ref": "../common/id-agent-client.schema.json"
+    },
+    "client_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "client_uri": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s#]+$",
+          "maxLength": 2048
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "redirect_uris": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://[^\\s#]+$",
+        "maxLength": 2048
+      },
+      "minItems": 1,
+      "maxItems": 10,
+      "uniqueItems": true
+    },
+    "status": {
+      "$ref": "agent-client-status.schema.json"
+    },
+    "registered_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "status_changed_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "blocked_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "agent_client_id",
+    "client_name",
+    "client_uri",
+    "redirect_uris",
+    "status",
+    "registered_at",
+    "status_changed_at",
+    "blocked_reason"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "status": {
+        "const": "blocked"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "blocked_reason": {
+        "type": "string"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "blocked_reason": {
+        "type": "null"
+      }
+    }
+  }
+}

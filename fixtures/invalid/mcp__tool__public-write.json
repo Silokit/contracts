@@ -1,0 +1,27 @@
+{
+  "name": "place_food_order",
+  "title": "Make a food order",
+  "description": "A food order for the person to pay on their own channel. Agents never pay.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "request_id": {
+        "type": "string"
+      },
+      "vendor": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "request_id",
+      "vendor"
+    ]
+  },
+  "output_schema": {
+    "type": "object"
+  },
+  "action": "CREATE",
+  "resource_type": "order",
+  "scope": null,
+  "effect": "write"
+}

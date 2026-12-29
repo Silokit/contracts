@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCP tool",
+  "x-silokit-version": "0.1.0",
+  "description": "D73 MC1: a tool an application registers with `silokit/mcp`. Each call is one unit of work under Policy `action` on `resource_type`; a `write` tool takes a required `request_id` and is idempotent on it; a tool whose action is never delegable is refused at registration (rule mcp.tool-registration).",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "object"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "object"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "action": {
+      "$ref": "../policy/action.schema.json"
+    },
+    "resource_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "$ref": "../authentication/scope-name.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Null: a public read, callable without a token (MC4)."
+    },
+    "effect": {
+      "enum": [
+        "read",
+        "write"
+      ]
+    }
+  },
+  "required": [
+    "name",
+    "title",
+    "description",
+    "input_schema",
+    "output_schema",
+    "action",
+    "resource_type",
+    "scope",
+    "effect"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "effect": {
+        "const": "write"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "scope": {
+        "$ref": "../authentication/scope-name.schema.json"
+      },
+      "input_schema": {
+        "properties": {
+          "properties": {
+            "required": [
+              "request_id"
+            ]
+          },
+          "required": {
+            "contains": {
+              "const": "request_id"
+            }
+          }
+        },
+        "required": [
+          "properties",
+          "required"
+        ]
+      }
+    }
+  }
+}

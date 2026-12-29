@@ -1446,3 +1446,84 @@ fixtures:
   schema: schemas/authentication/phone-match.schema.json
   valid: false
   rule: 'the phone is never returned (D66)'
+- file: valid/common__security-context__agent.json
+  schema: schemas/common/security-context.schema.json
+  valid: true
+- file: invalid/common__security-context__agent-without-delegation.json
+  schema: schemas/common/security-context.schema.json
+  valid: false
+  rule: 'an agent request names its client and delegation (D73 AG6)'
+- file: invalid/common__security-context__direct-with-delegation.json
+  schema: schemas/common/security-context.schema.json
+  valid: false
+  rule: 'only an agent request names a delegation (D73 AG6)'
+- file: invalid/common__security-context__agent-raised-assurance.json
+  schema: schemas/common/security-context.schema.json
+  valid: false
+  rule: 'an agent is always `delegated`; no step-up raises it (D73 AG6)'
+- file: valid/authentication__access-claims__agent.json
+  schema: schemas/authentication/access-claims.schema.json
+  valid: true
+- file: invalid/authentication__access-claims__agent-without-act.json
+  schema: schemas/authentication/access-claims.schema.json
+  valid: false
+  rule: 'an agent token says who acts (D73 AG3)'
+- file: invalid/authentication__access-claims__client-with-act.json
+  schema: schemas/authentication/access-claims.schema.json
+  valid: false
+  rule: 'a person''s own token never carries act or scp (D73 AG3)'
+- file: valid/authentication__agent-client-registration-request__public-client.json
+  schema: schemas/authentication/agent-client-registration-request.schema.json
+  valid: true
+- file: valid/authentication__agent-client__unverified.json
+  schema: schemas/authentication/agent-client.schema.json
+  valid: true
+- file: invalid/authentication__agent-client__http-redirect.json
+  schema: schemas/authentication/agent-client.schema.json
+  valid: false
+  rule: 'redirect URIs are https (D73 AG1)'
+- file: invalid/authentication__agent-client__blocked-without-reason.json
+  schema: schemas/authentication/agent-client.schema.json
+  valid: false
+  rule: 'a block says why (D73 AG1)'
+- file: valid/authentication__delegation__live.json
+  schema: schemas/authentication/delegation.schema.json
+  valid: true
+- file: valid/authentication__delegation__revoked.json
+  schema: schemas/authentication/delegation.schema.json
+  valid: true
+- file: invalid/authentication__delegation__revoked-without-reason.json
+  schema: schemas/authentication/delegation.schema.json
+  valid: false
+  rule: 'a revocation says why (D73 AG7)'
+- file: valid/authentication__delegation-scope__orders.json
+  schema: schemas/authentication/delegation-scope.schema.json
+  valid: true
+- file: valid/authentication__authorization-request__pkce.json
+  schema: schemas/authentication/authorization-request.schema.json
+  valid: true
+- file: invalid/authentication__authorization-request__plain-pkce.json
+  schema: schemas/authentication/authorization-request.schema.json
+  valid: false
+  rule: 'PKCE S256 only (D73 AG2)'
+- file: valid/mcp__tool__public-read.json
+  schema: schemas/mcp/tool.schema.json
+  valid: true
+- file: valid/mcp__tool__draft-order.json
+  schema: schemas/mcp/tool.schema.json
+  valid: true
+- file: invalid/mcp__tool__write-without-request-id.json
+  schema: schemas/mcp/tool.schema.json
+  valid: false
+  rule: 'a write tool is idempotent on request_id (D73 MC5)'
+- file: invalid/mcp__tool__public-write.json
+  schema: schemas/mcp/tool.schema.json
+  valid: false
+  rule: 'a tool without a scope only reads (D73 MC4)'
+- file: valid/policy__request__agent.json
+  schema: schemas/policy/request.schema.json
+  valid: true
+- file: invalid/policy__request__agent-without-delegation.json
+  schema: schemas/policy/request.schema.json
+  valid: false
+  rule: 'Core resolves the delegation for every agent request (D73 AG4)'

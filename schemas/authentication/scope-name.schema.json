@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Delegation scope name",
+  "x-silokit-version": "0.5.0",
+  "description": "A scope the application declares, as `<application>:<name>` (e.g. `rankini:orders.read`) (D73 AG4).",
+  "type": "string",
+  "pattern": "^[a-z][a-z0-9_]{0,31}:[a-z][a-z0-9_.]{0,63}$"
+}

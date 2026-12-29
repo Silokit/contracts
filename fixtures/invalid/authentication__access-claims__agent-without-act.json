@@ -1,0 +1,16 @@
+{
+  "iss": "silokit",
+  "sub": "per_01JX0000000000000000000001",
+  "sid": "ses_01JX0000000000000000000001",
+  "aud": "agent",
+  "chn": "agent",
+  "dev": "dev_01JX0000000000000000000001",
+  "sst": "active",
+  "amr": "delegated",
+  "auth_time": 1798538400,
+  "iat": 1798538400,
+  "exp": 1798539300,
+  "scp": [
+    "rankini:orders"
+  ]
+}

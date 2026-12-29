@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Phone match request",
   "description": "Which of these PERSONs holds this phone (D66, rule authentication.phone-match): `MATCH_PHONE` on `auth_phone`, by purpose. The phone is never returned, stored, logged or audited; a phone held by anyone outside the candidates is answered as an unknown one.",
-  "x-silokit-version": "0.4.0",
+  "x-silokit-version": "0.5.0",
   "type": "object",
   "properties": {
     "phone": {

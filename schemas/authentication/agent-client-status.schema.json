@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent client status",
+  "x-silokit-version": "0.5.0",
+  "description": "D73 AG1: registered clients start `unverified`; the installation's Admin may verify or block one. A blocked client's delegations end at once.",
+  "type": "string",
+  "enum": [
+    "unverified",
+    "verified",
+    "blocked"
+  ]
+}

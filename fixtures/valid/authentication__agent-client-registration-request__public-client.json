@@ -1,0 +1,12 @@
+{
+  "client_name": "Trip Planner",
+  "client_uri": "https://planner.example",
+  "redirect_uris": [
+    "https://planner.example/callback"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "token_endpoint_auth_method": "none"
+}

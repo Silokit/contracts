@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Delegation",
+  "x-silokit-version": "0.5.0",
+  "description": "D73 AG3: a PERSON allows an agent client to act for them, for some scopes, until `expires_at` (at most 30 days after `created_at`). Kept in the person's Silo and resolved live on every request.",
+  "type": "object",
+  "properties": {
+    "delegation_id": {
+      "$ref": "../common/id-delegation.schema.json"
+    },
+    "person_id": {
+      "$ref": "../common/id-person.schema.json"
+    },
+    "agent_client_id": {
+      "$ref": "../common/id-agent-client.schema.json"
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "$ref": "scope-name.schema.json"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "expires_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "last_used_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "revoked_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "revoked_reason": {
+      "anyOf": [
+        {
+          "$ref": "delegation-revoke-reason.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "delegation_id",
+    "person_id",
+    "agent_client_id",
+    "scopes",
+    "created_at",
+    "expires_at",
+    "last_used_at",
+    "revoked_at",
+    "revoked_reason"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "revoked_at": {
+        "type": "null"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "revoked_reason": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "revoked_reason": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent client registration (RFC 7591 subset)",
+  "x-silokit-version": "0.5.0",
+  "description": "D73 AG1: what an agent sends to register itself. It is a public client: PKCE, no secret.",
+  "type": "object",
+  "properties": {
+    "client_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "client_uri": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s#]+$",
+      "maxLength": 2048
+    },
+    "redirect_uris": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://[^\\s#]+$",
+        "maxLength": 2048
+      },
+      "minItems": 1,
+      "maxItems": 10,
+      "uniqueItems": true
+    },
+    "grant_types": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "authorization_code",
+          "refresh_token"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "token_endpoint_auth_method": {
+      "const": "none"
+    }
+  },
+  "required": [
+    "client_name",
+    "redirect_uris"
+  ],
+  "additionalProperties": false
+}

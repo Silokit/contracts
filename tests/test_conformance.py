@@ -2,7 +2,7 @@ import json
 import re
 import pytest
 import rules as R
-from conftest import ROOT, load
+from conftest import ROOT, load, validator
 
 V = lambda n: load(ROOT / f"conformance/vectors/{n}.json")
 name = lambda c: c["name"]
@@ -885,3 +885,54 @@ def test_erasure_events_and_error():
     for event in ("PersonErasureOrdered", "PersonErased"):
         assert catalog[event]["scope"] == "hub" and catalog[event]["domain"] == "identity"
     assert "ERASURE_UNAVAILABLE" in load(ROOT / "schemas/common/error-code.schema.json")["enum"]
+
+
+# ---- agents acting for a person, and MCP (D73) ----
+@pytest.mark.parametrize("c", V("agents")["never_delegable"], ids=name)
+def test_never_delegable(c):
+    assert R.never_delegable(c["action"], c["resource_type"]) is c["never"]
+
+@pytest.mark.parametrize("c", V("agents")["scope_validity"], ids=name)
+def test_delegation_scope(c):
+    assert R.delegation_scope_valid(c["scope"]) is c["valid"]
+
+@pytest.mark.parametrize("c", V("agents")["delegation_window"], ids=name)
+def test_delegation_window(c):
+    assert R.delegation_window_valid(c["created_at"], c["expires_at"]) is c["valid"]
+
+@pytest.mark.parametrize("c", V("agents")["delegation_active"], ids=name)
+def test_delegation_active(c):
+    assert R.delegation_active({"revoked_at": c["revoked_at"], "expires_at": c["expires_at"]}, c["client_status"], c["now"]) is c["active"]
+
+@pytest.mark.parametrize("c", V("agents")["tool_registration"], ids=name)
+def test_tool_registration(c):
+    assert R.tool_registration_valid(c["tool"], V("agents")["scopes"]) is c["valid"]
+
+@pytest.mark.parametrize("c", V("agents")["refusal_codes"], ids=name)
+def test_agent_refusal_codes(c):
+    assert R.policy_refusal_code({"effect": "DENY", "reason": c["reason"]}) == c["code"]
+
+def test_agent_vectors_agree_with_the_schemas():
+    scope = validator(ROOT / "schemas/authentication/delegation-scope.schema.json")
+    for c in V("agents")["scope_validity"] + [{"scope": s} for s in V("agents")["scopes"]]:
+        assert not list(scope.iter_errors(c["scope"])), c
+    request = validator(ROOT / "schemas/policy/request.schema.json")
+    for c in V("policy-evaluation")["cases"]:
+        if "delegation" in c["request"]:
+            assert not list(request.iter_errors({"subject": json.loads((ROOT / "fixtures/valid/policy__request__agent.json").read_text())["subject"],
+                "resource": json.loads((ROOT / "fixtures/valid/policy__request__agent.json").read_text())["resource"], "action": c["request"]["action"],
+                "context": {"request_id": "req_01JX0000000000000000000001", "correlation_id": "cor_01JX0000000000000000000001", "time": "2026-12-29T10:00:00Z",
+                            "security": {"ip": None, "device_id": None, "authentication_assurance": "delegated", "risk_level": "low", "initiated_via": "agent",
+                                         "agent_client_id": c["request"]["delegation"]["agent_client_id"], "delegation_id": c["request"]["delegation"]["delegation_id"]},
+                            "business_state": {}},
+                "delegation": c["request"]["delegation"]})), c["name"]
+
+def test_never_delegable_list_names_real_codes():
+    nd = load(ROOT / "security/never-delegable.json")
+    assert nd["version"] and nd["allowed"] == [{"resource_type": "consent", "action": "WITHDRAW"}]
+    action = validator(ROOT / "schemas/policy/action.schema.json")
+    assert all(not list(action.iter_errors(a)) for a in nd["actions"])
+
+@pytest.mark.parametrize("c", V("agents")["assurance"], ids=name)
+def test_agent_assurance(c):
+    _outcome(c, lambda: R.assurance_admits(c["required"], c["actual"]))

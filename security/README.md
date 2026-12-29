@@ -7,6 +7,7 @@ Normative rules shared by all SDKs and modules. Schemas are in `schemas/security
 - **Connection pools.** Set context per transaction; reset or discard on return; use database safeguards (such as row-level security) where supported.
 - **Webhooks.** Verify signatures over raw bytes. No financial effect until every check passes.
 - **Never log.** See `never-log.json`.
+- **Never delegable.** An agent acting for a person never pays, moves money, signs in, changes recovery, delegates, grants consent or erases (D73 AG5). See `never-delegable.json`.
 - **Modules.** Reviewed, signed, pinned and scanned. Signing is not a sandbox.
 - **Live money.** Blocked unless a valid enablement record matches the running release.
   This cannot stop a person who modifies self-hosted code. On a self-hosted installation the

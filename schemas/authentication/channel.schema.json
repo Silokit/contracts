@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Sign-in channel",
-  "description": "Where the person is: `web`, `app`, `whatsapp`, `sms`, or a name the application declares.",
-  "x-silokit-version": "0.4.0",
+  "description": "Where the person is: `web`, `app`, `whatsapp`, `sms`, or a name the application declares. `agent` is reserved for an agent acting under a delegation (D73 AG3).",
+  "x-silokit-version": "0.5.0",
   "type": "string",
   "pattern": "^[a-z][a-z0-9_]{0,31}$"
 }

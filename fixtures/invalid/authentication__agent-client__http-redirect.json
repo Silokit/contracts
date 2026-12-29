@@ -1,0 +1,12 @@
+{
+  "agent_client_id": "agc_01JX0000000000000000000001",
+  "client_name": "Trip Planner",
+  "client_uri": "https://planner.example",
+  "redirect_uris": [
+    "http://planner.example/callback"
+  ],
+  "status": "unverified",
+  "registered_at": "2026-12-29T10:00:00Z",
+  "status_changed_at": "2026-12-29T10:00:00Z",
+  "blocked_reason": null
+}

@@ -1,0 +1,249 @@
+{
+  "description": "D73: rules authentication.delegation and mcp.tool-registration. The never-delegable list is security/never-delegable.json.",
+  "never_delegable": [
+    {
+      "name": "money by action",
+      "action": "PAY",
+      "resource_type": "order",
+      "never": true
+    },
+    {
+      "name": "money by resource",
+      "action": "CREATE",
+      "resource_type": "payout",
+      "never": true
+    },
+    {
+      "name": "sign-in",
+      "action": "CREATE",
+      "resource_type": "session",
+      "never": true
+    },
+    {
+      "name": "delegations themselves",
+      "action": "CREATE",
+      "resource_type": "delegation",
+      "never": true
+    },
+    {
+      "name": "granting consent",
+      "action": "GRANT",
+      "resource_type": "consent",
+      "never": true
+    },
+    {
+      "name": "withdrawing consent is allowed",
+      "action": "WITHDRAW",
+      "resource_type": "consent",
+      "never": false
+    },
+    {
+      "name": "an application's draft order",
+      "action": "CREATE",
+      "resource_type": "order",
+      "never": false
+    }
+  ],
+  "scope_validity": [
+    {
+      "name": "reads and drafts",
+      "scope": {
+        "scope": "rankini:orders",
+        "consent_text": "See your orders and make food orders for you to pay",
+        "covers": [
+          {
+            "action": "READ",
+            "resource_type": "order"
+          },
+          {
+            "action": "CREATE",
+            "resource_type": "order"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "name": "a scope covering a payment",
+      "scope": {
+        "scope": "rankini:pay",
+        "consent_text": "Pay for you",
+        "covers": [
+          {
+            "action": "PAY",
+            "resource_type": "order"
+          }
+        ]
+      },
+      "valid": false
+    }
+  ],
+  "delegation_window": [
+    {
+      "name": "30 days",
+      "created_at": "2026-12-29T10:00:00Z",
+      "expires_at": "2027-01-28T10:00:00Z",
+      "valid": true
+    },
+    {
+      "name": "a second past 30 days",
+      "created_at": "2026-12-29T10:00:00Z",
+      "expires_at": "2027-01-28T10:00:01Z",
+      "valid": false
+    },
+    {
+      "name": "ends before it starts",
+      "created_at": "2026-12-29T10:00:00Z",
+      "expires_at": "2026-12-29T10:00:00Z",
+      "valid": false
+    }
+  ],
+  "delegation_active": [
+    {
+      "name": "live",
+      "revoked_at": null,
+      "expires_at": "2027-01-28T10:00:00Z",
+      "client_status": "unverified",
+      "now": "2026-12-30T10:00:00Z",
+      "active": true
+    },
+    {
+      "name": "revoked",
+      "revoked_at": "2026-12-30T09:00:00Z",
+      "expires_at": "2027-01-28T10:00:00Z",
+      "client_status": "verified",
+      "now": "2026-12-30T10:00:00Z",
+      "active": false
+    },
+    {
+      "name": "expired",
+      "revoked_at": null,
+      "expires_at": "2026-12-30T10:00:00Z",
+      "client_status": "verified",
+      "now": "2026-12-30T10:00:00Z",
+      "active": false
+    },
+    {
+      "name": "client blocked",
+      "revoked_at": null,
+      "expires_at": "2027-01-28T10:00:00Z",
+      "client_status": "blocked",
+      "now": "2026-12-30T10:00:00Z",
+      "active": false
+    }
+  ],
+  "scopes": [
+    {
+      "scope": "rankini:orders",
+      "consent_text": "See your orders and make food orders for you to pay",
+      "covers": [
+        {
+          "action": "READ",
+          "resource_type": "order"
+        },
+        {
+          "action": "CREATE",
+          "resource_type": "order"
+        }
+      ]
+    }
+  ],
+  "tool_registration": [
+    {
+      "name": "a public read",
+      "tool": {
+        "action": "READ",
+        "resource_type": "rank",
+        "scope": null,
+        "effect": "read"
+      },
+      "valid": true
+    },
+    {
+      "name": "a public write",
+      "tool": {
+        "action": "CREATE",
+        "resource_type": "order",
+        "scope": null,
+        "effect": "write"
+      },
+      "valid": false
+    },
+    {
+      "name": "a draft order under a declared scope",
+      "tool": {
+        "action": "CREATE",
+        "resource_type": "order",
+        "scope": "rankini:orders",
+        "effect": "write"
+      },
+      "valid": true
+    },
+    {
+      "name": "a scope that does not cover the action",
+      "tool": {
+        "action": "CANCEL",
+        "resource_type": "order",
+        "scope": "rankini:orders",
+        "effect": "write"
+      },
+      "valid": false
+    },
+    {
+      "name": "an undeclared scope",
+      "tool": {
+        "action": "READ",
+        "resource_type": "order",
+        "scope": "rankini:other",
+        "effect": "read"
+      },
+      "valid": false
+    },
+    {
+      "name": "a payment tool is refused at registration",
+      "tool": {
+        "action": "PAY",
+        "resource_type": "order",
+        "scope": "rankini:orders",
+        "effect": "write"
+      },
+      "valid": false
+    }
+  ],
+  "refusal_codes": [
+    {
+      "name": "scope",
+      "reason": "scope_not_granted",
+      "code": "SCOPE_NOT_GRANTED"
+    },
+    {
+      "name": "never delegable",
+      "reason": "never_delegable",
+      "code": "POLICY_DENIED"
+    },
+    {
+      "name": "blocked client",
+      "reason": "agent_client_blocked",
+      "code": "POLICY_DENIED"
+    }
+  ],
+  "assurance": [
+    {
+      "name": "no requirement admits an agent",
+      "required": null,
+      "actual": "delegated"
+    },
+    {
+      "name": "an agent never meets single_factor",
+      "required": "single_factor",
+      "actual": "delegated",
+      "error": "ASSURANCE_REQUIRED"
+    },
+    {
+      "name": "nor phishing_resistant",
+      "required": "phishing_resistant",
+      "actual": "delegated",
+      "error": "ASSURANCE_REQUIRED"
+    }
+  ]
+}
