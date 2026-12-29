@@ -242,16 +242,16 @@
       "description": "An installed module declares personal data but registers no PersonEraser, so a PERSON's erasure could not be complete (D68, rule identity.erasure). Nothing was written."
     },
     {
-      "code": "INTERNAL_ERROR",
-      "http_status": 500,
-      "retryable": false,
-      "description": "Unexpected error. Money operations must verify state before retrying."
-    },
-    {
       "code": "SCOPE_NOT_GRANTED",
       "http_status": 403,
       "retryable": false,
       "description": "An agent acting for a person asked for something outside the scopes the person granted it (D73 AG4). The error names the scope it needs."
+    },
+    {
+      "code": "INTERNAL_ERROR",
+      "http_status": 500,
+      "retryable": false,
+      "description": "Unexpected error. Money operations must verify state before retrying."
     }
   ]
 }
