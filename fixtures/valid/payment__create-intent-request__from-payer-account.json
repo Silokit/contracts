@@ -1,0 +1,14 @@
+{
+  "provider": "silokit_test",
+  "provider_account_id": "pac_01J00000000000000000000001",
+  "service_ref": {
+    "ref_type": "rankini_order",
+    "ref_id": "ZA-000123"
+  },
+  "amount": {
+    "amount": "8500",
+    "currency": "ZAR"
+  },
+  "split": [],
+  "payer_account_id": "pyr_01J00000000000000000000001"
+}

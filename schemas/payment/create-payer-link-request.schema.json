@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Link a payer account",
+  "description": "Sent by the PERSON for their own PERSONA (D75 P2), never by an agent. SiloKit asks the provider for its own sign-in or consent page; the link is confirmed only by reading the provider's API.",
+  "x-silokit-version": "0.6.0",
+  "type": "object",
+  "properties": {
+    "persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]+$"
+    },
+    "provider_account_id": {
+      "$ref": "../common/id-provider-account.schema.json"
+    },
+    "return_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "maxLength": 2000
+    }
+  },
+  "required": [
+    "persona_id",
+    "provider",
+    "provider_account_id",
+    "return_url"
+  ],
+  "additionalProperties": false
+}

@@ -1527,3 +1527,34 @@ fixtures:
   schema: schemas/policy/request.schema.json
   valid: false
   rule: 'Core resolves the delegation for every agent request (D73 AG4)'
+- file: valid/payment__payer-account__linked.json
+  schema: schemas/payment/payer-account.schema.json
+  valid: true
+- file: valid/payment__payer-account__unlinked.json
+  schema: schemas/payment/payer-account.schema.json
+  valid: true
+- file: invalid/payment__payer-account__linked-without-time.json
+  schema: schemas/payment/payer-account.schema.json
+  valid: false
+  rule: a linked payer account has its link time
+- file: invalid/payment__payer-account__linking-with-link-time.json
+  schema: schemas/payment/payer-account.schema.json
+  valid: false
+  rule: an account still linking has no link time
+- file: valid/payment__create-payer-link-request__test.json
+  schema: schemas/payment/create-payer-link-request.schema.json
+  valid: true
+- file: invalid/payment__create-payer-link-request__no-return.json
+  schema: schemas/payment/create-payer-link-request.schema.json
+  valid: false
+  rule: linking returns the payer to the application
+- file: valid/payment__create-intent-request__from-payer-account.json
+  schema: schemas/payment/create-intent-request.schema.json
+  valid: true
+- file: valid/payment__provider-adapter-declaration__test-payer-accounts.json
+  schema: schemas/payment/provider-adapter-declaration.schema.json
+  valid: true
+- file: invalid/payment__provider-adapter-declaration__payer-collect-unknown.json
+  schema: schemas/payment/provider-adapter-declaration.schema.json
+  valid: false
+  rule: a payer account is collected by push or redirect

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Payer account",
+  "description": "A PERSONA's link to an account they hold at a provider, which they pay from (D75 P1): an e-money or mobile money account. The money and the balance stay at the provider; SiloKit keeps the link, a masked display and the provider's token, encrypted and never returned.",
+  "x-silokit-version": "0.6.0",
+  "type": "object",
+  "properties": {
+    "payer_account_id": {
+      "$ref": "../common/id-payer-account.schema.json"
+    },
+    "silo_id": {
+      "$ref": "../common/id-silo.schema.json"
+    },
+    "persona_id": {
+      "$ref": "../common/id-persona.schema.json"
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]+$"
+    },
+    "provider_account_id": {
+      "$ref": "../common/id-provider-account.schema.json"
+    },
+    "display": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Masked, e.g. \"EcoCash •••4521\"; \"erased\" after the PERSON's erasure."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "linking",
+        "linked",
+        "refused",
+        "unlinked"
+      ]
+    },
+    "created_at": {
+      "$ref": "../common/timestamp.schema.json"
+    },
+    "linked_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unlinked_at": {
+      "anyOf": [
+        {
+          "$ref": "../common/timestamp.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "payer_account_id",
+    "silo_id",
+    "persona_id",
+    "provider",
+    "provider_account_id",
+    "display",
+    "status",
+    "created_at",
+    "linked_at",
+    "unlinked_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "linked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "linked_at": {
+            "$ref": "../common/timestamp.schema.json"
+          },
+          "unlinked_at": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "unlinked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unlinked_at": {
+            "$ref": "../common/timestamp.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "linking",
+              "refused"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "linked_at": {
+            "type": "null"
+          },
+          "unlinked_at": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **Linked payer accounts, a person's wallet at a provider (D75, amendment v12.1.40; Rankini R29, gap G21).** `payment`
+  0.6.0:
+  - new schemas `payer-account` (`pyr_`, `linking`, `linked`, `refused`, `unlinked`; masked display, the provider's
+    token never in the contract) and `create-payer-link-request` (the PERSON for their own PERSONA, with a return URL);
+  - `create-intent-request` and `intent` gain `payer_account_id`, collected with the payer's approval on their own
+    channel;
+  - `provider-adapter-declaration` gains `payer_accounts` (`supported`, `link`, `balance_read`, `collect` push or
+    redirect, the provider's own `top_up` and `cash_out`);
+  - new state machine `payer-account`; the payment machines go to 0.6.0. It is additive: intents without a payer
+    account mean what they meant. The balance is never in a contract or the Ledger.
+
 - **Agents acting for a person, and MCP (D73, amendment v12.1.38; Rankini R20 DS2/DS3, gaps G4 and G7).**
   - `authentication` 0.5.0, delegation (AG1–AG8):
     - new schemas: `agent-client`, `agent-client-status`, `agent-client-registration-request` (RFC 7591, public

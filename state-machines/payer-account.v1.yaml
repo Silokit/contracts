@@ -1,0 +1,31 @@
+machine: payer-account
+title: Payer account
+version: 0.6.0
+origin: approved (D75 P1, P2, P7); a PERSONA's link to an account they hold at a provider
+initial: linking
+terminal:
+- refused
+- unlinked
+states:
+- linking
+- linked
+- refused
+- unlinked
+transitions:
+- from: linking
+  to: linked
+  trigger: link_confirmed
+  source: approved
+  guards:
+  - provider_api_confirms_link
+  - one_linked_per_provider
+- from: linking
+  to: refused
+  trigger: link_refused
+  source: approved
+- from: linked
+  to: unlinked
+  trigger: unlink
+  source: approved
+  guards:
+  - person_or_erasure
