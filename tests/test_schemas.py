@@ -92,3 +92,10 @@ def test_currency_registry_matches_enum():
 def test_error_registry_matches_enum():
     codes = [e["code"] for e in load(ROOT / "schemas/common/error-codes.json")["errors"]]
     assert codes == load(ROOT / "schemas/common/error-code.schema.json")["enum"] and len(codes) == len(set(codes))
+
+
+def test_mcp_revision_is_pinned():
+    """D73 MC3: one MCP revision, pinned here; silokit/mcp serves exactly it."""
+    revision = load(ROOT / "compatibility/manifest.yaml")["domains"]["mcp"]["protocol_revision"]
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", revision), revision
+

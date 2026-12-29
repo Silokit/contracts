@@ -168,6 +168,7 @@ domains:
     open_proposals: []
   mcp:
     version: 0.1.0
+    protocol_revision: "2026-07-28"  # D73 MC3: the MCP revision silokit/mcp serves (Streamable HTTP); a newer one comes by amendment
     foundation_v1_required: false
     implementing_gate: 5
     status: preliminary
