@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Delegation",
   "x-silokit-version": "0.5.0",
-  "description": "D73 AG3: a PERSON allows an agent client to act for them, for some scopes, until `expires_at` (at most 30 days after `created_at`). Kept in the person's Silo and resolved live on every request.",
+  "description": "D73 AG3: a PERSON allows an agent client to act for them, for some scopes, until `expires_at` (at most 30 days after `created_at`). Kept in the Hub beside sessions (v12.1.38 §7) and resolved live on every request.",
   "type": "object",
   "properties": {
     "delegation_id": {
